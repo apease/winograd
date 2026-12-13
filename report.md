@@ -574,7 +574,10 @@ Controls proved by some prover (inconsistent tests): **0**.
   instances of `?ITEM` (Mid-level-ontology.kif:32233, Merge.kif:1362), every
   class has an instance.  This turns any axiom of the form "every X has a part
   with property P" into an existence claim, so local inconsistencies in rarely
-  used classes become global ones.
+  used classes become global ones.  **Fixed** in Economy.kif: the axioms for
+  `MarketOfItemInRegionFn` and `MarketOfItemFn` now apply only when an
+  instance of the class is for sale (in the region), and make that instance
+  a member of the market.
 * **Waterspout is inconsistent** (found by Vampire with the full KB):
   Weather.kif:1335 makes the funnel `?F`, a part of the cloud `?C`, `connect`
   the water body `?W` and `?C`.  `connects` requires `?W` and `?C` not to be
@@ -628,13 +631,15 @@ Controls proved by some prover (inconsistent tests): **0**.
   contradiction from SUMO alone, again through "every class has an
   instance": `(DayFn ?D ?M)` is a class for any ?D, its instances need
   `(lessThanOrEqualTo ?D 31)` (Merge.kif:9026), which makes ?D a
-  `RealNumber`, and a `ComplexNumber` ?D cannot be one (Merge.kif:2208).  The
-  remedy is the one above: restrict Economy.kif:7344 so that it does not
-  assert a market for every class.
-* The full-KB contradictions (Waterspout, arithmetic, SeriesVolumeFn,
-  DayFn) are invisible with SInE selection on: no per-test control reaches
-  them.  No proof of either full-KB probe cites `background.kif` or
-  `winograd_terms.kif`.
+  `RealNumber`, and a `ComplexNumber` ?D cannot be one (Merge.kif:2208).
+  The market fix above removes it.
+* **After the market fix**, Vampire finds no contradiction in the full KB
+  within 300 s, and E finds only the arithmetic one above (in 13 s).  The
+  Waterspout contradiction also depended on a waterspout existing, which
+  only "every class has an instance" asserted.
+* The full-KB contradictions are invisible with SInE selection on: no
+  per-test control reaches them.  No proof of either full-KB probe cites
+  `background.kif` or `winograd_terms.kif`.
 
 ### Sigma-rs
 
