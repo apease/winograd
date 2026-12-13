@@ -1,0 +1,344 @@
+;; winograd_terms.kif -- terms the Winograd schema formalizations need that
+;; SUMO lacks.  Each term was looked up in SUMO first (scripts/term.py); a term
+;; is defined here only when SUMO has no equivalent.  Each is placed under the
+;; closest SUMO class or relation.
+
+;; ------------------------------------------------------------ connectives
+
+(instance reasonAttribute TernaryPredicate)
+(domain reasonAttribute 1 Process)
+(domain reasonAttribute 2 Entity)
+(domain reasonAttribute 3 Attribute)
+(documentation reasonAttribute EnglishLanguage "(reasonAttribute ?PROC ?OBJ ?ATTR)
+means that ?PROC occurs, or turns out as it does, because ?OBJ has the
+&%Attribute ?ATTR.  This is the meaning of 'because ?OBJ is ?ATTR' (and of a
+purpose clause 'so that ?OBJ would be ?ATTR') attached to a sentence about
+?PROC.")
+
+(=>
+  (and
+    (reasonAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Object))
+  (attribute ?OBJ ?ATTR))
+
+(=>
+  (and
+    (reasonAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Process))
+  (manner ?OBJ ?ATTR))
+
+(instance resultAttribute TernaryPredicate)
+(domain resultAttribute 1 Process)
+(domain resultAttribute 2 Entity)
+(domain resultAttribute 3 Attribute)
+(documentation resultAttribute EnglishLanguage "(resultAttribute ?PROC ?OBJ ?ATTR)
+means that ?PROC causes ?OBJ to have the &%Attribute ?ATTR, e.g. an event
+that makes someone feel an emotion.")
+
+(=>
+  (and
+    (resultAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Object))
+  (attribute ?OBJ ?ATTR))
+
+(=>
+  (and
+    (resultAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Process))
+  (manner ?OBJ ?ATTR))
+
+(instance concessiveAttribute TernaryPredicate)
+(domain concessiveAttribute 1 Process)
+(domain concessiveAttribute 2 Entity)
+(domain concessiveAttribute 3 Attribute)
+(documentation concessiveAttribute EnglishLanguage "(concessiveAttribute ?PROC
+?OBJ ?ATTR) means that ?PROC occurs although ?OBJ has the &%Attribute ?ATTR,
+which would normally be a reason against ?PROC: 'although ?OBJ is ?ATTR'.")
+
+(=>
+  (and
+    (concessiveAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Object))
+  (attribute ?OBJ ?ATTR))
+
+(=>
+  (and
+    (concessiveAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Process))
+  (manner ?OBJ ?ATTR))
+
+(instance inSpiteOf BinaryPredicate)
+(domain inSpiteOf 1 Process)
+(domain inSpiteOf 2 Process)
+(documentation inSpiteOf EnglishLanguage "(inSpiteOf ?PROC1 ?PROC2) means that
+?PROC1 occurs, or continues, although ?PROC2 would normally prevent or end it:
+'?PROC2, but ?PROC1'.")
+
+;; ------------------------------------------------------------ relations
+
+(instance outperforms TernaryPredicate)
+(domain outperforms 1 CognitiveAgent)
+(domain outperforms 2 CognitiveAgent)
+(domain outperforms 3 Process)
+(documentation outperforms EnglishLanguage "(outperforms ?A ?B ?PROC) means that
+?A did better than ?B in ?PROC, e.g. on a test.")
+
+(=>
+  (outperforms ?A ?B ?PROC)
+  (not
+    (outperforms ?B ?A ?PROC)))
+
+(instance seenThrough BinaryPredicate)
+(domain seenThrough 1 Seeing)
+(domain seenThrough 2 Object)
+(documentation seenThrough EnglishLanguage "(seenThrough ?SEE ?OBJ) means that the
+&%Seeing ?SEE happens through ?OBJ: the line of sight passes through it.")
+
+(instance seenAround BinaryPredicate)
+(domain seenAround 1 Seeing)
+(domain seenAround 2 Object)
+(documentation seenAround EnglishLanguage "(seenAround ?SEE ?OBJ) means that the
+&%Seeing ?SEE is of something past the obstacle ?OBJ, by looking around it.")
+
+(instance heardOver BinaryPredicate)
+(domain heardOver 1 Hearing)
+(domain heardOver 2 Physical)
+(documentation heardOver EnglishLanguage "(heardOver ?HEAR ?NOISE) means that the
+&%Hearing ?HEAR is of something else, against the competing sound of ?NOISE.")
+
+(instance clogs BinaryPredicate)
+(domain clogs 1 Object)
+(domain clogs 2 Object)
+(documentation clogs EnglishLanguage "(clogs ?STUFF ?CONDUIT) means that ?STUFF
+blocks the passage through ?CONDUIT.")
+
+(=>
+  (clogs ?STUFF ?CONDUIT)
+  (located ?STUFF ?CONDUIT))
+
+(instance mustBeMovedBefore BinaryPredicate)
+(domain mustBeMovedBefore 1 Object)
+(domain mustBeMovedBefore 2 Object)
+(documentation mustBeMovedBefore EnglishLanguage "(mustBeMovedBefore ?A ?B) means
+that ?A has to be moved before ?B can be moved.")
+
+;; ------------------------------------------------------------ process classes
+
+(subclass Refusing Communication)
+(documentation Refusing EnglishLanguage "Declining to grant what a &%Requesting asks
+for.  The &%agent refuses; the &%destination is the one refused.")
+
+(subclass Advocating Stating)
+(documentation Advocating EnglishLanguage "Publicly arguing for a course of action;
+what is advocated is what the &%Advocating &%refers to.")
+
+(subclass Overtaking Translocation)
+(documentation Overtaking EnglishLanguage "A &%Translocation in which the &%patient
+moves past the &%overtaken object, which is moving in the same direction.")
+
+(instance overtaken CaseRole)
+(subrelation overtaken involvedInEvent)
+(domain overtaken 1 Overtaking)
+(domain overtaken 2 Object)
+(documentation overtaken EnglishLanguage "(overtaken ?O ?OBJ) means that ?OBJ is
+the object moved past in the &%Overtaking ?O.")
+
+(=>
+  (and
+    (instance ?O Overtaking)
+    (patient ?O ?P)
+    (overtaken ?O ?Q))
+  (not
+    (equal ?P ?Q)))
+
+(subclass Lifting Transfer)
+(subclass Lifting MotionUpward)
+(documentation Lifting EnglishLanguage "A &%Transfer in which the &%agent raises the
+&%patient off the ground.")
+
+(subclass Yelling Speaking)
+(documentation Yelling EnglishLanguage "&%Speaking loudly and angrily at the
+&%destination.")
+
+(subclass Comforting SocialInteraction)
+(documentation Comforting EnglishLanguage "A &%SocialInteraction in which the &%agent
+tries to ease the distress of the &%patient.")
+
+(subclass Bullying SocialInteraction)
+(documentation Bullying EnglishLanguage "A &%SocialInteraction in which the &%agent
+repeatedly intimidates or harms the &%patient, who is weaker.")
+
+(subclass Rescuing IntentionalProcess)
+(documentation Rescuing EnglishLanguage "An &%IntentionalProcess in which the &%agent
+frees the &%patient from harm or danger.")
+
+(subclass Explaining LinguisticCommunication)
+(documentation Explaining EnglishLanguage "A &%LinguisticCommunication in which the
+&%agent makes something clear to the &%destination.")
+
+(subclass Persuading LinguisticCommunication)
+(documentation Persuading EnglishLanguage "A &%LinguisticCommunication in which the
+&%agent tries to make the &%destination believe something.")
+
+(subclass Envying IntentionalPsychologicalProcess)
+(documentation Envying EnglishLanguage "Wishing to have what the &%patient has: the
+&%agent envies the &%patient.")
+
+(subclass IgnoringAFavor SocialInteraction)
+(documentation IgnoringAFavor EnglishLanguage "Acting as though a favor one received
+had never happened.  The &%agent is the one who received the favor.")
+
+(subclass TrafficAccident Damaging)
+(documentation TrafficAccident EnglishLanguage "An accident in which a road vehicle
+collides with something.")
+
+;; ------------------------------------------------------------ object classes
+
+(subclass Trophy Artifact)
+(documentation Trophy EnglishLanguage "An &%Artifact, such as a cup or statuette,
+awarded to the winner of a &%Contest.")
+
+(subclass Suitcase Container)
+(documentation Suitcase EnglishLanguage "A &%Container with a handle, for carrying
+clothes and belongings when traveling.")
+
+(subclass Stage StationaryArtifact)
+(documentation Stage EnglishLanguage "A raised platform on which performers stand.")
+
+(subclass Bookcase Furniture)
+(documentation Bookcase EnglishLanguage "A piece of &%Furniture with shelves for
+holding books.")
+
+(subclass Drain Artifact)
+(documentation Drain EnglishLanguage "An &%Artifact, a pipe or opening, through which
+waste water flows away.")
+
+(subclass Rag Fabric)
+(documentation Rag EnglishLanguage "A piece of old cloth, used for cleaning.")
+
+(subclass WasteContainer Container)
+(documentation WasteContainer EnglishLanguage "A &%Container for trash, things that
+are thrown away.")
+
+(subclass Pillar StationaryArtifact)
+(documentation Pillar EnglishLanguage "A tall vertical structure that supports part of
+a building.")
+
+(subclass LivingRoom Room)
+(documentation LivingRoom EnglishLanguage "A &%Room of a residence for relaxing and
+receiving guests.")
+
+;; ------------------------------------------------------------ attributes
+
+(instance Large SizeAttribute)
+(documentation Large EnglishLanguage "Of great size, relative to what is at issue.")
+
+(instance Small SizeAttribute)
+(documentation Small EnglishLanguage "Of little size, relative to what is at issue.")
+
+(contraryAttribute Large Small)
+
+(instance Tall SizeAttribute)
+(documentation Tall EnglishLanguage "Of great height, relative to what is at issue.")
+
+(instance Short SizeAttribute)
+(documentation Short EnglishLanguage "Of little height, relative to what is at
+issue.")
+
+(contraryAttribute Tall Short)
+
+(instance HighlyPlaced RelationalAttribute)
+(documentation HighlyPlaced EnglishLanguage "Located high above the ground or floor,
+e.g. a high shelf.")
+
+(instance Heavy SizeAttribute)
+(documentation Heavy EnglishLanguage "Of great weight, relative to what is at issue.")
+
+(instance Weak BiologicalAttribute)
+(documentation Weak EnglishLanguage "Lacking physical strength.")
+
+(instance Hard PhysicalAttribute)
+(documentation Hard EnglishLanguage "Rigid and resistant to breaking or denting.")
+
+(contraryAttribute Hard Fragile)
+
+(instance FastMoving RelationalAttribute)
+(documentation FastMoving EnglishLanguage "Of an object: moving at a high speed.  (Not a
+&%SpeedScaleAttribute: SUMO makes anything with one of those a &%Motion.)")
+
+(instance SlowMoving RelationalAttribute)
+(documentation SlowMoving EnglishLanguage "Moving at a low speed.")
+
+(contraryAttribute FastMoving SlowMoving)
+
+(instance GoodStart ContestAttribute)
+(documentation GoodStart EnglishLanguage "The &%ContestAttribute of a participant who
+began a race or other &%Contest well.")
+
+(instance BadStart ContestAttribute)
+(documentation BadStart EnglishLanguage "The &%ContestAttribute of a participant who
+began a race or other &%Contest badly.")
+
+(contraryAttribute GoodStart BadStart)
+
+(instance Unanchored RelationalAttribute)
+(documentation Unanchored EnglishLanguage "Not fastened to what it rests on.")
+
+(instance Unlevel ShapeAttribute)
+(documentation Unlevel EnglishLanguage "Of a surface: not horizontal, tilted.")
+
+(instance Unsuccessful RelationalAttribute)
+(documentation Unsuccessful EnglishLanguage "Failing to achieve what one tried to
+do.")
+
+(instance Unavailable RelationalAttribute)
+(documentation Unavailable EnglishLanguage "Not free or reachable to take part in
+something, e.g. to take a telephone call.")
+
+(instance WellPrepared PsychologicalAttribute)
+(documentation WellPrepared EnglishLanguage "Having prepared thoroughly, e.g. by
+studying hard for a test.")
+
+(instance FarAway RelationalAttribute)
+(documentation FarAway EnglishLanguage "Coming from, or located at, a great distance
+from where something happens.")
+
+(instance Nosy TraitAttribute)
+(documentation Nosy EnglishLanguage "Prying into other people's affairs.")
+
+(instance Indiscreet TraitAttribute)
+(documentation Indiscreet EnglishLanguage "Revealing what should be kept private.")
+
+(instance Accessible RelationalAttribute)
+(documentation Accessible EnglishLanguage "Within easy reach; handy.")
+
+(instance Lightened RelationalAttribute)
+(documentation Lightened EnglishLanguage "Made lighter in weight than before.")
+
+(instance Famous SubjectiveAssessmentAttribute)
+(documentation Famous EnglishLanguage "Widely known.")
+
+(instance HighQuality SubjectiveAssessmentAttribute)
+(documentation HighQuality EnglishLanguage "Very good of its kind.")
+
+(instance Brief TimeAttribute)
+(documentation Brief EnglishLanguage "Of a &%Process: lasting a short time.")
+
+(instance Delayed TimeAttribute)
+(documentation Delayed EnglishLanguage "Of a scheduled &%Process or vehicle: later
+than scheduled.")
+
+(instance Generous TraitAttribute)
+(documentation Generous EnglishLanguage "Willing to give money, help or time to
+others.")
+
+(instance Ungrateful TraitAttribute)
+(documentation Ungrateful EnglishLanguage "Not showing thanks for what one received.")
+
+(instance Gratitude EmotionalState)
+(documentation Gratitude EnglishLanguage "The positive emotion felt toward someone who
+has done one a favor.")
+
+(instance Successful SubjectiveAssessmentAttribute)
+(documentation Successful EnglishLanguage "Of a person: having achieved wealth, status
+or other aims.")

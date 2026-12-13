@@ -1,0 +1,773 @@
+;; background.kif -- commonsense rules the Winograd schema formalizations need
+;; and SUMO lacks, written with SUMO terms and the terms of winograd_terms.kif.
+;; Each rule is general (it mentions no individual of any problem) and has an
+;; id WBnn that the tests cite.  Rules about 'because' clauses use
+;; reasonAttribute; see winograd_terms.kif.
+
+;; WB01: a refusal motivated by fear is motivated by the refuser's own fear.
+(=>
+  (and
+    (instance ?R Refusing)
+    (agent ?R ?A)
+    (reasonAttribute ?R ?X Fear))
+  (equal ?X ?A))
+
+;; WB02: when advocating violence leads to a refusal, the refusal is directed at
+;; the advocate.
+(=>
+  (and
+    (instance ?ADV Advocating)
+    (agent ?ADV ?X)
+    (refers ?ADV ?V)
+    (instance ?V ViolentContest)
+    (causes ?ADV ?R)
+    (instance ?R Refusing)
+    (destination ?R ?Y))
+  (equal ?X ?Y))
+
+;; WB03: a putting that fails because something is too large or too tall fails
+;; because of the thing being put.
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Large))
+  (patient ?P ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Tall))
+  (patient ?P ?X))
+
+;; WB04: a putting that fails because something is too small or too high fails
+;; because of the place it is put.
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Small))
+  (destination ?P ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X HighlyPlaced))
+  (destination ?P ?X))
+
+;; WB05: what is put somewhere is not the place it is put.
+(=>
+  (and
+    (instance ?P Putting)
+    (destination ?P ?D))
+  (not
+    (patient ?P ?D)))
+
+;; WB06: one thanks someone for help that person gave one.
+(=>
+  (and
+    (instance ?T Thanking)
+    (agent ?T ?A)
+    (destination ?T ?D)
+    (refers ?T ?H)
+    (instance ?H Helping))
+  (and
+    (agent ?H ?D)
+    (destination ?H ?A)))
+
+;; WB07: a helper does not receive the help it gives.
+(=>
+  (and
+    (instance ?H Helping)
+    (agent ?H ?A))
+  (not
+    (destination ?H ?A)))
+
+;; WB08: when an attempt fails because someone was unsuccessful, that someone is
+;; the one who attempted it.
+(=>
+  (and
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Unsuccessful)
+    (agent ?P ?A))
+  (equal ?X ?A))
+
+;; WB09: an attempt does not fail because the one attempting it is unavailable.
+(=>
+  (and
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Unavailable)
+    (agent ?P ?A))
+  (not
+    (equal ?X ?A)))
+
+;; WB10: whoever answers a question is the one it was asked of.
+(=>
+  (and
+    (instance ?ANS Answering)
+    (refers ?ANS ?Q)
+    (instance ?Q Questioning)
+    (agent ?ANS ?X)
+    (destination ?Q ?D))
+  (equal ?X ?D))
+
+;; WB11: whoever repeats a question is the one who asked it.
+(=>
+  (and
+    (instance ?Q2 Questioning)
+    (refers ?Q2 ?Q)
+    (instance ?Q Questioning)
+    (agent ?Q2 ?X)
+    (agent ?Q ?A))
+  (equal ?X ?A))
+
+;; WB12: overtaking happens because the overtaker is fast, or because the one
+;; overtaken is slow.
+(=>
+  (and
+    (instance ?O Overtaking)
+    (patient ?O ?P)
+    (reasonAttribute ?O ?X FastMoving))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?O Overtaking)
+    (overtaken ?O ?Q)
+    (reasonAttribute ?O ?X SlowMoving))
+  (equal ?X ?Q))
+
+;; WB13: a contestant made proud by news of the contest won it.
+(=>
+  (and
+    (resultAttribute ?R ?P Pride)
+    (refers ?R ?C)
+    (instance ?C Contest)
+    (contestParticipant ?C ?P))
+  (attribute ?P Won))
+
+;; WB14: a contestant made disappointed by news of the contest lost it.
+(=>
+  (and
+    (resultAttribute ?R ?P Disappointment)
+    (refers ?R ?C)
+    (instance ?C Contest)
+    (contestParticipant ?C ?P))
+  (attribute ?P Lost))
+
+;; WB15: when one participant wins a contest, the others lose it.
+(=>
+  (and
+    (instance ?C Contest)
+    (contestParticipant ?C ?X)
+    (contestParticipant ?C ?Y)
+    (attribute ?X Won)
+    (not
+      (equal ?X ?Y)))
+  (attribute ?Y Lost))
+
+;; WB16: no one both won and lost (SUMO states (contraryAttribute Lost Won)).
+(=>
+  (attribute ?X Won)
+  (not
+    (attribute ?X Lost)))
+
+;; WB17: a lifting fails because the lifter is weak or because the thing lifted
+;; is heavy.
+(=>
+  (and
+    (instance ?L Lifting)
+    (agent ?L ?A)
+    (reasonAttribute ?L ?X Weak))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?L Lifting)
+    (patient ?L ?P)
+    (reasonAttribute ?L ?X Heavy))
+  (equal ?X ?P))
+
+;; WB18: a moving object breaks something because the mover is hard, or because
+;; the thing broken (not the mover) is fragile.  (A Breaking is a
+;; DualObjectProcess, which SUMO gives two patients, so the second rule cannot
+;; equate the fragile thing with "the" patient.)
+(=>
+  (and
+    (instance ?B Breaking)
+    (causes ?M ?B)
+    (instance ?M Motion)
+    (patient ?M ?Y)
+    (reasonAttribute ?B ?X Hard))
+  (equal ?X ?Y))
+
+(=>
+  (and
+    (instance ?B Breaking)
+    (causes ?M ?B)
+    (instance ?M Motion)
+    (patient ?M ?Y)
+    (reasonAttribute ?B ?X Fragile))
+  (not
+    (equal ?X ?Y)))
+
+;; WB19: steel objects are hard; polystyrene (styrofoam) objects are fragile.
+(=>
+  (material Steel ?X)
+  (attribute ?X Hard))
+
+(=>
+  (material Polystyrene ?X)
+  (attribute ?X Fragile))
+
+;; WB20: a viewer fails to see because the viewer is short, never because the
+;; viewer is tall.
+(=>
+  (and
+    (instance ?S Seeing)
+    (manner ?S ProcessFailure)
+    (agent ?S ?A)
+    (reasonAttribute ?S ?X Short))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Seeing)
+    (manner ?S ProcessFailure)
+    (agent ?S ?A)
+    (reasonAttribute ?S ?X Tall))
+  (not
+    (equal ?X ?A)))
+
+;; WB21: someone who arrives at a place is located there.
+(=>
+  (and
+    (instance ?A Arriving)
+    (agent ?A ?X)
+    (destination ?A ?D))
+  (located ?X ?D))
+
+;; WB22: something at the top of a stairway is not below anything else on the
+;; stairway; something at the bottom is not above anything else on it.
+(=>
+  (and
+    (instance ?S Stairway)
+    (top ?T ?S)
+    (located ?X ?T)
+    (located ?Y ?S))
+  (not
+    (orientation ?X ?Y Below)))
+
+(=>
+  (and
+    (instance ?S Stairway)
+    (bottom ?B ?S)
+    (located ?X ?B)
+    (located ?Y ?S))
+  (not
+    (orientation ?X ?Y Above)))
+
+;; WB23: a contestant wins because of a good start, or loses because of a bad
+;; one.
+(=>
+  (and
+    (instance ?C Contest)
+    (reasonAttribute ?C ?X GoodStart))
+  (attribute ?X Won))
+
+(=>
+  (and
+    (instance ?C Contest)
+    (reasonAttribute ?C ?X BadStart))
+  (attribute ?X Lost))
+
+;; WB24: something moves off a surface because it is not anchored, or because
+;; the surface is not level.
+(=>
+  (and
+    (instance ?M Translocation)
+    (patient ?M ?P)
+    (reasonAttribute ?M ?X Unanchored))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?M Translocation)
+    (origin ?M ?O)
+    (reasonAttribute ?M ?X Unlevel))
+  (equal ?X ?O))
+
+;; WB25: nothing has to be moved before something above it.
+(=>
+  (mustBeMovedBefore ?A ?B)
+  (not
+    (orientation ?A ?B Below)))
+
+;; WB26: one does better on a test because one prepared well.
+(=>
+  (and
+    (outperforms ?A ?B ?T)
+    (reasonAttribute ?T ?X WellPrepared))
+  (equal ?X ?A))
+
+;; WB27: coming from far away explains arriving later, never arriving first.
+(=>
+  (and
+    (instance ?A1 Arriving)
+    (agent ?A1 ?X)
+    (instance ?A2 Arriving)
+    (earlier
+      (WhenFn ?A1)
+      (WhenFn ?A2))
+    (reasonAttribute ?A1 ?Z FarAway))
+  (not
+    (equal ?Z ?X)))
+
+(=>
+  (and
+    (instance ?A1 Arriving)
+    (agent ?A1 ?X)
+    (instance ?A2 Arriving)
+    (earlier
+      (WhenFn ?A1)
+      (WhenFn ?A2))
+    (reasonAttribute ?A2 ?Z FarAway))
+  (not
+    (equal ?Z ?X)))
+
+;; WB28: one is upset with someone over a malfunctioning device that passed
+;; between them when one received it from that someone.
+(=>
+  (and
+    (instance ?D ExpressingDisapproval)
+    (agent ?D ?X)
+    (patient ?D ?Y)
+    (reasonAttribute ?D ?T Malfunctioning)
+    (instance ?TR ChangeOfPossession)
+    (patient ?TR ?T)
+    (origin ?TR ?O)
+    (destination ?TR ?R))
+  (and
+    (equal ?X ?R)
+    (equal ?Y ?O)))
+
+;; WB29: what changes hands goes to someone other than its origin.
+(=>
+  (and
+    (instance ?C ChangeOfPossession)
+    (origin ?C ?O)
+    (destination ?C ?D))
+  (not
+    (equal ?O ?D)))
+
+;; WB30: one yells at someone because one is upset; one comforts someone
+;; because that someone is upset.
+(=>
+  (and
+    (instance ?Y Yelling)
+    (agent ?Y ?A)
+    (reasonAttribute ?Y ?X EmotionalStress))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?C Comforting)
+    (patient ?C ?P)
+    (reasonAttribute ?C ?X EmotionalStress))
+  (equal ?X ?P))
+
+;; WB31: bullying leads to punishing the bully and to rescuing the victim.
+(=>
+  (and
+    (instance ?P Punishing)
+    (patient ?P ?X)
+    (causes ?B ?P)
+    (instance ?B Bullying)
+    (agent ?B ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?R Rescuing)
+    (patient ?R ?X)
+    (causes ?B ?R)
+    (instance ?B Bullying)
+    (patient ?B ?V))
+  (equal ?X ?V))
+
+;; WB32: pouring stops because the source is empty or the target is full.
+(=>
+  (and
+    (instance ?P Pouring)
+    (origin ?P ?O)
+    (reasonAttribute ?P ?X ContainerEmpty))
+  (equal ?X ?O))
+
+(=>
+  (and
+    (instance ?P Pouring)
+    (destination ?P ?D)
+    (reasonAttribute ?P ?X ContainerFull))
+  (equal ?X ?D))
+
+;; WB33: one learns about others' affairs because one is nosy, never because
+;; one is oneself indiscreet.
+(=>
+  (and
+    (instance ?L Learning)
+    (agent ?L ?A)
+    (reasonAttribute ?L ?X Nosy))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?L Learning)
+    (agent ?L ?A)
+    (reasonAttribute ?L ?X Indiscreet))
+  (not
+    (equal ?X ?A)))
+
+;; WB34: in explaining, the explainer is the one who tries to convince, and the
+;; one explained to is the one who tries to understand.
+(=>
+  (and
+    (instance ?E Explaining)
+    (agent ?E ?A)
+    (instance ?P Persuading)
+    (subProcess ?P ?E)
+    (agent ?P ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?E Explaining)
+    (destination ?E ?D)
+    (instance ?U Interpreting)
+    (patient ?U ?E)
+    (agent ?U ?X))
+  (equal ?X ?D))
+
+;; WB35: what one learns leads one to tell it; being told leads the one told to
+;; learn it.
+(=>
+  (and
+    (instance ?L Learning)
+    (agent ?L ?X)
+    (causes ?L ?T)
+    (instance ?T Stating)
+    (agent ?T ?Y))
+  (equal ?X ?Y))
+
+(=>
+  (and
+    (instance ?T Stating)
+    (destination ?T ?D)
+    (causes ?T ?L)
+    (instance ?L Learning)
+    (agent ?L ?X))
+  (equal ?X ?D))
+
+;; WB36: an uncle is older than his nephew or niece.
+(=>
+  (uncle ?U ?P)
+  (older ?U ?P))
+
+;; WB37: older is asymmetric.
+(=>
+  (older ?A ?B)
+  (not
+    (older ?B ?A)))
+
+;; WB38: what a painting depicts has no spatial orientation to the things in the
+;; room where the painting hangs.
+(=>
+  (and
+    (represents ?PIC ?X)
+    (instance ?PIC ArtWork)
+    (located ?PIC ?R)
+    (instance ?R Room)
+    (located ?Y ?R)
+    (instance ?ATTR PositionalAttribute))
+  (not
+    (orientation ?X ?Y ?ATTR)))
+
+;; WB39: something in a room is to the right of something only if that is in
+;; the room too.
+(=>
+  (and
+    (located ?X ?R)
+    (instance ?R Room)
+    (orientation ?X ?Y Right))
+  (located ?Y ?R))
+
+;; WB40: a building is not located in a room.
+(=>
+  (and
+    (instance ?B Building)
+    (instance ?R Room))
+  (not
+    (located ?B ?R)))
+
+;; WB41: what one sees through is a hole or transparent.
+(=>
+  (seenThrough ?S ?X)
+  (or
+    (instance ?X HoleRegion)
+    (attribute ?X Transparent)))
+
+;; WB42 (removed): "walls are not transparent" contradicts SUMO, whose Solarium
+;; has a transparent Wall (Mid-level-ontology.kif), and SUMO entails that a
+;; Solarium exists.  WSC055 states that its wall is opaque instead.
+
+;; WB43: a hole is not an artifact.
+(=>
+  (instance ?X HoleRegion)
+  (not
+    (instance ?X Artifact)))
+
+;; WB44: nothing is behind a hole: 'behind' takes a material object as its
+;; reference.
+(=>
+  (instance ?H HoleRegion)
+  (not
+    (orientation ?X ?H Behind)))
+
+;; WB45: one looks around an obstacle between oneself and what one looks at.
+(=>
+  (and
+    (seenAround ?S ?X)
+    (agent ?S ?V)
+    (patient ?S ?T))
+  (between ?V ?X ?T))
+
+;; WB46: something between two things is neither of them.
+(=>
+  (between ?A ?B ?C)
+  (and
+    (not
+      (equal ?A ?B))
+    (not
+      (equal ?B ?C))))
+
+;; WB47: one does not fail to see an obstacle between oneself and what one is
+;; looking at.
+(=>
+  (and
+    (between ?V ?O ?T)
+    (instance ?S Seeing)
+    (agent ?S ?V)
+    (patient ?S ?O))
+  (not
+    (manner ?S ProcessFailure)))
+
+;; WB48: what one hears something over is not what one hears.
+(=>
+  (heardOver ?H ?N)
+  (not
+    (patient ?H ?N)))
+
+;; WB49: someone in a station does not fail to hear a train arriving there.
+(=>
+  (and
+    (instance ?A Arriving)
+    (patient ?A ?V)
+    (instance ?V Train)
+    (destination ?A ?ST)
+    (located ?P ?ST)
+    (instance ?H Hearing)
+    (agent ?H ?P)
+    (patient ?H ?V))
+  (not
+    (manner ?H ProcessFailure)))
+
+;; WB50: nothing continues in spite of itself.
+(=>
+  (inSpiteOf ?A ?B)
+  (not
+    (equal ?A ?B)))
+
+;; WB51: an outdoor performance that goes on after rain begins goes on in spite
+;; of the rain.
+(=>
+  (and
+    (instance ?R Raining)
+    (instance ?E Performance)
+    (eventLocated ?E ?O)
+    (instance ?O Outdoors)
+    (before
+      (BeginFn
+        (WhenFn ?E))
+      (BeginFn
+        (WhenFn ?R)))
+    (before
+      (BeginFn
+        (WhenFn ?R))
+      (EndFn
+        (WhenFn ?E))))
+  (inSpiteOf ?E ?R))
+
+;; WB52: what is used to clean something gets dirty.
+(=>
+  (and
+    (instance ?C Cleaning)
+    (instrument ?C ?I))
+  (attribute ?I Dirty))
+
+;; WB53: one does not throw away something clean, and does not put something
+;; dirty in a drawer.
+(=>
+  (and
+    (instance ?P Putting)
+    (patient ?P ?X)
+    (destination ?P ?T)
+    (instance ?T WasteContainer))
+  (not
+    (attribute ?X Clean)))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (patient ?P ?X)
+    (destination ?P ?T)
+    (instance ?T Compartment))
+  (not
+    (attribute ?X Dirty)))
+
+;; WB54: forgetting something leads the one who forgot to ask about it; an
+;; asker's forgetting does not hinder the answer.
+(=>
+  (and
+    (instance ?F Forgetting)
+    (agent ?F ?X)
+    (causes ?F ?Q)
+    (instance ?Q Questioning)
+    (agent ?Q ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?Q Questioning)
+    (agent ?Q ?A)
+    (instance ?F Forgetting)
+    (agent ?F ?A))
+  (not
+    (hinders ?F Answering)))
+
+;; WB55: one takes something out of a container so that the thing taken out is
+;; handy, or so that the container is lighter.
+(=>
+  (and
+    (instance ?R Removing)
+    (patient ?R ?P)
+    (reasonAttribute ?R ?X Accessible))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?R Removing)
+    (origin ?R ?O)
+    (reasonAttribute ?R ?X Lightened))
+  (equal ?X ?O))
+
+;; WB56: one expects a map to show something because the map is good, or
+;; because the thing shown is famous, not because the map is famous.
+(=>
+  (and
+    (instance ?R Reasoning)
+    (refers ?R ?M)
+    (instance ?M Map)
+    (reasonAttribute ?R ?X HighQuality))
+  (equal ?X ?M))
+
+(=>
+  (and
+    (instance ?R Reasoning)
+    (refers ?R ?M)
+    (instance ?M Map)
+    (reasonAttribute ?R ?X Famous))
+  (not
+    (equal ?X ?M)))
+
+;; WB57: generosity explains the generous person's own acts; a payment makes
+;; someone other than the payer grateful.
+(=>
+  (and
+    (reasonAttribute ?P ?X Generous)
+    (agent ?P ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?P Payment)
+    (agent ?P ?A)
+    (resultAttribute ?P ?X Gratitude))
+  (not
+    (equal ?X ?A)))
+
+;; WB58: ignoring a favor hurts someone other than the one who ignores it, and
+;; is done because the one who ignores it is ungrateful.
+(=>
+  (and
+    (instance ?I IgnoringAFavor)
+    (agent ?I ?A)
+    (resultAttribute ?I ?X Sadness))
+  (not
+    (equal ?X ?A)))
+
+(=>
+  (and
+    (instance ?I IgnoringAFavor)
+    (agent ?I ?A)
+    (reasonAttribute ?I ?X Ungrateful))
+  (equal ?X ?A))
+
+;; WB59: one catches a vehicle because the vehicle is delayed, or because
+;; something else (what one did before) was brief.
+(=>
+  (and
+    (instance ?B Boarding)
+    (destination ?B ?V)
+    (reasonAttribute ?B ?X Delayed))
+  (equal ?X ?V))
+
+(=>
+  (and
+    (instance ?B Boarding)
+    (destination ?B ?V)
+    (reasonAttribute ?B ?X Brief))
+  (not
+    (equal ?X ?V)))
+
+;; WB60: one envies someone because that someone is successful; one envies
+;; someone although one is oneself successful.
+(=>
+  (and
+    (instance ?E Envying)
+    (patient ?E ?P)
+    (reasonAttribute ?E ?X Successful))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?E Envying)
+    (agent ?E ?A)
+    (concessiveAttribute ?E ?X Successful))
+  (equal ?X ?A))
+
+;; WB61: the clogging material is not what one cleans, and the clogged conduit
+;; is not what one removes.
+(=>
+  (and
+    (clogs ?M ?D)
+    (instance ?C Cleaning))
+  (not
+    (patient ?C ?M)))
+
+(=>
+  (and
+    (clogs ?M ?D)
+    (instance ?R Removing))
+  (not
+    (patient ?R ?D)))

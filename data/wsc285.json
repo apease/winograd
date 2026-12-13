@@ -1,0 +1,3137 @@
+[
+ {
+  "id": 1,
+  "sentence": "The city councilmen refused the demonstrators a permit because they feared violence.",
+  "pronoun": "they",
+  "candidates": [
+   "The city councilmen",
+   "The demonstrators"
+  ],
+  "correct": "A",
+  "answer": "The city councilmen"
+ },
+ {
+  "id": 2,
+  "sentence": "The city councilmen refused the demonstrators a permit because they advocated violence.",
+  "pronoun": "they",
+  "candidates": [
+   "The city councilmen",
+   "The demonstrators"
+  ],
+  "correct": "B",
+  "answer": "The demonstrators"
+ },
+ {
+  "id": 3,
+  "sentence": "The trophy doesn't fit into the brown suitcase because it is too large.",
+  "pronoun": "it",
+  "candidates": [
+   "the trophy",
+   "the suitcase"
+  ],
+  "correct": "A",
+  "answer": "the trophy"
+ },
+ {
+  "id": 4,
+  "sentence": "The trophy doesn't fit into the brown suitcase because it is too small.",
+  "pronoun": "it",
+  "candidates": [
+   "the trophy",
+   "the suitcase"
+  ],
+  "correct": "B",
+  "answer": "the suitcase"
+ },
+ {
+  "id": 5,
+  "sentence": "Joan made sure to thank Susan for all the help she had recieved.",
+  "pronoun": "she",
+  "candidates": [
+   "Joan",
+   "Susan"
+  ],
+  "correct": "A",
+  "answer": "Joan"
+ },
+ {
+  "id": 6,
+  "sentence": "Joan made sure to thank Susan for all the help she had given.",
+  "pronoun": "she",
+  "candidates": [
+   "Joan",
+   "Susan"
+  ],
+  "correct": "B",
+  "answer": "Susan"
+ },
+ {
+  "id": 7,
+  "sentence": "Paul tried to call George on the phone, but he wasn't successful.",
+  "pronoun": "he",
+  "candidates": [
+   "Paul",
+   "George"
+  ],
+  "correct": "A",
+  "answer": "Paul"
+ },
+ {
+  "id": 8,
+  "sentence": "Paul tried to call George on the phone, but he wasn't available.",
+  "pronoun": "he",
+  "candidates": [
+   "Paul",
+   "George"
+  ],
+  "correct": "B",
+  "answer": "George"
+ },
+ {
+  "id": 9,
+  "sentence": "The lawyer asked the witness a question, but he was reluctant to repeat it.",
+  "pronoun": "he",
+  "candidates": [
+   "the lawyer",
+   "the witness"
+  ],
+  "correct": "A",
+  "answer": "the lawyer"
+ },
+ {
+  "id": 10,
+  "sentence": "The lawyer asked the witness a question, but he was reluctant to answer it.",
+  "pronoun": "he",
+  "candidates": [
+   "the lawyer",
+   "the witness"
+  ],
+  "correct": "B",
+  "answer": "the witness"
+ },
+ {
+  "id": 11,
+  "sentence": "The delivery truck zoomed by the school bus because it was going so fast.",
+  "pronoun": "it",
+  "candidates": [
+   "the delivery truck",
+   "the school bus"
+  ],
+  "correct": "A",
+  "answer": "the delivery truck"
+ },
+ {
+  "id": 12,
+  "sentence": "The delivery truck zoomed by the school bus because it was going so slow.",
+  "pronoun": "it",
+  "candidates": [
+   "the delivery truck",
+   "the school bus"
+  ],
+  "correct": "B",
+  "answer": "the school bus"
+ },
+ {
+  "id": 13,
+  "sentence": "Frank felt vindicated when his longtime rival Bill revealed that he was the winner of the competition.",
+  "pronoun": "he",
+  "candidates": [
+   "Frank",
+   "Bill"
+  ],
+  "correct": "A",
+  "answer": "Frank"
+ },
+ {
+  "id": 14,
+  "sentence": "Frank felt crushed when his longtime rival Bill revealed that he was the winner of the competition.",
+  "pronoun": "he",
+  "candidates": [
+   "Frank",
+   "Bill"
+  ],
+  "correct": "B",
+  "answer": "Bill"
+ },
+ {
+  "id": 15,
+  "sentence": "The man couldn't lift his son because he was so weak.",
+  "pronoun": "he",
+  "candidates": [
+   "The man",
+   "The son"
+  ],
+  "correct": "A",
+  "answer": "The man"
+ },
+ {
+  "id": 16,
+  "sentence": "The man couldn't lift his son because he was so heavy.",
+  "pronoun": "he",
+  "candidates": [
+   "The man",
+   "The son"
+  ],
+  "correct": "B",
+  "answer": "The son"
+ },
+ {
+  "id": 17,
+  "sentence": "The large ball crashed right through the table because it was made of steel.",
+  "pronoun": "it",
+  "candidates": [
+   "The large ball",
+   "The table"
+  ],
+  "correct": "A",
+  "answer": "The large ball"
+ },
+ {
+  "id": 18,
+  "sentence": "The large ball crashed right through the table because it was made of styrofoam.",
+  "pronoun": "it",
+  "candidates": [
+   "The large ball",
+   "The table"
+  ],
+  "correct": "B",
+  "answer": "The table"
+ },
+ {
+  "id": 19,
+  "sentence": "John couldn't see the stage with Billy in front of him because he is so short.",
+  "pronoun": "he",
+  "candidates": [
+   "John",
+   "Billy"
+  ],
+  "correct": "A",
+  "answer": "John"
+ },
+ {
+  "id": 20,
+  "sentence": "John couldn't see the stage with Billy in front of him because he is so tall.",
+  "pronoun": "he",
+  "candidates": [
+   "John",
+   "Billy"
+  ],
+  "correct": "B",
+  "answer": "Billy"
+ },
+ {
+  "id": 21,
+  "sentence": "Tom threw his schoolbag down to Ray after he reached the top of the stairs.",
+  "pronoun": "he",
+  "candidates": [
+   "Tom",
+   "Ray"
+  ],
+  "correct": "A",
+  "answer": "Tom"
+ },
+ {
+  "id": 22,
+  "sentence": "Tom threw his schoolbag down to Ray after he reached the bottom of the stairs.",
+  "pronoun": "he",
+  "candidates": [
+   "Tom",
+   "Ray"
+  ],
+  "correct": "B",
+  "answer": "Ray"
+ },
+ {
+  "id": 23,
+  "sentence": "Although they ran at about the same speed, Sue beat Sally because she had such a good start.",
+  "pronoun": "she",
+  "candidates": [
+   "Sue",
+   "Sally"
+  ],
+  "correct": "A",
+  "answer": "Sue"
+ },
+ {
+  "id": 24,
+  "sentence": "Although they ran at about the same speed, Sue beat Sally because she had such a bad start.",
+  "pronoun": "she",
+  "candidates": [
+   "Sue",
+   "Sally"
+  ],
+  "correct": "B",
+  "answer": "Sally"
+ },
+ {
+  "id": 25,
+  "sentence": "The sculpture rolled off the shelf because it wasn't anchored.",
+  "pronoun": "it",
+  "candidates": [
+   "The sculpture",
+   "The shelf"
+  ],
+  "correct": "A",
+  "answer": "The sculpture"
+ },
+ {
+  "id": 26,
+  "sentence": "The sculpture rolled off the shelf because it wasn't level.",
+  "pronoun": "it",
+  "candidates": [
+   "The sculpture",
+   "The shelf"
+  ],
+  "correct": "B",
+  "answer": "The shelf"
+ },
+ {
+  "id": 27,
+  "sentence": "Sam's drawing was hung just above Tina's and it did look much better with another one below it.",
+  "pronoun": "it",
+  "candidates": [
+   "Sam's drawing",
+   "Tina's drawing"
+  ],
+  "correct": "A",
+  "answer": "Sam's drawing"
+ },
+ {
+  "id": 28,
+  "sentence": "Sam's drawing was hung just above Tina's and it did look much better with another one above it.",
+  "pronoun": "it",
+  "candidates": [
+   "Sam's drawing",
+   "Tina's drawing"
+  ],
+  "correct": "B",
+  "answer": "Tina's drawing"
+ },
+ {
+  "id": 29,
+  "sentence": "Anna did a lot better than her good friend Lucy on the test because she had studied so hard.",
+  "pronoun": "she",
+  "candidates": [
+   "Anna",
+   "Lucy"
+  ],
+  "correct": "A",
+  "answer": "Anna"
+ },
+ {
+  "id": 30,
+  "sentence": "Anna did a lot worse than her good friend Lucy on the test because she had studied so hard.",
+  "pronoun": "she",
+  "candidates": [
+   "Anna",
+   "Lucy"
+  ],
+  "correct": "B",
+  "answer": "Lucy"
+ },
+ {
+  "id": 31,
+  "sentence": "The firemen arrived after the police because they were coming from so far away.",
+  "pronoun": "they",
+  "candidates": [
+   "The firemen",
+   "The police"
+  ],
+  "correct": "A",
+  "answer": "The firemen"
+ },
+ {
+  "id": 32,
+  "sentence": "The firemen arrived before the police because they were coming from so far away.",
+  "pronoun": "they",
+  "candidates": [
+   "The firemen",
+   "The police"
+  ],
+  "correct": "B",
+  "answer": "The police"
+ },
+ {
+  "id": 33,
+  "sentence": "Frank was upset with Tom because the toaster he had bought from him didn't work.",
+  "pronoun": "he",
+  "candidates": [
+   "Frank",
+   "Tom"
+  ],
+  "correct": "A",
+  "answer": "Frank"
+ },
+ {
+  "id": 34,
+  "sentence": "Frank was upset with Tom because the toaster he had sold him didn't work.",
+  "pronoun": "he",
+  "candidates": [
+   "Frank",
+   "Tom"
+  ],
+  "correct": "B",
+  "answer": "Tom"
+ },
+ {
+  "id": 35,
+  "sentence": "Jim yelled at Kevin because he was so upset.",
+  "pronoun": "he",
+  "candidates": [
+   "Jim",
+   "Kevin"
+  ],
+  "correct": "A",
+  "answer": "Jim"
+ },
+ {
+  "id": 36,
+  "sentence": "Jim comforted Kevin because he was so upset.",
+  "pronoun": "he",
+  "candidates": [
+   "Jim",
+   "Kevin"
+  ],
+  "correct": "B",
+  "answer": "Kevin"
+ },
+ {
+  "id": 37,
+  "sentence": "The sack of potatoes had been placed above the bag of flour, so it had to be moved first.",
+  "pronoun": "it",
+  "candidates": [
+   "The sack of potatoes",
+   "The bag of flour"
+  ],
+  "correct": "A",
+  "answer": "The sack of potatoes"
+ },
+ {
+  "id": 38,
+  "sentence": "The sack of potatoes had been placed below the bag of flour, so it had to be moved first.",
+  "pronoun": "it",
+  "candidates": [
+   "The sack of potatoes",
+   "The bag of flour"
+  ],
+  "correct": "B",
+  "answer": "The bag of flour"
+ },
+ {
+  "id": 39,
+  "sentence": "Pete envies Martin although he is very successful.",
+  "pronoun": "he",
+  "candidates": [
+   "Pete",
+   "Martin"
+  ],
+  "correct": "A",
+  "answer": "Pete"
+ },
+ {
+  "id": 40,
+  "sentence": "Pete envies Martin because he is very successful.",
+  "pronoun": "he",
+  "candidates": [
+   "Pete",
+   "Martin"
+  ],
+  "correct": "B",
+  "answer": "Martin"
+ },
+ {
+  "id": 41,
+  "sentence": "The older students were bullying the younger ones, so we punished them .",
+  "pronoun": "them",
+  "candidates": [
+   "The older students",
+   "The younger students"
+  ],
+  "correct": "A",
+  "answer": "The older students"
+ },
+ {
+  "id": 42,
+  "sentence": "The older students were bullying the younger ones, so we rescued them .",
+  "pronoun": "them",
+  "candidates": [
+   "The older students",
+   "The younger students"
+  ],
+  "correct": "B",
+  "answer": "The younger students"
+ },
+ {
+  "id": 43,
+  "sentence": "I poured water from the bottle into the cup until it was empty.",
+  "pronoun": "it",
+  "candidates": [
+   "the bottle",
+   "the cup"
+  ],
+  "correct": "A",
+  "answer": "the bottle"
+ },
+ {
+  "id": 44,
+  "sentence": "I poured water from the bottle into the cup until it was full.",
+  "pronoun": "it",
+  "candidates": [
+   "the bottle",
+   "the cup"
+  ],
+  "correct": "B",
+  "answer": "the cup"
+ },
+ {
+  "id": 45,
+  "sentence": "Susan knows all about Ann's personal problems because she is nosy.",
+  "pronoun": "she",
+  "candidates": [
+   "Susan",
+   "Ann"
+  ],
+  "correct": "A",
+  "answer": "Susan"
+ },
+ {
+  "id": 46,
+  "sentence": "Susan knows all about Ann's personal problems because she is indiscreet.",
+  "pronoun": "she",
+  "candidates": [
+   "Susan",
+   "Ann"
+  ],
+  "correct": "B",
+  "answer": "Ann"
+ },
+ {
+  "id": 47,
+  "sentence": "Sid explained his theory to Mark but he couldn't convince him.",
+  "pronoun": "he",
+  "candidates": [
+   "Sid",
+   "Mark"
+  ],
+  "correct": "A",
+  "answer": "Sid"
+ },
+ {
+  "id": 48,
+  "sentence": "Sid explained his theory to Mark but he couldn't understand him.",
+  "pronoun": "he",
+  "candidates": [
+   "Sid",
+   "Mark"
+  ],
+  "correct": "B",
+  "answer": "Mark"
+ },
+ {
+  "id": 49,
+  "sentence": "Susan knew that Ann's son had been in a car accident, so she told her about it.",
+  "pronoun": "she",
+  "candidates": [
+   "Susan",
+   "Ann"
+  ],
+  "correct": "A",
+  "answer": "Susan"
+ },
+ {
+  "id": 50,
+  "sentence": "Susan knew that Ann's son had been in a car accident, because she told her about it.",
+  "pronoun": "she",
+  "candidates": [
+   "Susan",
+   "Ann"
+  ],
+  "correct": "B",
+  "answer": "Ann"
+ },
+ {
+  "id": 51,
+  "sentence": "Joe's uncle can still beat him at tennis, even though he is 30 years younger.",
+  "pronoun": "he",
+  "candidates": [
+   "Joe",
+   "Joe's uncle"
+  ],
+  "correct": "A",
+  "answer": "Joe"
+ },
+ {
+  "id": 52,
+  "sentence": "Joe's uncle can still beat him at tennis, even though he is 30 years older.",
+  "pronoun": "he",
+  "candidates": [
+   "Joe",
+   "Joe's uncle"
+  ],
+  "correct": "B",
+  "answer": "Joe's uncle"
+ },
+ {
+  "id": 53,
+  "sentence": "The painting in Mark's living room shows an oak tree. It is to the right of the bookcase.",
+  "pronoun": "It",
+  "candidates": [
+   "The painting",
+   "The oak tree"
+  ],
+  "correct": "A",
+  "answer": "The painting"
+ },
+ {
+  "id": 54,
+  "sentence": "The painting in Mark's living room shows an oak tree. It is to the right of a house.",
+  "pronoun": "It",
+  "candidates": [
+   "The painting",
+   "The oak tree"
+  ],
+  "correct": "B",
+  "answer": "The oak tree"
+ },
+ {
+  "id": 55,
+  "sentence": "There is a gap in the wall. You can see the garden through it .",
+  "pronoun": "it",
+  "candidates": [
+   "The gap",
+   "The wall"
+  ],
+  "correct": "A",
+  "answer": "The gap"
+ },
+ {
+  "id": 56,
+  "sentence": "There is a gap in the wall. You can see the garden behind it .",
+  "pronoun": "it",
+  "candidates": [
+   "The gap",
+   "The wall"
+  ],
+  "correct": "B",
+  "answer": "The wall"
+ },
+ {
+  "id": 57,
+  "sentence": "The drain is clogged with hair. It has to be cleaned.",
+  "pronoun": "It",
+  "candidates": [
+   "The drain",
+   "The hair"
+  ],
+  "correct": "A",
+  "answer": "The drain"
+ },
+ {
+  "id": 58,
+  "sentence": "The drain is clogged with hair. It has to be removed.",
+  "pronoun": "It",
+  "candidates": [
+   "The drain",
+   "The hair"
+  ],
+  "correct": "B",
+  "answer": "The hair"
+ },
+ {
+  "id": 59,
+  "sentence": "My meeting started at 4:00 and I needed to catch the train at 4:30, so there wasn't much time. Luckily, it was short, so it worked out.",
+  "pronoun": "it",
+  "candidates": [
+   "The meeting",
+   "The train"
+  ],
+  "correct": "A",
+  "answer": "The meeting"
+ },
+ {
+  "id": 60,
+  "sentence": "My meeting started at 4:00 and I needed to catch the train at 4:30, so there wasn't much time. Luckily, it was delayed, so it worked out.",
+  "pronoun": "it",
+  "candidates": [
+   "The meeting",
+   "The train"
+  ],
+  "correct": "B",
+  "answer": "The train"
+ },
+ {
+  "id": 61,
+  "sentence": "There is a pillar between me and the stage, and I can't see around it .",
+  "pronoun": "it",
+  "candidates": [
+   "The pillar",
+   "The stage"
+  ],
+  "correct": "A",
+  "answer": "The pillar"
+ },
+ {
+  "id": 62,
+  "sentence": "There is a pillar between me and the stage, and I can't see it .",
+  "pronoun": "it",
+  "candidates": [
+   "The pillar",
+   "The stage"
+  ],
+  "correct": "B",
+  "answer": "The stage"
+ },
+ {
+  "id": 63,
+  "sentence": "They broadcast an announcement, but a subway came into the station and I couldn't hear it .",
+  "pronoun": "it",
+  "candidates": [
+   "The announcement",
+   "The subway"
+  ],
+  "correct": "A",
+  "answer": "The announcement"
+ },
+ {
+  "id": 64,
+  "sentence": "They broadcast an announcement, but a subway came into the station and I couldn't hear over it .",
+  "pronoun": "it",
+  "candidates": [
+   "The announcement",
+   "The subway"
+  ],
+  "correct": "B",
+  "answer": "The subway"
+ },
+ {
+  "id": 65,
+  "sentence": "In the middle of the outdoor concert, the rain started falling, but it continued until 10.",
+  "pronoun": "it",
+  "candidates": [
+   "The concert",
+   "The rain"
+  ],
+  "correct": "A",
+  "answer": "The concert"
+ },
+ {
+  "id": 66,
+  "sentence": "In the middle of the outdoor concert, the rain started falling, and it continued until 10.",
+  "pronoun": "it",
+  "candidates": [
+   "The concert",
+   "The rain"
+  ],
+  "correct": "B",
+  "answer": "The rain"
+ },
+ {
+  "id": 67,
+  "sentence": "I used an old rag to clean the knife, and then I put it in the trash.",
+  "pronoun": "it",
+  "candidates": [
+   "The rag",
+   "The knife"
+  ],
+  "correct": "A",
+  "answer": "The rag"
+ },
+ {
+  "id": 68,
+  "sentence": "I used an old rag to clean the knife, and then I put it in the drawer.",
+  "pronoun": "it",
+  "candidates": [
+   "The rag",
+   "The knife"
+  ],
+  "correct": "B",
+  "answer": "The knife"
+ },
+ {
+  "id": 69,
+  "sentence": "Ann asked Mary what time the library closes, because she had forgotten.",
+  "pronoun": "she",
+  "candidates": [
+   "Ann",
+   "Mary"
+  ],
+  "correct": "A",
+  "answer": "Ann"
+ },
+ {
+  "id": 70,
+  "sentence": "Ann asked Mary what time the library closes, but she had forgotten.",
+  "pronoun": "she",
+  "candidates": [
+   "Ann",
+   "Mary"
+  ],
+  "correct": "B",
+  "answer": "Mary"
+ },
+ {
+  "id": 71,
+  "sentence": "I took the water bottle out of the backpack so that it would be handy.",
+  "pronoun": "it",
+  "candidates": [
+   "The water bottle",
+   "The backpack"
+  ],
+  "correct": "A",
+  "answer": "The water bottle"
+ },
+ {
+  "id": 72,
+  "sentence": "I took the water bottle out of the backpack so that it would be lighter.",
+  "pronoun": "it",
+  "candidates": [
+   "The water bottle",
+   "The backpack"
+  ],
+  "correct": "B",
+  "answer": "The backpack"
+ },
+ {
+  "id": 73,
+  "sentence": "I couldn't put the pot on the shelf because it was too tall.",
+  "pronoun": "it",
+  "candidates": [
+   "The pot",
+   "The shelf"
+  ],
+  "correct": "A",
+  "answer": "The pot"
+ },
+ {
+  "id": 74,
+  "sentence": "I couldn't put the pot on the shelf because it was too high.",
+  "pronoun": "it",
+  "candidates": [
+   "The pot",
+   "The shelf"
+  ],
+  "correct": "B",
+  "answer": "The shelf"
+ },
+ {
+  "id": 75,
+  "sentence": "I'm sure that my map will show this building; it is very good.",
+  "pronoun": "it",
+  "candidates": [
+   "The map",
+   "The building"
+  ],
+  "correct": "A",
+  "answer": "The map"
+ },
+ {
+  "id": 76,
+  "sentence": "I'm sure that my map will show this building; it is very famous.",
+  "pronoun": "it",
+  "candidates": [
+   "The map",
+   "The building"
+  ],
+  "correct": "B",
+  "answer": "The building"
+ },
+ {
+  "id": 77,
+  "sentence": "Bob paid for Charlie's college education. He is very generous.",
+  "pronoun": "He",
+  "candidates": [
+   "Bob",
+   "Charlie"
+  ],
+  "correct": "A",
+  "answer": "Bob"
+ },
+ {
+  "id": 78,
+  "sentence": "Bob paid for Charlie's college education. He is very grateful.",
+  "pronoun": "He",
+  "candidates": [
+   "Bob",
+   "Charlie"
+  ],
+  "correct": "B",
+  "answer": "Charlie"
+ },
+ {
+  "id": 79,
+  "sentence": "Bob paid for Charlie's college education, but now Charlie acts as though it never happened. He is very hurt.",
+  "pronoun": "He",
+  "candidates": [
+   "Bob",
+   "Charlie"
+  ],
+  "correct": "A",
+  "answer": "Bob"
+ },
+ {
+  "id": 80,
+  "sentence": "Bob paid for Charlie's college education, but now Charlie acts as though it never happened. He is very ungrateful.",
+  "pronoun": "He",
+  "candidates": [
+   "Bob",
+   "Charlie"
+  ],
+  "correct": "B",
+  "answer": "Charlie"
+ },
+ {
+  "id": 81,
+  "sentence": "Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have won.",
+  "pronoun": "he",
+  "candidates": [
+   "Bob",
+   "Adam"
+  ],
+  "correct": "A",
+  "answer": "Bob"
+ },
+ {
+  "id": 82,
+  "sentence": "Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have lost.",
+  "pronoun": "he",
+  "candidates": [
+   "Bob",
+   "Adam"
+  ],
+  "correct": "B",
+  "answer": "Adam"
+ },
+ {
+  "id": 83,
+  "sentence": "Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be gone by this time.",
+  "pronoun": "he",
+  "candidates": [
+   "Adam",
+   "Bob"
+  ],
+  "correct": "A",
+  "answer": "Adam"
+ },
+ {
+  "id": 84,
+  "sentence": "Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be here by this time.",
+  "pronoun": "he",
+  "candidates": [
+   "Adam",
+   "Bob"
+  ],
+  "correct": "B",
+  "answer": "Bob"
+ },
+ {
+  "id": 85,
+  "sentence": "If the con artist has succeeded in fooling Sam, he would have gotten a lot of money.",
+  "pronoun": "he",
+  "candidates": [
+   "The con artist",
+   "Sam"
+  ],
+  "correct": "A",
+  "answer": "The con artist"
+ },
+ {
+  "id": 86,
+  "sentence": "If the con artist has succeeded in fooling Sam, he would have lost a lot of money.",
+  "pronoun": "he",
+  "candidates": [
+   "The con artist",
+   "Sam"
+  ],
+  "correct": "B",
+  "answer": "Sam"
+ },
+ {
+  "id": 87,
+  "sentence": "It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was hot.",
+  "pronoun": "it",
+  "candidates": [
+   "The dog",
+   "The spot under the tree"
+  ],
+  "correct": "A",
+  "answer": "The dog"
+ },
+ {
+  "id": 88,
+  "sentence": "It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was cooler.",
+  "pronoun": "it",
+  "candidates": [
+   "The dog",
+   "The spot under the tree"
+  ],
+  "correct": "B",
+  "answer": "The spot under the tree"
+ },
+ {
+  "id": 89,
+  "sentence": "The cat was lying by the mouse hole waiting for the mouse, but it was too impatient.",
+  "pronoun": "it",
+  "candidates": [
+   "The cat",
+   "The mouse"
+  ],
+  "correct": "A",
+  "answer": "The cat"
+ },
+ {
+  "id": 90,
+  "sentence": "The cat was lying by the mouse hole waiting for the mouse, but it was too cautious.",
+  "pronoun": "it",
+  "candidates": [
+   "The cat",
+   "The mouse"
+  ],
+  "correct": "B",
+  "answer": "The mouse"
+ },
+ {
+  "id": 91,
+  "sentence": "Anne gave birth to a daughter last month. She is a very charming woman.",
+  "pronoun": "She",
+  "candidates": [
+   "Anne",
+   "Anne's daughter"
+  ],
+  "correct": "A",
+  "answer": "Anne"
+ },
+ {
+  "id": 92,
+  "sentence": "Anne gave birth to a daughter last month. She is a very charming baby.",
+  "pronoun": "She",
+  "candidates": [
+   "Anne",
+   "Anne's daughter"
+  ],
+  "correct": "B",
+  "answer": "Anne's daughter"
+ },
+ {
+  "id": 93,
+  "sentence": "Alice tried frantically to stop her daughter from chatting at the party, leaving us to wonder why she was behaving so strangely.",
+  "pronoun": "she",
+  "candidates": [
+   "Alice",
+   "Alice's daughter"
+  ],
+  "correct": "A",
+  "answer": "Alice"
+ },
+ {
+  "id": 94,
+  "sentence": "Alice tried frantically to stop her daughter from barking at the party, leaving us to wonder why she was behaving so strangely.",
+  "pronoun": "she",
+  "candidates": [
+   "Alice",
+   "Alice's daughter"
+  ],
+  "correct": "B",
+  "answer": "Alice's daughter"
+ },
+ {
+  "id": 95,
+  "sentence": "I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know why he was, but he looked very unhappy.",
+  "pronoun": "he",
+  "candidates": [
+   "Jim",
+   "the guy in uniform"
+  ],
+  "correct": "A",
+  "answer": "Jim"
+ },
+ {
+  "id": 96,
+  "sentence": "I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know who he was, but he looked very unhappy.",
+  "pronoun": "he",
+  "candidates": [
+   "Jim",
+   "the guy in uniform"
+  ],
+  "correct": "B",
+  "answer": "the guy in uniform"
+ },
+ {
+  "id": 97,
+  "sentence": "The fish ate the worm. It was hungry.",
+  "pronoun": "It",
+  "candidates": [
+   "The fish",
+   "The worm"
+  ],
+  "correct": "A",
+  "answer": "The fish"
+ },
+ {
+  "id": 98,
+  "sentence": "The fish ate the worm. It was tasty.",
+  "pronoun": "It",
+  "candidates": [
+   "The fish",
+   "The worm"
+  ],
+  "correct": "B",
+  "answer": "The worm"
+ },
+ {
+  "id": 99,
+  "sentence": "I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it in.",
+  "pronoun": "it",
+  "candidates": [
+   "The key",
+   "The chewing gum"
+  ],
+  "correct": "A",
+  "answer": "The key"
+ },
+ {
+  "id": 100,
+  "sentence": "I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it out.",
+  "pronoun": "it",
+  "candidates": [
+   "The key",
+   "The chewing gum"
+  ],
+  "correct": "B",
+  "answer": "The chewing gum"
+ },
+ {
+  "id": 101,
+  "sentence": "The dog chased the cat, which ran up a tree. It waited at the bottom.",
+  "pronoun": "It",
+  "candidates": [
+   "The dog",
+   "The cat"
+  ],
+  "correct": "A",
+  "answer": "The dog"
+ },
+ {
+  "id": 102,
+  "sentence": "The dog chased the cat, which ran up a tree. It waited at the top.",
+  "pronoun": "It",
+  "candidates": [
+   "The dog",
+   "The cat"
+  ],
+  "correct": "B",
+  "answer": "The cat"
+ },
+ {
+  "id": 103,
+  "sentence": "In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it removed.",
+  "pronoun": "it",
+  "candidates": [
+   "The tree",
+   "The roof"
+  ],
+  "correct": "A",
+  "answer": "The tree"
+ },
+ {
+  "id": 104,
+  "sentence": "In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it repaired.",
+  "pronoun": "it",
+  "candidates": [
+   "The tree",
+   "The roof"
+  ],
+  "correct": "B",
+  "answer": "The roof"
+ },
+ {
+  "id": 105,
+  "sentence": "The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the police station.",
+  "pronoun": "He",
+  "candidates": [
+   "The customer",
+   "The teller"
+  ],
+  "correct": "A",
+  "answer": "The customer"
+ },
+ {
+  "id": 106,
+  "sentence": "The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the hospital.",
+  "pronoun": "He",
+  "candidates": [
+   "The customer",
+   "The teller"
+  ],
+  "correct": "B",
+  "answer": "The teller"
+ },
+ {
+  "id": 107,
+  "sentence": "John was doing research in the library when he heard a man humming and whistling. He was very annoyed.",
+  "pronoun": "He",
+  "candidates": [
+   "John",
+   "The man"
+  ],
+  "correct": "A",
+  "answer": "John"
+ },
+ {
+  "id": 108,
+  "sentence": "John was doing research in the library when he heard a man humming and whistling. He was very annoying.",
+  "pronoun": "He",
+  "candidates": [
+   "John",
+   "The man"
+  ],
+  "correct": "B",
+  "answer": "The man"
+ },
+ {
+  "id": 109,
+  "sentence": "John was jogging through the park when he saw a man juggling watermelons. He was very impressed.",
+  "pronoun": "He",
+  "candidates": [
+   "John",
+   "The juggler"
+  ],
+  "correct": "A",
+  "answer": "John"
+ },
+ {
+  "id": 110,
+  "sentence": "John was jogging through the park when he saw a man juggling watermelons. He was very impressive.",
+  "pronoun": "He",
+  "candidates": [
+   "John",
+   "The juggler"
+  ],
+  "correct": "B",
+  "answer": "The juggler"
+ },
+ {
+  "id": 111,
+  "sentence": "Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very ill.",
+  "pronoun": "He",
+  "candidates": [
+   "Bob",
+   "Carl"
+  ],
+  "correct": "A",
+  "answer": "Bob"
+ },
+ {
+  "id": 112,
+  "sentence": "Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very concerned.",
+  "pronoun": "He",
+  "candidates": [
+   "Bob",
+   "Carl"
+  ],
+  "correct": "B",
+  "answer": "Carl"
+ },
+ {
+  "id": 113,
+  "sentence": "Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are fifteen.",
+  "pronoun": "they",
+  "candidates": [
+   "Sam and Amy",
+   "Amy's parents"
+  ],
+  "correct": "A",
+  "answer": "Sam and Amy"
+ },
+ {
+  "id": 114,
+  "sentence": "Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are snobs.",
+  "pronoun": "they",
+  "candidates": [
+   "Sam and Amy",
+   "Amy's parents"
+  ],
+  "correct": "B",
+  "answer": "Amy's parents"
+ },
+ {
+  "id": 115,
+  "sentence": "Mark told Pete many lies about himself, which Pete included in his book. He should have been more truthful.",
+  "pronoun": "He",
+  "candidates": [
+   "Mark",
+   "Pete"
+  ],
+  "correct": "A",
+  "answer": "Mark"
+ },
+ {
+  "id": 116,
+  "sentence": "Mark told Pete many lies about himself, which Pete included in his book. He should have been more skeptical.",
+  "pronoun": "He",
+  "candidates": [
+   "Mark",
+   "Pete"
+  ],
+  "correct": "B",
+  "answer": "Pete"
+ },
+ {
+  "id": 117,
+  "sentence": "Joe has sold his house and bought a new one a few miles away. He will be moving out of it on Thursday.",
+  "pronoun": "it",
+  "candidates": [
+   "The old house",
+   "The new house"
+  ],
+  "correct": "A",
+  "answer": "The old house"
+ },
+ {
+  "id": 118,
+  "sentence": "Joe has sold his house and bought a new one a few miles away. He will be moving into it on Thursday.",
+  "pronoun": "it",
+  "candidates": [
+   "The old house",
+   "The new house"
+  ],
+  "correct": "B",
+  "answer": "The new house"
+ },
+ {
+  "id": 119,
+  "sentence": "Many people start to read Paul's books and can't put them down. They are gripped because Paul writes so well.",
+  "pronoun": "They",
+  "candidates": [
+   "People",
+   "Paul's books"
+  ],
+  "correct": "A",
+  "answer": "People"
+ },
+ {
+  "id": 120,
+  "sentence": "Many people start to read Paul's books and can't put them down. They are popular because Paul writes so well.",
+  "pronoun": "They",
+  "candidates": [
+   "People",
+   "Paul's books"
+  ],
+  "correct": "B",
+  "answer": "Paul's books"
+ },
+ {
+  "id": 121,
+  "sentence": "Mary took out her flute and played one of her favorite pieces. She has had it since she was a child.",
+  "pronoun": "it",
+  "candidates": [
+   "The flute",
+   "The piece"
+  ],
+  "correct": "A",
+  "answer": "The flute"
+ },
+ {
+  "id": 122,
+  "sentence": "Mary took out her flute and played one of her favorite pieces. She has loved it since she was a child.",
+  "pronoun": "it",
+  "candidates": [
+   "The flute",
+   "The piece"
+  ],
+  "correct": "B",
+  "answer": "The piece"
+ },
+ {
+  "id": 123,
+  "sentence": "Sam pulled up a chair to the piano, but it was broken, so he had to stand instead.",
+  "pronoun": "it",
+  "candidates": [
+   "The chair",
+   "The piano"
+  ],
+  "correct": "A",
+  "answer": "The chair"
+ },
+ {
+  "id": 124,
+  "sentence": "Sam pulled up a chair to the piano, but it was broken, so he had to sing instead.",
+  "pronoun": "it",
+  "candidates": [
+   "The chair",
+   "The piano"
+  ],
+  "correct": "B",
+  "answer": "The piano"
+ },
+ {
+  "id": 125,
+  "sentence": "Since it was raining, I carried the newspaper in my backpack to keep it dry.",
+  "pronoun": "it",
+  "candidates": [
+   "The newspaper",
+   "The backpack"
+  ],
+  "correct": "A",
+  "answer": "The newspaper"
+ },
+ {
+  "id": 126,
+  "sentence": "Since it was raining, I carried the newspaper over my backpack to keep it dry.",
+  "pronoun": "it",
+  "candidates": [
+   "The newspaper",
+   "The backpack"
+  ],
+  "correct": "B",
+  "answer": "The backpack"
+ },
+ {
+  "id": 127,
+  "sentence": "Sara borrowed the book from the library because she needs it for an article she is working on. She reads it when she gets home from work.",
+  "pronoun": "it",
+  "candidates": [
+   "The book",
+   "The article"
+  ],
+  "correct": "A",
+  "answer": "The book"
+ },
+ {
+  "id": 128,
+  "sentence": "Sara borrowed the book from the library because she needs it for an article she is working on. She writes it when she gets home from work.",
+  "pronoun": "it",
+  "candidates": [
+   "The book",
+   "The article"
+  ],
+  "correct": "B",
+  "answer": "The article"
+ },
+ {
+  "id": 129,
+  "sentence": "This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the tide knocked it down.",
+  "pronoun": "it",
+  "candidates": [
+   "The sand castle",
+   "The flag"
+  ],
+  "correct": "A",
+  "answer": "The sand castle"
+ },
+ {
+  "id": 130,
+  "sentence": "This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the wind knocked it down.",
+  "pronoun": "it",
+  "candidates": [
+   "The sand castle",
+   "The flag"
+  ],
+  "correct": "B",
+  "answer": "The flag"
+ },
+ {
+  "id": 131,
+  "sentence": "Jane knocked on Susan's door, but there was no answer. She was disappointed.",
+  "pronoun": "She",
+  "candidates": [
+   "Jane",
+   "Susan"
+  ],
+  "correct": "A",
+  "answer": "Jane"
+ },
+ {
+  "id": 132,
+  "sentence": "Jane knocked on Susan's door, but there was no answer. She was out.",
+  "pronoun": "She",
+  "candidates": [
+   "Jane",
+   "Susan"
+  ],
+  "correct": "B",
+  "answer": "Susan"
+ },
+ {
+  "id": 133,
+  "sentence": "Jane knocked on the door, and Susan answered it. She invited her to come out.",
+  "pronoun": "She",
+  "candidates": [
+   "Jane",
+   "Susan"
+  ],
+  "correct": "A",
+  "answer": "Jane"
+ },
+ {
+  "id": 134,
+  "sentence": "Jane knocked on the door, and Susan answered it. She invited her to come in.",
+  "pronoun": "She",
+  "candidates": [
+   "Jane",
+   "Susan"
+  ],
+  "correct": "B",
+  "answer": "Susan"
+ },
+ {
+  "id": 135,
+  "sentence": "Sam took French classes from Adam, because he was eager to speak it fluently.",
+  "pronoun": "he",
+  "candidates": [
+   "Sam",
+   "Adam"
+  ],
+  "correct": "A",
+  "answer": "Sam"
+ },
+ {
+  "id": 136,
+  "sentence": "Sam took French classes from Adam, because he was known to speak it fluently.",
+  "pronoun": "he",
+  "candidates": [
+   "Sam",
+   "Adam"
+  ],
+  "correct": "B",
+  "answer": "Adam"
+ },
+ {
+  "id": 137,
+  "sentence": "The path to the lake was blocked, so we couldn't use it .",
+  "pronoun": "it",
+  "candidates": [
+   "The path",
+   "The lake"
+  ],
+  "correct": "A",
+  "answer": "The path"
+ },
+ {
+  "id": 138,
+  "sentence": "The path to the lake was blocked, so we couldn't reach it .",
+  "pronoun": "it",
+  "candidates": [
+   "The path",
+   "The lake"
+  ],
+  "correct": "B",
+  "answer": "The lake"
+ },
+ {
+  "id": 139,
+  "sentence": "The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was out.",
+  "pronoun": "it",
+  "candidates": [
+   "The sun",
+   "The cloud"
+  ],
+  "correct": "A",
+  "answer": "The sun"
+ },
+ {
+  "id": 140,
+  "sentence": "The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was gone.",
+  "pronoun": "it",
+  "candidates": [
+   "The sun",
+   "The cloud"
+  ],
+  "correct": "B",
+  "answer": "The cloud"
+ },
+ {
+  "id": 141,
+  "sentence": "We went to the lake, because a shark had been seen at the ocean beach, so it was a safer place to swim.",
+  "pronoun": "it",
+  "candidates": [
+   "The lake",
+   "The ocean beach"
+  ],
+  "correct": "A",
+  "answer": "The lake"
+ },
+ {
+  "id": 142,
+  "sentence": "We went to the lake, because a shark had been seen at the ocean beach, so it was a dangerous place to swim.",
+  "pronoun": "it",
+  "candidates": [
+   "The lake",
+   "The ocean beach"
+  ],
+  "correct": "B",
+  "answer": "The ocean beach"
+ },
+ {
+  "id": 143,
+  "sentence": "Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like golfers.",
+  "pronoun": "they",
+  "candidates": [
+   "The shepherds",
+   "The sheep"
+  ],
+  "correct": "A",
+  "answer": "The shepherds"
+ },
+ {
+  "id": 144,
+  "sentence": "Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like dogs.",
+  "pronoun": "they",
+  "candidates": [
+   "The shepherds",
+   "The sheep"
+  ],
+  "correct": "B",
+  "answer": "The sheep"
+ },
+ {
+  "id": 145,
+  "sentence": "Mary tucked her daughter Anne into bed, so that she could work.",
+  "pronoun": "she",
+  "candidates": [
+   "Mary",
+   "Mary's daughter"
+  ],
+  "correct": "A",
+  "answer": "Mary"
+ },
+ {
+  "id": 146,
+  "sentence": "Mary tucked her daughter Anne into bed, so that she could sleep.",
+  "pronoun": "she",
+  "candidates": [
+   "Mary",
+   "Mary's daughter"
+  ],
+  "correct": "B",
+  "answer": "Mary's daughter"
+ },
+ {
+  "id": 147,
+  "sentence": "Fred and Alice had very warm down coats, but they were not prepared for the cold in Alaska.",
+  "pronoun": "they",
+  "candidates": [
+   "Fred and Alice",
+   "coats"
+  ],
+  "correct": "A",
+  "answer": "Fred and Alice"
+ },
+ {
+  "id": 148,
+  "sentence": "Fred and Alice had very warm down coats, but they were not enough for the cold in Alaska.",
+  "pronoun": "they",
+  "candidates": [
+   "Fred and Alice",
+   "coats"
+  ],
+  "correct": "B",
+  "answer": "coats"
+ },
+ {
+  "id": 149,
+  "sentence": "Thomson visited Cooper's grave in 1765. At that date he had been travelling for five years.",
+  "pronoun": "he",
+  "candidates": [
+   "Thomson",
+   "Cooper"
+  ],
+  "correct": "A",
+  "answer": "Thomson"
+ },
+ {
+  "id": 150,
+  "sentence": "Thomson visited Cooper's grave in 1765. At that date he had been dead for five years.",
+  "pronoun": "he",
+  "candidates": [
+   "Thomson",
+   "Cooper"
+  ],
+  "correct": "B",
+  "answer": "Cooper"
+ },
+ {
+  "id": 151,
+  "sentence": "Jackson was greatly influenced by Arnold, though he lived two centuries later.",
+  "pronoun": "he",
+  "candidates": [
+   "Jackson",
+   "Arnold"
+  ],
+  "correct": "A",
+  "answer": "Jackson"
+ },
+ {
+  "id": 152,
+  "sentence": "Jackson was greatly influenced by Arnold, though he lived two centuries earlier.",
+  "pronoun": "he",
+  "candidates": [
+   "Jackson",
+   "Arnold"
+  ],
+  "correct": "B",
+  "answer": "Arnold"
+ },
+ {
+  "id": 153,
+  "sentence": "I can't cut that tree down with that axe; it is too thick.",
+  "pronoun": "it",
+  "candidates": [
+   "The tree",
+   "The axe"
+  ],
+  "correct": "A",
+  "answer": "The tree"
+ },
+ {
+  "id": 154,
+  "sentence": "I can't cut that tree down with that axe; it is too small.",
+  "pronoun": "it",
+  "candidates": [
+   "The tree",
+   "The axe"
+  ],
+  "correct": "B",
+  "answer": "The axe"
+ },
+ {
+  "id": 155,
+  "sentence": "The foxes are getting in at night and attacking the chickens. I shall have to kill them .",
+  "pronoun": "them",
+  "candidates": [
+   "The foxes",
+   "The chickens"
+  ],
+  "correct": "A",
+  "answer": "The foxes"
+ },
+ {
+  "id": 156,
+  "sentence": "The foxes are getting in at night and attacking the chickens. I shall have to guard them .",
+  "pronoun": "them",
+  "candidates": [
+   "The foxes",
+   "The chickens"
+  ],
+  "correct": "B",
+  "answer": "The chickens"
+ },
+ {
+  "id": 157,
+  "sentence": "The foxes are getting in at night and attacking the chickens. They have gotten very bold.",
+  "pronoun": "They",
+  "candidates": [
+   "The foxes",
+   "The chickens"
+  ],
+  "correct": "A",
+  "answer": "The foxes"
+ },
+ {
+  "id": 158,
+  "sentence": "The foxes are getting in at night and attacking the chickens. They have gotten very nervous.",
+  "pronoun": "They",
+  "candidates": [
+   "The foxes",
+   "The chickens"
+  ],
+  "correct": "B",
+  "answer": "The chickens"
+ },
+ {
+  "id": 159,
+  "sentence": "Fred covered his eyes with his hands, because the wind was blowing sand around. He opened them when the wind stopped.",
+  "pronoun": "them",
+  "candidates": [
+   "His eyes",
+   "His hands"
+  ],
+  "correct": "A",
+  "answer": "His eyes"
+ },
+ {
+  "id": 160,
+  "sentence": "Fred covered his eyes with his hands, because the wind was blowing sand around. He lowered them when the wind stopped.",
+  "pronoun": "them",
+  "candidates": [
+   "His eyes",
+   "His hands"
+  ],
+  "correct": "B",
+  "answer": "His hands"
+ },
+ {
+  "id": 161,
+  "sentence": "The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was too hard to pronounce.",
+  "pronoun": "it",
+  "candidates": [
+   "Terpsichore",
+   "Tina"
+  ],
+  "correct": "A",
+  "answer": "Terpsichore"
+ },
+ {
+  "id": 162,
+  "sentence": "The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was easier to pronounce.",
+  "pronoun": "it",
+  "candidates": [
+   "Terpsichore",
+   "Tina"
+  ],
+  "correct": "B",
+  "answer": "Tina"
+ },
+ {
+  "id": 163,
+  "sentence": "Fred watched TV while George went out to buy groceries. After an hour he got up.",
+  "pronoun": "he",
+  "candidates": [
+   "Fred",
+   "George"
+  ],
+  "correct": "A",
+  "answer": "Fred"
+ },
+ {
+  "id": 164,
+  "sentence": "Fred watched TV while George went out to buy groceries. After an hour he got back.",
+  "pronoun": "he",
+  "candidates": [
+   "Fred",
+   "George"
+  ],
+  "correct": "B",
+  "answer": "George"
+ },
+ {
+  "id": 165,
+  "sentence": "Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it on.",
+  "pronoun": "it",
+  "candidates": [
+   "The dishwasher",
+   "The TV"
+  ],
+  "correct": "A",
+  "answer": "The dishwasher"
+ },
+ {
+  "id": 166,
+  "sentence": "Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it off.",
+  "pronoun": "it",
+  "candidates": [
+   "The dishwasher",
+   "The TV"
+  ],
+  "correct": "B",
+  "answer": "The TV"
+ },
+ {
+  "id": 167,
+  "sentence": "Fred is the only man still alive who remembers my great-grandfather. He is a remarkable man.",
+  "pronoun": "He",
+  "candidates": [
+   "Fred",
+   "My great-grandfather"
+  ],
+  "correct": "A",
+  "answer": "Fred"
+ },
+ {
+  "id": 168,
+  "sentence": "Fred is the only man still alive who remembers my great-grandfather. He was a remarkable man.",
+  "pronoun": "He",
+  "candidates": [
+   "Fred",
+   "My great-grandfather"
+  ],
+  "correct": "B",
+  "answer": "My great-grandfather"
+ },
+ {
+  "id": 169,
+  "sentence": "Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve years old.",
+  "pronoun": "he",
+  "candidates": [
+   "Fred",
+   "My father"
+  ],
+  "correct": "A",
+  "answer": "Fred"
+ },
+ {
+  "id": 170,
+  "sentence": "Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve months old.",
+  "pronoun": "he",
+  "candidates": [
+   "Fred",
+   "My father"
+  ],
+  "correct": "B",
+  "answer": "My father"
+ },
+ {
+  "id": 171,
+  "sentence": "In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were defeated within weeks.",
+  "pronoun": "they",
+  "candidates": [
+   "Kamchatka",
+   "Yakutsk"
+  ],
+  "correct": "A",
+  "answer": "Kamchatka"
+ },
+ {
+  "id": 172,
+  "sentence": "In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were victorious within weeks.",
+  "pronoun": "they",
+  "candidates": [
+   "Kamchatka",
+   "Yakutsk"
+  ],
+  "correct": "B",
+  "answer": "Yakutsk"
+ },
+ {
+  "id": 173,
+  "sentence": "Look! There is a minnow swimming right below that duck! It had better get away to safety fast!",
+  "pronoun": "It",
+  "candidates": [
+   "The minnow",
+   "The duck"
+  ],
+  "correct": "A",
+  "answer": "The minnow"
+ },
+ {
+  "id": 174,
+  "sentence": "Look! There is a shark swimming right below that duck! It had better get away to safety fast!",
+  "pronoun": "It",
+  "candidates": [
+   "The shark",
+   "The duck"
+  ],
+  "correct": "B",
+  "answer": "The duck"
+ },
+ {
+  "id": 175,
+  "sentence": "Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for evidence on the river banks.",
+  "pronoun": "They",
+  "candidates": [
+   "Archaeologists",
+   "Prehistoric humans"
+  ],
+  "correct": "A",
+  "answer": "Archaeologists"
+ },
+ {
+  "id": 176,
+  "sentence": "Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for deer on the river banks.",
+  "pronoun": "They",
+  "candidates": [
+   "Archaeologists",
+   "Prehistoric humans"
+  ],
+  "correct": "B",
+  "answer": "Prehistoric humans"
+ },
+ {
+  "id": 177,
+  "sentence": "The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They began two years ago.",
+  "pronoun": "They",
+  "candidates": [
+   "The scientists",
+   "The fish"
+  ],
+  "correct": "A",
+  "answer": "The scientists"
+ },
+ {
+  "id": 178,
+  "sentence": "The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They appeared two years ago.",
+  "pronoun": "They",
+  "candidates": [
+   "The scientists",
+   "The fish"
+  ],
+  "correct": "B",
+  "answer": "The fish"
+ },
+ {
+  "id": 179,
+  "sentence": "The journalists interviewed the stars of the new movie. They were very persistent, so the interview lasted for a long time.",
+  "pronoun": "They",
+  "candidates": [
+   "The journalists",
+   "The stars"
+  ],
+  "correct": "A",
+  "answer": "The journalists"
+ },
+ {
+  "id": 180,
+  "sentence": "The journalists interviewed the stars of the new movie. They were very cooperative, so the interview lasted for a long time.",
+  "pronoun": "They",
+  "candidates": [
+   "The journalists",
+   "The stars"
+  ],
+  "correct": "B",
+  "answer": "The stars"
+ },
+ {
+  "id": 181,
+  "sentence": "The police arrested all of the gang members. They were trying to stop the drug trade in the neighborhood.",
+  "pronoun": "They",
+  "candidates": [
+   "The police",
+   "The gang members"
+  ],
+  "correct": "A",
+  "answer": "The police"
+ },
+ {
+  "id": 182,
+  "sentence": "The police arrested all of the gang members. They were trying to run the drug trade in the neighborhood.",
+  "pronoun": "They",
+  "candidates": [
+   "The police",
+   "The gang members"
+  ],
+  "correct": "B",
+  "answer": "The gang members"
+ },
+ {
+  "id": 183,
+  "sentence": "I put the cake away in the refrigerator. It has a lot of butter in it.",
+  "pronoun": "It",
+  "candidates": [
+   "The cake",
+   "The refrigerator"
+  ],
+  "correct": "A",
+  "answer": "The cake"
+ },
+ {
+  "id": 184,
+  "sentence": "I put the cake away in the refrigerator. It has a lot of leftovers in it.",
+  "pronoun": "It",
+  "candidates": [
+   "The cake",
+   "The refrigerator"
+  ],
+  "correct": "B",
+  "answer": "The refrigerator"
+ },
+ {
+  "id": 185,
+  "sentence": "Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be better.",
+  "pronoun": "they",
+  "candidates": [
+   "The ankles",
+   "The crutches"
+  ],
+  "correct": "A",
+  "answer": "The ankles"
+ },
+ {
+  "id": 186,
+  "sentence": "Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be unnecessary.",
+  "pronoun": "they",
+  "candidates": [
+   "The ankles",
+   "The crutches"
+  ],
+  "correct": "B",
+  "answer": "The crutches"
+ },
+ {
+  "id": 187,
+  "sentence": "When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the minority.",
+  "pronoun": "They",
+  "candidates": [
+   "The sponsors",
+   "The opponents"
+  ],
+  "correct": "A",
+  "answer": "The sponsors"
+ },
+ {
+  "id": 188,
+  "sentence": "When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the majority.",
+  "pronoun": "They",
+  "candidates": [
+   "The sponsors",
+   "The opponents"
+  ],
+  "correct": "B",
+  "answer": "The opponents"
+ },
+ {
+  "id": 189,
+  "sentence": "Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make more of them .",
+  "pronoun": "them",
+  "candidates": [
+   "The oatmeal cookies",
+   "The chocolate chip cookies"
+  ],
+  "correct": "A",
+  "answer": "The oatmeal cookies"
+ },
+ {
+  "id": 190,
+  "sentence": "Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make fewer of them .",
+  "pronoun": "them",
+  "candidates": [
+   "The oatmeal cookies",
+   "The chocolate chip cookies"
+  ],
+  "correct": "B",
+  "answer": "The chocolate chip cookies"
+ },
+ {
+  "id": 191,
+  "sentence": "We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply not enough of them .",
+  "pronoun": "them",
+  "candidates": [
+   "copies of the newsletter",
+   "chairs"
+  ],
+  "correct": "A",
+  "answer": "copies of the newsletter"
+ },
+ {
+  "id": 192,
+  "sentence": "We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply too many of them .",
+  "pronoun": "them",
+  "candidates": [
+   "copies of the newsletter",
+   "chairs"
+  ],
+  "correct": "B",
+  "answer": "chairs"
+ },
+ {
+  "id": 193,
+  "sentence": "I stuck a pin through a carrot. When I pulled the pin out, it left a hole.",
+  "pronoun": "it",
+  "candidates": [
+   "The pin",
+   "The carrot"
+  ],
+  "correct": "A",
+  "answer": "The pin"
+ },
+ {
+  "id": 194,
+  "sentence": "I stuck a pin through a carrot. When I pulled the pin out, it had a hole.",
+  "pronoun": "it",
+  "candidates": [
+   "The pin",
+   "The carrot"
+  ],
+  "correct": "B",
+  "answer": "The carrot"
+ },
+ {
+  "id": 195,
+  "sentence": "I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of coffee.",
+  "pronoun": "it",
+  "candidates": [
+   "The pen",
+   "The coffee"
+  ],
+  "correct": "A",
+  "answer": "The pen"
+ },
+ {
+  "id": 196,
+  "sentence": "I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of ink.",
+  "pronoun": "it",
+  "candidates": [
+   "The pen",
+   "The coffee"
+  ],
+  "correct": "B",
+  "answer": "The coffee"
+ },
+ {
+  "id": 197,
+  "sentence": "Steve follows Fred's example in everything. He admires him hugely.",
+  "pronoun": "He",
+  "candidates": [
+   "Steve",
+   "Fred"
+  ],
+  "correct": "A",
+  "answer": "Steve"
+ },
+ {
+  "id": 198,
+  "sentence": "Steve follows Fred's example in everything. He influences him hugely.",
+  "pronoun": "He",
+  "candidates": [
+   "Steve",
+   "Fred"
+  ],
+  "correct": "B",
+  "answer": "Fred"
+ },
+ {
+  "id": 199,
+  "sentence": "The table won't fit through the doorway because it is too wide.",
+  "pronoun": "it",
+  "candidates": [
+   "The table",
+   "The doorway"
+  ],
+  "correct": "A",
+  "answer": "The table"
+ },
+ {
+  "id": 200,
+  "sentence": "The table won't fit through the doorway because it is too narrow.",
+  "pronoun": "it",
+  "candidates": [
+   "The table",
+   "The doorway"
+  ],
+  "correct": "B",
+  "answer": "The doorway"
+ },
+ {
+  "id": 201,
+  "sentence": "Grace was happy to trade me her sweater for my jacket. She thinks it looks dowdy on her.",
+  "pronoun": "it",
+  "candidates": [
+   "The sweater",
+   "The jacket"
+  ],
+  "correct": "A",
+  "answer": "The sweater"
+ },
+ {
+  "id": 202,
+  "sentence": "Grace was happy to trade me her sweater for my jacket. She thinks it looks great on her.",
+  "pronoun": "it",
+  "candidates": [
+   "The sweater",
+   "The jacket"
+  ],
+  "correct": "B",
+  "answer": "The jacket"
+ },
+ {
+  "id": 203,
+  "sentence": "John hired Bill to take care of him .",
+  "pronoun": "him",
+  "candidates": [
+   "John",
+   "Bill"
+  ],
+  "correct": "A",
+  "answer": "John"
+ },
+ {
+  "id": 204,
+  "sentence": "John hired himself out to Bill to take care of him .",
+  "pronoun": "him",
+  "candidates": [
+   "John",
+   "Bill"
+  ],
+  "correct": "B",
+  "answer": "Bill"
+ },
+ {
+  "id": 205,
+  "sentence": "John promised Bill to leave, so an hour later he left.",
+  "pronoun": "he",
+  "candidates": [
+   "John",
+   "Bill"
+  ],
+  "correct": "A",
+  "answer": "John"
+ },
+ {
+  "id": 206,
+  "sentence": "John ordered Bill to leave, so an hour later he left.",
+  "pronoun": "he",
+  "candidates": [
+   "John",
+   "Bill"
+  ],
+  "correct": "B",
+  "answer": "Bill"
+ },
+ {
+  "id": 207,
+  "sentence": "Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his research.",
+  "pronoun": "he",
+  "candidates": [
+   "Goodman",
+   "Xenophanes"
+  ],
+  "correct": "A",
+  "answer": "Goodman"
+ },
+ {
+  "id": 208,
+  "sentence": "Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his childhood.",
+  "pronoun": "he",
+  "candidates": [
+   "Goodman",
+   "Xenophanes"
+  ],
+  "correct": "B",
+  "answer": "Xenophanes"
+ },
+ {
+  "id": 209,
+  "sentence": "Emma's mother had died long ago, and her education had been managed by an excellent woman as governess.",
+  "pronoun": "her",
+  "candidates": [
+   "Emma",
+   "Emma's mother"
+  ],
+  "correct": "A",
+  "answer": "Emma"
+ },
+ {
+  "id": 210,
+  "sentence": "Emma's mother had died long ago, and her place had been taken by an excellent woman as governess.",
+  "pronoun": "her",
+  "candidates": [
+   "Emma",
+   "Emma's mother"
+  ],
+  "correct": "B",
+  "answer": "Emma's mother"
+ },
+ {
+  "id": 211,
+  "sentence": "Jane knocked on Susan's door but she did not get an answer.",
+  "pronoun": "she",
+  "candidates": [
+   "Jane",
+   "Susan"
+  ],
+  "correct": "A",
+  "answer": "Jane"
+ },
+ {
+  "id": 212,
+  "sentence": "Jane knocked on Susan's door but she did not answer.",
+  "pronoun": "she",
+  "candidates": [
+   "Jane",
+   "Susan"
+  ],
+  "correct": "B",
+  "answer": "Susan"
+ },
+ {
+  "id": 213,
+  "sentence": "Joe paid the detective after he received the final report on the case.",
+  "pronoun": "he",
+  "candidates": [
+   "Joe",
+   "the detective"
+  ],
+  "correct": "A",
+  "answer": "Joe"
+ },
+ {
+  "id": 214,
+  "sentence": "Joe paid the detective after he delivered the final report on the case.",
+  "pronoun": "he",
+  "candidates": [
+   "Joe",
+   "the detective"
+  ],
+  "correct": "B",
+  "answer": "the detective"
+ },
+ {
+  "id": 215,
+  "sentence": "Beth didn't get angry with Sally, who had cut her off, because she stopped and counted to ten.",
+  "pronoun": "she",
+  "candidates": [
+   "Beth",
+   "Sally"
+  ],
+  "correct": "A",
+  "answer": "Beth"
+ },
+ {
+  "id": 216,
+  "sentence": "Beth didn't get angry with Sally, who had cut her off, because she stopped and apologized.",
+  "pronoun": "she",
+  "candidates": [
+   "Beth",
+   "Sally"
+  ],
+  "correct": "B",
+  "answer": "Sally"
+ },
+ {
+  "id": 217,
+  "sentence": "Jim signaled the barman and gestured toward his empty glass",
+  "pronoun": "his",
+  "candidates": [
+   "Jim",
+   "The barman"
+  ],
+  "correct": "A",
+  "answer": "Jim"
+ },
+ {
+  "id": 218,
+  "sentence": "Jim signaled the barman and gestured toward his bathroom key.",
+  "pronoun": "his",
+  "candidates": [
+   "Jim",
+   "The barman"
+  ],
+  "correct": "B",
+  "answer": "The barman"
+ },
+ {
+  "id": 219,
+  "sentence": "Dan took the rear seat while Bill claimed the front because his \"Dibs!\" was slow.",
+  "pronoun": "his",
+  "candidates": [
+   "Dan",
+   "Bill"
+  ],
+  "correct": "A",
+  "answer": "Dan"
+ },
+ {
+  "id": 220,
+  "sentence": "Dan took the rear seat while Bill claimed the front because his \"Dibs!\" was quicker.",
+  "pronoun": "his",
+  "candidates": [
+   "Dan",
+   "Bill"
+  ],
+  "correct": "B",
+  "answer": "Bill"
+ },
+ {
+  "id": 221,
+  "sentence": "Tom said \"Check\" to Ralph as he moved his bishop.",
+  "pronoun": "his",
+  "candidates": [
+   "Tom",
+   "Ralph"
+  ],
+  "correct": "A",
+  "answer": "Tom"
+ },
+ {
+  "id": 222,
+  "sentence": "Tom said \"Check\" to Ralph as he took his bishop.",
+  "pronoun": "his",
+  "candidates": [
+   "Tom",
+   "Ralph"
+  ],
+  "correct": "B",
+  "answer": "Ralph"
+ },
+ {
+  "id": 223,
+  "sentence": "As Andrea in the crop duster passed over Susan, she could see the landing strip.",
+  "pronoun": "she",
+  "candidates": [
+   "Andrea",
+   "Susan"
+  ],
+  "correct": "A",
+  "answer": "Andrea"
+ },
+ {
+  "id": 224,
+  "sentence": "As Andrea in the crop duster passed over Susan, she could see the landing gear.",
+  "pronoun": "she",
+  "candidates": [
+   "Andrea",
+   "Susan"
+  ],
+  "correct": "B",
+  "answer": "Susan"
+ },
+ {
+  "id": 225,
+  "sentence": "Tom gave Ralph a lift to school so he wouldn't have to drive alone.",
+  "pronoun": "he",
+  "candidates": [
+   "Tom",
+   "Ralph"
+  ],
+  "correct": "A",
+  "answer": "Tom"
+ },
+ {
+  "id": 226,
+  "sentence": "Tom gave Ralph a lift to school so he wouldn't have to walk.",
+  "pronoun": "he",
+  "candidates": [
+   "Tom",
+   "Ralph"
+  ],
+  "correct": "B",
+  "answer": "Ralph"
+ },
+ {
+  "id": 227,
+  "sentence": "Bill passed the half-empty plate to John because he was full.",
+  "pronoun": "he",
+  "candidates": [
+   "Bill",
+   "John"
+  ],
+  "correct": "A",
+  "answer": "Bill"
+ },
+ {
+  "id": 228,
+  "sentence": "Bill passed the half-empty plate to John because he was hungry.",
+  "pronoun": "he",
+  "candidates": [
+   "Bill",
+   "John"
+  ],
+  "correct": "B",
+  "answer": "John"
+ },
+ {
+  "id": 229,
+  "sentence": "Bill passed the gameboy to John because his turn was over.",
+  "pronoun": "his",
+  "candidates": [
+   "Bill",
+   "John"
+  ],
+  "correct": "A",
+  "answer": "Bill"
+ },
+ {
+  "id": 230,
+  "sentence": "Bill passed the gameboy to John because his turn was next.",
+  "pronoun": "his",
+  "candidates": [
+   "Bill",
+   "John"
+  ],
+  "correct": "B",
+  "answer": "John"
+ },
+ {
+  "id": 231,
+  "sentence": "The man lifted the boy onto his shoulders.",
+  "pronoun": "his",
+  "candidates": [
+   "The man",
+   "The boy"
+  ],
+  "correct": "A",
+  "answer": "The man"
+ },
+ {
+  "id": 232,
+  "sentence": "The man lifted the boy onto his bunk bed.",
+  "pronoun": "his",
+  "candidates": [
+   "The man",
+   "The boy"
+  ],
+  "correct": "B",
+  "answer": "The boy"
+ },
+ {
+  "id": 233,
+  "sentence": "Stretching her back, the woman smiled at the girl.",
+  "pronoun": "her",
+  "candidates": [
+   "The woman",
+   "The girl"
+  ],
+  "correct": "A",
+  "answer": "The woman"
+ },
+ {
+  "id": 234,
+  "sentence": "Patting her back, the woman smiled at the girl.",
+  "pronoun": "her",
+  "candidates": [
+   "The woman",
+   "The girl"
+  ],
+  "correct": "B",
+  "answer": "The girl"
+ },
+ {
+  "id": 235,
+  "sentence": "Billy cried because Toby wouldn't accept his toy.",
+  "pronoun": "his",
+  "candidates": [
+   "Billy",
+   "Toby"
+  ],
+  "correct": "A",
+  "answer": "Billy"
+ },
+ {
+  "id": 236,
+  "sentence": "Billy cried because Toby wouldn't share his toy.",
+  "pronoun": "his",
+  "candidates": [
+   "Billy",
+   "Toby"
+  ],
+  "correct": "B",
+  "answer": "Toby"
+ },
+ {
+  "id": 237,
+  "sentence": "Lily spoke to Donna, breaking her silence.",
+  "pronoun": "her",
+  "candidates": [
+   "Lily",
+   "Donna"
+  ],
+  "correct": "A",
+  "answer": "Lily"
+ },
+ {
+  "id": 238,
+  "sentence": "Lily spoke to Donna, breaking her concentration.",
+  "pronoun": "her",
+  "candidates": [
+   "Lily",
+   "Donna"
+  ],
+  "correct": "B",
+  "answer": "Donna"
+ },
+ {
+  "id": 239,
+  "sentence": "When Tommy dropped his ice cream, Timmy giggled, so father gave him a sympathetic look.",
+  "pronoun": "him",
+  "candidates": [
+   "Tommy",
+   "Timmy"
+  ],
+  "correct": "A",
+  "answer": "Tommy"
+ },
+ {
+  "id": 240,
+  "sentence": "When Tommy dropped his ice cream, Timmy giggled, so father gave him a stern look.",
+  "pronoun": "him",
+  "candidates": [
+   "Tommy",
+   "Timmy"
+  ],
+  "correct": "B",
+  "answer": "Timmy"
+ },
+ {
+  "id": 241,
+  "sentence": "As Ollie carried Tommy up the long winding steps, his legs ached.",
+  "pronoun": "his",
+  "candidates": [
+   "Ollie",
+   "Tommy"
+  ],
+  "correct": "A",
+  "answer": "Ollie"
+ },
+ {
+  "id": 242,
+  "sentence": "As Ollie carried Tommy up the long winding steps, his legs dangled.",
+  "pronoun": "his",
+  "candidates": [
+   "Ollie",
+   "Tommy"
+  ],
+  "correct": "B",
+  "answer": "Tommy"
+ },
+ {
+  "id": 243,
+  "sentence": "The father carried the sleeping boy in his arms",
+  "pronoun": "his",
+  "candidates": [
+   "The father",
+   "The boy"
+  ],
+  "correct": "A",
+  "answer": "The father"
+ },
+ {
+  "id": 244,
+  "sentence": "The father carried the sleeping boy in his bassinet.",
+  "pronoun": "his",
+  "candidates": [
+   "The father",
+   "The boy"
+  ],
+  "correct": "B",
+  "answer": "The boy"
+ },
+ {
+  "id": 245,
+  "sentence": "The woman held the girl against her chest",
+  "pronoun": "her",
+  "candidates": [
+   "The woman",
+   "The girl"
+  ],
+  "correct": "A",
+  "answer": "The woman"
+ },
+ {
+  "id": 246,
+  "sentence": "The woman held the girl against her will.",
+  "pronoun": "her",
+  "candidates": [
+   "The woman",
+   "The girl"
+  ],
+  "correct": "B",
+  "answer": "The girl"
+ },
+ {
+  "id": 247,
+  "sentence": "Pam's parents came home and found her having sex with her boyfriend, Paul. They were furious about it.",
+  "pronoun": "They",
+  "candidates": [
+   "Pam's parents",
+   "Pam and Paul"
+  ],
+  "correct": "A",
+  "answer": "Pam's parents"
+ },
+ {
+  "id": 248,
+  "sentence": "Pam's parents came home and found her having sex with her boyfriend, Paul. They were embarrassed about it.",
+  "pronoun": "They",
+  "candidates": [
+   "Pam's parents",
+   "Pam and Paul"
+  ],
+  "correct": "B",
+  "answer": "Pam and Paul"
+ },
+ {
+  "id": 249,
+  "sentence": "Dr. Adams informed Kate that she had retired and presented several options for future treatment.",
+  "pronoun": "she",
+  "candidates": [
+   "Dr. Adams",
+   "Kate"
+  ],
+  "correct": "A",
+  "answer": "Dr. Adams"
+ },
+ {
+  "id": 250,
+  "sentence": "Dr. Adams informed Kate that she had cancer and presented several options for future treatment.",
+  "pronoun": "she",
+  "candidates": [
+   "Dr. Adams",
+   "Kate"
+  ],
+  "correct": "B",
+  "answer": "Kate"
+ },
+ {
+  "id": 251,
+  "sentence": "Dan had to stop Bill from toying with the injured bird. He is very compassionate.",
+  "pronoun": "He",
+  "candidates": [
+   "Dan",
+   "Bill"
+  ],
+  "correct": "A",
+  "answer": "Dan"
+ },
+ {
+  "id": 252,
+  "sentence": "Dan had to stop Bill from toying with the injured bird. He is very cruel.",
+  "pronoun": "He",
+  "candidates": [
+   "Dan",
+   "Bill"
+  ],
+  "correct": "B",
+  "answer": "Bill"
+ },
+ {
+  "id": 253,
+  "sentence": "George got free tickets to the play, but he gave them to Eric, even though he was particularly eager to see it.",
+  "pronoun": "he",
+  "candidates": [
+   "George",
+   "Eric"
+  ],
+  "correct": "A",
+  "answer": "George"
+ },
+ {
+  "id": 254,
+  "sentence": "George got free tickets to the play, but he gave them to Eric, because he was particularly eager to see it.",
+  "pronoun": "he",
+  "candidates": [
+   "George",
+   "Eric"
+  ],
+  "correct": "B",
+  "answer": "Eric"
+ },
+ {
+  "id": 255,
+  "sentence": "George got free tickets to the play, but he gave them to Eric, because he was not particularly eager to see it.",
+  "pronoun": "he",
+  "candidates": [
+   "George",
+   "Eric"
+  ],
+  "correct": "A",
+  "answer": "George"
+ },
+ {
+  "id": 256,
+  "sentence": "Jane gave Joan candy because she wasn't hungry.",
+  "pronoun": "she",
+  "candidates": [
+   "Jane",
+   "Joan"
+  ],
+  "correct": "A",
+  "answer": "Jane"
+ },
+ {
+  "id": 257,
+  "sentence": "Jane gave Joan candy because she was hungry.",
+  "pronoun": "she",
+  "candidates": [
+   "Jane",
+   "Joan"
+  ],
+  "correct": "B",
+  "answer": "Joan"
+ },
+ {
+  "id": 258,
+  "sentence": "I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like light bulbs.",
+  "pronoun": "they",
+  "candidates": [
+   "lemons",
+   "lemon trees"
+  ],
+  "correct": "A",
+  "answer": "lemons"
+ },
+ {
+  "id": 259,
+  "sentence": "I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like telephone poles.",
+  "pronoun": "they",
+  "candidates": [
+   "lemons",
+   "lemon trees"
+  ],
+  "correct": "B",
+  "answer": "lemon trees"
+ },
+ {
+  "id": 260,
+  "sentence": "James asked Robert for a favor but he was refused.",
+  "pronoun": "he",
+  "candidates": [
+   "James",
+   "Robert"
+  ],
+  "correct": "A",
+  "answer": "James"
+ },
+ {
+  "id": 261,
+  "sentence": "James asked Robert for a favor but he refused.",
+  "pronoun": "he",
+  "candidates": [
+   "James",
+   "Robert"
+  ],
+  "correct": "B",
+  "answer": "Robert"
+ },
+ {
+  "id": 262,
+  "sentence": "Kirilov ceded the presidency to Shatov because he was less popular.",
+  "pronoun": "he",
+  "candidates": [
+   "Kirilov",
+   "Shatov"
+  ],
+  "correct": "A",
+  "answer": "Kirilov"
+ },
+ {
+  "id": 263,
+  "sentence": "Kirilov ceded the presidency to Shatov because he was more popular.",
+  "pronoun": "he",
+  "candidates": [
+   "Kirilov",
+   "Shatov"
+  ],
+  "correct": "B",
+  "answer": "Shatov"
+ },
+ {
+  "id": 264,
+  "sentence": "Emma did not pass the ball to Janie although she saw that she was open.",
+  "pronoun": "she",
+  "candidates": [
+   "Emma",
+   "Janie"
+  ],
+  "correct": "A",
+  "answer": "Emma"
+ },
+ {
+  "id": 265,
+  "sentence": "Emma did not pass the ball to Janie although she was open.",
+  "pronoun": "she",
+  "candidates": [
+   "Emma",
+   "Janie"
+  ],
+  "correct": "B",
+  "answer": "Janie"
+ },
+ {
+  "id": 266,
+  "sentence": "I put the butterfly wing on the table and it broke.",
+  "pronoun": "it",
+  "candidates": [
+   "The butterfly wing",
+   "The table"
+  ],
+  "correct": "A",
+  "answer": "The butterfly wing"
+ },
+ {
+  "id": 267,
+  "sentence": "I put the heavy book on the table and it broke.",
+  "pronoun": "it",
+  "candidates": [
+   "The heavy book",
+   "The table"
+  ],
+  "correct": "B",
+  "answer": "The table"
+ },
+ {
+  "id": 268,
+  "sentence": "Madonna fired her trainer because she couldn't stand her boyfriend.",
+  "pronoun": "she",
+  "candidates": [
+   "Madonna",
+   "The trainer"
+  ],
+  "correct": "A",
+  "answer": "Madonna"
+ },
+ {
+  "id": 269,
+  "sentence": "Madonna fired her trainer because she slept with her boyfriend.",
+  "pronoun": "she",
+  "candidates": [
+   "Madonna",
+   "The trainer"
+  ],
+  "correct": "B",
+  "answer": "The trainer"
+ },
+ {
+  "id": 270,
+  "sentence": "Madonna fired her trainer because she slept with her boyfriend.",
+  "pronoun": "her",
+  "candidates": [
+   "Madonna",
+   "The trainer"
+  ],
+  "correct": "A",
+  "answer": "Madonna"
+ },
+ {
+  "id": 271,
+  "sentence": "Madonna fired her trainer because she couldn't stand her boyfriend.",
+  "pronoun": "her",
+  "candidates": [
+   "Madonna",
+   "The trainer"
+  ],
+  "correct": "B",
+  "answer": "The trainer"
+ },
+ {
+  "id": 272,
+  "sentence": "Carol believed that Rebecca suspected that she had stolen the watch.",
+  "pronoun": "she",
+  "candidates": [
+   "Carol",
+   "Rebecca"
+  ],
+  "correct": "A",
+  "answer": "Carol"
+ },
+ {
+  "id": 273,
+  "sentence": "Carol believed that Rebecca regretted that she had stolen the watch.",
+  "pronoun": "she",
+  "candidates": [
+   "Carol",
+   "Rebecca"
+  ],
+  "correct": "B",
+  "answer": "Rebecca"
+ },
+ {
+  "id": 274,
+  "sentence": "This book introduced Shakespeare to Ovid; it was a major influence on his writing.",
+  "pronoun": "his",
+  "candidates": [
+   "Shakespeare",
+   "Ovid"
+  ],
+  "correct": "A",
+  "answer": "Shakespeare"
+ },
+ {
+  "id": 275,
+  "sentence": "This book introduced Shakespeare to Goethe; it was a major influence on his writing.",
+  "pronoun": "his",
+  "candidates": [
+   "Shakespeare",
+   "Goethe"
+  ],
+  "correct": "B",
+  "answer": "Goethe"
+ },
+ {
+  "id": 276,
+  "sentence": "This book introduced Shakespeare to Ovid; it was a fine selection of his writing.",
+  "pronoun": "his",
+  "candidates": [
+   "Shakespeare",
+   "Ovid"
+  ],
+  "correct": "B",
+  "answer": "Ovid"
+ },
+ {
+  "id": 277,
+  "sentence": "This book introduced Shakespeare to Goethe; it was a fine selection of his writing.",
+  "pronoun": "his",
+  "candidates": [
+   "Shakespeare",
+   "Goethe"
+  ],
+  "correct": "A",
+  "answer": "Shakespeare"
+ },
+ {
+  "id": 278,
+  "sentence": "Alice looked for her friend Jade in the crowd. Since she always has good luck, Alice spotted her quickly.",
+  "pronoun": "she",
+  "candidates": [
+   "Alice",
+   "Jade"
+  ],
+  "correct": "A",
+  "answer": "Alice"
+ },
+ {
+  "id": 279,
+  "sentence": "Alice looked for her friend Jade in the crowd. Since she always wears a red turban, Alice spotted her quickly.",
+  "pronoun": "she",
+  "candidates": [
+   "Alice",
+   "Jade"
+  ],
+  "correct": "B",
+  "answer": "Jade"
+ },
+ {
+  "id": 280,
+  "sentence": "During a game of tag, Ethan chased Luke because he was \"it\".",
+  "pronoun": "he",
+  "candidates": [
+   "Ethan",
+   "Luke"
+  ],
+  "correct": "A",
+  "answer": "Ethan"
+ },
+ {
+  "id": 281,
+  "sentence": "During a game of tag, Ethan ran from Luke because he was \"it\".",
+  "pronoun": "he",
+  "candidates": [
+   "Ethan",
+   "Luke"
+  ],
+  "correct": "B",
+  "answer": "Luke"
+ },
+ {
+  "id": 282,
+  "sentence": "At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so stupid.",
+  "pronoun": "they",
+  "candidates": [
+   "the judges",
+   "the chatbots"
+  ],
+  "correct": "A",
+  "answer": "the judges"
+ },
+ {
+  "id": 283,
+  "sentence": "At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so advanced.",
+  "pronoun": "they",
+  "candidates": [
+   "the judges",
+   "the chatbots"
+  ],
+  "correct": "B",
+  "answer": "the chatbots"
+ },
+ {
+  "id": 284,
+  "sentence": "The user changed his password from \"GrWQWu8JyC\" to\u00c2 \"willow-towered Canopy Huntertropic wrestles\" as it was easy to forget.",
+  "pronoun": "it",
+  "candidates": [
+   "GrWQWu8JyC",
+   "willow-towered Canopy Huntertropic wrestles"
+  ],
+  "correct": "A",
+  "answer": "GrWQWu8JyC"
+ },
+ {
+  "id": 285,
+  "sentence": "The user changed his password from \"GrWQWu8JyC\" to\u00c2 \"willow-towered Canopy Huntertropic wrestles\" as it was easy to remember.",
+  "pronoun": "it",
+  "candidates": [
+   "GrWQWu8JyC",
+   "willow-towered Canopy Huntertropic wrestles"
+  ],
+  "correct": "B",
+  "answer": "willow-towered Canopy Huntertropic wrestles"
+ }
+]

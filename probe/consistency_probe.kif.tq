@@ -1,0 +1,18 @@
+;; CONSISTENCY PROBE for background.kif and winograd_terms.kif against SUMO.
+;; No facts; the query is not entailed by any consistent theory.  Run with
+;; --full-kb so that every SUMO axiom and every background rule is given to the
+;; prover.  A proof (which cannot use the conjecture) shows a contradiction;
+;; the axioms it cites show whether background.kif or winograd_terms.kif
+;; takes part.
+(note WinogradConsistencyProbe)
+(category WinogradSchema)
+(time 300)
+(file Merge.kif)
+(file Mid-level-ontology.kif)
+(file winograd_terms.kif)
+(file background.kif)
+
+(query
+  (equal WinogradProbeA WinogradProbeB))
+
+(answer no)

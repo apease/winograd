@@ -1,0 +1,57 @@
+# Winograd schemas in SUMO
+
+The sentences of the Winograd Schema Challenge collection (WSC285, Levesque,
+Davis and Morgenstern), formalized in [SUMO](https://github.com/ontologyportal/sumo)
+(SUO-KIF) as Sigma-rs test queries (`.kif.tq`), and proved with the three
+theorem provers Sigma-rs drives: its embedded Vampire, the E prover, and its
+native prover SUPr.  This first batch covers WSC285 numbers 1-80 (40 twin
+pairs).
+
+Each test states the sentence's main clause and the pronoun's clause, with a
+constant (`It1`, `He1`, `She1`, `They1`, `Them1`) for the pronoun that is
+restricted to the two candidates, and asks the query `(equal PRONOUN ANSWER)`.
+The commonsense knowledge that resolves the pronoun is in `background.kif` as
+general rules; terms SUMO lacks are in `winograd_terms.kif`.
+
+| file | contents |
+|---|---|
+| `data/WSCollection.xml` | WSC285 as published (cs.nyu.edu/~davise/papers/WinogradSchemas) |
+| `data/wsc285.json` | the same, extracted by `scripts/extract.py` |
+| `scripts/winograd_data.py` | the formalizations: **edit this** |
+| `scripts/generate.py` | checks every term against SUMO and writes `tests/`, `controls/` and `winograd_problems.md` |
+| `scripts/term.py` | looks up SUMO terms (`-s` for substring search) |
+| `scripts/run_tests.sh` | builds the knowledge base and runs every test on every prover |
+| `scripts/report.py` | rebuilds the results section of `report.md` from a run |
+| `tests/WSCnnn_slug.kif.tq` | one test per sentence (generated) |
+| `controls/WSCnnn_slug_control.kif.tq` | the same facts asking for the wrong candidate; must not be proved (generated) |
+| `probe/consistency_probe.kif.tq` | full-KB probe for a contradiction between the background and SUMO |
+| `winograd_terms.kif` | the new terms, each placed under the closest SUMO term |
+| `background.kif` | the commonsense rules WB01-WB61 |
+| `winograd_problems.md` | the sentences with their formalizations (generated) |
+| `report.md` | method, results per prover, and findings |
+| `results/*.csv` | the latest runs: test, prover, SZS status, seconds |
+| `update.sh` | regenerates the tests, commits, and (unless `--no-push`) creates the GitHub repository and pushes |
+
+Every test carries the original sentence, the candidates and the correct
+answer in its header comment, and names the files it needs with `(file F)`:
+`Merge.kif`, `Mid-level-ontology.kif`, the SUMO file defining each term it uses
+(and the files of that term's superclasses), `winograd_terms.kif` and
+`background.kif`.
+
+## Running
+
+You need Sigma-rs (`sumo`), a SUMO checkout, and E.
+
+```bash
+python3 scripts/generate.py --kbdir ~/workspace/sumo
+mkdir -p logs/run logs/controls
+SUMO=sumo KBDIR=~/workspace/sumo EPROVER=eprover LIMIT=60 JOBS=4 LOGDIR=logs/run \
+  scripts/run_tests.sh results/results.csv
+SUMO=sumo KBDIR=~/workspace/sumo EPROVER=eprover LIMIT=60 JOBS=4 LOGDIR=logs/controls \
+  scripts/run_tests.sh results/controls.csv controls/WSC*_control.kif.tq
+python3 scripts/report.py --logs logs/run --fullkb-logs logs/controls \
+  results/results.csv results/controls.csv
+```
+
+`TQFILES=1` runs each test against a knowledge base of exactly its own
+`(file F)` files, to check that they are enough.
