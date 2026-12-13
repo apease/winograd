@@ -47,7 +47,8 @@ made explicit with a small set of relations:
   continued".
 
 The first three assert `(attribute ?X ?ATTR)` when ?X is a
-`SelfConnectedObject` or ?ATTR is a `RelationalAttribute`.  Without the guard,
+`SelfConnectedObject`, or an `Object` and ?ATTR a `RelationalAttribute`; of a
+`Process` they assert `(manner ?X ?ATTR)` instead.  Without the guard,
 "the judges were stupid" would give a `Group` a `TraitAttribute`, which SUMO
 makes an `OrganicObject` and so a `SelfConnectedObject`, disjoint from
 `Collection`.  Without the second case, artifacts and regions, which SUMO
@@ -150,7 +151,7 @@ emotion.kif, QoSontology.kif, Objects.kif, Food.kif, Sports.kif, Law.kif,
 MilitaryProcesses.kif, Transportation.kif, HouseholdAppliances.kif,
 FinancialOntology.kif, Weather.kif, ComputingBrands.kif and Economy.kif, plus
 the two files of this project.  Sigma-rs 2.4.1 (release), SUMO at commit
-2d2da4c1 (which includes the fixes described under Findings), E 2.x;
+66c0104a (which includes the fixes described under Findings), E 2.x;
 `--lang fof`, SInE selection on (the default).  Tests get 60 s per prover, five
 at a time; controls get 30 s, six at a time.
 
@@ -161,9 +162,9 @@ at a time; controls get 30 s, six at a time.
 
 | prover | proved | of which unverified | not proved | median time of a proof |
 |---|---:|---:|---:|---:|
-| Vampire (embedded) | 283 | 0 | 2 | 2.1 s |
-| E | 279 | 0 | 6 | 2.2 s |
-| SUPr | 102 | 102 | 183 | 1.8 s |
+| Vampire (embedded) | 283 | 0 | 2 | 2.6 s |
+| E | 279 | 0 | 6 | 2.7 s |
+| SUPr | 102 | 102 | 183 | 2.4 s |
 
 Proved by at least one prover: **283**.  By all three: **102**.  By none: **2**.
 
@@ -173,7 +174,7 @@ Proved by at least one prover: **283**.  By all three: **102**.  By none: **2**.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Vampire (embedded) | 283 | 0 | 2 | 0 | 0 | 0 | 0 |
 | E | 279 | 0 | 6 | 0 | 0 | 0 | 0 |
-| SUPr | 102 | 0 | 6 | 173 | 4 | 0 | 0 |
+| SUPr | 102 | 0 | 17 | 162 | 4 | 0 | 0 |
 
 Thm = Theorem (proved); Thm* = Theorem with no proof printed, so not checked (SUPr prints none); ContrAx = ContradictoryAxioms (the proof does not use the conjecture, so the axioms are inconsistent; not counted as proved); T/O = Timeout; CSat = CounterSatisfiable (the prover saturated the selected axioms without a proof, so an axiom the proof needs was not selected or not translated); GaveUp = stopped incomplete; Hang = killed after ignoring the time limit.
 
@@ -207,7 +208,7 @@ other (or SUMO).  Statuses of the controls, by prover:
 
 | prover | Theorem | ContradictoryAxioms | Timeout | GaveUp | CounterSatisfiable | Hang | Error |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Vampire (embedded) | 0 | 0 | 280 | 2 | 3 | 0 | 0 |
+| Vampire (embedded) | 0 | 0 | 279 | 3 | 3 | 0 | 0 |
 | E | 0 | 0 | 283 | 0 | 2 | 0 | 0 |
 | SUPr | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -217,291 +218,291 @@ Controls proved by some prover (inconsistent tests): **0**.
 
 | test | sentence (answer) | Vampire (embedded) | E | SUPr | background rules |
 |---|---|---|---|---|---|
-| WSC001 councilmen_feared_violence | The city councilmen refused the demonstrators a permit because they feared violence. (**The city councilmen**) | Thm 1.7s | Thm 1.7s | Thm* 1.4s | WB01 |
-| WSC002 councilmen_advocated_violence | The city councilmen refused the demonstrators a permit because they advocated violence. (**The demonstrators**) | Thm 2.3s | Thm 18.4s | GaveUp | WB02 |
-| WSC003 trophy_too_large | The trophy doesn't fit into the brown suitcase because it is too large. (**the trophy**) | Thm 2.1s | Thm 2.0s | GaveUp | WB03 WB05 |
-| WSC004 suitcase_too_small | The trophy doesn't fit into the brown suitcase because it is too small. (**the suitcase**) | Thm 2.0s | Thm 2.0s | GaveUp | WB04 WB05 |
-| WSC005 joan_received_help | Joan made sure to thank Susan for all the help she had recieved. (**Joan**) | Thm 1.9s | Thm 12.8s | GaveUp | WB06 WB07 |
-| WSC006 susan_gave_help | Joan made sure to thank Susan for all the help she had given. (**Susan**) | Thm 1.5s | Thm 8.9s | GaveUp | WB06 WB07 |
-| WSC007 paul_not_successful | Paul tried to call George on the phone, but he wasn't successful. (**Paul**) | Thm 1.8s | Thm 1.8s | Thm* 2.6s | WB08 |
-| WSC008 george_not_available | Paul tried to call George on the phone, but he wasn't available. (**George**) | Thm 1.7s | Thm 1.8s | GaveUp | WB09 |
-| WSC009 lawyer_reluctant_to_repeat | The lawyer asked the witness a question, but he was reluctant to repeat it. (**the lawyer**) | Thm 3.3s | Thm 4.9s | Thm* 2.6s | WB11 |
-| WSC010 witness_reluctant_to_answer | The lawyer asked the witness a question, but he was reluctant to answer it. (**the witness**) | Thm 2.1s | Thm 6.9s | Thm* 1.7s | WB10 |
-| WSC011 truck_going_fast | The delivery truck zoomed by the school bus because it was going so fast. (**the delivery truck**) | Thm 2.1s | Thm 2.1s | Thm* 2.4s | WB12 |
-| WSC012 bus_going_slow | The delivery truck zoomed by the school bus because it was going so slow. (**the school bus**) | Thm 1.5s | Thm 1.6s | Thm* 2.5s | WB12 |
-| WSC013 frank_vindicated_winner | Frank felt vindicated when his longtime rival Bill revealed that he was the winner of the competition. (**Frank**) | Thm 7.1s | Thm 8.9s | GaveUp | WB13 WB15 WB16 |
-| WSC014 frank_crushed_bill_winner | Frank felt crushed when his longtime rival Bill revealed that he was the winner of the competition. (**Bill**) | Thm 2.7s | Thm 11.2s | GaveUp | WB14 WB16 |
-| WSC015 man_so_weak | The man couldn't lift his son because he was so weak. (**The man**) | Thm 2.0s | Thm 1.8s | Thm* 1.9s | WB17 |
-| WSC016 son_so_heavy | The man couldn't lift his son because he was so heavy. (**The son**) | Thm 3.2s | Thm 2.9s | Thm* 2.7s | WB17 |
-| WSC017 ball_made_of_steel | The large ball crashed right through the table because it was made of steel. (**The large ball**) | Thm 3.4s | Thm 16.3s | Thm* 2.0s | WB18 WB19 |
-| WSC018 table_made_of_styrofoam | The large ball crashed right through the table because it was made of styrofoam. (**The table**) | Thm 2.5s | Thm 2.6s | GaveUp | WB18 WB19 |
-| WSC019 john_so_short | John couldn't see the stage with Billy in front of him because he is so short. (**John**) | Thm 2.6s | Thm 1.9s | Thm* 1.7s | WB20 |
-| WSC020 billy_so_tall | John couldn't see the stage with Billy in front of him because he is so tall. (**Billy**) | Thm 2.4s | Thm 1.9s | GaveUp | WB20 |
-| WSC021 tom_reached_top | Tom threw his schoolbag down to Ray after he reached the top of the stairs. (**Tom**) | Thm 3.1s | Thm 5.0s | GaveUp | WB21 WB22 |
-| WSC022 ray_reached_bottom | Tom threw his schoolbag down to Ray after he reached the bottom of the stairs. (**Ray**) | Thm 2.8s | Thm 4.8s | GaveUp | WB21 WB22 |
-| WSC023 sue_good_start | Although they ran at about the same speed, Sue beat Sally because she had such a good start. (**Sue**) | Thm 1.7s | Thm 1.9s | GaveUp | WB23 WB16 |
-| WSC024 sally_bad_start | Although they ran at about the same speed, Sue beat Sally because she had such a bad start. (**Sally**) | Thm 2.2s | Thm 2.9s | GaveUp | WB23 WB16 |
-| WSC025 sculpture_not_anchored | The sculpture rolled off the shelf because it wasn't anchored. (**The sculpture**) | Thm 3.1s | Thm 2.8s | Thm* 1.6s | WB24 |
-| WSC026 shelf_not_level | The sculpture rolled off the shelf because it wasn't level. (**The shelf**) | Thm 2.1s | Thm 2.8s | Thm* 1.7s | WB24 |
+| WSC001 councilmen_feared_violence | The city councilmen refused the demonstrators a permit because they feared violence. (**The city councilmen**) | Thm 3.3s | Thm 3.0s | Thm* 2.7s | WB01 |
+| WSC002 councilmen_advocated_violence | The city councilmen refused the demonstrators a permit because they advocated violence. (**The demonstrators**) | Thm 3.2s | Thm 20.0s | GaveUp | WB02 |
+| WSC003 trophy_too_large | The trophy doesn't fit into the brown suitcase because it is too large. (**the trophy**) | Thm 2.7s | Thm 2.8s | GaveUp | WB03 WB05 |
+| WSC004 suitcase_too_small | The trophy doesn't fit into the brown suitcase because it is too small. (**the suitcase**) | Thm 2.8s | Thm 3.0s | GaveUp | WB04 WB05 |
+| WSC005 joan_received_help | Joan made sure to thank Susan for all the help she had recieved. (**Joan**) | Thm 2.4s | Thm 14.3s | GaveUp | WB06 WB07 |
+| WSC006 susan_gave_help | Joan made sure to thank Susan for all the help she had given. (**Susan**) | Thm 2.8s | Thm 11.6s | GaveUp | WB06 WB07 |
+| WSC007 paul_not_successful | Paul tried to call George on the phone, but he wasn't successful. (**Paul**) | Thm 2.4s | Thm 2.5s | Thm* 2.6s | WB08 |
+| WSC008 george_not_available | Paul tried to call George on the phone, but he wasn't available. (**George**) | Thm 2.1s | Thm 2.8s | T/O | WB09 |
+| WSC009 lawyer_reluctant_to_repeat | The lawyer asked the witness a question, but he was reluctant to repeat it. (**the lawyer**) | Thm 3.1s | Thm 7.6s | Thm* 2.5s | WB11 |
+| WSC010 witness_reluctant_to_answer | The lawyer asked the witness a question, but he was reluctant to answer it. (**the witness**) | Thm 3.8s | Thm 5.9s | Thm* 2.5s | WB10 |
+| WSC011 truck_going_fast | The delivery truck zoomed by the school bus because it was going so fast. (**the delivery truck**) | Thm 2.4s | Thm 2.8s | Thm* 2.4s | WB12 |
+| WSC012 bus_going_slow | The delivery truck zoomed by the school bus because it was going so slow. (**the school bus**) | Thm 2.5s | Thm 2.8s | Thm* 2.7s | WB12 |
+| WSC013 frank_vindicated_winner | Frank felt vindicated when his longtime rival Bill revealed that he was the winner of the competition. (**Frank**) | Thm 8.9s | Thm 11.7s | GaveUp | WB13 WB15 WB16 |
+| WSC014 frank_crushed_bill_winner | Frank felt crushed when his longtime rival Bill revealed that he was the winner of the competition. (**Bill**) | Thm 2.8s | Thm 12.2s | GaveUp | WB14 WB16 |
+| WSC015 man_so_weak | The man couldn't lift his son because he was so weak. (**The man**) | Thm 2.9s | Thm 3.0s | Thm* 2.3s | WB17 |
+| WSC016 son_so_heavy | The man couldn't lift his son because he was so heavy. (**The son**) | Thm 3.1s | Thm 2.6s | Thm* 2.4s | WB17 |
+| WSC017 ball_made_of_steel | The large ball crashed right through the table because it was made of steel. (**The large ball**) | Thm 3.7s | Thm 18.7s | Thm* 2.7s | WB18 WB19 |
+| WSC018 table_made_of_styrofoam | The large ball crashed right through the table because it was made of styrofoam. (**The table**) | Thm 2.7s | Thm 2.4s | GaveUp | WB18 WB19 |
+| WSC019 john_so_short | John couldn't see the stage with Billy in front of him because he is so short. (**John**) | Thm 2.4s | Thm 2.3s | Thm* 2.4s | WB20 |
+| WSC020 billy_so_tall | John couldn't see the stage with Billy in front of him because he is so tall. (**Billy**) | Thm 2.3s | Thm 2.3s | GaveUp | WB20 |
+| WSC021 tom_reached_top | Tom threw his schoolbag down to Ray after he reached the top of the stairs. (**Tom**) | Thm 4.3s | Thm 5.6s | GaveUp | WB21 WB22 |
+| WSC022 ray_reached_bottom | Tom threw his schoolbag down to Ray after he reached the bottom of the stairs. (**Ray**) | Thm 2.7s | Thm 5.2s | GaveUp | WB21 WB22 |
+| WSC023 sue_good_start | Although they ran at about the same speed, Sue beat Sally because she had such a good start. (**Sue**) | Thm 2.4s | Thm 2.8s | GaveUp | WB23 WB16 |
+| WSC024 sally_bad_start | Although they ran at about the same speed, Sue beat Sally because she had such a bad start. (**Sally**) | Thm 2.6s | Thm 2.6s | GaveUp | WB23 WB16 |
+| WSC025 sculpture_not_anchored | The sculpture rolled off the shelf because it wasn't anchored. (**The sculpture**) | Thm 2.4s | Thm 2.3s | Thm* 2.5s | WB24 |
+| WSC026 shelf_not_level | The sculpture rolled off the shelf because it wasn't level. (**The shelf**) | Thm 2.1s | Thm 2.9s | Thm* 1.7s | WB24 |
 | WSC027 drawing_another_below | Sam's drawing was hung just above Tina's and it did look much better with another one below it. (**Sam's drawing**) | T/O | T/O | GaveUp | - |
 | WSC028 drawing_another_above | Sam's drawing was hung just above Tina's and it did look much better with another one above it. (**Tina's drawing**) | T/O | T/O | GaveUp | - |
-| WSC029 anna_did_better_studied | Anna did a lot better than her good friend Lucy on the test because she had studied so hard. (**Anna**) | Thm 1.9s | Thm 1.8s | Thm* 1.6s | WB26 |
-| WSC030 anna_did_worse_lucy_studied | Anna did a lot worse than her good friend Lucy on the test because she had studied so hard. (**Lucy**) | Thm 1.8s | Thm 2.3s | Thm* 2.2s | WB26 |
-| WSC031 firemen_arrived_after | The firemen arrived after the police because they were coming from so far away. (**The firemen**) | Thm 2.1s | Thm 1.6s | GaveUp | WB27 |
-| WSC032 firemen_arrived_before | The firemen arrived before the police because they were coming from so far away. (**The police**) | Thm 2.1s | Thm 1.5s | GaveUp | WB27 |
-| WSC033 frank_bought_toaster | Frank was upset with Tom because the toaster he had bought from him didn't work. (**Frank**) | Thm 1.8s | T/O | GaveUp | WB28 WB29 |
-| WSC034 tom_sold_toaster | Frank was upset with Tom because the toaster he had sold him didn't work. (**Tom**) | Thm 1.8s | Thm 22.6s | GaveUp | WB28 WB29 |
-| WSC035 jim_yelled_upset | Jim yelled at Kevin because he was so upset. (**Jim**) | Thm 1.8s | Thm 1.9s | Thm* 2.5s | WB30 |
-| WSC036 jim_comforted_upset | Jim comforted Kevin because he was so upset. (**Kevin**) | Thm 2.7s | Thm 2.4s | Thm* 2.2s | WB30 |
-| WSC037 sack_above_moved_first | The sack of potatoes had been placed above the bag of flour, so it had to be moved first. (**The sack of potatoes**) | Thm 2.4s | Thm 2.2s | GaveUp | WB25 |
-| WSC038 sack_below_bag_moved_first | The sack of potatoes had been placed below the bag of flour, so it had to be moved first. (**The bag of flour**) | Thm 2.0s | Thm 2.5s | GaveUp | WB25 |
-| WSC039 pete_envies_although_successful | Pete envies Martin although he is very successful. (**Pete**) | Thm 2.5s | Thm 2.8s | Thm* 1.6s | WB60 |
-| WSC040 pete_envies_because_successful | Pete envies Martin because he is very successful. (**Martin**) | Thm 1.8s | Thm 2.5s | Thm* 1.6s | WB60 |
-| WSC041 bullies_punished | The older students were bullying the younger ones, so we punished them . (**The older students**) | Thm 2.6s | Thm 7.9s | Thm* 2.3s | WB31 |
-| WSC042 victims_rescued | The older students were bullying the younger ones, so we rescued them . (**The younger students**) | Thm 2.5s | Thm 7.3s | Thm* 2.3s | WB31 |
-| WSC043 bottle_empty | I poured water from the bottle into the cup until it was empty. (**the bottle**) | Thm 3.1s | Thm 2.6s | Thm* 2.7s | WB32 |
-| WSC044 cup_full | I poured water from the bottle into the cup until it was full. (**the cup**) | Thm 2.3s | Thm 2.5s | Thm* 2.4s | WB32 |
-| WSC045 susan_nosy | Susan knows all about Ann's personal problems because she is nosy. (**Susan**) | Thm 2.9s | Thm 2.5s | Thm* 2.8s | WB33 |
-| WSC046 ann_indiscreet | Susan knows all about Ann's personal problems because she is indiscreet. (**Ann**) | Thm 2.5s | Thm 2.5s | GaveUp | WB33 |
-| WSC047 sid_couldnt_convince | Sid explained his theory to Mark but he couldn't convince him. (**Sid**) | Thm 2.6s | Thm 4.7s | Thm* 2.4s | WB34 |
-| WSC048 mark_couldnt_understand | Sid explained his theory to Mark but he couldn't understand him. (**Mark**) | Thm 2.2s | Thm 11.9s | Thm* 2.2s | WB34 |
-| WSC049 susan_knew_so_told | Susan knew that Ann's son had been in a car accident, so she told her about it. (**Susan**) | Thm 3.5s | Thm 4.0s | Thm* 2.1s | WB35 |
-| WSC050 susan_knew_because_told | Susan knew that Ann's son had been in a car accident, because she told her about it. (**Ann**) | Thm 2.7s | Thm 3.9s | Thm* 2.7s | WB35 |
-| WSC051 joe_30_years_younger | Joe's uncle can still beat him at tennis, even though he is 30 years younger. (**Joe**) | Thm 1.7s | Thm 2.0s | GaveUp | WB36 WB37 |
+| WSC029 anna_did_better_studied | Anna did a lot better than her good friend Lucy on the test because she had studied so hard. (**Anna**) | Thm 2.4s | Thm 2.6s | Thm* 2.2s | WB26 |
+| WSC030 anna_did_worse_lucy_studied | Anna did a lot worse than her good friend Lucy on the test because she had studied so hard. (**Lucy**) | Thm 2.6s | Thm 2.1s | Thm* 1.9s | WB26 |
+| WSC031 firemen_arrived_after | The firemen arrived after the police because they were coming from so far away. (**The firemen**) | Thm 1.9s | Thm 2.9s | GaveUp | WB27 |
+| WSC032 firemen_arrived_before | The firemen arrived before the police because they were coming from so far away. (**The police**) | Thm 2.4s | Thm 2.7s | GaveUp | WB27 |
+| WSC033 frank_bought_toaster | Frank was upset with Tom because the toaster he had bought from him didn't work. (**Frank**) | Thm 2.6s | T/O | GaveUp | WB28 WB29 |
+| WSC034 tom_sold_toaster | Frank was upset with Tom because the toaster he had sold him didn't work. (**Tom**) | Thm 2.4s | Thm 24.9s | GaveUp | WB28 WB29 |
+| WSC035 jim_yelled_upset | Jim yelled at Kevin because he was so upset. (**Jim**) | Thm 2.5s | Thm 2.6s | Thm* 2.2s | WB30 |
+| WSC036 jim_comforted_upset | Jim comforted Kevin because he was so upset. (**Kevin**) | Thm 2.0s | Thm 2.7s | Thm* 1.6s | WB30 |
+| WSC037 sack_above_moved_first | The sack of potatoes had been placed above the bag of flour, so it had to be moved first. (**The sack of potatoes**) | Thm 1.8s | Thm 2.8s | GaveUp | WB25 |
+| WSC038 sack_below_bag_moved_first | The sack of potatoes had been placed below the bag of flour, so it had to be moved first. (**The bag of flour**) | Thm 1.8s | Thm 2.1s | GaveUp | WB25 |
+| WSC039 pete_envies_although_successful | Pete envies Martin although he is very successful. (**Pete**) | Thm 2.5s | Thm 2.6s | Thm* 2.6s | WB60 |
+| WSC040 pete_envies_because_successful | Pete envies Martin because he is very successful. (**Martin**) | Thm 1.7s | Thm 2.1s | Thm* 2.4s | WB60 |
+| WSC041 bullies_punished | The older students were bullying the younger ones, so we punished them . (**The older students**) | Thm 2.4s | Thm 6.1s | Thm* 1.7s | WB31 |
+| WSC042 victims_rescued | The older students were bullying the younger ones, so we rescued them . (**The younger students**) | Thm 2.1s | Thm 6.1s | Thm* 2.1s | WB31 |
+| WSC043 bottle_empty | I poured water from the bottle into the cup until it was empty. (**the bottle**) | Thm 2.4s | Thm 2.2s | Thm* 2.2s | WB32 |
+| WSC044 cup_full | I poured water from the bottle into the cup until it was full. (**the cup**) | Thm 2.0s | Thm 2.8s | Thm* 2.4s | WB32 |
+| WSC045 susan_nosy | Susan knows all about Ann's personal problems because she is nosy. (**Susan**) | Thm 1.8s | Thm 2.2s | Thm* 2.6s | WB33 |
+| WSC046 ann_indiscreet | Susan knows all about Ann's personal problems because she is indiscreet. (**Ann**) | Thm 2.0s | Thm 1.8s | GaveUp | WB33 |
+| WSC047 sid_couldnt_convince | Sid explained his theory to Mark but he couldn't convince him. (**Sid**) | Thm 3.2s | Thm 5.1s | Thm* 2.5s | WB34 |
+| WSC048 mark_couldnt_understand | Sid explained his theory to Mark but he couldn't understand him. (**Mark**) | Thm 1.9s | Thm 11.0s | Thm* 1.9s | WB34 |
+| WSC049 susan_knew_so_told | Susan knew that Ann's son had been in a car accident, so she told her about it. (**Susan**) | Thm 2.2s | Thm 4.5s | Thm* 1.8s | WB35 |
+| WSC050 susan_knew_because_told | Susan knew that Ann's son had been in a car accident, because she told her about it. (**Ann**) | Thm 3.1s | Thm 4.7s | Thm* 2.1s | WB35 |
+| WSC051 joe_30_years_younger | Joe's uncle can still beat him at tennis, even though he is 30 years younger. (**Joe**) | Thm 1.8s | Thm 2.3s | GaveUp | WB36 WB37 |
 | WSC052 uncle_30_years_older | Joe's uncle can still beat him at tennis, even though he is 30 years older. (**Joe's uncle**) | Thm 2.1s | Thm 2.0s | GaveUp | WB36 WB37 |
-| WSC053 painting_right_of_bookcase | The painting in Mark's living room shows an oak tree. It is to the right of the bookcase. (**The painting**) | Thm 2.4s | Thm 2.1s | T/O | WB38 WB39 |
-| WSC054 oak_right_of_house | The painting in Mark's living room shows an oak tree. It is to the right of a house. (**The oak tree**) | Thm 3.3s | Thm 3.9s | GaveUp | WB39 WB40 |
-| WSC055 see_garden_through_gap | There is a gap in the wall. You can see the garden through it . (**The gap**) | Thm 1.8s | Thm 1.8s | GaveUp | WB41 WB43 |
-| WSC056 see_garden_behind_wall | There is a gap in the wall. You can see the garden behind it . (**The wall**) | Thm 1.6s | Thm 1.6s | GaveUp | WB44 |
-| WSC057 drain_cleaned | The drain is clogged with hair. It has to be cleaned. (**The drain**) | Thm 3.2s | Thm 2.2s | GaveUp | WB61 |
-| WSC058 hair_removed | The drain is clogged with hair. It has to be removed. (**The hair**) | Thm 2.0s | Thm 1.8s | GaveUp | WB61 |
-| WSC059 meeting_was_short | My meeting started at 4:00 and I needed to catch the train at 4:30, so there wasn't much time. Luckily, it was short, so it worked out. (**The meeting**) | Thm 1.6s | Thm 1.7s | GaveUp | WB59 |
-| WSC060 train_was_delayed | My meeting started at 4:00 and I needed to catch the train at 4:30, so there wasn't much time. Luckily, it was delayed, so it worked out. (**The train**) | Thm 1.7s | Thm 2.7s | Thm* 1.7s | WB59 |
-| WSC061 cant_see_around_pillar | There is a pillar between me and the stage, and I can't see around it . (**The pillar**) | Thm 2.8s | Thm 2.0s | GaveUp | WB45 WB46 |
-| WSC062 cant_see_stage | There is a pillar between me and the stage, and I can't see it . (**The stage**) | Thm 3.1s | Thm 2.2s | T/O | WB47 |
-| WSC063 cant_hear_announcement | They broadcast an announcement, but a subway came into the station and I couldn't hear it . (**The announcement**) | Thm 9.6s | Thm 2.1s | GaveUp | WB49 |
-| WSC064 cant_hear_over_subway | They broadcast an announcement, but a subway came into the station and I couldn't hear over it . (**The subway**) | Thm 1.8s | Thm 2.0s | GaveUp | WB48 |
-| WSC065 concert_continued_but | In the middle of the outdoor concert, the rain started falling, but it continued until 10. (**The concert**) | Thm 2.4s | Thm 2.3s | GaveUp | WB50 |
-| WSC066 rain_continued_and | In the middle of the outdoor concert, the rain started falling, and it continued until 10. (**The rain**) | Thm 3.4s | Thm 3.1s | GaveUp | WB51 |
-| WSC067 rag_in_trash | I used an old rag to clean the knife, and then I put it in the trash. (**The rag**) | Thm 2.5s | Thm 2.9s | GaveUp | WB53 |
-| WSC068 knife_in_drawer | I used an old rag to clean the knife, and then I put it in the drawer. (**The knife**) | Thm 8.7s | Thm 1.8s | GaveUp | WB52 WB53 |
-| WSC069 ann_asked_because_forgot | Ann asked Mary what time the library closes, because she had forgotten. (**Ann**) | Thm 3.7s | Thm 8.3s | Thm* 2.1s | WB54 |
-| WSC070 ann_asked_but_mary_forgot | Ann asked Mary what time the library closes, but she had forgotten. (**Mary**) | Thm 3.0s | Thm 2.8s | GaveUp | WB54 |
-| WSC071 bottle_handy | I took the water bottle out of the backpack so that it would be handy. (**The water bottle**) | Thm 2.6s | Thm 1.7s | Thm* 1.6s | WB55 |
-| WSC072 backpack_lighter | I took the water bottle out of the backpack so that it would be lighter. (**The backpack**) | Thm 1.8s | Thm 1.7s | Thm* 1.5s | WB55 |
-| WSC073 pot_too_tall | I couldn't put the pot on the shelf because it was too tall. (**The pot**) | Thm 1.6s | Thm 1.7s | GaveUp | WB03 WB05 |
-| WSC074 shelf_too_high | I couldn't put the pot on the shelf because it was too high. (**The shelf**) | Thm 1.7s | Thm 1.7s | GaveUp | WB04 WB05 |
-| WSC075 map_very_good | I'm sure that my map will show this building; it is very good. (**The map**) | Thm 2.3s | Thm 1.5s | Thm* 1.7s | WB56 |
-| WSC076 building_very_famous | I'm sure that my map will show this building; it is very famous. (**The building**) | Thm 2.1s | Thm 1.7s | GaveUp | WB56 |
-| WSC077 bob_generous | Bob paid for Charlie's college education. He is very generous. (**Bob**) | Thm 2.6s | Thm 1.7s | Thm* 2.5s | WB57 |
-| WSC078 charlie_grateful | Bob paid for Charlie's college education. He is very grateful. (**Charlie**) | Thm 1.6s | Thm 1.6s | GaveUp | WB57 |
-| WSC079 bob_hurt | Bob paid for Charlie's college education, but now Charlie acts as though it never happened. He is very hurt. (**Bob**) | Thm 1.6s | Thm 1.6s | GaveUp | WB58 |
-| WSC080 charlie_ungrateful | Bob paid for Charlie's college education, but now Charlie acts as though it never happened. He is very ungrateful. (**Charlie**) | Thm 1.6s | Thm 1.8s | Thm* 1.6s | WB58 |
-| WSC081 bob_would_have_won | Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have won. (**Bob**) | Thm 2.5s | Thm 1.6s | GaveUp | WB62 |
-| WSC082 adam_would_have_lost | Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have lost. (**Adam**) | Thm 2.6s | Thm 1.7s | Thm* 1.5s | WB62 |
-| WSC083 adam_would_be_gone | Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be gone by this time. (**Adam**) | Thm 2.5s | Thm 1.6s | GaveUp | WB63 |
-| WSC084 bob_would_be_here | Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be here by this time. (**Bob**) | Thm 2.7s | Thm 2.7s | Thm* 2.5s | WB63 |
-| WSC085 con_artist_gets_money | If the con artist has succeeded in fooling Sam, he would have gotten a lot of money. (**The con artist**) | Thm 1.7s | Thm 1.7s | Thm* 1.6s | WB64 |
-| WSC086 sam_loses_money | If the con artist has succeeded in fooling Sam, he would have lost a lot of money. (**Sam**) | Thm 1.8s | Thm 2.7s | Thm* 1.6s | WB64 |
-| WSC087 dog_was_hot | It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was hot. (**The dog**) | Thm 1.6s | Thm 1.8s | GaveUp | WB65 |
-| WSC088 spot_was_cooler | It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was cooler. (**The spot under the tree**) | Thm 1.8s | Thm 1.9s | Thm* 1.6s | WB65 |
-| WSC089 cat_too_impatient | The cat was lying by the mouse hole waiting for the mouse, but it was too impatient. (**The cat**) | Thm 2.5s | Thm 2.2s | GaveUp | WB66 |
-| WSC090 mouse_too_cautious | The cat was lying by the mouse hole waiting for the mouse, but it was too cautious. (**The mouse**) | Thm 1.7s | Thm 2.2s | GaveUp | WB66 |
-| WSC091 anne_charming_woman | Anne gave birth to a daughter last month. She is a very charming woman. (**Anne**) | Thm 2.4s | Thm 2.3s | GaveUp | WB67 |
-| WSC092 daughter_charming_baby | Anne gave birth to a daughter last month. She is a very charming baby. (**Anne's daughter**) | Thm 2.5s | Thm 1.6s | GaveUp | WB67 |
-| WSC093 alice_strange_chatting | Alice tried frantically to stop her daughter from chatting at the party, leaving us to wonder why she was behaving so strangely. (**Alice**) | Thm 3.3s | Thm 1.7s | GaveUp | WB68 |
-| WSC094 daughter_strange_barking | Alice tried frantically to stop her daughter from barking at the party, leaving us to wonder why she was behaving so strangely. (**Alice's daughter**) | Thm 3.7s | Thm 1.9s | GaveUp | WB68 |
-| WSC095 jim_yelling_unhappy | I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know why he was, but he looked very unhappy. (**Jim**) | Thm 1.6s | Thm 1.7s | GaveUp | WB69 |
-| WSC096 guy_unknown_unhappy | I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know who he was, but he looked very unhappy. (**the guy in uniform**) | Thm 2.5s | Thm 2.0s | GaveUp | - |
-| WSC097 fish_was_hungry | The fish ate the worm. It was hungry. (**The fish**) | Thm 2.5s | Thm 2.5s | GaveUp | WB70 |
-| WSC098 worm_was_tasty | The fish ate the worm. It was tasty. (**The worm**) | Thm 1.5s | Thm 1.6s | GaveUp | WB70 |
-| WSC099 key_couldnt_get_in | I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it in. (**The key**) | Thm 2.0s | Thm 1.6s | GaveUp | WB71 |
-| WSC100 gum_couldnt_get_out | I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it out. (**The chewing gum**) | Thm 9.9s | Thm 3.5s | GaveUp | WB71 |
-| WSC101 dog_waited_bottom | The dog chased the cat, which ran up a tree. It waited at the bottom. (**The dog**) | Thm 5.1s | Thm 3.9s | GaveUp | WB72 |
-| WSC102 cat_waited_top | The dog chased the cat, which ran up a tree. It waited at the top. (**The cat**) | Thm 2.1s | Thm 2.2s | GaveUp | WB72 |
-| WSC103 tree_removed | In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it removed. (**The tree**) | Thm 2.4s | Thm 3.3s | GaveUp | WB73 |
-| WSC104 roof_repaired | In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it repaired. (**The roof**) | Thm 2.6s | Thm 2.9s | GaveUp | WB73 |
-| WSC105 customer_to_police | The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the police station. (**The customer**) | Thm 1.8s | Thm 1.9s | GaveUp | WB74 |
-| WSC106 teller_to_hospital | The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the hospital. (**The teller**) | Thm 1.9s | Thm 46.1s | Thm* 2.4s | WB74 |
-| WSC107 john_annoyed | John was doing research in the library when he heard a man humming and whistling. He was very annoyed. (**John**) | Thm 1.7s | Thm 5.1s | Thm* 1.6s | WB75 |
-| WSC108 man_annoying | John was doing research in the library when he heard a man humming and whistling. He was very annoying. (**The man**) | Thm 2.4s | Thm 1.9s | GaveUp | WB75 |
-| WSC109 john_impressed | John was jogging through the park when he saw a man juggling watermelons. He was very impressed. (**John**) | Thm 1.8s | Thm 2.5s | Thm* 1.6s | WB75 |
-| WSC110 juggler_impressive | John was jogging through the park when he saw a man juggling watermelons. He was very impressive. (**The juggler**) | Thm 2.4s | Thm 2.2s | GaveUp | WB75 |
-| WSC111 bob_very_ill | Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very ill. (**Bob**) | Thm 1.7s | Thm 2.1s | Thm* 2.4s | WB76 |
-| WSC112 carl_very_concerned | Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very concerned. (**Carl**) | Thm 1.9s | Thm 2.7s | Thm* 1.7s | WB76 |
-| WSC113 couple_fifteen | Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are fifteen. (**Sam and Amy**) | Thm 2.4s | Thm 2.5s | GaveUp | WB77 |
-| WSC114 parents_snobs | Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are snobs. (**Amy's parents**) | Thm 1.9s | Thm 2.2s | Thm* 2.5s | WB77 |
-| WSC115 mark_more_truthful | Mark told Pete many lies about himself, which Pete included in his book. He should have been more truthful. (**Mark**) | Thm 2.0s | Thm 1.7s | Thm* 1.7s | WB78 |
-| WSC116 pete_more_skeptical | Mark told Pete many lies about himself, which Pete included in his book. He should have been more skeptical. (**Pete**) | Thm 2.8s | Thm 1.8s | Thm* 1.6s | WB78 |
-| WSC117 moving_out_of_old_house | Joe has sold his house and bought a new one a few miles away. He will be moving out of it on Thursday. (**The old house**) | Thm 2.6s | Thm 2.0s | GaveUp | WB79 |
-| WSC118 moving_into_new_house | Joe has sold his house and bought a new one a few miles away. He will be moving into it on Thursday. (**The new house**) | Thm 1.7s | Thm 3.1s | GaveUp | WB79 |
-| WSC119 people_gripped | Many people start to read Paul's books and can't put them down. They are gripped because Paul writes so well. (**People**) | Thm 1.5s | Thm 2.0s | GaveUp | WB80 |
-| WSC120 books_popular | Many people start to read Paul's books and can't put them down. They are popular because Paul writes so well. (**Paul's books**) | Thm 1.8s | Thm 2.1s | Thm* 2.4s | WB80 |
-| WSC121 flute_had_since_child | Mary took out her flute and played one of her favorite pieces. She has had it since she was a child. (**The flute**) | Thm 2.4s | Thm 2.1s | GaveUp | WB120 |
-| WSC122 piece_loved_since_child | Mary took out her flute and played one of her favorite pieces. She has loved it since she was a child. (**The piece**) | Thm 1.9s | Thm 1.8s | CSat | WB120 |
-| WSC123 chair_broken_stand | Sam pulled up a chair to the piano, but it was broken, so he had to stand instead. (**The chair**) | Thm 1.8s | Thm 8.1s | GaveUp | WB81 |
-| WSC124 piano_broken_sing | Sam pulled up a chair to the piano, but it was broken, so he had to sing instead. (**The piano**) | Thm 2.5s | Thm 2.8s | GaveUp | WB81 |
-| WSC125 newspaper_in_backpack | Since it was raining, I carried the newspaper in my backpack to keep it dry. (**The newspaper**) | Thm 2.8s | Thm 2.9s | Thm* 1.6s | WB82 |
-| WSC126 backpack_under_newspaper | Since it was raining, I carried the newspaper over my backpack to keep it dry. (**The backpack**) | Thm 2.4s | Thm 14.9s | Thm* 1.9s | WB82 |
-| WSC127 sara_reads_book | Sara borrowed the book from the library because she needs it for an article she is working on. She reads it when she gets home from work. (**The book**) | Thm 2.3s | Thm 2.0s | GaveUp | WB83 |
-| WSC128 sara_writes_article | Sara borrowed the book from the library because she needs it for an article she is working on. She writes it when she gets home from work. (**The article**) | Thm 2.1s | Thm 2.9s | GaveUp | WB83 |
-| WSC129 tide_knocked_castle | This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the tide knocked it down. (**The sand castle**) | Thm 2.4s | Thm 3.1s | GaveUp | WB84 |
-| WSC130 wind_knocked_flag | This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the wind knocked it down. (**The flag**) | Thm 2.8s | Thm 2.6s | GaveUp | WB84 |
-| WSC131 jane_disappointed | Jane knocked on Susan's door, but there was no answer. She was disappointed. (**Jane**) | Thm 1.6s | Thm 2.6s | Thm* 1.6s | WB85 |
-| WSC132 susan_was_out | Jane knocked on Susan's door, but there was no answer. She was out. (**Susan**) | Thm 1.6s | Thm 1.7s | GaveUp | WB09 |
-| WSC133 jane_invited_susan_out | Jane knocked on the door, and Susan answered it. She invited her to come out. (**Jane**) | Thm 2.0s | T/O | GaveUp | WB86 |
-| WSC134 susan_invited_jane_in | Jane knocked on the door, and Susan answered it. She invited her to come in. (**Susan**) | Thm 7.6s | Thm 3.0s | GaveUp | WB86 |
-| WSC135 sam_eager_to_speak | Sam took French classes from Adam, because he was eager to speak it fluently. (**Sam**) | Thm 2.6s | Thm 1.7s | Thm* 2.4s | WB87 |
-| WSC136 adam_known_fluent | Sam took French classes from Adam, because he was known to speak it fluently. (**Adam**) | Thm 1.7s | Thm 2.5s | Thm* 1.5s | WB87 |
-| WSC137 couldnt_use_path | The path to the lake was blocked, so we couldn't use it . (**The path**) | Thm 1.8s | Thm 1.8s | Thm* 2.4s | WB88 |
-| WSC138 couldnt_reach_lake | The path to the lake was blocked, so we couldn't reach it . (**The lake**) | Thm 2.0s | Thm 1.5s | GaveUp | WB88 |
-| WSC139 sun_was_out | The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was out. (**The sun**) | Thm 2.2s | Thm 1.8s | GaveUp | WB89 |
-| WSC140 cloud_was_gone | The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was gone. (**The cloud**) | Thm 2.0s | Thm 2.3s | GaveUp | WB89 |
-| WSC141 lake_safer | We went to the lake, because a shark had been seen at the ocean beach, so it was a safer place to swim. (**The lake**) | Thm 1.4s | Thm 2.1s | Thm* 2.0s | WB90 |
-| WSC142 ocean_beach_dangerous | We went to the lake, because a shark had been seen at the ocean beach, so it was a dangerous place to swim. (**The ocean beach**) | Thm 1.6s | Thm 1.8s | T/O | WB90 |
-| WSC143 shepherds_like_golfers | Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like golfers. (**The shepherds**) | Thm 1.8s | Thm 2.0s | GaveUp | WB91 |
-| WSC144 sheep_like_dogs | Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like dogs. (**The sheep**) | Thm 1.6s | Thm 2.6s | T/O | WB91 |
-| WSC145 mary_could_work | Mary tucked her daughter Anne into bed, so that she could work. (**Mary**) | Thm 1.7s | Thm 1.8s | GaveUp | WB92 |
-| WSC146 anne_could_sleep | Mary tucked her daughter Anne into bed, so that she could sleep. (**Mary's daughter**) | Thm 1.9s | Thm 9.7s | GaveUp | WB92 |
-| WSC147 couple_not_prepared | Fred and Alice had very warm down coats, but they were not prepared for the cold in Alaska. (**Fred and Alice**) | Thm 1.7s | Thm 2.1s | GaveUp | WB93 |
-| WSC148 coats_not_enough | Fred and Alice had very warm down coats, but they were not enough for the cold in Alaska. (**coats**) | Thm 1.5s | Thm 1.6s | GaveUp | WB93 |
-| WSC149 thomson_travelling | Thomson visited Cooper's grave in 1765. At that date he had been travelling for five years. (**Thomson**) | Thm 1.6s | Thm 1.7s | GaveUp | WB94 |
-| WSC150 cooper_dead | Thomson visited Cooper's grave in 1765. At that date he had been dead for five years. (**Cooper**) | Thm 1.7s | Thm 1.6s | GaveUp | WB94 |
-| WSC151 jackson_lived_later | Jackson was greatly influenced by Arnold, though he lived two centuries later. (**Jackson**) | Thm 2.4s | Thm 2.5s | GaveUp | WB95 |
-| WSC152 arnold_lived_earlier | Jackson was greatly influenced by Arnold, though he lived two centuries earlier. (**Arnold**) | Thm 2.3s | Thm 2.3s | GaveUp | WB95 |
-| WSC153 tree_too_thick | I can't cut that tree down with that axe; it is too thick. (**The tree**) | Thm 2.5s | Thm 1.7s | GaveUp | WB96 |
-| WSC154 axe_too_small | I can't cut that tree down with that axe; it is too small. (**The axe**) | Thm 1.7s | Thm 2.8s | Thm* 1.7s | WB96 |
-| WSC155 kill_foxes | The foxes are getting in at night and attacking the chickens. I shall have to kill them . (**The foxes**) | Thm 2.7s | Thm 1.7s | GaveUp | WB97 |
-| WSC156 guard_chickens | The foxes are getting in at night and attacking the chickens. I shall have to guard them . (**The chickens**) | Thm 1.7s | Thm 2.8s | GaveUp | WB97 |
-| WSC157 foxes_bold | The foxes are getting in at night and attacking the chickens. They have gotten very bold. (**The foxes**) | Thm 1.9s | Thm 2.2s | Thm* 1.5s | WB98 |
-| WSC158 chickens_nervous | The foxes are getting in at night and attacking the chickens. They have gotten very nervous. (**The chickens**) | Thm 1.5s | Thm 1.9s | GaveUp | WB98 |
-| WSC159 opened_eyes | Fred covered his eyes with his hands, because the wind was blowing sand around. He opened them when the wind stopped. (**His eyes**) | Thm 1.6s | Thm 2.6s | GaveUp | WB99 |
-| WSC160 lowered_hands | Fred covered his eyes with his hands, because the wind was blowing sand around. He lowered them when the wind stopped. (**His hands**) | Thm 1.6s | Thm 2.6s | GaveUp | WB99 |
-| WSC161 terpsichore_hard | The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was too hard to pronounce. (**Terpsichore**) | Thm 1.8s | Thm 2.9s | GaveUp | WB100 |
-| WSC162 tina_easier | The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was easier to pronounce. (**Tina**) | Thm 3.1s | Thm 3.2s | Thm* 1.5s | WB100 |
-| WSC163 fred_got_up | Fred watched TV while George went out to buy groceries. After an hour he got up. (**Fred**) | Thm 8.9s | Thm 6.3s | GaveUp | WB101 |
-| WSC164 george_got_back | Fred watched TV while George went out to buy groceries. After an hour he got back. (**George**) | Thm 1.8s | Thm 2.5s | GaveUp | WB101 |
-| WSC165 turned_on_dishwasher | Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it on. (**The dishwasher**) | Thm 2.7s | Thm 2.8s | GaveUp | WB102 |
-| WSC166 turned_off_tv | Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it off. (**The TV**) | Thm 3.0s | Thm 3.0s | GaveUp | WB102 |
-| WSC167 fred_is_remarkable | Fred is the only man still alive who remembers my great-grandfather. He is a remarkable man. (**Fred**) | Thm 1.9s | Thm 2.6s | GaveUp | WB103 |
-| WSC168 great_grandfather_was_remarkable | Fred is the only man still alive who remembers my great-grandfather. He was a remarkable man. (**My great-grandfather**) | Thm 2.4s | Thm 1.9s | GaveUp | WB103 |
-| WSC169 fred_twelve_years | Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve years old. (**Fred**) | Thm 1.5s | Thm 1.6s | GaveUp | WB104 |
-| WSC170 father_twelve_months | Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve months old. (**My father**) | Thm 2.0s | Thm 2.7s | GaveUp | WB104 |
-| WSC171 kamchatka_defeated | In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were defeated within weeks. (**Kamchatka**) | Thm 2.7s | Thm 2.7s | GaveUp | WB105 |
-| WSC172 yakutsk_victorious | In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were victorious within weeks. (**Yakutsk**) | Thm 2.9s | Thm 2.7s | GaveUp | WB105 |
-| WSC173 minnow_get_away | Look! There is a minnow swimming right below that duck! It had better get away to safety fast! (**The minnow**) | Thm 2.4s | Thm 1.6s | GaveUp | WB106 |
-| WSC174 duck_get_away | Look! There is a shark swimming right below that duck! It had better get away to safety fast! (**The duck**) | Thm 1.6s | Thm 2.1s | GaveUp | WB106 |
-| WSC175 archaeologists_hunted_evidence | Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for evidence on the river banks. (**Archaeologists**) | Thm 1.7s | Thm 1.7s | GaveUp | WB107 |
-| WSC176 humans_hunted_deer | Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for deer on the river banks. (**Prehistoric humans**) | Thm 1.8s | Thm 1.8s | GaveUp | WB107 |
-| WSC177 scientists_began | The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They began two years ago. (**The scientists**) | Thm 2.0s | Thm 2.7s | GaveUp | WB108 |
-| WSC178 fish_appeared | The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They appeared two years ago. (**The fish**) | Thm 2.6s | Thm 2.6s | GaveUp | WB108 |
-| WSC179 journalists_persistent | The journalists interviewed the stars of the new movie. They were very persistent, so the interview lasted for a long time. (**The journalists**) | Thm 3.3s | Thm 2.9s | Thm* 1.5s | WB109 |
-| WSC180 stars_cooperative | The journalists interviewed the stars of the new movie. They were very cooperative, so the interview lasted for a long time. (**The stars**) | Thm 2.4s | Thm 2.1s | Thm* 1.5s | WB109 |
-| WSC181 police_stop_drug_trade | The police arrested all of the gang members. They were trying to stop the drug trade in the neighborhood. (**The police**) | Thm 2.0s | Thm 17.9s | GaveUp | WB110 |
-| WSC182 gang_run_drug_trade | The police arrested all of the gang members. They were trying to run the drug trade in the neighborhood. (**The gang members**) | Thm 2.0s | Thm 1.8s | GaveUp | WB110 |
-| WSC183 cake_has_butter | I put the cake away in the refrigerator. It has a lot of butter in it. (**The cake**) | Thm 1.6s | Thm 1.8s | GaveUp | WB111 |
-| WSC184 fridge_has_leftovers | I put the cake away in the refrigerator. It has a lot of leftovers in it. (**The refrigerator**) | Thm 1.6s | Thm 2.4s | GaveUp | WB111 |
-| WSC185 ankles_better | Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be better. (**The ankles**) | Thm 2.6s | Thm 2.7s | GaveUp | WB112 |
-| WSC186 crutches_unnecessary | Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be unnecessary. (**The crutches**) | Thm 3.1s | Thm 3.2s | GaveUp | WB112 |
-| WSC187 sponsors_minority | When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the minority. (**The sponsors**) | Thm 1.8s | Thm 2.6s | CSat | WB113 |
-| WSC188 opponents_majority | When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the majority. (**The opponents**) | Thm 2.8s | Thm 4.3s | GaveUp | WB113 |
-| WSC189 make_more_oatmeal | Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make more of them . (**The oatmeal cookies**) | Thm 2.4s | Thm 2.6s | GaveUp | WB114 |
-| WSC190 make_fewer_chocolate | Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make fewer of them . (**The chocolate chip cookies**) | Thm 2.4s | Thm 2.5s | GaveUp | WB114 |
-| WSC191 not_enough_copies | We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply not enough of them . (**copies of the newsletter**) | Thm 1.9s | Thm 2.1s | GaveUp | WB115 WB05 |
-| WSC192 too_many_chairs | We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply too many of them . (**chairs**) | Thm 1.7s | Thm 1.9s | GaveUp | WB115 WB05 |
-| WSC193 pin_left_hole | I stuck a pin through a carrot. When I pulled the pin out, it left a hole. (**The pin**) | Thm 4.1s | Thm 1.7s | GaveUp | WB116 |
-| WSC194 carrot_had_hole | I stuck a pin through a carrot. When I pulled the pin out, it had a hole. (**The carrot**) | Thm 1.6s | Thm 1.7s | GaveUp | WB116 |
-| WSC195 pen_full_of_coffee | I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of coffee. (**The pen**) | Thm 1.5s | Thm 1.6s | GaveUp | WB117 |
-| WSC196 coffee_full_of_ink | I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of ink. (**The coffee**) | Thm 1.5s | Thm 1.6s | GaveUp | WB117 |
-| WSC197 steve_admires_fred | Steve follows Fred's example in everything. He admires him hugely. (**Steve**) | Thm 1.9s | Thm 2.6s | CSat | WB118 |
-| WSC198 fred_influences_steve | Steve follows Fred's example in everything. He influences him hugely. (**Fred**) | Thm 3.1s | Thm 1.7s | CSat | WB118 |
-| WSC199 table_too_wide | The table won't fit through the doorway because it is too wide. (**The table**) | Thm 1.5s | Thm 1.7s | GaveUp | WB119 |
-| WSC200 doorway_too_narrow | The table won't fit through the doorway because it is too narrow. (**The doorway**) | Thm 1.6s | Thm 1.7s | GaveUp | WB119 |
-| WSC201 sweater_dowdy | Grace was happy to trade me her sweater for my jacket. She thinks it looks dowdy on her. (**The sweater**) | Thm 10.0s | Thm 2.8s | GaveUp | WB121 |
-| WSC202 jacket_great | Grace was happy to trade me her sweater for my jacket. She thinks it looks great on her. (**The jacket**) | Thm 9.5s | Thm 2.6s | GaveUp | WB121 |
-| WSC203 john_hired_bill | John hired Bill to take care of him . (**John**) | Thm 1.6s | Thm 2.6s | GaveUp | WB122 |
-| WSC204 john_hired_himself_out | John hired himself out to Bill to take care of him . (**Bill**) | Thm 2.6s | Thm 2.0s | GaveUp | WB122 |
-| WSC205 john_promised_to_leave | John promised Bill to leave, so an hour later he left. (**John**) | Thm 2.0s | Thm 5.1s | Thm* 1.9s | WB123 |
-| WSC206 bill_ordered_to_leave | John ordered Bill to leave, so an hour later he left. (**Bill**) | Thm 3.3s | Thm 3.5s | Thm* 2.0s | WB123 |
-| WSC207 goodman_research | Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his research. (**Goodman**) | Thm 1.9s | Thm 2.0s | GaveUp | WB107 |
-| WSC208 xenophanes_childhood | Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his childhood. (**Xenophanes**) | Thm 2.0s | Thm 1.8s | Thm* 1.6s | WB124 |
-| WSC209 emma_education | Emma's mother had died long ago, and her education had been managed by an excellent woman as governess. (**Emma**) | Thm 1.7s | Thm 1.8s | GaveUp | WB125 |
-| WSC210 mother_place_taken | Emma's mother had died long ago, and her place had been taken by an excellent woman as governess. (**Emma's mother**) | Thm 1.9s | Thm 1.6s | GaveUp | WB125 |
-| WSC211 jane_got_no_answer | Jane knocked on Susan's door but she did not get an answer. (**Jane**) | Thm 1.7s | Thm 1.6s | GaveUp | WB126 |
-| WSC212 susan_did_not_answer | Jane knocked on Susan's door but she did not answer. (**Susan**) | Thm 1.5s | Thm 2.5s | GaveUp | WB126 |
-| WSC213 joe_received_report | Joe paid the detective after he received the final report on the case. (**Joe**) | Thm 2.1s | Thm 3.2s | GaveUp | WB127 |
-| WSC214 detective_delivered_report | Joe paid the detective after he delivered the final report on the case. (**the detective**) | Thm 2.1s | Thm 1.9s | GaveUp | WB127 |
-| WSC215 beth_counted_to_ten | Beth didn't get angry with Sally, who had cut her off, because she stopped and counted to ten. (**Beth**) | Thm 1.7s | Thm 1.7s | Thm* 1.5s | WB128 |
-| WSC216 sally_apologized | Beth didn't get angry with Sally, who had cut her off, because she stopped and apologized. (**Sally**) | Thm 1.6s | Thm 1.6s | GaveUp | WB128 |
-| WSC217 jim_empty_glass | Jim signaled the barman and gestured toward his empty glass (**Jim**) | Thm 3.2s | Thm 28.0s | Thm* 3.7s | WB129 |
-| WSC218 barman_bathroom_key | Jim signaled the barman and gestured toward his bathroom key. (**The barman**) | Thm 2.3s | Thm 12.6s | GaveUp | WB129 |
-| WSC219 dan_dibs_slow | Dan took the rear seat while Bill claimed the front because his "Dibs!" was slow. (**Dan**) | Thm 1.6s | Thm 1.7s | GaveUp | WB130 |
-| WSC220 bill_dibs_quicker | Dan took the rear seat while Bill claimed the front because his "Dibs!" was quicker. (**Bill**) | Thm 1.7s | Thm 1.9s | GaveUp | WB130 |
-| WSC221 tom_moved_bishop | Tom said "Check" to Ralph as he moved his bishop. (**Tom**) | Thm 2.4s | Thm 2.7s | Thm* 1.6s | WB131 |
-| WSC222 tom_took_ralphs_bishop | Tom said "Check" to Ralph as he took his bishop. (**Ralph**) | Thm 3.1s | Thm 1.7s | GaveUp | WB131 |
-| WSC223 andrea_saw_strip | As Andrea in the crop duster passed over Susan, she could see the landing strip. (**Andrea**) | Thm 4.3s | Thm 1.9s | GaveUp | WB132 |
-| WSC224 susan_saw_gear | As Andrea in the crop duster passed over Susan, she could see the landing gear. (**Susan**) | Thm 2.0s | Thm 2.7s | GaveUp | WB132 |
-| WSC225 tom_drive_alone | Tom gave Ralph a lift to school so he wouldn't have to drive alone. (**Tom**) | Thm 1.8s | Thm 2.7s | Thm* 1.5s | WB133 |
-| WSC226 ralph_walk | Tom gave Ralph a lift to school so he wouldn't have to walk. (**Ralph**) | Thm 1.6s | Thm 2.6s | GaveUp | WB133 |
-| WSC227 bill_full | Bill passed the half-empty plate to John because he was full. (**Bill**) | Thm 2.6s | Thm 1.7s | Thm* 2.4s | WB134 |
-| WSC228 john_hungry | Bill passed the half-empty plate to John because he was hungry. (**John**) | Thm 1.6s | Thm 1.7s | Thm* 2.5s | WB134 |
-| WSC229 bill_turn_over | Bill passed the gameboy to John because his turn was over. (**Bill**) | Thm 2.1s | Thm 3.4s | Thm* 2.5s | WB135 |
-| WSC230 john_turn_next | Bill passed the gameboy to John because his turn was next. (**John**) | Thm 2.0s | Thm 4.2s | Thm* 1.5s | WB135 |
-| WSC231 man_shoulders | The man lifted the boy onto his shoulders. (**The man**) | Thm 2.6s | Thm 2.2s | GaveUp | WB136 |
-| WSC232 boy_bunk_bed | The man lifted the boy onto his bunk bed. (**The boy**) | Thm 2.5s | Thm 1.7s | GaveUp | WB136 |
-| WSC233 woman_stretching_back | Stretching her back, the woman smiled at the girl. (**The woman**) | Thm 2.2s | Thm 18.0s | GaveUp | WB137 |
-| WSC234 girl_patted_back | Patting her back, the woman smiled at the girl. (**The girl**) | Thm 1.8s | Thm 3.0s | T/O | WB137 |
-| WSC235 billy_toy_not_accepted | Billy cried because Toby wouldn't accept his toy. (**Billy**) | Thm 1.9s | Thm 1.7s | GaveUp | WB138 |
-| WSC236 toby_toy_not_shared | Billy cried because Toby wouldn't share his toy. (**Toby**) | Thm 1.8s | Thm 6.5s | Thm* 1.6s | WB138 |
-| WSC237 lily_silence | Lily spoke to Donna, breaking her silence. (**Lily**) | Thm 2.1s | Thm 4.3s | Thm* 1.8s | WB139 |
-| WSC238 donna_concentration | Lily spoke to Donna, breaking her concentration. (**Donna**) | Thm 2.2s | Thm 1.9s | T/O | WB139 |
-| WSC239 tommy_sympathetic_look | When Tommy dropped his ice cream, Timmy giggled, so father gave him a sympathetic look. (**Tommy**) | Thm 3.2s | T/O | GaveUp | WB140 |
-| WSC240 timmy_stern_look | When Tommy dropped his ice cream, Timmy giggled, so father gave him a stern look. (**Timmy**) | Thm 7.0s | T/O | GaveUp | WB140 |
-| WSC241 ollie_legs_ached | As Ollie carried Tommy up the long winding steps, his legs ached. (**Ollie**) | Thm 3.1s | Thm 32.5s | GaveUp | WB141 |
-| WSC242 tommy_legs_dangled | As Ollie carried Tommy up the long winding steps, his legs dangled. (**Tommy**) | Thm 1.9s | Thm 1.9s | Thm* 3.4s | WB141 |
-| WSC243 father_arms | The father carried the sleeping boy in his arms (**The father**) | Thm 3.0s | Thm 2.8s | GaveUp | WB142 |
-| WSC244 boy_bassinet | The father carried the sleeping boy in his bassinet. (**The boy**) | Thm 2.4s | Thm 2.1s | GaveUp | WB142 |
-| WSC245 woman_chest | The woman held the girl against her chest (**The woman**) | Thm 2.7s | Thm 2.4s | GaveUp | WB143 |
-| WSC246 girl_will | The woman held the girl against her will. (**The girl**) | Thm 2.4s | Thm 1.7s | GaveUp | WB143 |
-| WSC247 parents_furious | Pam's parents came home and found her having sex with her boyfriend, Paul. They were furious about it. (**Pam's parents**) | Thm 2.5s | Thm 2.3s | Thm* 1.8s | WB144 |
-| WSC248 couple_embarrassed | Pam's parents came home and found her having sex with her boyfriend, Paul. They were embarrassed about it. (**Pam and Paul**) | Thm 2.0s | Thm 2.3s | Thm* 1.7s | WB144 |
-| WSC249 doctor_retired | Dr. Adams informed Kate that she had retired and presented several options for future treatment. (**Dr. Adams**) | Thm 2.1s | Thm 2.1s | Thm* 2.5s | WB145 |
-| WSC250 kate_cancer | Dr. Adams informed Kate that she had cancer and presented several options for future treatment. (**Kate**) | Thm 2.6s | Thm 2.1s | Thm* 1.6s | WB145 |
-| WSC251 dan_compassionate | Dan had to stop Bill from toying with the injured bird. He is very compassionate. (**Dan**) | Thm 2.1s | Thm 2.7s | Thm* 2.0s | WB146 |
-| WSC252 bill_cruel | Dan had to stop Bill from toying with the injured bird. He is very cruel. (**Bill**) | Thm 1.8s | Thm 2.1s | Thm* 1.8s | WB146 |
-| WSC253 george_eager_though | George got free tickets to the play, but he gave them to Eric, even though he was particularly eager to see it. (**George**) | Thm 2.3s | Thm 2.5s | Thm* 1.8s | WB147 |
-| WSC254 eric_eager_because | George got free tickets to the play, but he gave them to Eric, because he was particularly eager to see it. (**Eric**) | Thm 1.7s | Thm 1.8s | Thm* 2.5s | WB147 |
-| WSC255 george_not_eager | George got free tickets to the play, but he gave them to Eric, because he was not particularly eager to see it. (**George**) | Thm 1.7s | Thm 1.7s | Thm* 1.6s | WB147 |
-| WSC256 jane_not_hungry | Jane gave Joan candy because she wasn't hungry. (**Jane**) | Thm 1.9s | Thm 2.2s | Thm* 1.9s | WB134 |
-| WSC257 joan_hungry | Jane gave Joan candy because she was hungry. (**Joan**) | Thm 1.8s | Thm 1.9s | Thm* 2.0s | WB134 |
-| WSC258 lemons_like_bulbs | I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like light bulbs. (**lemons**) | Thm 1.7s | Thm 2.2s | GaveUp | WB148 |
-| WSC259 trees_like_poles | I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like telephone poles. (**lemon trees**) | Thm 2.2s | Thm 1.9s | GaveUp | WB148 |
-| WSC260 james_was_refused | James asked Robert for a favor but he was refused. (**James**) | Thm 2.0s | Thm 12.2s | Thm* 1.5s | WB149 |
-| WSC261 robert_refused | James asked Robert for a favor but he refused. (**Robert**) | Thm 2.1s | Thm 3.4s | Thm* 1.5s | WB149 |
-| WSC262 kirilov_less_popular | Kirilov ceded the presidency to Shatov because he was less popular. (**Kirilov**) | Thm 1.8s | Thm 1.9s | Thm* 1.5s | WB150 |
-| WSC263 shatov_more_popular | Kirilov ceded the presidency to Shatov because he was more popular. (**Shatov**) | Thm 2.6s | Thm 1.7s | Thm* 1.6s | WB150 |
-| WSC264 emma_saw_open | Emma did not pass the ball to Janie although she saw that she was open. (**Emma**) | Thm 2.4s | Thm 2.6s | Thm* 1.5s | WB151 |
-| WSC265 janie_was_open | Emma did not pass the ball to Janie although she was open. (**Janie**) | Thm 2.2s | Thm 1.8s | Thm* 2.4s | WB151 |
-| WSC266 butterfly_wing_broke | I put the butterfly wing on the table and it broke. (**The butterfly wing**) | Thm 3.4s | Thm 2.6s | Thm* 2.5s | WB152 |
-| WSC267 table_broke | I put the heavy book on the table and it broke. (**The table**) | Thm 2.8s | Thm 3.5s | GaveUp | WB152 |
-| WSC268 madonna_couldnt_stand | Madonna fired her trainer because she couldn't stand her boyfriend. (**Madonna**) | Thm 3.0s | Thm 3.6s | Thm* 2.2s | WB153 |
-| WSC269 trainer_slept_with | Madonna fired her trainer because she slept with her boyfriend. (**The trainer**) | Thm 3.1s | Thm 7.6s | Thm* 1.6s | WB153 |
-| WSC270 madonnas_boyfriend | Madonna fired her trainer because she slept with her boyfriend. (**Madonna**) | Thm 3.0s | Thm 7.5s | Thm* 15.2s | WB153 |
-| WSC271 trainers_boyfriend | Madonna fired her trainer because she couldn't stand her boyfriend. (**The trainer**) | Thm 2.5s | Thm 4.0s | Thm* 2.6s | WB153 |
-| WSC272 rebecca_suspected | Carol believed that Rebecca suspected that she had stolen the watch. (**Carol**) | Thm 2.0s | Thm 1.8s | GaveUp | WB154 |
-| WSC273 rebecca_regretted | Carol believed that Rebecca regretted that she had stolen the watch. (**Rebecca**) | Thm 2.2s | Thm 5.8s | Thm* 2.1s | WB154 |
-| WSC274 ovid_influenced_shakespeare | This book introduced Shakespeare to Ovid; it was a major influence on his writing. (**Shakespeare**) | Thm 2.0s | Thm 1.7s | GaveUp | WB155 |
-| WSC275 goethe_influenced | This book introduced Shakespeare to Goethe; it was a major influence on his writing. (**Goethe**) | Thm 1.7s | Thm 2.7s | GaveUp | WB155 |
-| WSC276 selection_of_ovid | This book introduced Shakespeare to Ovid; it was a fine selection of his writing. (**Ovid**) | Thm 2.1s | Thm 2.4s | GaveUp | WB155 |
-| WSC277 selection_of_shakespeare | This book introduced Shakespeare to Goethe; it was a fine selection of his writing. (**Shakespeare**) | Thm 2.1s | Thm 1.7s | GaveUp | WB155 |
-| WSC278 alice_good_luck | Alice looked for her friend Jade in the crowd. Since she always has good luck, Alice spotted her quickly. (**Alice**) | Thm 1.8s | Thm 1.6s | Thm* 1.5s | WB156 |
-| WSC279 jade_red_turban | Alice looked for her friend Jade in the crowd. Since she always wears a red turban, Alice spotted her quickly. (**Jade**) | Thm 1.9s | Thm 1.8s | Thm* 1.5s | WB156 |
-| WSC280 ethan_was_it | During a game of tag, Ethan chased Luke because he was "it". (**Ethan**) | Thm 1.6s | Thm 1.7s | Thm* 1.6s | WB157 |
-| WSC281 luke_was_it | During a game of tag, Ethan ran from Luke because he was "it". (**Luke**) | Thm 1.5s | Thm 1.7s | GaveUp | WB157 |
-| WSC282 judges_stupid | At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so stupid. (**the judges**) | Thm 1.8s | Thm 1.9s | Thm* 1.5s | WB158 |
-| WSC283 chatbots_advanced | At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so advanced. (**the chatbots**) | Thm 1.5s | Thm 2.0s | GaveUp | WB158 |
-| WSC284 old_password_forgettable | The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Huntertropic wrestles" as it was easy to forget. (**GrWQWu8JyC**) | Thm 1.6s | Thm 1.8s | GaveUp | WB159 |
-| WSC285 new_password_memorable | The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Huntertropic wrestles" as it was easy to remember. (**willow-towered Canopy Huntertropic wrestles**) | Thm 1.9s | Thm 1.7s | Thm* 1.4s | WB159 |
+| WSC053 painting_right_of_bookcase | The painting in Mark's living room shows an oak tree. It is to the right of the bookcase. (**The painting**) | Thm 2.1s | Thm 2.7s | GaveUp | WB38 WB39 |
+| WSC054 oak_right_of_house | The painting in Mark's living room shows an oak tree. It is to the right of a house. (**The oak tree**) | Thm 2.0s | Thm 2.5s | GaveUp | WB39 WB40 |
+| WSC055 see_garden_through_gap | There is a gap in the wall. You can see the garden through it . (**The gap**) | Thm 2.0s | Thm 2.7s | GaveUp | WB41 WB43 |
+| WSC056 see_garden_behind_wall | There is a gap in the wall. You can see the garden behind it . (**The wall**) | Thm 2.4s | Thm 1.7s | GaveUp | WB44 |
+| WSC057 drain_cleaned | The drain is clogged with hair. It has to be cleaned. (**The drain**) | Thm 3.2s | Thm 2.8s | GaveUp | WB61 |
+| WSC058 hair_removed | The drain is clogged with hair. It has to be removed. (**The hair**) | Thm 2.9s | Thm 2.8s | GaveUp | WB61 |
+| WSC059 meeting_was_short | My meeting started at 4:00 and I needed to catch the train at 4:30, so there wasn't much time. Luckily, it was short, so it worked out. (**The meeting**) | Thm 2.7s | Thm 2.7s | GaveUp | WB59 |
+| WSC060 train_was_delayed | My meeting started at 4:00 and I needed to catch the train at 4:30, so there wasn't much time. Luckily, it was delayed, so it worked out. (**The train**) | Thm 2.8s | Thm 2.1s | Thm* 1.7s | WB59 |
+| WSC061 cant_see_around_pillar | There is a pillar between me and the stage, and I can't see around it . (**The pillar**) | Thm 3.1s | Thm 2.2s | GaveUp | WB45 WB46 |
+| WSC062 cant_see_stage | There is a pillar between me and the stage, and I can't see it . (**The stage**) | Thm 3.2s | Thm 2.7s | GaveUp | WB47 |
+| WSC063 cant_hear_announcement | They broadcast an announcement, but a subway came into the station and I couldn't hear it . (**The announcement**) | Thm 10.9s | Thm 2.9s | GaveUp | WB49 |
+| WSC064 cant_hear_over_subway | They broadcast an announcement, but a subway came into the station and I couldn't hear over it . (**The subway**) | Thm 2.0s | Thm 2.6s | GaveUp | WB48 |
+| WSC065 concert_continued_but | In the middle of the outdoor concert, the rain started falling, but it continued until 10. (**The concert**) | Thm 2.2s | Thm 2.5s | GaveUp | WB50 |
+| WSC066 rain_continued_and | In the middle of the outdoor concert, the rain started falling, and it continued until 10. (**The rain**) | Thm 2.2s | Thm 4.5s | GaveUp | WB51 |
+| WSC067 rag_in_trash | I used an old rag to clean the knife, and then I put it in the trash. (**The rag**) | Thm 2.9s | Thm 4.8s | GaveUp | WB53 |
+| WSC068 knife_in_drawer | I used an old rag to clean the knife, and then I put it in the drawer. (**The knife**) | Thm 2.8s | Thm 2.8s | GaveUp | WB52 WB53 |
+| WSC069 ann_asked_because_forgot | Ann asked Mary what time the library closes, because she had forgotten. (**Ann**) | Thm 2.5s | Thm 8.1s | Thm* 1.7s | WB54 |
+| WSC070 ann_asked_but_mary_forgot | Ann asked Mary what time the library closes, but she had forgotten. (**Mary**) | Thm 3.1s | Thm 2.4s | GaveUp | WB54 |
+| WSC071 bottle_handy | I took the water bottle out of the backpack so that it would be handy. (**The water bottle**) | Thm 2.5s | Thm 2.6s | Thm* 1.7s | WB55 |
+| WSC072 backpack_lighter | I took the water bottle out of the backpack so that it would be lighter. (**The backpack**) | Thm 2.4s | Thm 2.4s | Thm* 1.6s | WB55 |
+| WSC073 pot_too_tall | I couldn't put the pot on the shelf because it was too tall. (**The pot**) | Thm 1.8s | Thm 2.6s | GaveUp | WB03 WB05 |
+| WSC074 shelf_too_high | I couldn't put the pot on the shelf because it was too high. (**The shelf**) | Thm 2.6s | Thm 2.3s | T/O | WB04 WB05 |
+| WSC075 map_very_good | I'm sure that my map will show this building; it is very good. (**The map**) | Thm 2.5s | Thm 2.7s | Thm* 2.3s | WB56 |
+| WSC076 building_very_famous | I'm sure that my map will show this building; it is very famous. (**The building**) | Thm 2.4s | Thm 2.2s | GaveUp | WB56 |
+| WSC077 bob_generous | Bob paid for Charlie's college education. He is very generous. (**Bob**) | Thm 2.4s | Thm 2.3s | Thm* 2.5s | WB57 |
+| WSC078 charlie_grateful | Bob paid for Charlie's college education. He is very grateful. (**Charlie**) | Thm 2.5s | Thm 2.2s | GaveUp | WB57 |
+| WSC079 bob_hurt | Bob paid for Charlie's college education, but now Charlie acts as though it never happened. He is very hurt. (**Bob**) | Thm 1.8s | Thm 2.8s | GaveUp | WB58 |
+| WSC080 charlie_ungrateful | Bob paid for Charlie's college education, but now Charlie acts as though it never happened. He is very ungrateful. (**Charlie**) | Thm 2.3s | Thm 2.4s | Thm* 2.6s | WB58 |
+| WSC081 bob_would_have_won | Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have won. (**Bob**) | Thm 1.6s | Thm 2.6s | GaveUp | WB62 |
+| WSC082 adam_would_have_lost | Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have lost. (**Adam**) | Thm 2.6s | Thm 2.0s | Thm* 1.9s | WB62 |
+| WSC083 adam_would_be_gone | Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be gone by this time. (**Adam**) | Thm 2.6s | Thm 1.8s | GaveUp | WB63 |
+| WSC084 bob_would_be_here | Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be here by this time. (**Bob**) | Thm 1.8s | Thm 2.3s | Thm* 2.2s | WB63 |
+| WSC085 con_artist_gets_money | If the con artist has succeeded in fooling Sam, he would have gotten a lot of money. (**The con artist**) | Thm 1.7s | Thm 2.8s | Thm* 2.6s | WB64 |
+| WSC086 sam_loses_money | If the con artist has succeeded in fooling Sam, he would have lost a lot of money. (**Sam**) | Thm 3.0s | Thm 2.9s | Thm* 2.7s | WB64 |
+| WSC087 dog_was_hot | It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was hot. (**The dog**) | Thm 2.8s | Thm 2.6s | GaveUp | WB65 |
+| WSC088 spot_was_cooler | It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was cooler. (**The spot under the tree**) | Thm 2.9s | Thm 2.8s | Thm* 2.5s | WB65 |
+| WSC089 cat_too_impatient | The cat was lying by the mouse hole waiting for the mouse, but it was too impatient. (**The cat**) | Thm 2.3s | Thm 3.0s | GaveUp | WB66 |
+| WSC090 mouse_too_cautious | The cat was lying by the mouse hole waiting for the mouse, but it was too cautious. (**The mouse**) | Thm 2.2s | Thm 3.0s | GaveUp | WB66 |
+| WSC091 anne_charming_woman | Anne gave birth to a daughter last month. She is a very charming woman. (**Anne**) | Thm 2.2s | Thm 2.6s | GaveUp | WB67 |
+| WSC092 daughter_charming_baby | Anne gave birth to a daughter last month. She is a very charming baby. (**Anne's daughter**) | Thm 2.2s | Thm 2.6s | GaveUp | WB67 |
+| WSC093 alice_strange_chatting | Alice tried frantically to stop her daughter from chatting at the party, leaving us to wonder why she was behaving so strangely. (**Alice**) | Thm 3.3s | Thm 2.8s | GaveUp | WB68 |
+| WSC094 daughter_strange_barking | Alice tried frantically to stop her daughter from barking at the party, leaving us to wonder why she was behaving so strangely. (**Alice's daughter**) | Thm 2.8s | Thm 2.4s | GaveUp | WB68 |
+| WSC095 jim_yelling_unhappy | I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know why he was, but he looked very unhappy. (**Jim**) | Thm 1.7s | Thm 2.1s | GaveUp | WB69 |
+| WSC096 guy_unknown_unhappy | I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know who he was, but he looked very unhappy. (**the guy in uniform**) | Thm 1.7s | Thm 2.4s | GaveUp | - |
+| WSC097 fish_was_hungry | The fish ate the worm. It was hungry. (**The fish**) | Thm 2.2s | Thm 1.8s | GaveUp | WB70 |
+| WSC098 worm_was_tasty | The fish ate the worm. It was tasty. (**The worm**) | Thm 2.6s | Thm 2.0s | GaveUp | WB70 |
+| WSC099 key_couldnt_get_in | I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it in. (**The key**) | Thm 3.2s | Thm 1.9s | GaveUp | WB71 |
+| WSC100 gum_couldnt_get_out | I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it out. (**The chewing gum**) | Thm 10.9s | Thm 4.3s | GaveUp | WB71 |
+| WSC101 dog_waited_bottom | The dog chased the cat, which ran up a tree. It waited at the bottom. (**The dog**) | Thm 5.1s | Thm 3.5s | GaveUp | WB72 |
+| WSC102 cat_waited_top | The dog chased the cat, which ran up a tree. It waited at the top. (**The cat**) | Thm 2.2s | Thm 2.3s | GaveUp | WB72 |
+| WSC103 tree_removed | In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it removed. (**The tree**) | Thm 2.5s | Thm 3.5s | GaveUp | WB73 |
+| WSC104 roof_repaired | In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it repaired. (**The roof**) | Thm 2.1s | Thm 4.5s | GaveUp | WB73 |
+| WSC105 customer_to_police | The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the police station. (**The customer**) | Thm 2.7s | Thm 2.6s | GaveUp | WB74 |
+| WSC106 teller_to_hospital | The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the hospital. (**The teller**) | Thm 3.2s | Thm 45.4s | Thm* 2.2s | WB74 |
+| WSC107 john_annoyed | John was doing research in the library when he heard a man humming and whistling. He was very annoyed. (**John**) | Thm 1.8s | Thm 5.9s | Thm* 1.8s | WB75 |
+| WSC108 man_annoying | John was doing research in the library when he heard a man humming and whistling. He was very annoying. (**The man**) | Thm 1.7s | Thm 2.7s | GaveUp | WB75 |
+| WSC109 john_impressed | John was jogging through the park when he saw a man juggling watermelons. He was very impressed. (**John**) | Thm 2.7s | Thm 2.7s | Thm* 2.0s | WB75 |
+| WSC110 juggler_impressive | John was jogging through the park when he saw a man juggling watermelons. He was very impressive. (**The juggler**) | Thm 2.3s | Thm 3.1s | T/O | WB75 |
+| WSC111 bob_very_ill | Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very ill. (**Bob**) | Thm 2.0s | Thm 2.1s | Thm* 1.6s | WB76 |
+| WSC112 carl_very_concerned | Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very concerned. (**Carl**) | Thm 2.0s | Thm 1.8s | Thm* 1.6s | WB76 |
+| WSC113 couple_fifteen | Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are fifteen. (**Sam and Amy**) | Thm 1.8s | Thm 1.8s | GaveUp | WB77 |
+| WSC114 parents_snobs | Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are snobs. (**Amy's parents**) | Thm 2.2s | Thm 2.7s | Thm* 1.7s | WB77 |
+| WSC115 mark_more_truthful | Mark told Pete many lies about himself, which Pete included in his book. He should have been more truthful. (**Mark**) | Thm 3.1s | Thm 1.9s | Thm* 1.8s | WB78 |
+| WSC116 pete_more_skeptical | Mark told Pete many lies about himself, which Pete included in his book. He should have been more skeptical. (**Pete**) | Thm 2.2s | Thm 1.9s | Thm* 2.6s | WB78 |
+| WSC117 moving_out_of_old_house | Joe has sold his house and bought a new one a few miles away. He will be moving out of it on Thursday. (**The old house**) | Thm 2.7s | Thm 2.4s | GaveUp | WB79 |
+| WSC118 moving_into_new_house | Joe has sold his house and bought a new one a few miles away. He will be moving into it on Thursday. (**The new house**) | Thm 2.7s | Thm 3.0s | GaveUp | WB79 |
+| WSC119 people_gripped | Many people start to read Paul's books and can't put them down. They are gripped because Paul writes so well. (**People**) | Thm 1.7s | Thm 1.8s | GaveUp | WB80 |
+| WSC120 books_popular | Many people start to read Paul's books and can't put them down. They are popular because Paul writes so well. (**Paul's books**) | Thm 1.8s | Thm 2.2s | Thm* 1.9s | WB80 |
+| WSC121 flute_had_since_child | Mary took out her flute and played one of her favorite pieces. She has had it since she was a child. (**The flute**) | Thm 2.0s | Thm 2.1s | GaveUp | WB120 |
+| WSC122 piece_loved_since_child | Mary took out her flute and played one of her favorite pieces. She has loved it since she was a child. (**The piece**) | Thm 2.0s | Thm 2.7s | CSat | WB120 |
+| WSC123 chair_broken_stand | Sam pulled up a chair to the piano, but it was broken, so he had to stand instead. (**The chair**) | Thm 2.1s | Thm 7.6s | GaveUp | WB81 |
+| WSC124 piano_broken_sing | Sam pulled up a chair to the piano, but it was broken, so he had to sing instead. (**The piano**) | Thm 1.9s | Thm 2.0s | GaveUp | WB81 |
+| WSC125 newspaper_in_backpack | Since it was raining, I carried the newspaper in my backpack to keep it dry. (**The newspaper**) | Thm 2.8s | Thm 2.9s | Thm* 2.0s | WB82 |
+| WSC126 backpack_under_newspaper | Since it was raining, I carried the newspaper over my backpack to keep it dry. (**The backpack**) | Thm 2.9s | Thm 20.2s | Thm* 2.4s | WB82 |
+| WSC127 sara_reads_book | Sara borrowed the book from the library because she needs it for an article she is working on. She reads it when she gets home from work. (**The book**) | Thm 3.4s | Thm 2.9s | GaveUp | WB83 |
+| WSC128 sara_writes_article | Sara borrowed the book from the library because she needs it for an article she is working on. She writes it when she gets home from work. (**The article**) | Thm 2.7s | Thm 3.0s | GaveUp | WB83 |
+| WSC129 tide_knocked_castle | This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the tide knocked it down. (**The sand castle**) | Thm 3.4s | Thm 2.7s | GaveUp | WB84 |
+| WSC130 wind_knocked_flag | This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the wind knocked it down. (**The flag**) | Thm 1.9s | Thm 2.2s | GaveUp | WB84 |
+| WSC131 jane_disappointed | Jane knocked on Susan's door, but there was no answer. She was disappointed. (**Jane**) | Thm 2.6s | Thm 1.7s | Thm* 2.2s | WB85 |
+| WSC132 susan_was_out | Jane knocked on Susan's door, but there was no answer. She was out. (**Susan**) | Thm 1.9s | Thm 2.2s | GaveUp | WB09 |
+| WSC133 jane_invited_susan_out | Jane knocked on the door, and Susan answered it. She invited her to come out. (**Jane**) | Thm 3.0s | T/O | GaveUp | WB86 |
+| WSC134 susan_invited_jane_in | Jane knocked on the door, and Susan answered it. She invited her to come in. (**Susan**) | Thm 7.8s | Thm 2.8s | GaveUp | WB86 |
+| WSC135 sam_eager_to_speak | Sam took French classes from Adam, because he was eager to speak it fluently. (**Sam**) | Thm 2.4s | Thm 1.9s | Thm* 1.9s | WB87 |
+| WSC136 adam_known_fluent | Sam took French classes from Adam, because he was known to speak it fluently. (**Adam**) | Thm 1.9s | Thm 2.2s | Thm* 1.9s | WB87 |
+| WSC137 couldnt_use_path | The path to the lake was blocked, so we couldn't use it . (**The path**) | Thm 2.3s | Thm 2.0s | Thm* 2.2s | WB88 |
+| WSC138 couldnt_reach_lake | The path to the lake was blocked, so we couldn't reach it . (**The lake**) | Thm 2.4s | Thm 1.9s | GaveUp | WB88 |
+| WSC139 sun_was_out | The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was out. (**The sun**) | Thm 2.6s | Thm 1.8s | GaveUp | WB89 |
+| WSC140 cloud_was_gone | The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was gone. (**The cloud**) | Thm 1.6s | Thm 1.7s | GaveUp | WB89 |
+| WSC141 lake_safer | We went to the lake, because a shark had been seen at the ocean beach, so it was a safer place to swim. (**The lake**) | Thm 1.8s | Thm 1.7s | Thm* 2.2s | WB90 |
+| WSC142 ocean_beach_dangerous | We went to the lake, because a shark had been seen at the ocean beach, so it was a dangerous place to swim. (**The ocean beach**) | Thm 2.4s | Thm 1.6s | T/O | WB90 |
+| WSC143 shepherds_like_golfers | Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like golfers. (**The shepherds**) | Thm 2.6s | Thm 3.2s | T/O | WB91 |
+| WSC144 sheep_like_dogs | Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like dogs. (**The sheep**) | Thm 2.5s | Thm 1.8s | T/O | WB91 |
+| WSC145 mary_could_work | Mary tucked her daughter Anne into bed, so that she could work. (**Mary**) | Thm 2.7s | Thm 3.0s | GaveUp | WB92 |
+| WSC146 anne_could_sleep | Mary tucked her daughter Anne into bed, so that she could sleep. (**Mary's daughter**) | Thm 2.1s | Thm 11.6s | T/O | WB92 |
+| WSC147 couple_not_prepared | Fred and Alice had very warm down coats, but they were not prepared for the cold in Alaska. (**Fred and Alice**) | Thm 2.1s | Thm 2.8s | GaveUp | WB93 |
+| WSC148 coats_not_enough | Fred and Alice had very warm down coats, but they were not enough for the cold in Alaska. (**coats**) | Thm 2.5s | Thm 2.1s | GaveUp | WB93 |
+| WSC149 thomson_travelling | Thomson visited Cooper's grave in 1765. At that date he had been travelling for five years. (**Thomson**) | Thm 1.7s | Thm 1.7s | GaveUp | WB94 |
+| WSC150 cooper_dead | Thomson visited Cooper's grave in 1765. At that date he had been dead for five years. (**Cooper**) | Thm 2.8s | Thm 2.8s | GaveUp | WB94 |
+| WSC151 jackson_lived_later | Jackson was greatly influenced by Arnold, though he lived two centuries later. (**Jackson**) | Thm 2.1s | Thm 2.1s | GaveUp | WB95 |
+| WSC152 arnold_lived_earlier | Jackson was greatly influenced by Arnold, though he lived two centuries earlier. (**Arnold**) | Thm 2.3s | Thm 2.1s | GaveUp | WB95 |
+| WSC153 tree_too_thick | I can't cut that tree down with that axe; it is too thick. (**The tree**) | Thm 2.8s | Thm 2.8s | GaveUp | WB96 |
+| WSC154 axe_too_small | I can't cut that tree down with that axe; it is too small. (**The axe**) | Thm 2.2s | Thm 2.4s | Thm* 2.5s | WB96 |
+| WSC155 kill_foxes | The foxes are getting in at night and attacking the chickens. I shall have to kill them . (**The foxes**) | Thm 2.9s | Thm 2.6s | GaveUp | WB97 |
+| WSC156 guard_chickens | The foxes are getting in at night and attacking the chickens. I shall have to guard them . (**The chickens**) | Thm 3.0s | Thm 3.0s | GaveUp | WB97 |
+| WSC157 foxes_bold | The foxes are getting in at night and attacking the chickens. They have gotten very bold. (**The foxes**) | Thm 2.9s | Thm 2.7s | Thm* 2.7s | WB98 |
+| WSC158 chickens_nervous | The foxes are getting in at night and attacking the chickens. They have gotten very nervous. (**The chickens**) | Thm 2.0s | Thm 2.6s | GaveUp | WB98 |
+| WSC159 opened_eyes | Fred covered his eyes with his hands, because the wind was blowing sand around. He opened them when the wind stopped. (**His eyes**) | Thm 2.3s | Thm 2.9s | GaveUp | WB99 |
+| WSC160 lowered_hands | Fred covered his eyes with his hands, because the wind was blowing sand around. He lowered them when the wind stopped. (**His hands**) | Thm 2.7s | Thm 2.8s | GaveUp | WB99 |
+| WSC161 terpsichore_hard | The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was too hard to pronounce. (**Terpsichore**) | Thm 2.8s | Thm 2.8s | GaveUp | WB100 |
+| WSC162 tina_easier | The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was easier to pronounce. (**Tina**) | Thm 2.2s | Thm 2.9s | Thm* 2.4s | WB100 |
+| WSC163 fred_got_up | Fred watched TV while George went out to buy groceries. After an hour he got up. (**Fred**) | Thm 9.1s | Thm 7.4s | T/O | WB101 |
+| WSC164 george_got_back | Fred watched TV while George went out to buy groceries. After an hour he got back. (**George**) | Thm 2.8s | Thm 3.0s | GaveUp | WB101 |
+| WSC165 turned_on_dishwasher | Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it on. (**The dishwasher**) | Thm 3.0s | Thm 3.4s | GaveUp | WB102 |
+| WSC166 turned_off_tv | Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it off. (**The TV**) | Thm 3.5s | Thm 2.9s | GaveUp | WB102 |
+| WSC167 fred_is_remarkable | Fred is the only man still alive who remembers my great-grandfather. He is a remarkable man. (**Fred**) | Thm 2.4s | Thm 2.3s | GaveUp | WB103 |
+| WSC168 great_grandfather_was_remarkable | Fred is the only man still alive who remembers my great-grandfather. He was a remarkable man. (**My great-grandfather**) | Thm 2.7s | Thm 2.9s | T/O | WB103 |
+| WSC169 fred_twelve_years | Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve years old. (**Fred**) | Thm 2.5s | Thm 2.9s | GaveUp | WB104 |
+| WSC170 father_twelve_months | Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve months old. (**My father**) | Thm 3.1s | Thm 2.2s | GaveUp | WB104 |
+| WSC171 kamchatka_defeated | In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were defeated within weeks. (**Kamchatka**) | Thm 3.1s | Thm 3.1s | GaveUp | WB105 |
+| WSC172 yakutsk_victorious | In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were victorious within weeks. (**Yakutsk**) | Thm 2.8s | Thm 2.6s | GaveUp | WB105 |
+| WSC173 minnow_get_away | Look! There is a minnow swimming right below that duck! It had better get away to safety fast! (**The minnow**) | Thm 2.7s | Thm 2.9s | GaveUp | WB106 |
+| WSC174 duck_get_away | Look! There is a shark swimming right below that duck! It had better get away to safety fast! (**The duck**) | Thm 2.9s | Thm 3.1s | GaveUp | WB106 |
+| WSC175 archaeologists_hunted_evidence | Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for evidence on the river banks. (**Archaeologists**) | Thm 3.0s | Thm 2.7s | GaveUp | WB107 |
+| WSC176 humans_hunted_deer | Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for deer on the river banks. (**Prehistoric humans**) | Thm 2.8s | Thm 2.9s | GaveUp | WB107 |
+| WSC177 scientists_began | The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They began two years ago. (**The scientists**) | Thm 2.6s | Thm 3.0s | T/O | WB108 |
+| WSC178 fish_appeared | The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They appeared two years ago. (**The fish**) | Thm 3.0s | Thm 2.4s | T/O | WB108 |
+| WSC179 journalists_persistent | The journalists interviewed the stars of the new movie. They were very persistent, so the interview lasted for a long time. (**The journalists**) | Thm 2.3s | Thm 2.7s | Thm* 2.5s | WB109 |
+| WSC180 stars_cooperative | The journalists interviewed the stars of the new movie. They were very cooperative, so the interview lasted for a long time. (**The stars**) | Thm 2.9s | Thm 2.2s | Thm* 2.7s | WB109 |
+| WSC181 police_stop_drug_trade | The police arrested all of the gang members. They were trying to stop the drug trade in the neighborhood. (**The police**) | Thm 3.1s | Thm 18.3s | GaveUp | WB110 |
+| WSC182 gang_run_drug_trade | The police arrested all of the gang members. They were trying to run the drug trade in the neighborhood. (**The gang members**) | Thm 3.3s | Thm 2.9s | GaveUp | WB110 |
+| WSC183 cake_has_butter | I put the cake away in the refrigerator. It has a lot of butter in it. (**The cake**) | Thm 2.2s | Thm 3.2s | GaveUp | WB111 |
+| WSC184 fridge_has_leftovers | I put the cake away in the refrigerator. It has a lot of leftovers in it. (**The refrigerator**) | Thm 2.2s | Thm 2.9s | GaveUp | WB111 |
+| WSC185 ankles_better | Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be better. (**The ankles**) | Thm 2.1s | Thm 3.1s | GaveUp | WB112 |
+| WSC186 crutches_unnecessary | Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be unnecessary. (**The crutches**) | Thm 3.6s | Thm 3.2s | GaveUp | WB112 |
+| WSC187 sponsors_minority | When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the minority. (**The sponsors**) | Thm 2.7s | Thm 2.5s | CSat | WB113 |
+| WSC188 opponents_majority | When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the majority. (**The opponents**) | Thm 3.0s | Thm 7.8s | GaveUp | WB113 |
+| WSC189 make_more_oatmeal | Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make more of them . (**The oatmeal cookies**) | Thm 2.6s | Thm 2.9s | GaveUp | WB114 |
+| WSC190 make_fewer_chocolate | Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make fewer of them . (**The chocolate chip cookies**) | Thm 2.5s | Thm 2.5s | GaveUp | WB114 |
+| WSC191 not_enough_copies | We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply not enough of them . (**copies of the newsletter**) | Thm 2.8s | Thm 2.5s | GaveUp | WB115 WB05 |
+| WSC192 too_many_chairs | We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply too many of them . (**chairs**) | Thm 2.4s | Thm 2.7s | GaveUp | WB115 WB05 |
+| WSC193 pin_left_hole | I stuck a pin through a carrot. When I pulled the pin out, it left a hole. (**The pin**) | Thm 4.2s | Thm 2.6s | GaveUp | WB116 |
+| WSC194 carrot_had_hole | I stuck a pin through a carrot. When I pulled the pin out, it had a hole. (**The carrot**) | Thm 2.8s | Thm 2.1s | GaveUp | WB116 |
+| WSC195 pen_full_of_coffee | I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of coffee. (**The pen**) | Thm 2.7s | Thm 2.3s | GaveUp | WB117 |
+| WSC196 coffee_full_of_ink | I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of ink. (**The coffee**) | Thm 2.1s | Thm 2.0s | GaveUp | WB117 |
+| WSC197 steve_admires_fred | Steve follows Fred's example in everything. He admires him hugely. (**Steve**) | Thm 2.5s | Thm 2.9s | CSat | WB118 |
+| WSC198 fred_influences_steve | Steve follows Fred's example in everything. He influences him hugely. (**Fred**) | Thm 3.4s | Thm 2.4s | CSat | WB118 |
+| WSC199 table_too_wide | The table won't fit through the doorway because it is too wide. (**The table**) | Thm 2.7s | Thm 2.4s | GaveUp | WB119 |
+| WSC200 doorway_too_narrow | The table won't fit through the doorway because it is too narrow. (**The doorway**) | Thm 2.5s | Thm 2.4s | GaveUp | WB119 |
+| WSC201 sweater_dowdy | Grace was happy to trade me her sweater for my jacket. She thinks it looks dowdy on her. (**The sweater**) | Thm 11.9s | Thm 3.0s | GaveUp | WB121 |
+| WSC202 jacket_great | Grace was happy to trade me her sweater for my jacket. She thinks it looks great on her. (**The jacket**) | Thm 11.7s | Thm 2.7s | GaveUp | WB121 |
+| WSC203 john_hired_bill | John hired Bill to take care of him . (**John**) | Thm 2.9s | Thm 3.6s | GaveUp | WB122 |
+| WSC204 john_hired_himself_out | John hired himself out to Bill to take care of him . (**Bill**) | Thm 2.1s | Thm 2.6s | GaveUp | WB122 |
+| WSC205 john_promised_to_leave | John promised Bill to leave, so an hour later he left. (**John**) | Thm 3.2s | Thm 5.0s | Thm* 2.6s | WB123 |
+| WSC206 bill_ordered_to_leave | John ordered Bill to leave, so an hour later he left. (**Bill**) | Thm 2.6s | Thm 5.2s | Thm* 2.2s | WB123 |
+| WSC207 goodman_research | Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his research. (**Goodman**) | Thm 3.0s | Thm 2.5s | T/O | WB107 |
+| WSC208 xenophanes_childhood | Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his childhood. (**Xenophanes**) | Thm 3.1s | Thm 3.2s | Thm* 2.4s | WB124 |
+| WSC209 emma_education | Emma's mother had died long ago, and her education had been managed by an excellent woman as governess. (**Emma**) | Thm 2.9s | Thm 3.2s | GaveUp | WB125 |
+| WSC210 mother_place_taken | Emma's mother had died long ago, and her place had been taken by an excellent woman as governess. (**Emma's mother**) | Thm 2.5s | Thm 2.8s | GaveUp | WB125 |
+| WSC211 jane_got_no_answer | Jane knocked on Susan's door but she did not get an answer. (**Jane**) | Thm 2.4s | Thm 2.7s | GaveUp | WB126 |
+| WSC212 susan_did_not_answer | Jane knocked on Susan's door but she did not answer. (**Susan**) | Thm 2.3s | Thm 2.2s | GaveUp | WB126 |
+| WSC213 joe_received_report | Joe paid the detective after he received the final report on the case. (**Joe**) | Thm 3.2s | Thm 3.2s | GaveUp | WB127 |
+| WSC214 detective_delivered_report | Joe paid the detective after he delivered the final report on the case. (**the detective**) | Thm 2.6s | Thm 3.0s | GaveUp | WB127 |
+| WSC215 beth_counted_to_ten | Beth didn't get angry with Sally, who had cut her off, because she stopped and counted to ten. (**Beth**) | Thm 3.0s | Thm 3.0s | Thm* 2.7s | WB128 |
+| WSC216 sally_apologized | Beth didn't get angry with Sally, who had cut her off, because she stopped and apologized. (**Sally**) | Thm 2.6s | Thm 2.8s | GaveUp | WB128 |
+| WSC217 jim_empty_glass | Jim signaled the barman and gestured toward his empty glass (**Jim**) | Thm 3.2s | Thm 32.0s | Thm* 5.6s | WB129 |
+| WSC218 barman_bathroom_key | Jim signaled the barman and gestured toward his bathroom key. (**The barman**) | Thm 3.1s | Thm 24.7s | GaveUp | WB129 |
+| WSC219 dan_dibs_slow | Dan took the rear seat while Bill claimed the front because his "Dibs!" was slow. (**Dan**) | Thm 2.3s | Thm 2.5s | GaveUp | WB130 |
+| WSC220 bill_dibs_quicker | Dan took the rear seat while Bill claimed the front because his "Dibs!" was quicker. (**Bill**) | Thm 3.0s | Thm 2.7s | GaveUp | WB130 |
+| WSC221 tom_moved_bishop | Tom said "Check" to Ralph as he moved his bishop. (**Tom**) | Thm 3.5s | Thm 3.0s | Thm* 2.6s | WB131 |
+| WSC222 tom_took_ralphs_bishop | Tom said "Check" to Ralph as he took his bishop. (**Ralph**) | Thm 3.3s | Thm 2.3s | GaveUp | WB131 |
+| WSC223 andrea_saw_strip | As Andrea in the crop duster passed over Susan, she could see the landing strip. (**Andrea**) | Thm 4.0s | Thm 2.7s | T/O | WB132 |
+| WSC224 susan_saw_gear | As Andrea in the crop duster passed over Susan, she could see the landing gear. (**Susan**) | Thm 2.5s | Thm 3.1s | GaveUp | WB132 |
+| WSC225 tom_drive_alone | Tom gave Ralph a lift to school so he wouldn't have to drive alone. (**Tom**) | Thm 2.5s | Thm 3.1s | Thm* 2.3s | WB133 |
+| WSC226 ralph_walk | Tom gave Ralph a lift to school so he wouldn't have to walk. (**Ralph**) | Thm 2.8s | Thm 2.0s | GaveUp | WB133 |
+| WSC227 bill_full | Bill passed the half-empty plate to John because he was full. (**Bill**) | Thm 2.5s | Thm 2.6s | Thm* 2.8s | WB134 |
+| WSC228 john_hungry | Bill passed the half-empty plate to John because he was hungry. (**John**) | Thm 2.6s | Thm 3.1s | Thm* 2.8s | WB134 |
+| WSC229 bill_turn_over | Bill passed the gameboy to John because his turn was over. (**Bill**) | Thm 2.4s | Thm 5.3s | Thm* 1.9s | WB135 |
+| WSC230 john_turn_next | Bill passed the gameboy to John because his turn was next. (**John**) | Thm 3.4s | Thm 3.4s | Thm* 1.9s | WB135 |
+| WSC231 man_shoulders | The man lifted the boy onto his shoulders. (**The man**) | Thm 3.2s | Thm 2.7s | GaveUp | WB136 |
+| WSC232 boy_bunk_bed | The man lifted the boy onto his bunk bed. (**The boy**) | Thm 2.0s | Thm 2.3s | GaveUp | WB136 |
+| WSC233 woman_stretching_back | Stretching her back, the woman smiled at the girl. (**The woman**) | Thm 4.1s | Thm 18.0s | GaveUp | WB137 |
+| WSC234 girl_patted_back | Patting her back, the woman smiled at the girl. (**The girl**) | Thm 3.0s | Thm 2.5s | T/O | WB137 |
+| WSC235 billy_toy_not_accepted | Billy cried because Toby wouldn't accept his toy. (**Billy**) | Thm 3.1s | Thm 2.0s | GaveUp | WB138 |
+| WSC236 toby_toy_not_shared | Billy cried because Toby wouldn't share his toy. (**Toby**) | Thm 3.0s | Thm 7.4s | Thm* 2.3s | WB138 |
+| WSC237 lily_silence | Lily spoke to Donna, breaking her silence. (**Lily**) | Thm 3.4s | Thm 4.9s | Thm* 2.5s | WB139 |
+| WSC238 donna_concentration | Lily spoke to Donna, breaking her concentration. (**Donna**) | Thm 2.4s | Thm 2.2s | T/O | WB139 |
+| WSC239 tommy_sympathetic_look | When Tommy dropped his ice cream, Timmy giggled, so father gave him a sympathetic look. (**Tommy**) | Thm 4.7s | T/O | GaveUp | WB140 |
+| WSC240 timmy_stern_look | When Tommy dropped his ice cream, Timmy giggled, so father gave him a stern look. (**Timmy**) | Thm 8.6s | T/O | GaveUp | WB140 |
+| WSC241 ollie_legs_ached | As Ollie carried Tommy up the long winding steps, his legs ached. (**Ollie**) | Thm 2.6s | Thm 32.5s | GaveUp | WB141 |
+| WSC242 tommy_legs_dangled | As Ollie carried Tommy up the long winding steps, his legs dangled. (**Tommy**) | Thm 2.8s | Thm 3.1s | Thm* 5.7s | WB141 |
+| WSC243 father_arms | The father carried the sleeping boy in his arms (**The father**) | Thm 2.8s | Thm 3.1s | GaveUp | WB142 |
+| WSC244 boy_bassinet | The father carried the sleeping boy in his bassinet. (**The boy**) | Thm 2.3s | Thm 2.9s | GaveUp | WB142 |
+| WSC245 woman_chest | The woman held the girl against her chest (**The woman**) | Thm 2.6s | Thm 2.8s | GaveUp | WB143 |
+| WSC246 girl_will | The woman held the girl against her will. (**The girl**) | Thm 2.5s | Thm 2.8s | GaveUp | WB143 |
+| WSC247 parents_furious | Pam's parents came home and found her having sex with her boyfriend, Paul. They were furious about it. (**Pam's parents**) | Thm 3.2s | Thm 2.8s | Thm* 2.3s | WB144 |
+| WSC248 couple_embarrassed | Pam's parents came home and found her having sex with her boyfriend, Paul. They were embarrassed about it. (**Pam and Paul**) | Thm 2.9s | Thm 3.2s | Thm* 3.2s | WB144 |
+| WSC249 doctor_retired | Dr. Adams informed Kate that she had retired and presented several options for future treatment. (**Dr. Adams**) | Thm 3.6s | Thm 2.9s | Thm* 2.4s | WB145 |
+| WSC250 kate_cancer | Dr. Adams informed Kate that she had cancer and presented several options for future treatment. (**Kate**) | Thm 3.0s | Thm 3.2s | Thm* 2.8s | WB145 |
+| WSC251 dan_compassionate | Dan had to stop Bill from toying with the injured bird. He is very compassionate. (**Dan**) | Thm 2.7s | Thm 2.7s | Thm* 2.4s | WB146 |
+| WSC252 bill_cruel | Dan had to stop Bill from toying with the injured bird. He is very cruel. (**Bill**) | Thm 2.7s | Thm 2.4s | Thm* 2.3s | WB146 |
+| WSC253 george_eager_though | George got free tickets to the play, but he gave them to Eric, even though he was particularly eager to see it. (**George**) | Thm 2.3s | Thm 2.6s | Thm* 2.6s | WB147 |
+| WSC254 eric_eager_because | George got free tickets to the play, but he gave them to Eric, because he was particularly eager to see it. (**Eric**) | Thm 2.5s | Thm 2.4s | Thm* 2.1s | WB147 |
+| WSC255 george_not_eager | George got free tickets to the play, but he gave them to Eric, because he was not particularly eager to see it. (**George**) | Thm 2.4s | Thm 2.8s | Thm* 2.5s | WB147 |
+| WSC256 jane_not_hungry | Jane gave Joan candy because she wasn't hungry. (**Jane**) | Thm 2.6s | Thm 2.9s | Thm* 2.6s | WB134 |
+| WSC257 joan_hungry | Jane gave Joan candy because she was hungry. (**Joan**) | Thm 2.5s | Thm 3.3s | Thm* 2.3s | WB134 |
+| WSC258 lemons_like_bulbs | I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like light bulbs. (**lemons**) | Thm 2.2s | Thm 2.7s | T/O | WB148 |
+| WSC259 trees_like_poles | I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like telephone poles. (**lemon trees**) | Thm 2.6s | Thm 2.5s | T/O | WB148 |
+| WSC260 james_was_refused | James asked Robert for a favor but he was refused. (**James**) | Thm 2.9s | Thm 13.8s | Thm* 2.3s | WB149 |
+| WSC261 robert_refused | James asked Robert for a favor but he refused. (**Robert**) | Thm 3.6s | Thm 7.2s | Thm* 2.6s | WB149 |
+| WSC262 kirilov_less_popular | Kirilov ceded the presidency to Shatov because he was less popular. (**Kirilov**) | Thm 3.1s | Thm 3.3s | Thm* 2.4s | WB150 |
+| WSC263 shatov_more_popular | Kirilov ceded the presidency to Shatov because he was more popular. (**Shatov**) | Thm 2.4s | Thm 3.3s | Thm* 2.4s | WB150 |
+| WSC264 emma_saw_open | Emma did not pass the ball to Janie although she saw that she was open. (**Emma**) | Thm 2.9s | Thm 2.9s | Thm* 2.9s | WB151 |
+| WSC265 janie_was_open | Emma did not pass the ball to Janie although she was open. (**Janie**) | Thm 3.1s | Thm 3.5s | Thm* 2.9s | WB151 |
+| WSC266 butterfly_wing_broke | I put the butterfly wing on the table and it broke. (**The butterfly wing**) | Thm 4.0s | Thm 2.7s | Thm* 2.4s | WB152 |
+| WSC267 table_broke | I put the heavy book on the table and it broke. (**The table**) | Thm 3.9s | Thm 3.3s | GaveUp | WB152 |
+| WSC268 madonna_couldnt_stand | Madonna fired her trainer because she couldn't stand her boyfriend. (**Madonna**) | Thm 3.6s | Thm 4.5s | Thm* 3.1s | WB153 |
+| WSC269 trainer_slept_with | Madonna fired her trainer because she slept with her boyfriend. (**The trainer**) | Thm 2.5s | Thm 9.7s | Thm* 2.0s | WB153 |
+| WSC270 madonnas_boyfriend | Madonna fired her trainer because she slept with her boyfriend. (**Madonna**) | Thm 2.3s | Thm 12.1s | Thm* 15.2s | WB153 |
+| WSC271 trainers_boyfriend | Madonna fired her trainer because she couldn't stand her boyfriend. (**The trainer**) | Thm 2.3s | Thm 4.5s | Thm* 3.6s | WB153 |
+| WSC272 rebecca_suspected | Carol believed that Rebecca suspected that she had stolen the watch. (**Carol**) | Thm 2.2s | Thm 2.9s | GaveUp | WB154 |
+| WSC273 rebecca_regretted | Carol believed that Rebecca regretted that she had stolen the watch. (**Rebecca**) | Thm 3.1s | Thm 6.1s | Thm* 1.9s | WB154 |
+| WSC274 ovid_influenced_shakespeare | This book introduced Shakespeare to Ovid; it was a major influence on his writing. (**Shakespeare**) | Thm 2.8s | Thm 2.1s | GaveUp | WB155 |
+| WSC275 goethe_influenced | This book introduced Shakespeare to Goethe; it was a major influence on his writing. (**Goethe**) | Thm 3.1s | Thm 2.3s | GaveUp | WB155 |
+| WSC276 selection_of_ovid | This book introduced Shakespeare to Ovid; it was a fine selection of his writing. (**Ovid**) | Thm 2.9s | Thm 2.2s | GaveUp | WB155 |
+| WSC277 selection_of_shakespeare | This book introduced Shakespeare to Goethe; it was a fine selection of his writing. (**Shakespeare**) | Thm 2.6s | Thm 2.3s | GaveUp | WB155 |
+| WSC278 alice_good_luck | Alice looked for her friend Jade in the crowd. Since she always has good luck, Alice spotted her quickly. (**Alice**) | Thm 3.1s | Thm 2.9s | Thm* 2.7s | WB156 |
+| WSC279 jade_red_turban | Alice looked for her friend Jade in the crowd. Since she always wears a red turban, Alice spotted her quickly. (**Jade**) | Thm 3.2s | Thm 2.9s | Thm* 2.7s | WB156 |
+| WSC280 ethan_was_it | During a game of tag, Ethan chased Luke because he was "it". (**Ethan**) | Thm 2.8s | Thm 2.0s | Thm* 1.8s | WB157 |
+| WSC281 luke_was_it | During a game of tag, Ethan ran from Luke because he was "it". (**Luke**) | Thm 2.3s | Thm 2.0s | GaveUp | WB157 |
+| WSC282 judges_stupid | At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so stupid. (**the judges**) | Thm 2.8s | Thm 2.1s | Thm* 1.9s | WB158 |
+| WSC283 chatbots_advanced | At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so advanced. (**the chatbots**) | Thm 3.0s | Thm 2.0s | GaveUp | WB158 |
+| WSC284 old_password_forgettable | The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Huntertropic wrestles" as it was easy to forget. (**GrWQWu8JyC**) | Thm 2.3s | Thm 2.2s | GaveUp | WB159 |
+| WSC285 new_password_memorable | The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Huntertropic wrestles" as it was easy to remember. (**willow-towered Canopy Huntertropic wrestles**) | Thm 2.2s | Thm 2.5s | Thm* 2.2s | WB159 |
 <!-- results:end -->
 
 ## Findings
@@ -555,7 +556,11 @@ Controls proved by some prover (inconsistent tests): **0**.
   * WSC067 (a regression from the first form of that guard, which required a
     `SelfConnectedObject`): a knife is an `Artifact`, which SUMO places under
     `Object` but not under `SelfConnectedObject`, so "clean" was never
-    asserted of it.  Adding the `RelationalAttribute` case fixed it.
+    asserted of it.  Adding a `RelationalAttribute` case fixed it, but in its
+    first form that case also applied to processes, and WSC229/230's controls
+    were proved: "his turn was over" made the turn both have `TurnOver` as an
+    attribute and as its `manner`, which SUMO makes exclusive.  The case now
+    requires an `Object`.
 * **Readings that rest on a chosen paraphrase.**  A few sentences can only be
   formalized by committing to one reading: WSC122 ("she has loved it since
   she was a child") is read as a long-time favorite piece, and a

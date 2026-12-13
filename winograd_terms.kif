@@ -5,8 +5,9 @@
 
 ;; ------------------------------------------------------------ connectives
 ;;
-;; The connectives assert the attribute of a SelfConnectedObject, or of
-;; anything when the attribute is a RelationalAttribute.  SUMO makes anything
+;; The connectives assert the attribute of a SelfConnectedObject, or of any
+;; Object when the attribute is a RelationalAttribute (of a Process they
+;; assert its manner instead: SUMO makes the two exclusive).  SUMO makes anything
 ;; with a BiologicalAttribute (an emotion, a trait) an OrganicObject
 ;; (Merge.kif:19771), which a Group, being a Collection, cannot be
 ;; (Merge.kif:1354); BiologicalAttribute is an InternalAttribute, disjoint from
@@ -31,7 +32,9 @@ purpose clause 'so that ?OBJ would be ?ATTR') attached to a sentence about
     (reasonAttribute ?PROC ?OBJ ?ATTR)
     (or
       (instance ?OBJ SelfConnectedObject)
-      (instance ?ATTR RelationalAttribute)))
+      (and
+        (instance ?OBJ Object)
+        (instance ?ATTR RelationalAttribute))))
   (attribute ?OBJ ?ATTR))
 
 (=>
@@ -53,7 +56,9 @@ that makes someone feel an emotion.")
     (resultAttribute ?PROC ?OBJ ?ATTR)
     (or
       (instance ?OBJ SelfConnectedObject)
-      (instance ?ATTR RelationalAttribute)))
+      (and
+        (instance ?OBJ Object)
+        (instance ?ATTR RelationalAttribute))))
   (attribute ?OBJ ?ATTR))
 
 (=>
@@ -75,7 +80,9 @@ which would normally be a reason against ?PROC: 'although ?OBJ is ?ATTR'.")
     (concessiveAttribute ?PROC ?OBJ ?ATTR)
     (or
       (instance ?OBJ SelfConnectedObject)
-      (instance ?ATTR RelationalAttribute)))
+      (and
+        (instance ?OBJ Object)
+        (instance ?ATTR RelationalAttribute))))
   (attribute ?OBJ ?ATTR))
 
 (=>
