@@ -1,0 +1,13 @@
+test,backend,status,seconds
+WSC121,embedded,Theorem,2.7
+WSC121,e,Theorem,2.8
+WSC122,embedded,Theorem,2.8
+WSC122,e,Theorem,2.9
+WSC153,embedded,Theorem,2.7
+WSC153,embedded,Timeout,63.1
+WSC153,e,Theorem,2.8
+WSC153,e,Timeout,62.6
+WSC154,embedded,Theorem,3.0
+WSC154,embedded,Timeout,62.9
+WSC154,e,Theorem,2.9
+WSC154,e,Timeout,63.1

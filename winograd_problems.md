@@ -2529,3 +2529,6530 @@ Bob paid for Charlie's college education, but now Charlie acts as though it neve
 ```
 
 Uses WB58.
+
+## WSC081 bob_would_have_won
+
+Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have won.
+
+**Pronoun:** "he" -- (A) Bob, (B) Adam.  **Answer:** (A) Bob
+
+```
+(instance Bob Man)
+(instance Adam Man)
+(instance Game1 Game)
+(contestParticipant Game1 Bob)
+(contestParticipant Game1 Adam)
+;; 'a sudden run of good luck' that Adam had during the game.
+(instance Luck1 GoodLuck)
+(experiencer Luck1 Adam)
+(subProcess Luck1 Game1)
+;; 'If Adam hadn't had a sudden run of good luck, he would have won'.
+(counterfactualAttribute Luck1 He1 Won)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Bob)
+  (equal He1 Adam))
+(not
+  (equal Bob Adam))
+
+(query (equal He1 Bob))
+```
+
+Uses WB62.
+
+## WSC082 adam_would_have_lost
+
+Bob was playing cards with Adam and was way ahead. If Adam hadn't had a sudden run of good luck, he would have lost.
+
+**Pronoun:** "he" -- (A) Bob, (B) Adam.  **Answer:** (B) Adam
+
+```
+(instance Bob Man)
+(instance Adam Man)
+(instance Game1 Game)
+(contestParticipant Game1 Bob)
+(contestParticipant Game1 Adam)
+;; 'a sudden run of good luck' that Adam had during the game.
+(instance Luck1 GoodLuck)
+(experiencer Luck1 Adam)
+(subProcess Luck1 Game1)
+;; 'If Adam hadn't had a sudden run of good luck, he would have lost'.
+(counterfactualAttribute Luck1 He1 Lost)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Bob)
+  (equal He1 Adam))
+(not
+  (equal Bob Adam))
+
+(query (equal He1 Adam))
+```
+
+Uses WB62.
+
+## WSC083 adam_would_be_gone
+
+Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be gone by this time.
+
+**Pronoun:** "he" -- (A) Adam, (B) Bob.  **Answer:** (A) Adam
+
+```
+(instance Adam Man)
+(instance Bob Man)
+(instance Work1 Building)
+;; 'Adam can't leave work here until Bob arrives to replace him'.
+(instance ArriveB Arriving)
+(agent ArriveB Bob)
+(destination ArriveB Work1)
+(instance LeaveA Leaving)
+(agent LeaveA Adam)
+(origin LeaveA Work1)
+(earlier
+  (WhenFn ArriveB)
+  (WhenFn LeaveA))
+;; 'If Bob had left home for work on time': he set out late.
+(instance Start1 Leaving)
+(agent Start1 Bob)
+(manner Start1 Delayed)
+;; 'he would be gone by this time'.
+(counterfactualAttribute Start1 He1 Departed)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Adam)
+  (equal He1 Bob))
+(not
+  (equal Adam Bob))
+
+(query (equal He1 Adam))
+```
+
+Uses WB63.
+
+## WSC084 bob_would_be_here
+
+Adam can't leave work here until Bob arrives to replace him. If Bob had left home for work on time, he would be here by this time.
+
+**Pronoun:** "he" -- (A) Adam, (B) Bob.  **Answer:** (B) Bob
+
+```
+(instance Adam Man)
+(instance Bob Man)
+(instance Work1 Building)
+;; 'Adam can't leave work here until Bob arrives to replace him'.
+(instance ArriveB Arriving)
+(agent ArriveB Bob)
+(destination ArriveB Work1)
+(instance LeaveA Leaving)
+(agent LeaveA Adam)
+(origin LeaveA Work1)
+(earlier
+  (WhenFn ArriveB)
+  (WhenFn LeaveA))
+;; 'If Bob had left home for work on time': he set out late.
+(instance Start1 Leaving)
+(agent Start1 Bob)
+(manner Start1 Delayed)
+;; 'he would be here by this time'.
+(counterfactualAttribute Start1 He1 Arrived)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Adam)
+  (equal He1 Bob))
+(not
+  (equal Adam Bob))
+
+(query (equal He1 Bob))
+```
+
+Uses WB63.
+
+## WSC085 con_artist_gets_money
+
+If the con artist has succeeded in fooling Sam, he would have gotten a lot of money.
+
+**Pronoun:** "he" -- (A) The con artist, (B) Sam.  **Answer:** (A) The con artist
+
+```
+(instance ConArtist1 Human)
+(instance Sam Man)
+;; 'If the con artist had succeeded in fooling Sam'.
+(instance Fool1 Swindling)
+(agent Fool1 ConArtist1)
+(patient Fool1 Sam)
+;; 'he would have gotten a lot of money'.
+(successAttribute Fool1 He1 MoneyGained)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 ConArtist1)
+  (equal He1 Sam))
+(not
+  (equal ConArtist1 Sam))
+
+(query (equal He1 ConArtist1))
+```
+
+Uses WB64.
+
+## WSC086 sam_loses_money
+
+If the con artist has succeeded in fooling Sam, he would have lost a lot of money.
+
+**Pronoun:** "he" -- (A) The con artist, (B) Sam.  **Answer:** (B) Sam
+
+```
+(instance ConArtist1 Human)
+(instance Sam Man)
+;; 'If the con artist had succeeded in fooling Sam'.
+(instance Fool1 Swindling)
+(agent Fool1 ConArtist1)
+(patient Fool1 Sam)
+;; 'he would have lost a lot of money'.
+(successAttribute Fool1 He1 MoneyLost)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 ConArtist1)
+  (equal He1 Sam))
+(not
+  (equal ConArtist1 Sam))
+
+(query (equal He1 Sam))
+```
+
+Uses WB64.
+
+## WSC087 dog_was_hot
+
+It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was hot.
+
+**Pronoun:** "it" -- (A) The dog, (B) The spot under the tree.  **Answer:** (A) The dog
+
+```
+(instance Dog1 DomesticDog)
+(instance Lawn1 Lawn)
+(located Dog1 Lawn1)
+(instance Tree1 BotanicalTree)
+(instance Spot1 LandArea)
+(orientation Spot1 Tree1 Below)
+;; 'it got up and moved to a spot under the tree'.
+(instance Move1 Translocation)
+(agent Move1 Dog1)
+(origin Move1 Lawn1)
+(destination Move1 Spot1)
+;; 'because it was hot'.
+(reasonAttribute Move1 It1 HotTemperature)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dog1)
+  (equal It1 Spot1))
+(not
+  (equal Dog1 Spot1))
+
+(query (equal It1 Dog1))
+```
+
+Uses WB65.
+
+## WSC088 spot_was_cooler
+
+It was a summer afternoon, and the dog was sitting in the middle of the lawn. After a while, it got up and moved to a spot under the tree, because it was cooler.
+
+**Pronoun:** "it" -- (A) The dog, (B) The spot under the tree.  **Answer:** (B) The spot under the tree
+
+```
+(instance Dog1 DomesticDog)
+(instance Lawn1 Lawn)
+(located Dog1 Lawn1)
+(instance Tree1 BotanicalTree)
+(instance Spot1 LandArea)
+(orientation Spot1 Tree1 Below)
+;; 'it got up and moved to a spot under the tree'.
+(instance Move1 Translocation)
+(agent Move1 Dog1)
+(origin Move1 Lawn1)
+(destination Move1 Spot1)
+;; 'because it was cooler'.
+(reasonAttribute Move1 It1 CoolTemperature)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dog1)
+  (equal It1 Spot1))
+(not
+  (equal Dog1 Spot1))
+
+(query (equal It1 Spot1))
+```
+
+Uses WB65.
+
+## WSC089 cat_too_impatient
+
+The cat was lying by the mouse hole waiting for the mouse, but it was too impatient.
+
+**Pronoun:** "it" -- (A) The cat, (B) The mouse.  **Answer:** (A) The cat
+
+```
+(instance Cat1 DomesticCat)
+(instance Mouse1 Mouse)
+;; 'lying by the mouse hole waiting for the mouse': the cat hunts it.
+(instance Hunt1 Hunting)
+(agent Hunt1 Cat1)
+(patient Hunt1 Mouse1)
+;; 'but it was too ...': the hunt fails.
+(manner Hunt1 ProcessFailure)
+;; 'but it was too impatient'.
+(reasonAttribute Hunt1 It1 Impatient)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Cat1)
+  (equal It1 Mouse1))
+(not
+  (equal Cat1 Mouse1))
+
+(query (equal It1 Cat1))
+```
+
+Uses WB66.
+
+## WSC090 mouse_too_cautious
+
+The cat was lying by the mouse hole waiting for the mouse, but it was too cautious.
+
+**Pronoun:** "it" -- (A) The cat, (B) The mouse.  **Answer:** (B) The mouse
+
+```
+(instance Cat1 DomesticCat)
+(instance Mouse1 Mouse)
+;; 'lying by the mouse hole waiting for the mouse': the cat hunts it.
+(instance Hunt1 Hunting)
+(agent Hunt1 Cat1)
+(patient Hunt1 Mouse1)
+;; 'but it was too ...': the hunt fails.
+(manner Hunt1 ProcessFailure)
+;; 'but it was too cautious'.
+(reasonAttribute Hunt1 It1 Cautious)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Cat1)
+  (equal It1 Mouse1))
+(not
+  (equal Cat1 Mouse1))
+
+(query (equal It1 Mouse1))
+```
+
+Uses WB66.
+
+## WSC091 anne_charming_woman
+
+Anne gave birth to a daughter last month. She is a very charming woman.
+
+**Pronoun:** "She" -- (A) Anne, (B) Anne's daughter.  **Answer:** (A) Anne
+
+```
+(instance Anne Woman)
+(instance Daughter1 Human)
+(daughter Daughter1 Anne)
+(instance Birth1 Birth)
+(experiencer Birth1 Daughter1)
+;; 'last month': the daughter is a baby.
+(instance Daughter1 HumanBaby)
+;; 'She is a very charming woman'.
+(instance She1 HumanAdult)
+(attribute She1 Charming)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Anne)
+  (equal She1 Daughter1))
+(not
+  (equal Anne Daughter1))
+
+(query (equal She1 Anne))
+```
+
+Uses WB67.
+
+## WSC092 daughter_charming_baby
+
+Anne gave birth to a daughter last month. She is a very charming baby.
+
+**Pronoun:** "She" -- (A) Anne, (B) Anne's daughter.  **Answer:** (B) Anne's daughter
+
+```
+(instance Anne Woman)
+(instance Daughter1 Human)
+(daughter Daughter1 Anne)
+(instance Birth1 Birth)
+(experiencer Birth1 Daughter1)
+;; 'last month': the daughter is a baby.
+(instance Daughter1 HumanBaby)
+;; 'She is a very charming baby'.
+(instance She1 HumanBaby)
+(attribute She1 Charming)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Anne)
+  (equal She1 Daughter1))
+(not
+  (equal Anne Daughter1))
+
+(query (equal She1 Daughter1))
+```
+
+Uses WB67.
+
+## WSC093 alice_strange_chatting
+
+Alice tried frantically to stop her daughter from chatting at the party, leaving us to wonder why she was behaving so strangely.
+
+**Pronoun:** "she" -- (A) Alice, (B) Alice's daughter.  **Answer:** (A) Alice
+
+```
+(instance Alice Woman)
+(instance Daughter1 Human)
+(daughter Daughter1 Alice)
+(instance Party1 SocialParty)
+(instance Act1 IntentionalProcess)
+(agent Act1 Daughter1)
+(eventLocated Act1 Party1)
+;; 'Alice tried frantically to stop her daughter from ...'.
+(instance Stop1 Intervening)
+(agent Stop1 Alice)
+(patient Stop1 Act1)
+;; 'why she was behaving so strangely'.
+(attribute She1 Strange)
+;; '... from chatting at the party'.
+(instance Act1 Speaking)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Alice)
+  (equal She1 Daughter1))
+(not
+  (equal Alice Daughter1))
+
+(query (equal She1 Alice))
+```
+
+Uses WB68.
+
+## WSC094 daughter_strange_barking
+
+Alice tried frantically to stop her daughter from barking at the party, leaving us to wonder why she was behaving so strangely.
+
+**Pronoun:** "she" -- (A) Alice, (B) Alice's daughter.  **Answer:** (B) Alice's daughter
+
+```
+(instance Alice Woman)
+(instance Daughter1 Human)
+(daughter Daughter1 Alice)
+(instance Party1 SocialParty)
+(instance Act1 IntentionalProcess)
+(agent Act1 Daughter1)
+(eventLocated Act1 Party1)
+;; 'Alice tried frantically to stop her daughter from ...'.
+(instance Stop1 Intervening)
+(agent Stop1 Alice)
+(patient Stop1 Act1)
+;; 'why she was behaving so strangely'.
+(attribute She1 Strange)
+;; '... from barking at the party'.
+(instance Act1 ImitatingABark)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Alice)
+  (equal She1 Daughter1))
+(not
+  (equal Alice Daughter1))
+
+(query (equal She1 Daughter1))
+```
+
+Uses WB68.
+
+## WSC095 jim_yelling_unhappy
+
+I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know why he was, but he looked very unhappy.
+
+**Pronoun:** "he" -- (A) Jim, (B) the guy in uniform.  **Answer:** (A) Jim
+
+```
+(instance Speaker1 Human)
+(instance Jim Man)
+(instance Guy1 Man)
+(instance Uniform1 UniformClothing)
+(wears Guy1 Uniform1)
+;; The speaker names Jim, so knows him.
+(acquaintance Speaker1 Jim)
+(instance See1 Seeing)
+(agent See1 Speaker1)
+(patient See1 Yell1)
+(instance Yell1 Yelling)
+(agent Yell1 Jim)
+(destination Yell1 Guy1)
+;; 'I don't know why he was [yelling]'.
+(agent Yell1 He1)
+;; 'but he looked very unhappy'.
+(attribute He1 Sadness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jim)
+  (equal He1 Guy1))
+(not
+  (equal Jim Guy1))
+
+(query (equal He1 Jim))
+```
+
+Uses WB69.
+
+## WSC096 guy_unknown_unhappy
+
+I saw Jim yelling at some guy in a military uniform with a huge red beard. I don't know who he was, but he looked very unhappy.
+
+**Pronoun:** "he" -- (A) Jim, (B) the guy in uniform.  **Answer:** (B) the guy in uniform
+
+```
+(instance Speaker1 Human)
+(instance Jim Man)
+(instance Guy1 Man)
+(instance Uniform1 UniformClothing)
+(wears Guy1 Uniform1)
+;; The speaker names Jim, so knows him.
+(acquaintance Speaker1 Jim)
+(instance See1 Seeing)
+(agent See1 Speaker1)
+(patient See1 Yell1)
+(instance Yell1 Yelling)
+(agent Yell1 Jim)
+(destination Yell1 Guy1)
+;; 'I don't know who he was'.
+(not
+  (acquaintance Speaker1 He1))
+;; 'but he looked very unhappy'.
+(attribute He1 Sadness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jim)
+  (equal He1 Guy1))
+(not
+  (equal Jim Guy1))
+
+(query (equal He1 Guy1))
+```
+
+## WSC097 fish_was_hungry
+
+The fish ate the worm. It was hungry.
+
+**Pronoun:** "It" -- (A) The fish, (B) The worm.  **Answer:** (A) The fish
+
+```
+(instance Fish1 Fish)
+(instance Worm1 Worm)
+(instance Eat1 Eating)
+(agent Eat1 Fish1)
+(patient Eat1 Worm1)
+;; 'It was hungry': hunger explains the eating.
+(reasonAttribute Eat1 It1 Hungry)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Fish1)
+  (equal It1 Worm1))
+(not
+  (equal Fish1 Worm1))
+
+(query (equal It1 Fish1))
+```
+
+Uses WB70.
+
+## WSC098 worm_was_tasty
+
+The fish ate the worm. It was tasty.
+
+**Pronoun:** "It" -- (A) The fish, (B) The worm.  **Answer:** (B) The worm
+
+```
+(instance Fish1 Fish)
+(instance Worm1 Worm)
+(instance Eat1 Eating)
+(agent Eat1 Fish1)
+(patient Eat1 Worm1)
+;; 'It was tasty': its taste explains the eating.
+(reasonAttribute Eat1 It1 Tasty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Fish1)
+  (equal It1 Worm1))
+(not
+  (equal Fish1 Worm1))
+
+(query (equal It1 Worm1))
+```
+
+Uses WB70.
+
+## WSC099 key_couldnt_get_in
+
+I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it in.
+
+**Pronoun:** "it" -- (A) The key, (B) The chewing gum.  **Answer:** (A) The key
+
+```
+(instance Speaker1 Human)
+(instance Lock1 Lock)
+(instance Key1 Key)
+(instance Keyhole1 HoleRegion)
+(hole Keyhole1 Lock1)
+(instance Open1 Opening)
+(agent Open1 Speaker1)
+(patient Open1 Lock1)
+(instrument Open1 Key1)
+;; 'someone had filled the keyhole with chewing gum'.
+(instance Gum1 ChewingGum)
+(fills Gum1 Keyhole1)
+;; 'I couldn't get it in'.
+(instance Insert1 Inserting)
+(agent Insert1 Speaker1)
+(destination Insert1 Keyhole1)
+(patient Insert1 It1)
+(manner Insert1 ProcessFailure)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Key1)
+  (equal It1 Gum1))
+(not
+  (equal Key1 Gum1))
+
+(query (equal It1 Key1))
+```
+
+Uses WB71.
+
+## WSC100 gum_couldnt_get_out
+
+I was trying to open the lock with the key, but someone had filled the keyhole with chewing gum, and I couldn't get it out.
+
+**Pronoun:** "it" -- (A) The key, (B) The chewing gum.  **Answer:** (B) The chewing gum
+
+```
+(instance Speaker1 Human)
+(instance Lock1 Lock)
+(instance Key1 Key)
+(instance Keyhole1 HoleRegion)
+(hole Keyhole1 Lock1)
+(instance Open1 Opening)
+(agent Open1 Speaker1)
+(patient Open1 Lock1)
+(instrument Open1 Key1)
+;; 'someone had filled the keyhole with chewing gum'.
+(instance Gum1 ChewingGum)
+(fills Gum1 Keyhole1)
+;; 'I couldn't get it out'.
+(instance Remove1 Removing)
+(agent Remove1 Speaker1)
+(origin Remove1 Keyhole1)
+(patient Remove1 It1)
+(manner Remove1 ProcessFailure)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Key1)
+  (equal It1 Gum1))
+(not
+  (equal Key1 Gum1))
+
+(query (equal It1 Gum1))
+```
+
+Uses WB71.
+
+## WSC101 dog_waited_bottom
+
+The dog chased the cat, which ran up a tree. It waited at the bottom.
+
+**Pronoun:** "It" -- (A) The dog, (B) The cat.  **Answer:** (A) The dog
+
+```
+(instance Dog1 DomesticDog)
+(instance Cat1 DomesticCat)
+(instance Tree1 BotanicalTree)
+(instance Top1 Object)
+(top Top1 Tree1)
+(instance Bottom1 Object)
+(bottom Bottom1 Tree1)
+(instance Chase1 Pursuing)
+(agent Chase1 Dog1)
+(patient Chase1 Cat1)
+;; 'the cat, which ran up a tree'.
+(instance Climb1 MotionUpward)
+(agent Climb1 Cat1)
+(destination Climb1 Top1)
+;; 'It waited at the bottom'.
+(located It1 Bottom1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dog1)
+  (equal It1 Cat1))
+(not
+  (equal Dog1 Cat1))
+
+(query (equal It1 Dog1))
+```
+
+Uses WB72.
+
+## WSC102 cat_waited_top
+
+The dog chased the cat, which ran up a tree. It waited at the top.
+
+**Pronoun:** "It" -- (A) The dog, (B) The cat.  **Answer:** (B) The cat
+
+```
+(instance Dog1 DomesticDog)
+(instance Cat1 DomesticCat)
+(instance Tree1 BotanicalTree)
+(instance Top1 Object)
+(top Top1 Tree1)
+(instance Bottom1 Object)
+(bottom Bottom1 Tree1)
+(instance Chase1 Pursuing)
+(agent Chase1 Dog1)
+(patient Chase1 Cat1)
+;; 'the cat, which ran up a tree'.
+(instance Climb1 MotionUpward)
+(agent Climb1 Cat1)
+(destination Climb1 Top1)
+;; 'It waited at the top'.
+(located It1 Top1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dog1)
+  (equal It1 Cat1))
+(not
+  (equal Dog1 Cat1))
+
+(query (equal It1 Cat1))
+```
+
+Uses WB72.
+
+## WSC103 tree_removed
+
+In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it removed.
+
+**Pronoun:** "it" -- (A) The tree, (B) The roof.  **Answer:** (A) The tree
+
+```
+(instance Speaker1 Human)
+(instance Storm1 Storm)
+(instance Tree1 BotanicalTree)
+(instance House1 House)
+(possesses Speaker1 House1)
+(instance Roof1 Roof)
+(part Roof1 House1)
+(instance Fall1 Falling)
+(patient Fall1 Tree1)
+(causes Storm1 Fall1)
+;; 'crashed through the roof'.
+(instance Damage1 Damaging)
+(patient Damage1 Roof1)
+(causes Fall1 Damage1)
+;; 'I have to get it removed' (from my house).
+(instance Remove1 Removing)
+(origin Remove1 House1)
+(patient Remove1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Tree1)
+  (equal It1 Roof1))
+(not
+  (equal Tree1 Roof1))
+
+(query (equal It1 Tree1))
+```
+
+Uses WB73.
+
+## WSC104 roof_repaired
+
+In the storm, the tree fell down and crashed through the roof of my house. Now, I have to get it repaired.
+
+**Pronoun:** "it" -- (A) The tree, (B) The roof.  **Answer:** (B) The roof
+
+```
+(instance Speaker1 Human)
+(instance Storm1 Storm)
+(instance Tree1 BotanicalTree)
+(instance House1 House)
+(possesses Speaker1 House1)
+(instance Roof1 Roof)
+(part Roof1 House1)
+(instance Fall1 Falling)
+(patient Fall1 Tree1)
+(causes Storm1 Fall1)
+;; 'crashed through the roof'.
+(instance Damage1 Damaging)
+(patient Damage1 Roof1)
+(causes Fall1 Damage1)
+;; 'I have to get it repaired'.
+(instance Repair1 Repairing)
+(patient Repair1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Tree1)
+  (equal It1 Roof1))
+(not
+  (equal Tree1 Roof1))
+
+(query (equal It1 Roof1))
+```
+
+Uses WB73.
+
+## WSC105 customer_to_police
+
+The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the police station.
+
+**Pronoun:** "He" -- (A) The customer, (B) The teller.  **Answer:** (A) The customer
+
+```
+(instance Customer1 Human)
+(instance Teller1 Human)
+(instance Bank1 Building)
+(located Customer1 Bank1)
+(instance Stab1 Injuring)
+(agent Stab1 Customer1)
+(patient Stab1 Teller1)
+;; 'He was immediately taken to ...': the stabbing led to it.
+(instance Take1 Translocation)
+(patient Take1 He1)
+(causes Stab1 Take1)
+;; '... taken to the police station'.
+(instance Station1 PoliceFacility)
+(destination Take1 Station1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Customer1)
+  (equal He1 Teller1))
+(not
+  (equal Customer1 Teller1))
+
+(query (equal He1 Customer1))
+```
+
+Uses WB74.
+
+## WSC106 teller_to_hospital
+
+The customer walked into the bank and stabbed one of the tellers. He was immediately taken to the hospital.
+
+**Pronoun:** "He" -- (A) The customer, (B) The teller.  **Answer:** (B) The teller
+
+```
+(instance Customer1 Human)
+(instance Teller1 Human)
+(instance Bank1 Building)
+(located Customer1 Bank1)
+(instance Stab1 Injuring)
+(agent Stab1 Customer1)
+(patient Stab1 Teller1)
+;; 'He was immediately taken to ...': the stabbing led to it.
+(instance Take1 Translocation)
+(patient Take1 He1)
+(causes Stab1 Take1)
+;; '... taken to the hospital'.
+(instance Hospital1 HospitalBuilding)
+(destination Take1 Hospital1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Customer1)
+  (equal He1 Teller1))
+(not
+  (equal Customer1 Teller1))
+
+(query (equal He1 Teller1))
+```
+
+Uses WB74.
+
+## WSC107 john_annoyed
+
+John was doing research in the library when he heard a man humming and whistling. He was very annoyed.
+
+**Pronoun:** "He" -- (A) John, (B) The man.  **Answer:** (A) John
+
+```
+(instance John Man)
+(instance Man1 Man)
+(instance Library1 Library)
+(instance Research1 Investigating)
+(agent Research1 John)
+(eventLocated Research1 Library1)
+(instance Hum1 MakingMusic)
+(agent Hum1 Man1)
+(eventLocated Hum1 Library1)
+(instance Hear1 Hearing)
+(agent Hear1 John)
+(patient Hear1 Hum1)
+;; 'He was very annoyed': what he heard annoyed him.
+(resultAttribute Hear1 He1 Annoyance)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 John)
+  (equal He1 Man1))
+(not
+  (equal John Man1))
+
+(query (equal He1 John))
+```
+
+Uses WB75.
+
+## WSC108 man_annoying
+
+John was doing research in the library when he heard a man humming and whistling. He was very annoying.
+
+**Pronoun:** "He" -- (A) John, (B) The man.  **Answer:** (B) The man
+
+```
+(instance John Man)
+(instance Man1 Man)
+(instance Library1 Library)
+(instance Research1 Investigating)
+(agent Research1 John)
+(eventLocated Research1 Library1)
+(instance Hum1 MakingMusic)
+(agent Hum1 Man1)
+(eventLocated Hum1 Library1)
+(instance Hear1 Hearing)
+(agent Hear1 John)
+(patient Hear1 Hum1)
+;; 'He was very annoying': so he seemed to John.
+(perceivedAs Hear1 He1 Annoying)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 John)
+  (equal He1 Man1))
+(not
+  (equal John Man1))
+
+(query (equal He1 Man1))
+```
+
+Uses WB75.
+
+## WSC109 john_impressed
+
+John was jogging through the park when he saw a man juggling watermelons. He was very impressed.
+
+**Pronoun:** "He" -- (A) John, (B) The juggler.  **Answer:** (A) John
+
+```
+(instance John Man)
+(instance Juggler1 Man)
+(instance Park1 Park)
+(instance Jog1 Running)
+(agent Jog1 John)
+(eventLocated Jog1 Park1)
+(instance Melon1 Watermelon)
+(instance Juggle1 Juggling)
+(agent Juggle1 Juggler1)
+(patient Juggle1 Melon1)
+(instance See1 Seeing)
+(agent See1 John)
+(patient See1 Juggle1)
+;; 'He was very impressed': what he saw impressed him.
+(resultAttribute See1 He1 Surprise)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 John)
+  (equal He1 Juggler1))
+(not
+  (equal John Juggler1))
+
+(query (equal He1 John))
+```
+
+Uses WB75.
+
+## WSC110 juggler_impressive
+
+John was jogging through the park when he saw a man juggling watermelons. He was very impressive.
+
+**Pronoun:** "He" -- (A) John, (B) The juggler.  **Answer:** (B) The juggler
+
+```
+(instance John Man)
+(instance Juggler1 Man)
+(instance Park1 Park)
+(instance Jog1 Running)
+(agent Jog1 John)
+(eventLocated Jog1 Park1)
+(instance Melon1 Watermelon)
+(instance Juggle1 Juggling)
+(agent Juggle1 Juggler1)
+(patient Juggle1 Melon1)
+(instance See1 Seeing)
+(agent See1 John)
+(patient See1 Juggle1)
+;; 'He was very impressive': so he seemed to John.
+(perceivedAs See1 He1 Impressive)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 John)
+  (equal He1 Juggler1))
+(not
+  (equal John Juggler1))
+
+(query (equal He1 Juggler1))
+```
+
+Uses WB75.
+
+## WSC111 bob_very_ill
+
+Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very ill.
+
+**Pronoun:** "He" -- (A) Bob, (B) Carl.  **Answer:** (A) Bob
+
+```
+(instance Bob Man)
+(instance Carl Man)
+(instance Collapse1 Falling)
+(patient Collapse1 Bob)
+(instance Help1 Helping)
+(agent Help1 Carl)
+(destination Help1 Bob)
+(instance See1 Seeing)
+(agent See1 Bob)
+(patient See1 Help1)
+;; 'He was very ill': the illness explains the collapse.
+(reasonAttribute Collapse1 He1 Ill)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Bob)
+  (equal He1 Carl))
+(not
+  (equal Bob Carl))
+
+(query (equal He1 Bob))
+```
+
+Uses WB76.
+
+## WSC112 carl_very_concerned
+
+Bob collapsed on the sidewalk. Soon he saw Carl coming to help. He was very concerned.
+
+**Pronoun:** "He" -- (A) Bob, (B) Carl.  **Answer:** (B) Carl
+
+```
+(instance Bob Man)
+(instance Carl Man)
+(instance Collapse1 Falling)
+(patient Collapse1 Bob)
+(instance Help1 Helping)
+(agent Help1 Carl)
+(destination Help1 Bob)
+(instance See1 Seeing)
+(agent See1 Bob)
+(patient See1 Help1)
+;; 'He was very concerned': concern explains the help.
+(reasonAttribute Help1 He1 Concern)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Bob)
+  (equal He1 Carl))
+(not
+  (equal Bob Carl))
+
+(query (equal He1 Carl))
+```
+
+Uses WB76.
+
+## WSC113 couple_fifteen
+
+Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are fifteen.
+
+**Pronoun:** "they" -- (A) Sam and Amy, (B) Amy's parents.  **Answer:** (A) Sam and Amy
+
+```
+(instance Sam Man)
+(instance Amy Woman)
+(instance Couple1 GroupOfPeople)
+(member Sam Couple1)
+(member Amy Couple1)
+(attribute Sam Love)
+(attribute Amy Love)
+(instance Parents1 GroupOfPeople)
+;; 'Amy's parents are unhappy about it'.
+(instance Disapprove1 ExpressingDisapproval)
+(agent Disapprove1 Parents1)
+(patient Disapprove1 Couple1)
+;; 'because they are fifteen'.
+(reasonAttribute Disapprove1 They1 Underage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Couple1)
+  (equal They1 Parents1))
+(not
+  (equal Couple1 Parents1))
+
+(query (equal They1 Couple1))
+```
+
+Uses WB77.
+
+## WSC114 parents_snobs
+
+Sam and Amy are passionately in love, but Amy's parents are unhappy about it, because they are snobs.
+
+**Pronoun:** "they" -- (A) Sam and Amy, (B) Amy's parents.  **Answer:** (B) Amy's parents
+
+```
+(instance Sam Man)
+(instance Amy Woman)
+(instance Couple1 GroupOfPeople)
+(member Sam Couple1)
+(member Amy Couple1)
+(attribute Sam Love)
+(attribute Amy Love)
+(instance Parents1 GroupOfPeople)
+;; 'Amy's parents are unhappy about it'.
+(instance Disapprove1 ExpressingDisapproval)
+(agent Disapprove1 Parents1)
+(patient Disapprove1 Couple1)
+;; 'because they are snobs'.
+(reasonAttribute Disapprove1 They1 Snobbish)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Couple1)
+  (equal They1 Parents1))
+(not
+  (equal Couple1 Parents1))
+
+(query (equal They1 Parents1))
+```
+
+Uses WB77.
+
+## WSC115 mark_more_truthful
+
+Mark told Pete many lies about himself, which Pete included in his book. He should have been more truthful.
+
+**Pronoun:** "He" -- (A) Mark, (B) Pete.  **Answer:** (A) Mark
+
+```
+(instance Mark Man)
+(instance Pete Man)
+(instance Lie1 Lying)
+(agent Lie1 Mark)
+(destination Lie1 Pete)
+(refers Lie1 Mark)
+;; 'which Pete included in his book'.
+(instance Book1 Book)
+(instance Write1 Writing)
+(agent Write1 Pete)
+(result Write1 Book1)
+(refers Book1 Lie1)
+;; 'He should have been more truthful': untruthfulness explains the lies.
+(reasonAttribute Lie1 He1 Untruthful)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Mark)
+  (equal He1 Pete))
+(not
+  (equal Mark Pete))
+
+(query (equal He1 Mark))
+```
+
+Uses WB78.
+
+## WSC116 pete_more_skeptical
+
+Mark told Pete many lies about himself, which Pete included in his book. He should have been more skeptical.
+
+**Pronoun:** "He" -- (A) Mark, (B) Pete.  **Answer:** (B) Pete
+
+```
+(instance Mark Man)
+(instance Pete Man)
+(instance Lie1 Lying)
+(agent Lie1 Mark)
+(destination Lie1 Pete)
+(refers Lie1 Mark)
+;; 'which Pete included in his book'.
+(instance Book1 Book)
+(instance Write1 Writing)
+(agent Write1 Pete)
+(result Write1 Book1)
+(refers Book1 Lie1)
+;; 'He should have been more skeptical': credulity explains the book.
+(reasonAttribute Write1 He1 Credulous)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Mark)
+  (equal He1 Pete))
+(not
+  (equal Mark Pete))
+
+(query (equal He1 Pete))
+```
+
+Uses WB78.
+
+## WSC117 moving_out_of_old_house
+
+Joe has sold his house and bought a new one a few miles away. He will be moving out of it on Thursday.
+
+**Pronoun:** "it" -- (A) The old house, (B) The new house.  **Answer:** (A) The old house
+
+```
+(instance Joe Man)
+(instance House1 House)
+(instance House2 House)
+(instance Sell1 Selling)
+(agent Sell1 Joe)
+(patient Sell1 House1)
+(instance Buy1 Buying)
+(agent Buy1 Joe)
+(patient Buy1 House2)
+;; 'He will be moving ... on Thursday': after the sale and the purchase.
+(instance Move1 Translocation)
+(agent Move1 Joe)
+(earlier
+  (WhenFn Sell1)
+  (WhenFn Move1))
+(earlier
+  (WhenFn Buy1)
+  (WhenFn Move1))
+;; 'He will be moving out of it'.
+(origin Move1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 House1)
+  (equal It1 House2))
+(not
+  (equal House1 House2))
+
+(query (equal It1 House1))
+```
+
+Uses WB79.
+
+## WSC118 moving_into_new_house
+
+Joe has sold his house and bought a new one a few miles away. He will be moving into it on Thursday.
+
+**Pronoun:** "it" -- (A) The old house, (B) The new house.  **Answer:** (B) The new house
+
+```
+(instance Joe Man)
+(instance House1 House)
+(instance House2 House)
+(instance Sell1 Selling)
+(agent Sell1 Joe)
+(patient Sell1 House1)
+(instance Buy1 Buying)
+(agent Buy1 Joe)
+(patient Buy1 House2)
+;; 'He will be moving ... on Thursday': after the sale and the purchase.
+(instance Move1 Translocation)
+(agent Move1 Joe)
+(earlier
+  (WhenFn Sell1)
+  (WhenFn Move1))
+(earlier
+  (WhenFn Buy1)
+  (WhenFn Move1))
+;; 'He will be moving into it'.
+(destination Move1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 House1)
+  (equal It1 House2))
+(not
+  (equal House1 House2))
+
+(query (equal It1 House2))
+```
+
+Uses WB79.
+
+## WSC119 people_gripped
+
+Many people start to read Paul's books and can't put them down. They are gripped because Paul writes so well.
+
+**Pronoun:** "They" -- (A) People, (B) Paul's books.  **Answer:** (A) People
+
+```
+(instance Paul Man)
+(instance People1 GroupOfPeople)
+(instance Books1 Book)
+(instance Write1 Writing)
+(agent Write1 Paul)
+(result Write1 Books1)
+;; 'Paul writes so well'.
+(manner Write1 HighQuality)
+(instance Read1 Reading)
+(agent Read1 People1)
+(patient Read1 Books1)
+;; 'They are gripped because Paul writes so well'.
+(resultAttribute Write1 They1 Interested)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 People1)
+  (equal They1 Books1))
+(not
+  (equal People1 Books1))
+
+(query (equal They1 People1))
+```
+
+Uses WB80.
+
+## WSC120 books_popular
+
+Many people start to read Paul's books and can't put them down. They are popular because Paul writes so well.
+
+**Pronoun:** "They" -- (A) People, (B) Paul's books.  **Answer:** (B) Paul's books
+
+```
+(instance Paul Man)
+(instance People1 GroupOfPeople)
+(instance Books1 Book)
+(instance Write1 Writing)
+(agent Write1 Paul)
+(result Write1 Books1)
+;; 'Paul writes so well'.
+(manner Write1 HighQuality)
+(instance Read1 Reading)
+(agent Read1 People1)
+(patient Read1 Books1)
+;; 'They are popular because Paul writes so well'.
+(resultAttribute Write1 They1 Popular)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 People1)
+  (equal They1 Books1))
+(not
+  (equal People1 Books1))
+
+(query (equal They1 Books1))
+```
+
+Uses WB80.
+
+## WSC121 flute_had_since_child
+
+Mary took out her flute and played one of her favorite pieces. She has had it since she was a child.
+
+**Pronoun:** "it" -- (A) The flute, (B) The piece.  **Answer:** (A) The flute
+
+```
+(instance Mary Woman)
+;; A flute.
+(instance Flute1 MusicalInstrument)
+(instance Piece1 MusicalComposition)
+(instance Play1 MakingMusic)
+(agent Play1 Mary)
+(instrument Play1 Flute1)
+(patient Play1 Piece1)
+;; 'one of her favorite pieces'.
+(favoritePiece Mary Piece1)
+;; 'She has had it since she was a child'.
+(possesses Mary It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Flute1)
+  (equal It1 Piece1))
+(not
+  (equal Flute1 Piece1))
+
+(query (equal It1 Flute1))
+```
+
+Uses WB120.
+
+## WSC122 piece_loved_since_child
+
+Mary took out her flute and played one of her favorite pieces. She has loved it since she was a child.
+
+**Pronoun:** "it" -- (A) The flute, (B) The piece.  **Answer:** (B) The piece
+
+```
+(instance Mary Woman)
+;; A flute.
+(instance Flute1 MusicalInstrument)
+(instance Piece1 MusicalComposition)
+(instance Play1 MakingMusic)
+(agent Play1 Mary)
+(instrument Play1 Flute1)
+(patient Play1 Piece1)
+;; 'one of her favorite pieces'.
+(favoritePiece Mary Piece1)
+;; 'She has loved it since she was a child': a long-time favorite piece.
+(favoritePiece Mary It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Flute1)
+  (equal It1 Piece1))
+(not
+  (equal Flute1 Piece1))
+
+(query (equal It1 Piece1))
+```
+
+Uses WB120.
+
+## WSC123 chair_broken_stand
+
+Sam pulled up a chair to the piano, but it was broken, so he had to stand instead.
+
+**Pronoun:** "it" -- (A) The chair, (B) The piano.  **Answer:** (A) The chair
+
+```
+(instance Sam Man)
+(instance Chair1 Chair)
+;; A piano.
+(instance Piano1 MusicalInstrument)
+(instance Pull1 Pulling)
+(agent Pull1 Sam)
+(patient Pull1 Chair1)
+(destination Pull1 Piano1)
+;; 'but it was broken, so he had to stand instead'.
+(instance Stand1 IntentionalProcess)
+(agent Stand1 Sam)
+(resultAttribute Stand1 Sam Standing)
+(reasonAttribute Stand1 It1 Broken)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Chair1)
+  (equal It1 Piano1))
+(not
+  (equal Chair1 Piano1))
+
+(query (equal It1 Chair1))
+```
+
+Uses WB81.
+
+## WSC124 piano_broken_sing
+
+Sam pulled up a chair to the piano, but it was broken, so he had to sing instead.
+
+**Pronoun:** "it" -- (A) The chair, (B) The piano.  **Answer:** (B) The piano
+
+```
+(instance Sam Man)
+(instance Chair1 Chair)
+;; A piano.
+(instance Piano1 MusicalInstrument)
+(instance Pull1 Pulling)
+(agent Pull1 Sam)
+(patient Pull1 Chair1)
+(destination Pull1 Piano1)
+;; 'but it was broken, so he had to sing instead'.
+(instance Sing1 Singing)
+(agent Sing1 Sam)
+(reasonAttribute Sing1 It1 Broken)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Chair1)
+  (equal It1 Piano1))
+(not
+  (equal Chair1 Piano1))
+
+(query (equal It1 Piano1))
+```
+
+Uses WB81.
+
+## WSC125 newspaper_in_backpack
+
+Since it was raining, I carried the newspaper in my backpack to keep it dry.
+
+**Pronoun:** "it" -- (A) The newspaper, (B) The backpack.  **Answer:** (A) The newspaper
+
+```
+(instance Speaker1 Human)
+(instance Rain1 Raining)
+(instance Newspaper1 Newspaper)
+(instance Backpack1 Backpack)
+(instance Carry1 Carrying)
+(agent Carry1 Speaker1)
+(patient Carry1 Newspaper1)
+;; 'to keep it dry'.
+(reasonAttribute Carry1 It1 Dry)
+;; 'in my backpack'.
+(contains Backpack1 Newspaper1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Newspaper1)
+  (equal It1 Backpack1))
+(not
+  (equal Newspaper1 Backpack1))
+
+(query (equal It1 Newspaper1))
+```
+
+Uses WB82.
+
+## WSC126 backpack_under_newspaper
+
+Since it was raining, I carried the newspaper over my backpack to keep it dry.
+
+**Pronoun:** "it" -- (A) The newspaper, (B) The backpack.  **Answer:** (B) The backpack
+
+```
+(instance Speaker1 Human)
+(instance Rain1 Raining)
+(instance Newspaper1 Newspaper)
+(instance Backpack1 Backpack)
+(instance Carry1 Carrying)
+(agent Carry1 Speaker1)
+(patient Carry1 Newspaper1)
+;; 'to keep it dry'.
+(reasonAttribute Carry1 It1 Dry)
+;; 'over my backpack'.
+(orientation Newspaper1 Backpack1 Above)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Newspaper1)
+  (equal It1 Backpack1))
+(not
+  (equal Newspaper1 Backpack1))
+
+(query (equal It1 Backpack1))
+```
+
+Uses WB82.
+
+## WSC127 sara_reads_book
+
+Sara borrowed the book from the library because she needs it for an article she is working on. She reads it when she gets home from work.
+
+**Pronoun:** "it" -- (A) The book, (B) The article.  **Answer:** (A) The book
+
+```
+(instance Sara Woman)
+(instance Book1 Book)
+(instance Library1 Library)
+(instance Borrow1 Borrowing)
+(agent Borrow1 Sara)
+(patient Borrow1 Book1)
+(origin Borrow1 Library1)
+;; 'an article she is working on'.
+(instance Article1 Article)
+(instance Write1 Writing)
+(agent Write1 Sara)
+(result Write1 Article1)
+;; 'She reads it when she gets home from work'.
+(instance Read1 Reading)
+(agent Read1 Sara)
+(patient Read1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Book1)
+  (equal It1 Article1))
+(not
+  (equal Book1 Article1))
+
+(query (equal It1 Book1))
+```
+
+Uses WB83.
+
+## WSC128 sara_writes_article
+
+Sara borrowed the book from the library because she needs it for an article she is working on. She writes it when she gets home from work.
+
+**Pronoun:** "it" -- (A) The book, (B) The article.  **Answer:** (B) The article
+
+```
+(instance Sara Woman)
+(instance Book1 Book)
+(instance Library1 Library)
+(instance Borrow1 Borrowing)
+(agent Borrow1 Sara)
+(patient Borrow1 Book1)
+(origin Borrow1 Library1)
+;; 'an article she is working on'.
+(instance Article1 Article)
+(instance Write1 Writing)
+(agent Write1 Sara)
+(result Write1 Article1)
+;; 'She writes it when she gets home from work'.
+(instance Write2 Writing)
+(agent Write2 Sara)
+(result Write2 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Book1)
+  (equal It1 Article1))
+(not
+  (equal Book1 Article1))
+
+(query (equal It1 Article1))
+```
+
+Uses WB83.
+
+## WSC129 tide_knocked_castle
+
+This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the tide knocked it down.
+
+**Pronoun:** "it" -- (A) The sand castle, (B) The flag.  **Answer:** (A) The sand castle
+
+```
+(instance Joey Man)
+(instance Beach1 ShoreArea)
+(instance Castle1 SandCastle)
+(located Castle1 Beach1)
+(instance Build1 Making)
+(agent Build1 Joey)
+(result Build1 Castle1)
+;; 'put a toy flag in the highest tower'.
+(instance Flag1 Flag)
+(instance Flag1 Toy)
+(instance Tower1 Object)
+(part Tower1 Castle1)
+(located Flag1 Tower1)
+(instance Knock1 KnockingOver)
+(patient Knock1 It1)
+;; 'the tide knocked it down'.
+(instance Tide1 WaterMotion)
+(causes Tide1 Knock1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Castle1)
+  (equal It1 Flag1))
+(not
+  (equal Castle1 Flag1))
+
+(query (equal It1 Castle1))
+```
+
+Uses WB84.
+
+## WSC130 wind_knocked_flag
+
+This morning, Joey built a sand castle on the beach, and put a toy flag in the highest tower, but this afternoon the wind knocked it down.
+
+**Pronoun:** "it" -- (A) The sand castle, (B) The flag.  **Answer:** (B) The flag
+
+```
+(instance Joey Man)
+(instance Beach1 ShoreArea)
+(instance Castle1 SandCastle)
+(located Castle1 Beach1)
+(instance Build1 Making)
+(agent Build1 Joey)
+(result Build1 Castle1)
+;; 'put a toy flag in the highest tower'.
+(instance Flag1 Flag)
+(instance Flag1 Toy)
+(instance Tower1 Object)
+(part Tower1 Castle1)
+(located Flag1 Tower1)
+(instance Knock1 KnockingOver)
+(patient Knock1 It1)
+;; 'the wind knocked it down'.
+(instance Wind1 Wind)
+(causes Wind1 Knock1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Castle1)
+  (equal It1 Flag1))
+(not
+  (equal Castle1 Flag1))
+
+(query (equal It1 Flag1))
+```
+
+Uses WB84.
+
+## WSC131 jane_disappointed
+
+Jane knocked on Susan's door, but there was no answer. She was disappointed.
+
+**Pronoun:** "She" -- (A) Jane, (B) Susan.  **Answer:** (A) Jane
+
+```
+(instance Jane Woman)
+(instance Susan Woman)
+(instance Door1 Door)
+(possesses Susan Door1)
+(instance Knock1 Knocking)
+(agent Knock1 Jane)
+(patient Knock1 Door1)
+;; 'but there was no answer': the knock did not get the door answered.
+(manner Knock1 ProcessFailure)
+;; 'She was disappointed': the unanswered knock disappointed her.
+(resultAttribute Knock1 She1 Disappointment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Susan))
+(not
+  (equal Jane Susan))
+
+(query (equal She1 Jane))
+```
+
+Uses WB85.
+
+## WSC132 susan_was_out
+
+Jane knocked on Susan's door, but there was no answer. She was out.
+
+**Pronoun:** "She" -- (A) Jane, (B) Susan.  **Answer:** (B) Susan
+
+```
+(instance Jane Woman)
+(instance Susan Woman)
+(instance Door1 Door)
+(possesses Susan Door1)
+(instance Knock1 Knocking)
+(agent Knock1 Jane)
+(patient Knock1 Door1)
+;; 'but there was no answer': the knock did not get the door answered.
+(manner Knock1 ProcessFailure)
+;; 'She was out': no answer because she was not available.
+(reasonAttribute Knock1 She1 Unavailable)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Susan))
+(not
+  (equal Jane Susan))
+
+(query (equal She1 Susan))
+```
+
+Uses WB09.
+
+## WSC133 jane_invited_susan_out
+
+Jane knocked on the door, and Susan answered it. She invited her to come out.
+
+**Pronoun:** "She" -- (A) Jane, (B) Susan.  **Answer:** (A) Jane
+
+```
+(instance Jane Woman)
+(instance Susan Woman)
+(instance House1 House)
+(instance Door1 Door)
+(part Door1 House1)
+(instance Knock1 Knocking)
+(agent Knock1 Jane)
+(patient Knock1 Door1)
+;; 'Susan answered it': she opened the door, from inside the house.
+(instance Answer1 Opening)
+(agent Answer1 Susan)
+(patient Answer1 Door1)
+(located Susan House1)
+(not
+  (located Jane House1))
+(instance Invite1 Requesting)
+(agent Invite1 She1)
+(destination Invite1 Her1)
+(instance Come1 Translocation)
+(agent Come1 Her1)
+(refers Invite1 Come1)
+;; 'her' is the other of Jane and Susan.
+(or
+  (equal Her1 Jane)
+  (equal Her1 Susan))
+(not
+  (equal She1 Her1))
+;; 'She invited her to come out'.
+(origin Come1 House1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Susan))
+(not
+  (equal Jane Susan))
+
+(query (equal She1 Jane))
+```
+
+Uses WB86.
+
+## WSC134 susan_invited_jane_in
+
+Jane knocked on the door, and Susan answered it. She invited her to come in.
+
+**Pronoun:** "She" -- (A) Jane, (B) Susan.  **Answer:** (B) Susan
+
+```
+(instance Jane Woman)
+(instance Susan Woman)
+(instance House1 House)
+(instance Door1 Door)
+(part Door1 House1)
+(instance Knock1 Knocking)
+(agent Knock1 Jane)
+(patient Knock1 Door1)
+;; 'Susan answered it': she opened the door, from inside the house.
+(instance Answer1 Opening)
+(agent Answer1 Susan)
+(patient Answer1 Door1)
+(located Susan House1)
+(not
+  (located Jane House1))
+(instance Invite1 Requesting)
+(agent Invite1 She1)
+(destination Invite1 Her1)
+(instance Come1 Translocation)
+(agent Come1 Her1)
+(refers Invite1 Come1)
+;; 'her' is the other of Jane and Susan.
+(or
+  (equal Her1 Jane)
+  (equal Her1 Susan))
+(not
+  (equal She1 Her1))
+;; 'She invited her to come in'.
+(destination Come1 House1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Susan))
+(not
+  (equal Jane Susan))
+
+(query (equal She1 Susan))
+```
+
+Uses WB86.
+
+## WSC135 sam_eager_to_speak
+
+Sam took French classes from Adam, because he was eager to speak it fluently.
+
+**Pronoun:** "he" -- (A) Sam, (B) Adam.  **Answer:** (A) Sam
+
+```
+(instance Sam Man)
+(instance Adam Man)
+(instance Class1 EducationalProcess)
+(agent Class1 Adam)
+(experiencer Class1 Sam)
+;; 'because he was eager to speak it fluently'.
+(reasonAttribute Class1 He1 EagerToLearn)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Sam)
+  (equal He1 Adam))
+(not
+  (equal Sam Adam))
+
+(query (equal He1 Sam))
+```
+
+Uses WB87.
+
+## WSC136 adam_known_fluent
+
+Sam took French classes from Adam, because he was known to speak it fluently.
+
+**Pronoun:** "he" -- (A) Sam, (B) Adam.  **Answer:** (B) Adam
+
+```
+(instance Sam Man)
+(instance Adam Man)
+(instance Class1 EducationalProcess)
+(agent Class1 Adam)
+(experiencer Class1 Sam)
+;; 'because he was known to speak it fluently'.
+(reasonAttribute Class1 He1 Proficient)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Sam)
+  (equal He1 Adam))
+(not
+  (equal Sam Adam))
+
+(query (equal He1 Adam))
+```
+
+Uses WB87.
+
+## WSC137 couldnt_use_path
+
+The path to the lake was blocked, so we couldn't use it .
+
+**Pronoun:** "it" -- (A) The path, (B) The lake.  **Answer:** (A) The path
+
+```
+(instance We1 GroupOfPeople)
+(instance Path1 Trail)
+;; A lake.
+(instance Lake1 WaterArea)
+(meetsSpatially Path1 Lake1)
+;; 'The path to the lake was blocked'.
+(attribute Path1 Blocked)
+;; 'so we couldn't use it'.
+(instance Use1 IntentionalProcess)
+(agent Use1 We1)
+(instrument Use1 It1)
+(manner Use1 ProcessFailure)
+(reasonAttribute Use1 Path1 Blocked)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Path1)
+  (equal It1 Lake1))
+(not
+  (equal Path1 Lake1))
+
+(query (equal It1 Path1))
+```
+
+Uses WB88.
+
+## WSC138 couldnt_reach_lake
+
+The path to the lake was blocked, so we couldn't reach it .
+
+**Pronoun:** "it" -- (A) The path, (B) The lake.  **Answer:** (B) The lake
+
+```
+(instance We1 GroupOfPeople)
+(instance Path1 Trail)
+;; A lake.
+(instance Lake1 WaterArea)
+(meetsSpatially Path1 Lake1)
+;; 'The path to the lake was blocked'.
+(attribute Path1 Blocked)
+;; 'so we couldn't reach it'.
+(instance Reach1 Arriving)
+(agent Reach1 We1)
+(destination Reach1 It1)
+(manner Reach1 ProcessFailure)
+(reasonAttribute Reach1 Path1 Blocked)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Path1)
+  (equal It1 Lake1))
+(not
+  (equal Path1 Lake1))
+
+(query (equal It1 Lake1))
+```
+
+Uses WB88.
+
+## WSC139 sun_was_out
+
+The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was out.
+
+**Pronoun:** "it" -- (A) The sun, (B) The cloud.  **Answer:** (A) The sun
+
+```
+(instance Sun1 Star)
+(instance Cloud1 Cloud)
+;; 'The sun was covered by a thick cloud all morning'.
+(instance Cover1 Covering)
+(patient Cover1 Sun1)
+(instrument Cover1 Cloud1)
+(instance Picnic1 SocialParty)
+;; 'by the time the picnic started, it was out'.
+(attribute It1 OutInSky)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sun1)
+  (equal It1 Cloud1))
+(not
+  (equal Sun1 Cloud1))
+
+(query (equal It1 Sun1))
+```
+
+Uses WB89.
+
+## WSC140 cloud_was_gone
+
+The sun was covered by a thick cloud all morning, but luckily, by the time the picnic started, it was gone.
+
+**Pronoun:** "it" -- (A) The sun, (B) The cloud.  **Answer:** (B) The cloud
+
+```
+(instance Sun1 Star)
+(instance Cloud1 Cloud)
+;; 'The sun was covered by a thick cloud all morning'.
+(instance Cover1 Covering)
+(patient Cover1 Sun1)
+(instrument Cover1 Cloud1)
+(instance Picnic1 SocialParty)
+;; 'by the time the picnic started, it was gone'.
+(attribute It1 Departed)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sun1)
+  (equal It1 Cloud1))
+(not
+  (equal Sun1 Cloud1))
+
+(query (equal It1 Cloud1))
+```
+
+Uses WB89.
+
+## WSC141 lake_safer
+
+We went to the lake, because a shark had been seen at the ocean beach, so it was a safer place to swim.
+
+**Pronoun:** "it" -- (A) The lake, (B) The ocean beach.  **Answer:** (A) The lake
+
+```
+(instance We1 GroupOfPeople)
+;; A lake and an ocean beach.
+(instance Lake1 WaterArea)
+(instance OceanBeach1 ShoreArea)
+;; 'a shark had been seen at the ocean beach'.
+(instance Shark1 Fish)
+(located Shark1 OceanBeach1)
+(instance Go1 Translocation)
+(agent Go1 We1)
+(destination Go1 Lake1)
+;; 'so it was a safer place to swim'.
+(reasonAttribute Go1 It1 Safe)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Lake1)
+  (equal It1 OceanBeach1))
+(not
+  (equal Lake1 OceanBeach1))
+
+(query (equal It1 Lake1))
+```
+
+Uses WB90.
+
+## WSC142 ocean_beach_dangerous
+
+We went to the lake, because a shark had been seen at the ocean beach, so it was a dangerous place to swim.
+
+**Pronoun:** "it" -- (A) The lake, (B) The ocean beach.  **Answer:** (B) The ocean beach
+
+```
+(instance We1 GroupOfPeople)
+;; A lake and an ocean beach.
+(instance Lake1 WaterArea)
+(instance OceanBeach1 ShoreArea)
+;; 'a shark had been seen at the ocean beach'.
+(instance Shark1 Fish)
+(located Shark1 OceanBeach1)
+(instance Go1 Translocation)
+(agent Go1 We1)
+(destination Go1 Lake1)
+;; 'so it was a dangerous place to swim'.
+(reasonAttribute Go1 It1 Unsafe)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Lake1)
+  (equal It1 OceanBeach1))
+(not
+  (equal Lake1 OceanBeach1))
+
+(query (equal It1 OceanBeach1))
+```
+
+Uses WB90.
+
+## WSC143 shepherds_like_golfers
+
+Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like golfers.
+
+**Pronoun:** "they" -- (A) The shepherds, (B) The sheep.  **Answer:** (A) The shepherds
+
+```
+(instance Sam Man)
+(instance Shepherds1 GroupOfPeople)
+(instance Sheep1 Group)
+(instance SheepA Sheep)
+(member SheepA Sheep1)
+(instance Picture1 ArtWork)
+(represents Picture1 Shepherds1)
+(represents Picture1 Sheep1)
+(instance Paint1 Painting)
+(agent Paint1 Sam)
+(result Paint1 Picture1)
+;; 'but they ended up looking more like ...': the painting failed.
+(manner Paint1 ProcessFailure)
+;; 'they ended up looking more like golfers'.
+(looksLike They1 Human)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Shepherds1)
+  (equal They1 Sheep1))
+(not
+  (equal Shepherds1 Sheep1))
+
+(query (equal They1 Shepherds1))
+```
+
+Uses WB91.
+
+## WSC144 sheep_like_dogs
+
+Sam tried to paint a picture of shepherds with sheep, but they ended up looking more like dogs.
+
+**Pronoun:** "they" -- (A) The shepherds, (B) The sheep.  **Answer:** (B) The sheep
+
+```
+(instance Sam Man)
+(instance Shepherds1 GroupOfPeople)
+(instance Sheep1 Group)
+(instance SheepA Sheep)
+(member SheepA Sheep1)
+(instance Picture1 ArtWork)
+(represents Picture1 Shepherds1)
+(represents Picture1 Sheep1)
+(instance Paint1 Painting)
+(agent Paint1 Sam)
+(result Paint1 Picture1)
+;; 'but they ended up looking more like ...': the painting failed.
+(manner Paint1 ProcessFailure)
+;; 'they ended up looking more like dogs'.
+(looksLike They1 Canine)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Shepherds1)
+  (equal They1 Sheep1))
+(not
+  (equal Shepherds1 Sheep1))
+
+(query (equal They1 Sheep1))
+```
+
+Uses WB91.
+
+## WSC145 mary_could_work
+
+Mary tucked her daughter Anne into bed, so that she could work.
+
+**Pronoun:** "she" -- (A) Mary, (B) Mary's daughter.  **Answer:** (A) Mary
+
+```
+(instance Mary Woman)
+(instance Anne Woman)
+(daughter Anne Mary)
+(instance Bed1 Bed)
+(instance Tuck1 Putting)
+(agent Tuck1 Mary)
+(patient Tuck1 Anne)
+(destination Tuck1 Bed1)
+;; 'so that she could work'.
+(instance Work1 Working)
+(agent Work1 She1)
+(causes Tuck1 Work1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Mary)
+  (equal She1 Anne))
+(not
+  (equal Mary Anne))
+
+(query (equal She1 Mary))
+```
+
+Uses WB92.
+
+## WSC146 anne_could_sleep
+
+Mary tucked her daughter Anne into bed, so that she could sleep.
+
+**Pronoun:** "she" -- (A) Mary, (B) Mary's daughter.  **Answer:** (B) Mary's daughter
+
+```
+(instance Mary Woman)
+(instance Anne Woman)
+(daughter Anne Mary)
+(instance Bed1 Bed)
+(instance Tuck1 Putting)
+(agent Tuck1 Mary)
+(patient Tuck1 Anne)
+(destination Tuck1 Bed1)
+;; 'so that she could sleep'.
+(instance Sleep1 Sleeping)
+(experiencer Sleep1 She1)
+(causes Tuck1 Sleep1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Mary)
+  (equal She1 Anne))
+(not
+  (equal Mary Anne))
+
+(query (equal She1 Anne))
+```
+
+Uses WB92.
+
+## WSC147 couple_not_prepared
+
+Fred and Alice had very warm down coats, but they were not prepared for the cold in Alaska.
+
+**Pronoun:** "they" -- (A) Fred and Alice, (B) coats.  **Answer:** (A) Fred and Alice
+
+```
+(instance Fred Man)
+(instance Alice Woman)
+(instance Couple1 GroupOfPeople)
+(member Fred Couple1)
+(member Alice Couple1)
+(instance Coats1 Coat)
+(possesses Couple1 Coats1)
+;; 'but they were not prepared for the cold in Alaska'.
+(attribute They1 Unprepared)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Couple1)
+  (equal They1 Coats1))
+(not
+  (equal Couple1 Coats1))
+
+(query (equal They1 Couple1))
+```
+
+Uses WB93.
+
+## WSC148 coats_not_enough
+
+Fred and Alice had very warm down coats, but they were not enough for the cold in Alaska.
+
+**Pronoun:** "they" -- (A) Fred and Alice, (B) coats.  **Answer:** (B) coats
+
+```
+(instance Fred Man)
+(instance Alice Woman)
+(instance Couple1 GroupOfPeople)
+(member Fred Couple1)
+(member Alice Couple1)
+(instance Coats1 Coat)
+(possesses Couple1 Coats1)
+;; 'but they were not enough for the cold in Alaska'.
+(attribute They1 Insufficient)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Couple1)
+  (equal They1 Coats1))
+(not
+  (equal Couple1 Coats1))
+
+(query (equal They1 Coats1))
+```
+
+Uses WB93.
+
+## WSC149 thomson_travelling
+
+Thomson visited Cooper's grave in 1765. At that date he had been travelling for five years.
+
+**Pronoun:** "he" -- (A) Thomson, (B) Cooper.  **Answer:** (A) Thomson
+
+```
+(instance Thomson Man)
+(instance Cooper Man)
+;; 'Cooper's grave': Cooper is dead.
+(instance Grave1 Tomb)
+(contains Grave1 Cooper)
+(attribute Cooper Dead)
+(instance Visit1 Translocation)
+(agent Visit1 Thomson)
+(destination Visit1 Grave1)
+;; 'he had been travelling for five years'.
+(instance Travel1 Translocation)
+(agent Travel1 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Thomson)
+  (equal He1 Cooper))
+(not
+  (equal Thomson Cooper))
+
+(query (equal He1 Thomson))
+```
+
+Uses WB94.
+
+## WSC150 cooper_dead
+
+Thomson visited Cooper's grave in 1765. At that date he had been dead for five years.
+
+**Pronoun:** "he" -- (A) Thomson, (B) Cooper.  **Answer:** (B) Cooper
+
+```
+(instance Thomson Man)
+(instance Cooper Man)
+;; 'Cooper's grave': Cooper is dead.
+(instance Grave1 Tomb)
+(contains Grave1 Cooper)
+(attribute Cooper Dead)
+(instance Visit1 Translocation)
+(agent Visit1 Thomson)
+(destination Visit1 Grave1)
+;; 'he had been dead for five years'.
+(attribute He1 Dead)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Thomson)
+  (equal He1 Cooper))
+(not
+  (equal Thomson Cooper))
+
+(query (equal He1 Cooper))
+```
+
+Uses WB94.
+
+## WSC151 jackson_lived_later
+
+Jackson was greatly influenced by Arnold, though he lived two centuries later.
+
+**Pronoun:** "he" -- (A) Jackson, (B) Arnold.  **Answer:** (A) Jackson
+
+```
+(instance Jackson Man)
+(instance Arnold Man)
+(influences Arnold Jackson)
+;; 'though he lived two centuries later'.
+(earlier
+  (WhenFn Other1)
+  (WhenFn He1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jackson)
+  (equal He1 Arnold))
+(not
+  (equal Jackson Arnold))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jackson)
+    (equal Other1 Arnold))
+  (and
+    (equal He1 Arnold)
+    (equal Other1 Jackson)))
+
+(query (equal He1 Jackson))
+```
+
+Uses WB95.
+
+## WSC152 arnold_lived_earlier
+
+Jackson was greatly influenced by Arnold, though he lived two centuries earlier.
+
+**Pronoun:** "he" -- (A) Jackson, (B) Arnold.  **Answer:** (B) Arnold
+
+```
+(instance Jackson Man)
+(instance Arnold Man)
+(influences Arnold Jackson)
+;; 'though he lived two centuries earlier'.
+(earlier
+  (WhenFn He1)
+  (WhenFn Other1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jackson)
+  (equal He1 Arnold))
+(not
+  (equal Jackson Arnold))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jackson)
+    (equal Other1 Arnold))
+  (and
+    (equal He1 Arnold)
+    (equal Other1 Jackson)))
+
+(query (equal He1 Arnold))
+```
+
+Uses WB95.
+
+## WSC153 tree_too_thick
+
+I can't cut that tree down with that axe; it is too thick.
+
+**Pronoun:** "it" -- (A) The tree, (B) The axe.  **Answer:** (A) The tree
+
+```
+(instance Speaker1 Human)
+(instance Tree1 BotanicalTree)
+;; An axe.
+(instance Axe1 CuttingDevice)
+(instance Cut1 Cutting)
+(agent Cut1 Speaker1)
+(patient Cut1 Tree1)
+(instrument Cut1 Axe1)
+(manner Cut1 ProcessFailure)
+;; 'it is too thick'.
+(reasonAttribute Cut1 It1 Thick)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Tree1)
+  (equal It1 Axe1))
+(not
+  (equal Tree1 Axe1))
+
+(query (equal It1 Tree1))
+```
+
+Uses WB96.
+
+## WSC154 axe_too_small
+
+I can't cut that tree down with that axe; it is too small.
+
+**Pronoun:** "it" -- (A) The tree, (B) The axe.  **Answer:** (B) The axe
+
+```
+(instance Speaker1 Human)
+(instance Tree1 BotanicalTree)
+;; An axe.
+(instance Axe1 CuttingDevice)
+(instance Cut1 Cutting)
+(agent Cut1 Speaker1)
+(patient Cut1 Tree1)
+(instrument Cut1 Axe1)
+(manner Cut1 ProcessFailure)
+;; 'it is too small'.
+(reasonAttribute Cut1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Tree1)
+  (equal It1 Axe1))
+(not
+  (equal Tree1 Axe1))
+
+(query (equal It1 Axe1))
+```
+
+Uses WB96.
+
+## WSC155 kill_foxes
+
+The foxes are getting in at night and attacking the chickens. I shall have to kill them .
+
+**Pronoun:** "them" -- (A) The foxes, (B) The chickens.  **Answer:** (A) The foxes
+
+```
+(instance Speaker1 Human)
+(instance Foxes1 Group)
+(instance FoxA Fox)
+(member FoxA Foxes1)
+(instance Chickens1 Group)
+(instance ChickenA Chicken)
+(member ChickenA Chickens1)
+(instance Attack1 Attack)
+(agent Attack1 Foxes1)
+(patient Attack1 Chickens1)
+;; 'I shall have to kill them'.
+(instance Kill1 Killing)
+(agent Kill1 Speaker1)
+(patient Kill1 Them1)
+(causes Attack1 Kill1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Foxes1)
+  (equal Them1 Chickens1))
+(not
+  (equal Foxes1 Chickens1))
+
+(query (equal Them1 Foxes1))
+```
+
+Uses WB97.
+
+## WSC156 guard_chickens
+
+The foxes are getting in at night and attacking the chickens. I shall have to guard them .
+
+**Pronoun:** "them" -- (A) The foxes, (B) The chickens.  **Answer:** (B) The chickens
+
+```
+(instance Speaker1 Human)
+(instance Foxes1 Group)
+(instance FoxA Fox)
+(member FoxA Foxes1)
+(instance Chickens1 Group)
+(instance ChickenA Chicken)
+(member ChickenA Chickens1)
+(instance Attack1 Attack)
+(agent Attack1 Foxes1)
+(patient Attack1 Chickens1)
+;; 'I shall have to guard them'.
+(instance Guard1 Protecting)
+(agent Guard1 Speaker1)
+(patient Guard1 Them1)
+(causes Attack1 Guard1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Foxes1)
+  (equal Them1 Chickens1))
+(not
+  (equal Foxes1 Chickens1))
+
+(query (equal Them1 Chickens1))
+```
+
+Uses WB97.
+
+## WSC157 foxes_bold
+
+The foxes are getting in at night and attacking the chickens. They have gotten very bold.
+
+**Pronoun:** "They" -- (A) The foxes, (B) The chickens.  **Answer:** (A) The foxes
+
+```
+(instance Speaker1 Human)
+(instance Foxes1 Group)
+(instance FoxA Fox)
+(member FoxA Foxes1)
+(instance Chickens1 Group)
+(instance ChickenA Chicken)
+(member ChickenA Chickens1)
+(instance Attack1 Attack)
+(agent Attack1 Foxes1)
+(patient Attack1 Chickens1)
+;; 'They have gotten very bold': boldness explains the attacks.
+(reasonAttribute Attack1 They1 Bold)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Foxes1)
+  (equal They1 Chickens1))
+(not
+  (equal Foxes1 Chickens1))
+
+(query (equal They1 Foxes1))
+```
+
+Uses WB98.
+
+## WSC158 chickens_nervous
+
+The foxes are getting in at night and attacking the chickens. They have gotten very nervous.
+
+**Pronoun:** "They" -- (A) The foxes, (B) The chickens.  **Answer:** (B) The chickens
+
+```
+(instance Speaker1 Human)
+(instance Foxes1 Group)
+(instance FoxA Fox)
+(member FoxA Foxes1)
+(instance Chickens1 Group)
+(instance ChickenA Chicken)
+(member ChickenA Chickens1)
+(instance Attack1 Attack)
+(agent Attack1 Foxes1)
+(patient Attack1 Chickens1)
+;; 'They have gotten very nervous': the attacks made them anxious.
+(resultAttribute Attack1 They1 Anxiety)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Foxes1)
+  (equal They1 Chickens1))
+(not
+  (equal Foxes1 Chickens1))
+
+(query (equal They1 Chickens1))
+```
+
+Uses WB98.
+
+## WSC159 opened_eyes
+
+Fred covered his eyes with his hands, because the wind was blowing sand around. He opened them when the wind stopped.
+
+**Pronoun:** "them" -- (A) His eyes, (B) His hands.  **Answer:** (A) His eyes
+
+```
+(instance Fred Man)
+(instance Eyes1 Eye)
+(part Eyes1 Fred)
+(instance Hands1 Hand)
+(part Hands1 Fred)
+(instance Cover1 Covering)
+(agent Cover1 Fred)
+(patient Cover1 Eyes1)
+(instrument Cover1 Hands1)
+(instance Wind1 Wind)
+(causes Wind1 Cover1)
+;; 'He opened them when the wind stopped'.
+(instance Open1 Opening)
+(agent Open1 Fred)
+(patient Open1 Them1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Eyes1)
+  (equal Them1 Hands1))
+(not
+  (equal Eyes1 Hands1))
+
+(query (equal Them1 Eyes1))
+```
+
+Uses WB99.
+
+## WSC160 lowered_hands
+
+Fred covered his eyes with his hands, because the wind was blowing sand around. He lowered them when the wind stopped.
+
+**Pronoun:** "them" -- (A) His eyes, (B) His hands.  **Answer:** (B) His hands
+
+```
+(instance Fred Man)
+(instance Eyes1 Eye)
+(part Eyes1 Fred)
+(instance Hands1 Hand)
+(part Hands1 Fred)
+(instance Cover1 Covering)
+(agent Cover1 Fred)
+(patient Cover1 Eyes1)
+(instrument Cover1 Hands1)
+(instance Wind1 Wind)
+(causes Wind1 Cover1)
+;; 'He lowered them when the wind stopped'.
+(instance Lower1 MotionDownward)
+(agent Lower1 Fred)
+(patient Lower1 Them1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Eyes1)
+  (equal Them1 Hands1))
+(not
+  (equal Eyes1 Hands1))
+
+(query (equal Them1 Hands1))
+```
+
+Uses WB99.
+
+## WSC161 terpsichore_hard
+
+The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was too hard to pronounce.
+
+**Pronoun:** "it" -- (A) Terpsichore, (B) Tina.  **Answer:** (A) Terpsichore
+
+```
+(instance Actress1 Woman)
+(attribute Actress1 Actor)
+(instance Terpsichore SymbolicString)
+(instance Tina SymbolicString)
+(names Terpsichore Actress1)
+(names Tina Actress1)
+;; 'she changed it to Tina'.
+(instance Rename1 Naming)
+(agent Rename1 Actress1)
+(result Rename1 Tina)
+;; 'because she figured it was too hard to pronounce'.
+(reasonAttribute Rename1 It1 HardToPronounce)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Terpsichore)
+  (equal It1 Tina))
+(not
+  (equal Terpsichore Tina))
+
+(query (equal It1 Terpsichore))
+```
+
+Uses WB100.
+
+## WSC162 tina_easier
+
+The actress used to be named Terpsichore, but she changed it to Tina a few years ago, because she figured it was easier to pronounce.
+
+**Pronoun:** "it" -- (A) Terpsichore, (B) Tina.  **Answer:** (B) Tina
+
+```
+(instance Actress1 Woman)
+(attribute Actress1 Actor)
+(instance Terpsichore SymbolicString)
+(instance Tina SymbolicString)
+(names Terpsichore Actress1)
+(names Tina Actress1)
+;; 'she changed it to Tina'.
+(instance Rename1 Naming)
+(agent Rename1 Actress1)
+(result Rename1 Tina)
+;; 'because she figured it was easier to pronounce'.
+(reasonAttribute Rename1 It1 EasyToPronounce)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Terpsichore)
+  (equal It1 Tina))
+(not
+  (equal Terpsichore Tina))
+
+(query (equal It1 Tina))
+```
+
+Uses WB100.
+
+## WSC163 fred_got_up
+
+Fred watched TV while George went out to buy groceries. After an hour he got up.
+
+**Pronoun:** "he" -- (A) Fred, (B) George.  **Answer:** (A) Fred
+
+```
+(instance Fred Man)
+(instance George Man)
+(instance Home1 House)
+;; 'Fred watched TV' at home.
+(instance TV1 ElectricDevice)
+(instance Watch1 Seeing)
+(agent Watch1 Fred)
+(instrument Watch1 TV1)
+(located Fred Home1)
+;; 'while George went out to buy groceries'.
+(instance GoOut1 Leaving)
+(agent GoOut1 George)
+(origin GoOut1 Home1)
+(instance Buy1 Buying)
+(agent Buy1 George)
+;; 'After an hour he got up' (at home).
+(instance GetUp1 BodyMotion)
+(agent GetUp1 He1)
+(eventLocated GetUp1 Home1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Fred)
+  (equal He1 George))
+(not
+  (equal Fred George))
+
+(query (equal He1 Fred))
+```
+
+Uses WB101.
+
+## WSC164 george_got_back
+
+Fred watched TV while George went out to buy groceries. After an hour he got back.
+
+**Pronoun:** "he" -- (A) Fred, (B) George.  **Answer:** (B) George
+
+```
+(instance Fred Man)
+(instance George Man)
+(instance Home1 House)
+;; 'Fred watched TV' at home.
+(instance TV1 ElectricDevice)
+(instance Watch1 Seeing)
+(agent Watch1 Fred)
+(instrument Watch1 TV1)
+(located Fred Home1)
+;; 'while George went out to buy groceries'.
+(instance GoOut1 Leaving)
+(agent GoOut1 George)
+(origin GoOut1 Home1)
+(instance Buy1 Buying)
+(agent Buy1 George)
+;; 'After an hour he got back'.
+(instance Return1 Returning)
+(agent Return1 He1)
+(destination Return1 Home1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Fred)
+  (equal He1 George))
+(not
+  (equal Fred George))
+
+(query (equal He1 George))
+```
+
+Uses WB101.
+
+## WSC165 turned_on_dishwasher
+
+Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it on.
+
+**Pronoun:** "it" -- (A) The dishwasher, (B) The TV.  **Answer:** (A) The dishwasher
+
+```
+(instance Fred Man)
+(instance Dishwasher1 Dishwasher)
+;; A television.
+(instance TV1 ElectricDevice)
+(instance Run1 Cleaning)
+(instrument Run1 Dishwasher1)
+;; 'he put it off, because he wanted to watch TV'.
+(instance Postpone1 Postponing)
+(agent Postpone1 Fred)
+(patient Postpone1 Run1)
+(instance Watch1 Seeing)
+(agent Watch1 Fred)
+(instrument Watch1 TV1)
+(instance Show1 Broadcasting)
+(patient Watch1 Show1)
+(attribute Show1 Boring)
+;; 'he changed his mind and turned it on'.
+(instance TurnOn1 TurningOnDevice)
+(agent TurnOn1 Fred)
+(patient TurnOn1 It1)
+(earlier
+  (WhenFn Watch1)
+  (WhenFn TurnOn1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dishwasher1)
+  (equal It1 TV1))
+(not
+  (equal Dishwasher1 TV1))
+
+(query (equal It1 Dishwasher1))
+```
+
+Uses WB102.
+
+## WSC166 turned_off_tv
+
+Fred was supposed to run the dishwasher, but he put it off, because he wanted to watch TV. But the show turned out to be boring, so he changed his mind and turned it off.
+
+**Pronoun:** "it" -- (A) The dishwasher, (B) The TV.  **Answer:** (B) The TV
+
+```
+(instance Fred Man)
+(instance Dishwasher1 Dishwasher)
+;; A television.
+(instance TV1 ElectricDevice)
+(instance Run1 Cleaning)
+(instrument Run1 Dishwasher1)
+;; 'he put it off, because he wanted to watch TV'.
+(instance Postpone1 Postponing)
+(agent Postpone1 Fred)
+(patient Postpone1 Run1)
+(instance Watch1 Seeing)
+(agent Watch1 Fred)
+(instrument Watch1 TV1)
+(instance Show1 Broadcasting)
+(patient Watch1 Show1)
+(attribute Show1 Boring)
+;; 'he changed his mind and turned it off'.
+(instance TurnOff1 TurningOffDevice)
+(agent TurnOff1 Fred)
+(patient TurnOff1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dishwasher1)
+  (equal It1 TV1))
+(not
+  (equal Dishwasher1 TV1))
+
+(query (equal It1 TV1))
+```
+
+Uses WB102.
+
+## WSC167 fred_is_remarkable
+
+Fred is the only man still alive who remembers my great-grandfather. He is a remarkable man.
+
+**Pronoun:** "He" -- (A) Fred, (B) My great-grandfather.  **Answer:** (A) Fred
+
+```
+(instance Speaker1 Human)
+(instance Fred Man)
+(instance GreatGrandfather1 Man)
+;; 'the only man still alive who remembers my great-grandfather': Fred is
+;; alive, the great-grandfather is not.
+(attribute Fred Living)
+(attribute GreatGrandfather1 Dead)
+(instance Remember1 Remembering)
+(agent Remember1 Fred)
+(patient Remember1 GreatGrandfather1)
+;; 'He is a remarkable man': present tense, so he is alive.
+(attribute He1 Remarkable)
+(attribute He1 Living)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Fred)
+  (equal He1 GreatGrandfather1))
+(not
+  (equal Fred GreatGrandfather1))
+
+(query (equal He1 Fred))
+```
+
+Uses WB103.
+
+## WSC168 great_grandfather_was_remarkable
+
+Fred is the only man still alive who remembers my great-grandfather. He was a remarkable man.
+
+**Pronoun:** "He" -- (A) Fred, (B) My great-grandfather.  **Answer:** (B) My great-grandfather
+
+```
+(instance Speaker1 Human)
+(instance Fred Man)
+(instance GreatGrandfather1 Man)
+;; 'the only man still alive who remembers my great-grandfather': Fred is
+;; alive, the great-grandfather is not.
+(attribute Fred Living)
+(attribute GreatGrandfather1 Dead)
+(instance Remember1 Remembering)
+(agent Remember1 Fred)
+(patient Remember1 GreatGrandfather1)
+;; 'He was a remarkable man': past tense, so he is no longer alive.
+(attribute He1 Remarkable)
+(attribute He1 Dead)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Fred)
+  (equal He1 GreatGrandfather1))
+(not
+  (equal Fred GreatGrandfather1))
+
+(query (equal He1 GreatGrandfather1))
+```
+
+Uses WB103.
+
+## WSC169 fred_twelve_years
+
+Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve years old.
+
+**Pronoun:** "he" -- (A) Fred, (B) My father.  **Answer:** (A) Fred
+
+```
+(instance Speaker1 Human)
+(instance Fred Man)
+(instance Father1 Man)
+(father Father1 Speaker1)
+;; 'When Fred first saw my father', who was then an infant.
+(instance See1 Seeing)
+(agent See1 Fred)
+(patient See1 Father1)
+(attributeAt Father1 See1 Infancy)
+;; 'Fred ... still remembers my father as an infant'.
+(instance Remember1 Remembering)
+(agent Remember1 Fred)
+(patient Remember1 See1)
+;; 'he was twelve years old'.
+(attributeAt He1 See1 TwelveYearsOld)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Fred)
+  (equal He1 Father1))
+(not
+  (equal Fred Father1))
+
+(query (equal He1 Fred))
+```
+
+Uses WB104.
+
+## WSC170 father_twelve_months
+
+Fred is the only man alive who still remembers my father as an infant. When Fred first saw my father, he was twelve months old.
+
+**Pronoun:** "he" -- (A) Fred, (B) My father.  **Answer:** (B) My father
+
+```
+(instance Speaker1 Human)
+(instance Fred Man)
+(instance Father1 Man)
+(father Father1 Speaker1)
+;; 'When Fred first saw my father', who was then an infant.
+(instance See1 Seeing)
+(agent See1 Fred)
+(patient See1 Father1)
+(attributeAt Father1 See1 Infancy)
+;; 'Fred ... still remembers my father as an infant'.
+(instance Remember1 Remembering)
+(agent Remember1 Fred)
+(patient Remember1 See1)
+;; 'he was twelve months old'.
+(attributeAt He1 See1 TwelveMonthsOld)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Fred)
+  (equal He1 Father1))
+(not
+  (equal Fred Father1))
+
+(query (equal He1 Father1))
+```
+
+Uses WB104.
+
+## WSC171 kamchatka_defeated
+
+In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were defeated within weeks.
+
+**Pronoun:** "they" -- (A) Kamchatka, (B) Yakutsk.  **Answer:** (A) Kamchatka
+
+```
+(instance Kamchatka GeopoliticalArea)
+(instance Yakutsk GeopoliticalArea)
+(instance War1 War)
+(contestParticipant War1 Kamchatka)
+(contestParticipant War1 Yakutsk)
+;; 'Yakutsk's army was much better equipped and ten times larger'.
+(militarilyStronger Yakutsk Kamchatka)
+;; 'they were defeated within weeks'.
+(attribute They1 Lost)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Kamchatka)
+  (equal They1 Yakutsk))
+(not
+  (equal Kamchatka Yakutsk))
+
+(query (equal They1 Kamchatka))
+```
+
+Uses WB105.
+
+## WSC172 yakutsk_victorious
+
+In July, Kamtchatka declared war on Yakutsk. Since Yakutsk's army was much better equipped and ten times larger, they were victorious within weeks.
+
+**Pronoun:** "they" -- (A) Kamchatka, (B) Yakutsk.  **Answer:** (B) Yakutsk
+
+```
+(instance Kamchatka GeopoliticalArea)
+(instance Yakutsk GeopoliticalArea)
+(instance War1 War)
+(contestParticipant War1 Kamchatka)
+(contestParticipant War1 Yakutsk)
+;; 'Yakutsk's army was much better equipped and ten times larger'.
+(militarilyStronger Yakutsk Kamchatka)
+;; 'they were victorious within weeks'.
+(attribute They1 Won)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Kamchatka)
+  (equal They1 Yakutsk))
+(not
+  (equal Kamchatka Yakutsk))
+
+(query (equal They1 Yakutsk))
+```
+
+Uses WB105.
+
+## WSC173 minnow_get_away
+
+Look! There is a minnow swimming right below that duck! It had better get away to safety fast!
+
+**Pronoun:** "It" -- (A) The minnow, (B) The duck.  **Answer:** (A) The minnow
+
+```
+(instance Minnow1 Minnow)
+(instance Duck1 Duck)
+;; 'a minnow swimming right below that duck'.
+(orientation Minnow1 Duck1 Below)
+;; 'It had better get away to safety fast!': it is in danger from the other.
+(inDangerFrom It1 Other1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Minnow1)
+  (equal It1 Duck1))
+(not
+  (equal Minnow1 Duck1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Minnow1)
+    (equal Other1 Duck1))
+  (and
+    (equal It1 Duck1)
+    (equal Other1 Minnow1)))
+
+(query (equal It1 Minnow1))
+```
+
+Uses WB106.
+
+## WSC174 duck_get_away
+
+Look! There is a shark swimming right below that duck! It had better get away to safety fast!
+
+**Pronoun:** "It" -- (A) The shark, (B) The duck.  **Answer:** (B) The duck
+
+```
+;; A shark: a large fish.
+(instance Shark1 Fish)
+(attribute Shark1 Large)
+(instance Duck1 Duck)
+;; 'a shark swimming right below that duck'.
+(orientation Shark1 Duck1 Below)
+;; 'It had better get away to safety fast!': it is in danger from the other.
+(inDangerFrom It1 Other1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Shark1)
+  (equal It1 Duck1))
+(not
+  (equal Shark1 Duck1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Shark1)
+    (equal Other1 Duck1))
+  (and
+    (equal It1 Duck1)
+    (equal Other1 Shark1)))
+
+(query (equal It1 Duck1))
+```
+
+Uses WB106.
+
+## WSC175 archaeologists_hunted_evidence
+
+Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for evidence on the river banks.
+
+**Pronoun:** "They" -- (A) Archaeologists, (B) Prehistoric humans.  **Answer:** (A) Archaeologists
+
+```
+(instance Archaeologists1 GroupOfPeople)
+(instance Humans1 GroupOfPeople)
+(instance Laputa1 GeographicArea)
+;; 'humans lived in Laputa 20,000 years ago'.
+(instance Live1 Process)
+(agent Live1 Humans1)
+(eventLocated Live1 Laputa1)
+(earlier
+  (WhenFn Live1)
+  (WhenFn Archaeologists1))
+(instance Conclude1 Reasoning)
+(agent Conclude1 Archaeologists1)
+(refers Conclude1 Live1)
+(instance RiverBank1 ShoreArea)
+;; 'They hunted for evidence on the river banks'.
+(instance Search1 SearchingForEvidence)
+(agent Search1 They1)
+(refers Search1 Live1)
+(eventLocated Search1 RiverBank1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Archaeologists1)
+  (equal They1 Humans1))
+(not
+  (equal Archaeologists1 Humans1))
+
+(query (equal They1 Archaeologists1))
+```
+
+Uses WB107.
+
+## WSC176 humans_hunted_deer
+
+Archaeologists have concluded that humans lived in Laputa 20,000 years ago. They hunted for deer on the river banks.
+
+**Pronoun:** "They" -- (A) Archaeologists, (B) Prehistoric humans.  **Answer:** (B) Prehistoric humans
+
+```
+(instance Archaeologists1 GroupOfPeople)
+(instance Humans1 GroupOfPeople)
+(instance Laputa1 GeographicArea)
+;; 'humans lived in Laputa 20,000 years ago'.
+(instance Live1 Process)
+(agent Live1 Humans1)
+(eventLocated Live1 Laputa1)
+(earlier
+  (WhenFn Live1)
+  (WhenFn Archaeologists1))
+(instance Conclude1 Reasoning)
+(agent Conclude1 Archaeologists1)
+(refers Conclude1 Live1)
+(instance RiverBank1 ShoreArea)
+;; 'They hunted for deer on the river banks', in the life the
+;; archaeologists describe.
+(instance Hunt1 Hunting)
+(agent Hunt1 They1)
+(instance Deer1 Deer)
+(patient Hunt1 Deer1)
+(eventLocated Hunt1 RiverBank1)
+(during
+  (WhenFn Hunt1)
+  (WhenFn Live1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Archaeologists1)
+  (equal They1 Humans1))
+(not
+  (equal Archaeologists1 Humans1))
+
+(query (equal They1 Humans1))
+```
+
+Uses WB107.
+
+## WSC177 scientists_began
+
+The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They began two years ago.
+
+**Pronoun:** "They" -- (A) The scientists, (B) The fish.  **Answer:** (A) The scientists
+
+```
+(instance Scientists1 GroupOfPeople)
+(instance ScientistA Human)
+(member ScientistA Scientists1)
+(instance Fish3 Group)
+(instance FishA Fish)
+(member FishA Fish3)
+;; The Indian Ocean.
+(instance Ocean1 WaterArea)
+(instance Study1 Investigating)
+(agent Study1 Scientists1)
+(patient Study1 Fish3)
+;; 'They began two years ago': they began the study.
+(agent Study1 They1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Scientists1)
+  (equal They1 Fish3))
+(not
+  (equal Scientists1 Fish3))
+
+(query (equal They1 Scientists1))
+```
+
+Uses WB108.
+
+## WSC178 fish_appeared
+
+The scientists are studying three species of fish that have recently been found living in the Indian Ocean. They appeared two years ago.
+
+**Pronoun:** "They" -- (A) The scientists, (B) The fish.  **Answer:** (B) The fish
+
+```
+(instance Scientists1 GroupOfPeople)
+(instance ScientistA Human)
+(member ScientistA Scientists1)
+(instance Fish3 Group)
+(instance FishA Fish)
+(member FishA Fish3)
+;; The Indian Ocean.
+(instance Ocean1 WaterArea)
+(instance Study1 Investigating)
+(agent Study1 Scientists1)
+(patient Study1 Fish3)
+;; 'They appeared two years ago': they came to live in the ocean.
+(cameToLiveIn They1 Ocean1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Scientists1)
+  (equal They1 Fish3))
+(not
+  (equal Scientists1 Fish3))
+
+(query (equal They1 Fish3))
+```
+
+Uses WB108.
+
+## WSC179 journalists_persistent
+
+The journalists interviewed the stars of the new movie. They were very persistent, so the interview lasted for a long time.
+
+**Pronoun:** "They" -- (A) The journalists, (B) The stars.  **Answer:** (A) The journalists
+
+```
+(instance Journalists1 GroupOfPeople)
+(attribute Journalists1 Journalist)
+(instance Stars1 GroupOfPeople)
+(instance Interview1 Interviewing)
+(agent Interview1 Journalists1)
+(destination Interview1 Stars1)
+;; 'so the interview lasted for a long time'.
+;; 'They were very persistent'.
+(reasonAttribute Interview1 They1 Persistent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Journalists1)
+  (equal They1 Stars1))
+(not
+  (equal Journalists1 Stars1))
+
+(query (equal They1 Journalists1))
+```
+
+Uses WB109.
+
+## WSC180 stars_cooperative
+
+The journalists interviewed the stars of the new movie. They were very cooperative, so the interview lasted for a long time.
+
+**Pronoun:** "They" -- (A) The journalists, (B) The stars.  **Answer:** (B) The stars
+
+```
+(instance Journalists1 GroupOfPeople)
+(attribute Journalists1 Journalist)
+(instance Stars1 GroupOfPeople)
+(instance Interview1 Interviewing)
+(agent Interview1 Journalists1)
+(destination Interview1 Stars1)
+;; 'so the interview lasted for a long time'.
+;; 'They were very cooperative'.
+(reasonAttribute Interview1 They1 Cooperative)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Journalists1)
+  (equal They1 Stars1))
+(not
+  (equal Journalists1 Stars1))
+
+(query (equal They1 Stars1))
+```
+
+Uses WB109.
+
+## WSC181 police_stop_drug_trade
+
+The police arrested all of the gang members. They were trying to stop the drug trade in the neighborhood.
+
+**Pronoun:** "They" -- (A) The police, (B) The gang members.  **Answer:** (A) The police
+
+```
+(instance Police1 PoliceOrganization)
+(instance Gang1 GroupOfPeople)
+(instance Arrest1 PlacingUnderArrest)
+(agent Arrest1 Police1)
+(patient Arrest1 Gang1)
+;; 'the drug trade in the neighborhood'.
+(instance DrugTrade1 CriminalAction)
+;; 'They were trying to stop the drug trade'.
+(instance Stop1 Intervening)
+(agent Stop1 They1)
+(patient Stop1 DrugTrade1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Police1)
+  (equal They1 Gang1))
+(not
+  (equal Police1 Gang1))
+
+(query (equal They1 Police1))
+```
+
+Uses WB110.
+
+## WSC182 gang_run_drug_trade
+
+The police arrested all of the gang members. They were trying to run the drug trade in the neighborhood.
+
+**Pronoun:** "They" -- (A) The police, (B) The gang members.  **Answer:** (B) The gang members
+
+```
+(instance Police1 PoliceOrganization)
+(instance Gang1 GroupOfPeople)
+(instance Arrest1 PlacingUnderArrest)
+(agent Arrest1 Police1)
+(patient Arrest1 Gang1)
+;; 'the drug trade in the neighborhood'.
+(instance DrugTrade1 CriminalAction)
+;; 'They were trying to run the drug trade'.
+(agent DrugTrade1 They1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Police1)
+  (equal They1 Gang1))
+(not
+  (equal Police1 Gang1))
+
+(query (equal They1 Gang1))
+```
+
+Uses WB110.
+
+## WSC183 cake_has_butter
+
+I put the cake away in the refrigerator. It has a lot of butter in it.
+
+**Pronoun:** "It" -- (A) The cake, (B) The refrigerator.  **Answer:** (A) The cake
+
+```
+(instance Speaker1 Human)
+;; A cake.
+(instance Cake1 PreparedFood)
+(instance Fridge1 Refrigerator)
+(instance Put1 Putting)
+(agent Put1 Speaker1)
+(patient Put1 Cake1)
+(destination Put1 Fridge1)
+;; 'It has a lot of butter in it'.
+(instance Butter1 Butter)
+(part Butter1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Cake1)
+  (equal It1 Fridge1))
+(not
+  (equal Cake1 Fridge1))
+
+(query (equal It1 Cake1))
+```
+
+Uses WB111.
+
+## WSC184 fridge_has_leftovers
+
+I put the cake away in the refrigerator. It has a lot of leftovers in it.
+
+**Pronoun:** "It" -- (A) The cake, (B) The refrigerator.  **Answer:** (B) The refrigerator
+
+```
+(instance Speaker1 Human)
+;; A cake.
+(instance Cake1 PreparedFood)
+(instance Fridge1 Refrigerator)
+(instance Put1 Putting)
+(agent Put1 Speaker1)
+(patient Put1 Cake1)
+(destination Put1 Fridge1)
+;; 'It has a lot of leftovers in it'.
+(instance Leftovers1 Leftovers)
+(contains It1 Leftovers1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Cake1)
+  (equal It1 Fridge1))
+(not
+  (equal Cake1 Fridge1))
+
+(query (equal It1 Fridge1))
+```
+
+Uses WB111.
+
+## WSC185 ankles_better
+
+Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be better.
+
+**Pronoun:** "they" -- (A) The ankles, (B) The crutches.  **Answer:** (A) The ankles
+
+```
+(instance Sam Man)
+(instance Ankles1 Ankle)
+(part Ankles1 Sam)
+(instance Break1 Injuring)
+(patient Break1 Ankles1)
+(instance Crutches1 Crutch)
+(instance Walk1 Ambulating)
+(agent Walk1 Sam)
+(instrument Walk1 Crutches1)
+;; 'they should be better'.
+(attribute They1 Healed)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Ankles1)
+  (equal They1 Crutches1))
+(not
+  (equal Ankles1 Crutches1))
+
+(query (equal They1 Ankles1))
+```
+
+Uses WB112.
+
+## WSC186 crutches_unnecessary
+
+Sam broke both his ankles and he's walking with crutches. But a month or so from now they should be unnecessary.
+
+**Pronoun:** "they" -- (A) The ankles, (B) The crutches.  **Answer:** (B) The crutches
+
+```
+(instance Sam Man)
+(instance Ankles1 Ankle)
+(part Ankles1 Sam)
+(instance Break1 Injuring)
+(patient Break1 Ankles1)
+(instance Crutches1 Crutch)
+(instance Walk1 Ambulating)
+(agent Walk1 Sam)
+(instrument Walk1 Crutches1)
+;; 'they should be unnecessary'.
+(attribute They1 Unnecessary)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Ankles1)
+  (equal They1 Crutches1))
+(not
+  (equal Ankles1 Crutches1))
+
+(query (equal They1 Crutches1))
+```
+
+Uses WB112.
+
+## WSC187 sponsors_minority
+
+When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the minority.
+
+**Pronoun:** "They" -- (A) The sponsors, (B) The opponents.  **Answer:** (A) The sponsors
+
+```
+(instance Sponsors1 GroupOfPeople)
+(instance Opponents1 GroupOfPeople)
+(instance TownHall1 Building)
+(instance Room1 Room)
+(part Room1 TownHall1)
+(located Sponsors1 Room1)
+;; 'the room was full of opponents'.
+(fullOf Room1 Opponents1)
+;; 'They were very much in the minority'.
+(attribute They1 Minority)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Sponsors1)
+  (equal They1 Opponents1))
+(not
+  (equal Sponsors1 Opponents1))
+
+(query (equal They1 Sponsors1))
+```
+
+Uses WB113.
+
+## WSC188 opponents_majority
+
+When the sponsors of the bill got to the town hall, they were surprised to find that the room was full of opponents. They were very much in the majority.
+
+**Pronoun:** "They" -- (A) The sponsors, (B) The opponents.  **Answer:** (B) The opponents
+
+```
+(instance Sponsors1 GroupOfPeople)
+(instance Opponents1 GroupOfPeople)
+(instance TownHall1 Building)
+(instance Room1 Room)
+(part Room1 TownHall1)
+(located Sponsors1 Room1)
+;; 'the room was full of opponents'.
+(fullOf Room1 Opponents1)
+;; 'They were very much in the majority'.
+(attribute They1 Majority)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Sponsors1)
+  (equal They1 Opponents1))
+(not
+  (equal Sponsors1 Opponents1))
+
+(query (equal They1 Opponents1))
+```
+
+Uses WB113.
+
+## WSC189 make_more_oatmeal
+
+Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make more of them .
+
+**Pronoun:** "them" -- (A) The oatmeal cookies, (B) The chocolate chip cookies.  **Answer:** (A) The oatmeal cookies
+
+```
+(instance We1 GroupOfPeople)
+(instance Oatmeal1 BreadOrBiscuit)
+(instance ChocolateChip1 BreadOrBiscuit)
+;; 'Everyone really loved the oatmeal cookies; only a few people liked the
+;; chocolate chip cookies'.
+(attribute Oatmeal1 Popular)
+(attribute ChocolateChip1 Unpopular)
+;; 'Next time, we should make more of them'.
+(shouldMakeMoreOf We1 Them1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Oatmeal1)
+  (equal Them1 ChocolateChip1))
+(not
+  (equal Oatmeal1 ChocolateChip1))
+
+(query (equal Them1 Oatmeal1))
+```
+
+Uses WB114.
+
+## WSC190 make_fewer_chocolate
+
+Everyone really loved the oatmeal cookies; only a few people liked the chocolate chip cookies. Next time, we should make fewer of them .
+
+**Pronoun:** "them" -- (A) The oatmeal cookies, (B) The chocolate chip cookies.  **Answer:** (B) The chocolate chip cookies
+
+```
+(instance We1 GroupOfPeople)
+(instance Oatmeal1 BreadOrBiscuit)
+(instance ChocolateChip1 BreadOrBiscuit)
+;; 'Everyone really loved the oatmeal cookies; only a few people liked the
+;; chocolate chip cookies'.
+(attribute Oatmeal1 Popular)
+(attribute ChocolateChip1 Unpopular)
+;; 'Next time, we should make fewer of them'.
+(shouldMakeFewerOf We1 Them1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Oatmeal1)
+  (equal Them1 ChocolateChip1))
+(not
+  (equal Oatmeal1 ChocolateChip1))
+
+(query (equal Them1 ChocolateChip1))
+```
+
+Uses WB114.
+
+## WSC191 not_enough_copies
+
+We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply not enough of them .
+
+**Pronoun:** "them" -- (A) copies of the newsletter, (B) chairs.  **Answer:** (A) copies of the newsletter
+
+```
+(instance We1 GroupOfPeople)
+(instance Copies1 Collection)
+(instance CopyA Periodical)
+(member CopyA Copies1)
+(instance Chairs1 Collection)
+(instance ChairA Chair)
+(member ChairA Chairs1)
+;; 'We had hoped to place copies ... on all the chairs ..., but'.
+(instance Place1 Putting)
+(agent Place1 We1)
+(patient Place1 Copies1)
+(destination Place1 Chairs1)
+(manner Place1 ProcessFailure)
+;; 'there were simply not enough of them'.
+(reasonAttribute Place1 Them1 TooFew)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Copies1)
+  (equal Them1 Chairs1))
+(not
+  (equal Copies1 Chairs1))
+
+(query (equal Them1 Copies1))
+```
+
+Uses WB115, WB05.
+
+## WSC192 too_many_chairs
+
+We had hoped to place copies of our newsletter on all the chairs in the auditorium, but there were simply too many of them .
+
+**Pronoun:** "them" -- (A) copies of the newsletter, (B) chairs.  **Answer:** (B) chairs
+
+```
+(instance We1 GroupOfPeople)
+(instance Copies1 Collection)
+(instance CopyA Periodical)
+(member CopyA Copies1)
+(instance Chairs1 Collection)
+(instance ChairA Chair)
+(member ChairA Chairs1)
+;; 'We had hoped to place copies ... on all the chairs ..., but'.
+(instance Place1 Putting)
+(agent Place1 We1)
+(patient Place1 Copies1)
+(destination Place1 Chairs1)
+(manner Place1 ProcessFailure)
+;; 'there were simply too many of them'.
+(reasonAttribute Place1 Them1 TooMany)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Them1 Copies1)
+  (equal Them1 Chairs1))
+(not
+  (equal Copies1 Chairs1))
+
+(query (equal Them1 Chairs1))
+```
+
+Uses WB115, WB05.
+
+## WSC193 pin_left_hole
+
+I stuck a pin through a carrot. When I pulled the pin out, it left a hole.
+
+**Pronoun:** "it" -- (A) The pin, (B) The carrot.  **Answer:** (A) The pin
+
+```
+(instance Speaker1 Human)
+(instance Pin1 Pin)
+(instance Carrot1 Carrot)
+(instance Stick1 Poking)
+(agent Stick1 Speaker1)
+(patient Stick1 Carrot1)
+(instrument Stick1 Pin1)
+(instance Pull1 Removing)
+(agent Pull1 Speaker1)
+(patient Pull1 Pin1)
+(origin Pull1 Carrot1)
+;; 'it left a hole'.
+(leftHoleIn It1 Other1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pin1)
+  (equal It1 Carrot1))
+(not
+  (equal Pin1 Carrot1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pin1)
+    (equal Other1 Carrot1))
+  (and
+    (equal It1 Carrot1)
+    (equal Other1 Pin1)))
+
+(query (equal It1 Pin1))
+```
+
+Uses WB116.
+
+## WSC194 carrot_had_hole
+
+I stuck a pin through a carrot. When I pulled the pin out, it had a hole.
+
+**Pronoun:** "it" -- (A) The pin, (B) The carrot.  **Answer:** (B) The carrot
+
+```
+(instance Speaker1 Human)
+(instance Pin1 Pin)
+(instance Carrot1 Carrot)
+(instance Stick1 Poking)
+(agent Stick1 Speaker1)
+(patient Stick1 Carrot1)
+(instrument Stick1 Pin1)
+(instance Pull1 Removing)
+(agent Pull1 Speaker1)
+(patient Pull1 Pin1)
+(origin Pull1 Carrot1)
+;; 'it had a hole'.
+(instance Hole1 HoleRegion)
+(hole Hole1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pin1)
+  (equal It1 Carrot1))
+(not
+  (equal Pin1 Carrot1))
+
+(query (equal It1 Carrot1))
+```
+
+Uses WB116.
+
+## WSC195 pen_full_of_coffee
+
+I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of coffee.
+
+**Pronoun:** "it" -- (A) The pen, (B) The coffee.  **Answer:** (A) The pen
+
+```
+(instance Speaker1 Human)
+;; A pen.
+(instance Pen1 WritingDevice)
+(instance Coffee1 Coffee)
+(instance Stir1 Stirring)
+(agent Stir1 Speaker1)
+(patient Stir1 Coffee1)
+(instrument Stir1 Pen1)
+;; 'it got full of coffee'.
+(instance Fill1 Transfer)
+(patient Fill1 Coffee1)
+(destination Fill1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pen1)
+  (equal It1 Coffee1))
+(not
+  (equal Pen1 Coffee1))
+
+(query (equal It1 Pen1))
+```
+
+Uses WB117.
+
+## WSC196 coffee_full_of_ink
+
+I couldn't find a spoon, so I tried using a pen to stir my coffee. But that turned out to be a bad idea, because it got full of ink.
+
+**Pronoun:** "it" -- (A) The pen, (B) The coffee.  **Answer:** (B) The coffee
+
+```
+(instance Speaker1 Human)
+;; A pen.
+(instance Pen1 WritingDevice)
+(instance Coffee1 Coffee)
+(instance Stir1 Stirring)
+(agent Stir1 Speaker1)
+(patient Stir1 Coffee1)
+(instrument Stir1 Pen1)
+;; 'it got full of ink' (ink from the pen).
+(instance Ink1 Ink)
+(instance Fill1 Transfer)
+(patient Fill1 Ink1)
+(origin Fill1 Pen1)
+(destination Fill1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pen1)
+  (equal It1 Coffee1))
+(not
+  (equal Pen1 Coffee1))
+
+(query (equal It1 Coffee1))
+```
+
+Uses WB117.
+
+## WSC197 steve_admires_fred
+
+Steve follows Fred's example in everything. He admires him hugely.
+
+**Pronoun:** "He" -- (A) Steve, (B) Fred.  **Answer:** (A) Steve
+
+```
+(instance Steve Man)
+(instance Fred Man)
+(instance Follow1 FollowingExample)
+(agent Follow1 Steve)
+(patient Follow1 Fred)
+;; 'him' is the other of Steve and Fred.
+(or
+  (equal Him1 Steve)
+  (equal Him1 Fred))
+(not
+  (equal He1 Him1))
+;; 'He admires him hugely'.
+(admires He1 Him1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steve)
+  (equal He1 Fred))
+(not
+  (equal Steve Fred))
+
+(query (equal He1 Steve))
+```
+
+Uses WB118.
+
+## WSC198 fred_influences_steve
+
+Steve follows Fred's example in everything. He influences him hugely.
+
+**Pronoun:** "He" -- (A) Steve, (B) Fred.  **Answer:** (B) Fred
+
+```
+(instance Steve Man)
+(instance Fred Man)
+(instance Follow1 FollowingExample)
+(agent Follow1 Steve)
+(patient Follow1 Fred)
+;; 'him' is the other of Steve and Fred.
+(or
+  (equal Him1 Steve)
+  (equal Him1 Fred))
+(not
+  (equal He1 Him1))
+;; 'He influences him hugely'.
+(influences He1 Him1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steve)
+  (equal He1 Fred))
+(not
+  (equal Steve Fred))
+
+(query (equal He1 Fred))
+```
+
+Uses WB118.
+
+## WSC199 table_too_wide
+
+The table won't fit through the doorway because it is too wide.
+
+**Pronoun:** "it" -- (A) The table, (B) The doorway.  **Answer:** (A) The table
+
+```
+(instance Table1 Table)
+(instance Doorway1 Doorway)
+(instance Move1 Translocation)
+(patient Move1 Table1)
+(path Move1 Doorway1)
+;; 'won't fit through'.
+(manner Move1 ProcessFailure)
+;; 'because it is too wide'.
+(reasonAttribute Move1 It1 Wide)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Table1)
+  (equal It1 Doorway1))
+(not
+  (equal Table1 Doorway1))
+
+(query (equal It1 Table1))
+```
+
+Uses WB119.
+
+## WSC200 doorway_too_narrow
+
+The table won't fit through the doorway because it is too narrow.
+
+**Pronoun:** "it" -- (A) The table, (B) The doorway.  **Answer:** (B) The doorway
+
+```
+(instance Table1 Table)
+(instance Doorway1 Doorway)
+(instance Move1 Translocation)
+(patient Move1 Table1)
+(path Move1 Doorway1)
+;; 'won't fit through'.
+(manner Move1 ProcessFailure)
+;; 'because it is too narrow'.
+(reasonAttribute Move1 It1 Narrow)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Table1)
+  (equal It1 Doorway1))
+(not
+  (equal Table1 Doorway1))
+
+(query (equal It1 Doorway1))
+```
+
+Uses WB119.
+
+## WSC201 sweater_dowdy
+
+Grace was happy to trade me her sweater for my jacket. She thinks it looks dowdy on her.
+
+**Pronoun:** "it" -- (A) The sweater, (B) The jacket.  **Answer:** (A) The sweater
+
+```
+(instance Grace Woman)
+(instance Speaker1 Human)
+;; A sweater and a jacket.
+(instance Sweater1 Clothing)
+(instance Jacket1 Coat)
+(possesses Grace Sweater1)
+(possesses Speaker1 Jacket1)
+(instance Trade1 Process)
+(instance GiveS Giving)
+(agent GiveS Grace)
+(patient GiveS Sweater1)
+(destination GiveS Speaker1)
+(subProcess GiveS Trade1)
+(instance GiveJ Giving)
+(agent GiveJ Speaker1)
+(patient GiveJ Jacket1)
+(destination GiveJ Grace)
+(subProcess GiveJ Trade1)
+;; 'Grace was happy to trade'.
+(gladTo Grace Trade1)
+;; 'She thinks it looks dowdy on her'.
+(looksOn It1 Grace Dowdy)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sweater1)
+  (equal It1 Jacket1))
+(not
+  (equal Sweater1 Jacket1))
+
+(query (equal It1 Sweater1))
+```
+
+Uses WB121.
+
+## WSC202 jacket_great
+
+Grace was happy to trade me her sweater for my jacket. She thinks it looks great on her.
+
+**Pronoun:** "it" -- (A) The sweater, (B) The jacket.  **Answer:** (B) The jacket
+
+```
+(instance Grace Woman)
+(instance Speaker1 Human)
+;; A sweater and a jacket.
+(instance Sweater1 Clothing)
+(instance Jacket1 Coat)
+(possesses Grace Sweater1)
+(possesses Speaker1 Jacket1)
+(instance Trade1 Process)
+(instance GiveS Giving)
+(agent GiveS Grace)
+(patient GiveS Sweater1)
+(destination GiveS Speaker1)
+(subProcess GiveS Trade1)
+(instance GiveJ Giving)
+(agent GiveJ Speaker1)
+(patient GiveJ Jacket1)
+(destination GiveJ Grace)
+(subProcess GiveJ Trade1)
+;; 'Grace was happy to trade'.
+(gladTo Grace Trade1)
+;; 'She thinks it looks great on her'.
+(looksOn It1 Grace Flattering)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sweater1)
+  (equal It1 Jacket1))
+(not
+  (equal Sweater1 Jacket1))
+
+(query (equal It1 Jacket1))
+```
+
+Uses WB121.
+
+## WSC203 john_hired_bill
+
+John hired Bill to take care of him .
+
+**Pronoun:** "him" -- (A) John, (B) Bill.  **Answer:** (A) John
+
+```
+(instance John Man)
+(instance Bill Man)
+(instance Care1 IntentionalProcess)
+(causes Hire1 Care1)
+;; 'to take care of him': 'him', not 'himself', so not the caretaker.
+(not
+  (agent Care1 Him1))
+(patient Care1 Him1)
+;; 'John hired Bill'.
+(instance Hire1 Hiring)
+(agent Hire1 John)
+(patient Hire1 Bill)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Him1 John)
+  (equal Him1 Bill))
+(not
+  (equal John Bill))
+
+(query (equal Him1 John))
+```
+
+Uses WB122.
+
+## WSC204 john_hired_himself_out
+
+John hired himself out to Bill to take care of him .
+
+**Pronoun:** "him" -- (A) John, (B) Bill.  **Answer:** (B) Bill
+
+```
+(instance John Man)
+(instance Bill Man)
+(instance Care1 IntentionalProcess)
+(causes Hire1 Care1)
+;; 'to take care of him': 'him', not 'himself', so not the caretaker.
+(not
+  (agent Care1 Him1))
+(patient Care1 Him1)
+;; 'John hired himself out to Bill'.
+(instance Hire1 Hiring)
+(agent Hire1 Bill)
+(patient Hire1 John)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Him1 John)
+  (equal Him1 Bill))
+(not
+  (equal John Bill))
+
+(query (equal Him1 Bill))
+```
+
+Uses WB122.
+
+## WSC205 john_promised_to_leave
+
+John promised Bill to leave, so an hour later he left.
+
+**Pronoun:** "he" -- (A) John, (B) Bill.  **Answer:** (A) John
+
+```
+(instance John Man)
+(instance Bill Man)
+(instance Leave1 Leaving)
+;; 'so an hour later he left'.
+(agent Leave1 He1)
+;; 'John promised Bill to leave'.
+(instance Promise1 Committing)
+(agent Promise1 John)
+(destination Promise1 Bill)
+(refers Promise1 Leave1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 John)
+  (equal He1 Bill))
+(not
+  (equal John Bill))
+
+(query (equal He1 John))
+```
+
+Uses WB123.
+
+## WSC206 bill_ordered_to_leave
+
+John ordered Bill to leave, so an hour later he left.
+
+**Pronoun:** "he" -- (A) John, (B) Bill.  **Answer:** (B) Bill
+
+```
+(instance John Man)
+(instance Bill Man)
+(instance Leave1 Leaving)
+;; 'so an hour later he left'.
+(agent Leave1 He1)
+;; 'John ordered Bill to leave'.
+(instance Order1 Ordering)
+(agent Order1 John)
+(destination Order1 Bill)
+(refers Order1 Leave1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 John)
+  (equal He1 Bill))
+(not
+  (equal John Bill))
+
+(query (equal He1 Bill))
+```
+
+Uses WB123.
+
+## WSC207 goodman_research
+
+Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his research.
+
+**Pronoun:** "he" -- (A) Goodman, (B) Xenophanes.  **Answer:** (A) Goodman
+
+```
+(instance Goodman Man)
+(instance Xenophanes Man)
+(attribute Xenophanes MilitaryGeneral)
+(instance Bio1 Biography)
+(instance Write1 Writing)
+(agent Write1 Goodman)
+(result Write1 Bio1)
+(refers Bio1 Xenophanes)
+;; Xenophanes' life, which the biography is about.
+(instance Life1 Process)
+(agent Life1 Xenophanes)
+(refers Bio1 Life1)
+;; Goodman's research for the biography.
+(instance Research1 SearchingForEvidence)
+(refers Research1 Life1)
+(causes Research1 Write1)
+;; 'the difficulties he faced in his research'.
+(agent Research1 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Goodman)
+  (equal He1 Xenophanes))
+(not
+  (equal Goodman Xenophanes))
+
+(query (equal He1 Goodman))
+```
+
+Uses WB107.
+
+## WSC208 xenophanes_childhood
+
+Sam Goodman's biography of the Spartan general Xenophanes conveys a vivid sense of the difficulties he faced in his childhood.
+
+**Pronoun:** "he" -- (A) Goodman, (B) Xenophanes.  **Answer:** (B) Xenophanes
+
+```
+(instance Goodman Man)
+(instance Xenophanes Man)
+(attribute Xenophanes MilitaryGeneral)
+(instance Bio1 Biography)
+(instance Write1 Writing)
+(agent Write1 Goodman)
+(result Write1 Bio1)
+(refers Bio1 Xenophanes)
+;; Xenophanes' life, which the biography is about.
+(instance Life1 Process)
+(agent Life1 Xenophanes)
+(refers Bio1 Life1)
+;; Goodman's research for the biography.
+(instance Research1 SearchingForEvidence)
+(refers Research1 Life1)
+(causes Research1 Write1)
+;; 'the difficulties he faced in his childhood': part of the life the
+;; biography conveys.
+(instance Childhood1 Childhood)
+(experiencer Childhood1 He1)
+(subProcess Childhood1 Life1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Goodman)
+  (equal He1 Xenophanes))
+(not
+  (equal Goodman Xenophanes))
+
+(query (equal He1 Xenophanes))
+```
+
+Uses WB124.
+
+## WSC209 emma_education
+
+Emma's mother had died long ago, and her education had been managed by an excellent woman as governess.
+
+**Pronoun:** "her" -- (A) Emma, (B) Emma's mother.  **Answer:** (A) Emma
+
+```
+(instance Emma Woman)
+(instance Mother1 Woman)
+(mother Mother1 Emma)
+(instance Death1 Death)
+(experiencer Death1 Mother1)
+;; 'an excellent woman as governess'.
+(instance Governess1 Woman)
+(instance Care1 IntentionalProcess)
+(agent Care1 Governess1)
+(patient Care1 Emma)
+;; 'her education had been managed by' the governess, after the death.
+(instance Educ1 EducationalProcess)
+(agent Educ1 Governess1)
+(experiencer Educ1 Her1)
+(earlier
+  (WhenFn Death1)
+  (WhenFn Educ1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Emma)
+  (equal Her1 Mother1))
+(not
+  (equal Emma Mother1))
+
+(query (equal Her1 Emma))
+```
+
+Uses WB125.
+
+## WSC210 mother_place_taken
+
+Emma's mother had died long ago, and her place had been taken by an excellent woman as governess.
+
+**Pronoun:** "her" -- (A) Emma, (B) Emma's mother.  **Answer:** (B) Emma's mother
+
+```
+(instance Emma Woman)
+(instance Mother1 Woman)
+(mother Mother1 Emma)
+(instance Death1 Death)
+(experiencer Death1 Mother1)
+;; 'an excellent woman as governess'.
+(instance Governess1 Woman)
+(instance Care1 IntentionalProcess)
+(agent Care1 Governess1)
+(patient Care1 Emma)
+;; 'her place had been taken by' the governess.
+(takesPlaceOf Governess1 Her1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Emma)
+  (equal Her1 Mother1))
+(not
+  (equal Emma Mother1))
+
+(query (equal Her1 Mother1))
+```
+
+Uses WB125.
+
+## WSC211 jane_got_no_answer
+
+Jane knocked on Susan's door but she did not get an answer.
+
+**Pronoun:** "she" -- (A) Jane, (B) Susan.  **Answer:** (A) Jane
+
+```
+(instance Jane Woman)
+(instance Susan Woman)
+(instance Door1 Door)
+(possesses Susan Door1)
+(instance Knock1 Knocking)
+(agent Knock1 Jane)
+(patient Knock1 Door1)
+;; 'but she did not get an answer'.
+(gotNoAnswerTo She1 Knock1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Susan))
+(not
+  (equal Jane Susan))
+
+(query (equal She1 Jane))
+```
+
+Uses WB126.
+
+## WSC212 susan_did_not_answer
+
+Jane knocked on Susan's door but she did not answer.
+
+**Pronoun:** "she" -- (A) Jane, (B) Susan.  **Answer:** (B) Susan
+
+```
+(instance Jane Woman)
+(instance Susan Woman)
+(instance Door1 Door)
+(possesses Susan Door1)
+(instance Knock1 Knocking)
+(agent Knock1 Jane)
+(patient Knock1 Door1)
+;; 'but she did not answer'.
+(didNotAnswer She1 Knock1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Susan))
+(not
+  (equal Jane Susan))
+
+(query (equal She1 Susan))
+```
+
+Uses WB126.
+
+## WSC213 joe_received_report
+
+Joe paid the detective after he received the final report on the case.
+
+**Pronoun:** "he" -- (A) Joe, (B) the detective.  **Answer:** (A) Joe
+
+```
+(instance Joe Man)
+(instance Detective1 Human)
+(attribute Detective1 PoliceDetective)
+(instance Pay1 Payment)
+(agent Pay1 Joe)
+(destination Pay1 Detective1)
+;; 'the final report on the case', written by the detective.
+(instance Report1 Report)
+(instance Write1 Writing)
+(agent Write1 Detective1)
+(result Write1 Report1)
+;; 'after he received the final report'.
+(instance Receive1 Getting)
+(agent Receive1 He1)
+(patient Receive1 Report1)
+(earlier
+  (WhenFn Receive1)
+  (WhenFn Pay1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Joe)
+  (equal He1 Detective1))
+(not
+  (equal Joe Detective1))
+
+(query (equal He1 Joe))
+```
+
+Uses WB127.
+
+## WSC214 detective_delivered_report
+
+Joe paid the detective after he delivered the final report on the case.
+
+**Pronoun:** "he" -- (A) Joe, (B) the detective.  **Answer:** (B) the detective
+
+```
+(instance Joe Man)
+(instance Detective1 Human)
+(attribute Detective1 PoliceDetective)
+(instance Pay1 Payment)
+(agent Pay1 Joe)
+(destination Pay1 Detective1)
+;; 'the final report on the case', written by the detective.
+(instance Report1 Report)
+(instance Write1 Writing)
+(agent Write1 Detective1)
+(result Write1 Report1)
+;; 'after he delivered the final report' (to Joe).
+(instance Deliver1 Giving)
+(agent Deliver1 He1)
+(patient Deliver1 Report1)
+(destination Deliver1 Joe)
+(earlier
+  (WhenFn Deliver1)
+  (WhenFn Pay1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Joe)
+  (equal He1 Detective1))
+(not
+  (equal Joe Detective1))
+
+(query (equal He1 Detective1))
+```
+
+Uses WB127.
+
+## WSC215 beth_counted_to_ten
+
+Beth didn't get angry with Sally, who had cut her off, because she stopped and counted to ten.
+
+**Pronoun:** "she" -- (A) Beth, (B) Sally.  **Answer:** (A) Beth
+
+```
+(instance Beth Woman)
+(instance Sally Woman)
+;; 'Sally, who had cut her off'.
+(instance CutOff1 IntentionalProcess)
+(agent CutOff1 Sally)
+(patient CutOff1 Beth)
+;; 'Beth didn't get angry with Sally ... because'.
+(not
+  (attribute Beth Anger))
+;; 'because she stopped and counted to ten' to calm Beth down.
+(instance Calm1 SelfCalming)
+(agent Calm1 She1)
+(patient Calm1 Beth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Beth)
+  (equal She1 Sally))
+(not
+  (equal Beth Sally))
+
+(query (equal She1 Beth))
+```
+
+Uses WB128.
+
+## WSC216 sally_apologized
+
+Beth didn't get angry with Sally, who had cut her off, because she stopped and apologized.
+
+**Pronoun:** "she" -- (A) Beth, (B) Sally.  **Answer:** (B) Sally
+
+```
+(instance Beth Woman)
+(instance Sally Woman)
+;; 'Sally, who had cut her off'.
+(instance CutOff1 IntentionalProcess)
+(agent CutOff1 Sally)
+(patient CutOff1 Beth)
+;; 'Beth didn't get angry with Sally ... because'.
+(not
+  (attribute Beth Anger))
+;; 'because she stopped and apologized' to Beth.
+(instance Apology1 Apologizing)
+(agent Apology1 She1)
+(destination Apology1 Beth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Beth)
+  (equal She1 Sally))
+(not
+  (equal Beth Sally))
+
+(query (equal She1 Sally))
+```
+
+Uses WB128.
+
+## WSC217 jim_empty_glass
+
+Jim signaled the barman and gestured toward his empty glass
+
+**Pronoun:** "his" -- (A) Jim, (B) The barman.  **Answer:** (A) Jim
+
+```
+(instance Jim Man)
+(instance Barman1 Man)
+(attribute Barman1 Bartender)
+(instance Signal1 Gesture)
+(agent Signal1 Jim)
+(destination Signal1 Barman1)
+;; 'gestured toward his empty glass'.
+(instance Glass1 DrinkingCup)
+(attribute Glass1 ContainerEmpty)
+(possesses His1 Glass1)
+(refers Signal1 Glass1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Jim)
+  (equal His1 Barman1))
+(not
+  (equal Jim Barman1))
+
+(query (equal His1 Jim))
+```
+
+Uses WB129.
+
+## WSC218 barman_bathroom_key
+
+Jim signaled the barman and gestured toward his bathroom key.
+
+**Pronoun:** "his" -- (A) Jim, (B) The barman.  **Answer:** (B) The barman
+
+```
+(instance Jim Man)
+(instance Barman1 Man)
+(attribute Barman1 Bartender)
+(instance Signal1 Gesture)
+(agent Signal1 Jim)
+(destination Signal1 Barman1)
+;; 'gestured toward his bathroom key'.
+(instance Key1 Key)
+(possesses His1 Key1)
+(refers Signal1 Key1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Jim)
+  (equal His1 Barman1))
+(not
+  (equal Jim Barman1))
+
+(query (equal His1 Barman1))
+```
+
+Uses WB129.
+
+## WSC219 dan_dibs_slow
+
+Dan took the rear seat while Bill claimed the front because his "Dibs!" was slow.
+
+**Pronoun:** "his" -- (A) Dan, (B) Bill.  **Answer:** (A) Dan
+
+```
+(instance Dan Man)
+(instance Bill Man)
+;; 'Dan took the rear seat while Bill claimed the front': Bill got his
+;; first choice.
+(attribute Bill FirstChoice)
+(attribute Dan SecondChoice)
+(instance Dibs1 CallingDibs)
+(agent Dibs1 His1)
+;; 'because his "Dibs!" was slow'.
+(manner Dibs1 Delayed)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Dan)
+  (equal His1 Bill))
+(not
+  (equal Dan Bill))
+
+(query (equal His1 Dan))
+```
+
+Uses WB130.
+
+## WSC220 bill_dibs_quicker
+
+Dan took the rear seat while Bill claimed the front because his "Dibs!" was quicker.
+
+**Pronoun:** "his" -- (A) Dan, (B) Bill.  **Answer:** (B) Bill
+
+```
+(instance Dan Man)
+(instance Bill Man)
+;; 'Dan took the rear seat while Bill claimed the front': Bill got his
+;; first choice.
+(attribute Bill FirstChoice)
+(attribute Dan SecondChoice)
+(instance Dibs1 CallingDibs)
+(agent Dibs1 His1)
+;; 'because his "Dibs!" was quicker'.
+(manner Dibs1 Prompt)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Dan)
+  (equal His1 Bill))
+(not
+  (equal Dan Bill))
+
+(query (equal His1 Bill))
+```
+
+Uses WB130.
+
+## WSC221 tom_moved_bishop
+
+Tom said "Check" to Ralph as he moved his bishop.
+
+**Pronoun:** "his" -- (A) Tom, (B) Ralph.  **Answer:** (A) Tom
+
+```
+(instance Tom Man)
+(instance Ralph Man)
+(instance Game1 Chess)
+(contestParticipant Game1 Tom)
+(contestParticipant Game1 Ralph)
+(instance Check1 Stating)
+(agent Check1 Tom)
+(destination Check1 Ralph)
+(instance Bishop1 ChessPiece)
+(possesses His1 Bishop1)
+;; 'as he moved his bishop'.
+(instance Move1 ChessMove)
+(agent Move1 Tom)
+(patient Move1 Bishop1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Tom)
+  (equal His1 Ralph))
+(not
+  (equal Tom Ralph))
+
+(query (equal His1 Tom))
+```
+
+Uses WB131.
+
+## WSC222 tom_took_ralphs_bishop
+
+Tom said "Check" to Ralph as he took his bishop.
+
+**Pronoun:** "his" -- (A) Tom, (B) Ralph.  **Answer:** (B) Ralph
+
+```
+(instance Tom Man)
+(instance Ralph Man)
+(instance Game1 Chess)
+(contestParticipant Game1 Tom)
+(contestParticipant Game1 Ralph)
+(instance Check1 Stating)
+(agent Check1 Tom)
+(destination Check1 Ralph)
+(instance Bishop1 ChessPiece)
+(possesses His1 Bishop1)
+;; 'as he took his bishop'.
+(instance Take1 ChessCapture)
+(agent Take1 Tom)
+(patient Take1 Bishop1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Tom)
+  (equal His1 Ralph))
+(not
+  (equal Tom Ralph))
+
+(query (equal His1 Ralph))
+```
+
+Uses WB131.
+
+## WSC223 andrea_saw_strip
+
+As Andrea in the crop duster passed over Susan, she could see the landing strip.
+
+**Pronoun:** "she" -- (A) Andrea, (B) Susan.  **Answer:** (A) Andrea
+
+```
+(instance Andrea Woman)
+(instance Susan Woman)
+;; 'Andrea in the crop duster passed over Susan'.
+(instance Duster1 Airplane)
+(located Andrea Duster1)
+(orientation Andrea Susan Above)
+(instance See1 Seeing)
+(agent See1 She1)
+;; 'she could see the landing strip'.
+(instance Strip1 Runway)
+(patient See1 Strip1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Andrea)
+  (equal She1 Susan))
+(not
+  (equal Andrea Susan))
+
+(query (equal She1 Andrea))
+```
+
+Uses WB132.
+
+## WSC224 susan_saw_gear
+
+As Andrea in the crop duster passed over Susan, she could see the landing gear.
+
+**Pronoun:** "she" -- (A) Andrea, (B) Susan.  **Answer:** (B) Susan
+
+```
+(instance Andrea Woman)
+(instance Susan Woman)
+;; 'Andrea in the crop duster passed over Susan'.
+(instance Duster1 Airplane)
+(located Andrea Duster1)
+(orientation Andrea Susan Above)
+(instance See1 Seeing)
+(agent See1 She1)
+;; 'she could see the landing gear'.
+(instance Gear1 LandingGear)
+(part Gear1 Duster1)
+(patient See1 Gear1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Andrea)
+  (equal She1 Susan))
+(not
+  (equal Andrea Susan))
+
+(query (equal She1 Susan))
+```
+
+Uses WB132.
+
+## WSC225 tom_drive_alone
+
+Tom gave Ralph a lift to school so he wouldn't have to drive alone.
+
+**Pronoun:** "he" -- (A) Tom, (B) Ralph.  **Answer:** (A) Tom
+
+```
+(instance Tom Man)
+(instance Ralph Man)
+(instance School1 School)
+;; 'Tom gave Ralph a lift to school'.
+(instance Lift1 Driving)
+(agent Lift1 Tom)
+(experiencer Lift1 Ralph)
+(destination Lift1 School1)
+;; 'so he wouldn't have to drive alone'.
+(counterfactualAttribute Lift1 He1 DrivingAlone)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Tom)
+  (equal He1 Ralph))
+(not
+  (equal Tom Ralph))
+
+(query (equal He1 Tom))
+```
+
+Uses WB133.
+
+## WSC226 ralph_walk
+
+Tom gave Ralph a lift to school so he wouldn't have to walk.
+
+**Pronoun:** "he" -- (A) Tom, (B) Ralph.  **Answer:** (B) Ralph
+
+```
+(instance Tom Man)
+(instance Ralph Man)
+(instance School1 School)
+;; 'Tom gave Ralph a lift to school'.
+(instance Lift1 Driving)
+(agent Lift1 Tom)
+(experiencer Lift1 Ralph)
+(destination Lift1 School1)
+;; 'so he wouldn't have to walk'.
+(counterfactualAttribute Lift1 He1 OnFoot)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Tom)
+  (equal He1 Ralph))
+(not
+  (equal Tom Ralph))
+
+(query (equal He1 Ralph))
+```
+
+Uses WB133.
+
+## WSC227 bill_full
+
+Bill passed the half-empty plate to John because he was full.
+
+**Pronoun:** "he" -- (A) Bill, (B) John.  **Answer:** (A) Bill
+
+```
+(instance Bill Man)
+(instance John Man)
+;; 'the half-empty plate' of food.
+(instance Food1 Food)
+(instance Pass1 Giving)
+(agent Pass1 Bill)
+(destination Pass1 John)
+(patient Pass1 Food1)
+;; 'because he was full'.
+(reasonAttribute Pass1 He1 Satiated)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Bill)
+  (equal He1 John))
+(not
+  (equal Bill John))
+
+(query (equal He1 Bill))
+```
+
+Uses WB134.
+
+## WSC228 john_hungry
+
+Bill passed the half-empty plate to John because he was hungry.
+
+**Pronoun:** "he" -- (A) Bill, (B) John.  **Answer:** (B) John
+
+```
+(instance Bill Man)
+(instance John Man)
+;; 'the half-empty plate' of food.
+(instance Food1 Food)
+(instance Pass1 Giving)
+(agent Pass1 Bill)
+(destination Pass1 John)
+(patient Pass1 Food1)
+;; 'because he was hungry'.
+(reasonAttribute Pass1 He1 Hungry)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Bill)
+  (equal He1 John))
+(not
+  (equal Bill John))
+
+(query (equal He1 John))
+```
+
+Uses WB134.
+
+## WSC229 bill_turn_over
+
+Bill passed the gameboy to John because his turn was over.
+
+**Pronoun:** "his" -- (A) Bill, (B) John.  **Answer:** (A) Bill
+
+```
+(instance Bill Man)
+(instance John Man)
+(instance Gameboy1 Device)
+(instance Pass1 Giving)
+(agent Pass1 Bill)
+(destination Pass1 John)
+(patient Pass1 Gameboy1)
+(instance Turn1 IntentionalProcess)
+(agent Turn1 His1)
+;; 'because his turn was over'.
+(reasonAttribute Pass1 Turn1 TurnOver)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Bill)
+  (equal His1 John))
+(not
+  (equal Bill John))
+
+(query (equal His1 Bill))
+```
+
+Uses WB135.
+
+## WSC230 john_turn_next
+
+Bill passed the gameboy to John because his turn was next.
+
+**Pronoun:** "his" -- (A) Bill, (B) John.  **Answer:** (B) John
+
+```
+(instance Bill Man)
+(instance John Man)
+(instance Gameboy1 Device)
+(instance Pass1 Giving)
+(agent Pass1 Bill)
+(destination Pass1 John)
+(patient Pass1 Gameboy1)
+(instance Turn1 IntentionalProcess)
+(agent Turn1 His1)
+;; 'because his turn was next'.
+(reasonAttribute Pass1 Turn1 TurnNext)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Bill)
+  (equal His1 John))
+(not
+  (equal Bill John))
+
+(query (equal His1 John))
+```
+
+Uses WB135.
+
+## WSC231 man_shoulders
+
+The man lifted the boy onto his shoulders.
+
+**Pronoun:** "his" -- (A) The man, (B) The boy.  **Answer:** (A) The man
+
+```
+(instance Man1 Man)
+(instance Boy1 Man)
+(instance Boy1 HumanChild)
+(instance Man1 HumanAdult)
+(instance Lift1 Lifting)
+(agent Lift1 Man1)
+(patient Lift1 Boy1)
+;; 'onto his shoulders'.
+(instance Shoulders1 Shoulder)
+(part Shoulders1 His1)
+(destination Lift1 Shoulders1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Man1)
+  (equal His1 Boy1))
+(not
+  (equal Man1 Boy1))
+
+(query (equal His1 Man1))
+```
+
+Uses WB136.
+
+## WSC232 boy_bunk_bed
+
+The man lifted the boy onto his bunk bed.
+
+**Pronoun:** "his" -- (A) The man, (B) The boy.  **Answer:** (B) The boy
+
+```
+(instance Man1 Man)
+(instance Boy1 Man)
+(instance Boy1 HumanChild)
+(instance Man1 HumanAdult)
+(instance Lift1 Lifting)
+(agent Lift1 Man1)
+(patient Lift1 Boy1)
+;; 'onto his bunk bed'.
+(instance Bed1 BunkBed)
+(possesses His1 Bed1)
+(destination Lift1 Bed1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Man1)
+  (equal His1 Boy1))
+(not
+  (equal Man1 Boy1))
+
+(query (equal His1 Boy1))
+```
+
+Uses WB136.
+
+## WSC233 woman_stretching_back
+
+Stretching her back, the woman smiled at the girl.
+
+**Pronoun:** "her" -- (A) The woman, (B) The girl.  **Answer:** (A) The woman
+
+```
+(instance Woman1 Woman)
+(instance Girl1 Woman)
+(instance Girl1 HumanChild)
+(instance Smile1 Smiling)
+(agent Smile1 Woman1)
+(destination Smile1 Girl1)
+;; 'her back'.
+(instance Back1 Torso)
+(part Back1 Her1)
+;; 'Stretching her back, the woman smiled at the girl'.
+(instance Stretch1 Stretching)
+(agent Stretch1 Woman1)
+(patient Stretch1 Back1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Woman1)
+  (equal Her1 Girl1))
+(not
+  (equal Woman1 Girl1))
+
+(query (equal Her1 Woman1))
+```
+
+Uses WB137.
+
+## WSC234 girl_patted_back
+
+Patting her back, the woman smiled at the girl.
+
+**Pronoun:** "her" -- (A) The woman, (B) The girl.  **Answer:** (B) The girl
+
+```
+(instance Woman1 Woman)
+(instance Girl1 Woman)
+(instance Girl1 HumanChild)
+(instance Smile1 Smiling)
+(agent Smile1 Woman1)
+(destination Smile1 Girl1)
+;; 'her back'.
+(instance Back1 Torso)
+(part Back1 Her1)
+;; 'Patting her back, the woman smiled at the girl'.
+(instance Pat1 Patting)
+(agent Pat1 Woman1)
+(patient Pat1 Back1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Woman1)
+  (equal Her1 Girl1))
+(not
+  (equal Woman1 Girl1))
+
+(query (equal Her1 Girl1))
+```
+
+Uses WB137.
+
+## WSC235 billy_toy_not_accepted
+
+Billy cried because Toby wouldn't accept his toy.
+
+**Pronoun:** "his" -- (A) Billy, (B) Toby.  **Answer:** (A) Billy
+
+```
+(instance Billy Man)
+(instance Toby Man)
+(instance Cry1 EmotionalBehavioralProcess)
+(agent Cry1 Billy)
+(instance Toy1 Toy)
+(possesses His1 Toy1)
+;; 'because Toby wouldn't accept his toy'.
+(instance Accept1 Accepting)
+(agent Accept1 Toby)
+(patient Accept1 Toy1)
+(causes Accept1 Cry1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Billy)
+  (equal His1 Toby))
+(not
+  (equal Billy Toby))
+
+(query (equal His1 Billy))
+```
+
+Uses WB138.
+
+## WSC236 toby_toy_not_shared
+
+Billy cried because Toby wouldn't share his toy.
+
+**Pronoun:** "his" -- (A) Billy, (B) Toby.  **Answer:** (B) Toby
+
+```
+(instance Billy Man)
+(instance Toby Man)
+(instance Cry1 EmotionalBehavioralProcess)
+(agent Cry1 Billy)
+(instance Toy1 Toy)
+(possesses His1 Toy1)
+;; 'because Toby wouldn't share his toy'.
+(instance Share1 Sharing)
+(agent Share1 Toby)
+(patient Share1 Toy1)
+(causes Share1 Cry1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Billy)
+  (equal His1 Toby))
+(not
+  (equal Billy Toby))
+
+(query (equal His1 Toby))
+```
+
+Uses WB138.
+
+## WSC237 lily_silence
+
+Lily spoke to Donna, breaking her silence.
+
+**Pronoun:** "her" -- (A) Lily, (B) Donna.  **Answer:** (A) Lily
+
+```
+(instance Lily Woman)
+(instance Donna Woman)
+(instance Speak1 Speaking)
+(agent Speak1 Lily)
+(destination Speak1 Donna)
+;; 'breaking her silence'.
+(instance Silence1 KeepingSilent)
+(agent Silence1 Her1)
+(interrupts Speak1 Silence1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Lily)
+  (equal Her1 Donna))
+(not
+  (equal Lily Donna))
+
+(query (equal Her1 Lily))
+```
+
+Uses WB139.
+
+## WSC238 donna_concentration
+
+Lily spoke to Donna, breaking her concentration.
+
+**Pronoun:** "her" -- (A) Lily, (B) Donna.  **Answer:** (B) Donna
+
+```
+(instance Lily Woman)
+(instance Donna Woman)
+(instance Speak1 Speaking)
+(agent Speak1 Lily)
+(destination Speak1 Donna)
+;; 'breaking her concentration'.
+(instance Focus1 Concentrating)
+(agent Focus1 Her1)
+(interrupts Speak1 Focus1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Lily)
+  (equal Her1 Donna))
+(not
+  (equal Lily Donna))
+
+(query (equal Her1 Donna))
+```
+
+Uses WB139.
+
+## WSC239 tommy_sympathetic_look
+
+When Tommy dropped his ice cream, Timmy giggled, so father gave him a sympathetic look.
+
+**Pronoun:** "him" -- (A) Tommy, (B) Timmy.  **Answer:** (A) Tommy
+
+```
+(instance Tommy Man)
+(instance Timmy Man)
+(instance Father1 Man)
+(instance IceCream1 Food)
+(instance Drop1 Falling)
+(agent Drop1 Tommy)
+(patient Drop1 IceCream1)
+(instance Giggle1 Laughing)
+(agent Giggle1 Timmy)
+(refers Giggle1 Drop1)
+(instance Look1 FacialExpression)
+(agent Look1 Father1)
+(destination Look1 Him1)
+(causes Giggle1 Look1)
+;; 'a sympathetic look'.
+(manner Look1 Sympathetic)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Him1 Tommy)
+  (equal Him1 Timmy))
+(not
+  (equal Tommy Timmy))
+
+(query (equal Him1 Tommy))
+```
+
+Uses WB140.
+
+## WSC240 timmy_stern_look
+
+When Tommy dropped his ice cream, Timmy giggled, so father gave him a stern look.
+
+**Pronoun:** "him" -- (A) Tommy, (B) Timmy.  **Answer:** (B) Timmy
+
+```
+(instance Tommy Man)
+(instance Timmy Man)
+(instance Father1 Man)
+(instance IceCream1 Food)
+(instance Drop1 Falling)
+(agent Drop1 Tommy)
+(patient Drop1 IceCream1)
+(instance Giggle1 Laughing)
+(agent Giggle1 Timmy)
+(refers Giggle1 Drop1)
+(instance Look1 FacialExpression)
+(agent Look1 Father1)
+(destination Look1 Him1)
+(causes Giggle1 Look1)
+;; 'a stern look'.
+(manner Look1 Stern)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Him1 Tommy)
+  (equal Him1 Timmy))
+(not
+  (equal Tommy Timmy))
+
+(query (equal Him1 Timmy))
+```
+
+Uses WB140.
+
+## WSC241 ollie_legs_ached
+
+As Ollie carried Tommy up the long winding steps, his legs ached.
+
+**Pronoun:** "his" -- (A) Ollie, (B) Tommy.  **Answer:** (A) Ollie
+
+```
+(instance Ollie Man)
+(instance Tommy Man)
+(instance Carry1 Carrying)
+(agent Carry1 Ollie)
+(patient Carry1 Tommy)
+(instance Legs1 Leg)
+(part Legs1 His1)
+;; 'his legs ached'.
+(attribute Legs1 Aching)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Ollie)
+  (equal His1 Tommy))
+(not
+  (equal Ollie Tommy))
+
+(query (equal His1 Ollie))
+```
+
+Uses WB141.
+
+## WSC242 tommy_legs_dangled
+
+As Ollie carried Tommy up the long winding steps, his legs dangled.
+
+**Pronoun:** "his" -- (A) Ollie, (B) Tommy.  **Answer:** (B) Tommy
+
+```
+(instance Ollie Man)
+(instance Tommy Man)
+(instance Carry1 Carrying)
+(agent Carry1 Ollie)
+(patient Carry1 Tommy)
+(instance Legs1 Leg)
+(part Legs1 His1)
+;; 'his legs dangled'.
+(attribute Legs1 Dangling)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Ollie)
+  (equal His1 Tommy))
+(not
+  (equal Ollie Tommy))
+
+(query (equal His1 Tommy))
+```
+
+Uses WB141.
+
+## WSC243 father_arms
+
+The father carried the sleeping boy in his arms
+
+**Pronoun:** "his" -- (A) The father, (B) The boy.  **Answer:** (A) The father
+
+```
+(instance Father1 Man)
+(instance Father1 HumanAdult)
+(instance Boy1 Man)
+(instance Boy1 HumanBaby)
+(instance Carry1 Carrying)
+(agent Carry1 Father1)
+(patient Carry1 Boy1)
+;; 'in his arms'.
+(instance Arms1 Arm)
+(part Arms1 His1)
+(instrument Carry1 Arms1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Father1)
+  (equal His1 Boy1))
+(not
+  (equal Father1 Boy1))
+
+(query (equal His1 Father1))
+```
+
+Uses WB142.
+
+## WSC244 boy_bassinet
+
+The father carried the sleeping boy in his bassinet.
+
+**Pronoun:** "his" -- (A) The father, (B) The boy.  **Answer:** (B) The boy
+
+```
+(instance Father1 Man)
+(instance Father1 HumanAdult)
+(instance Boy1 Man)
+(instance Boy1 HumanBaby)
+(instance Carry1 Carrying)
+(agent Carry1 Father1)
+(patient Carry1 Boy1)
+;; 'in his bassinet'.
+(instance Bassinet1 Crib)
+(possesses His1 Bassinet1)
+(instrument Carry1 Bassinet1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Father1)
+  (equal His1 Boy1))
+(not
+  (equal Father1 Boy1))
+
+(query (equal His1 Boy1))
+```
+
+Uses WB142.
+
+## WSC245 woman_chest
+
+The woman held the girl against her chest
+
+**Pronoun:** "her" -- (A) The woman, (B) The girl.  **Answer:** (A) The woman
+
+```
+(instance Woman1 Woman)
+(instance Girl1 Woman)
+(instance Hold1 Grabbing)
+(agent Hold1 Woman1)
+(patient Hold1 Girl1)
+;; 'against her chest'.
+(instance Chest1 Chest)
+(part Chest1 Her1)
+(heldAgainst Hold1 Chest1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Woman1)
+  (equal Her1 Girl1))
+(not
+  (equal Woman1 Girl1))
+
+(query (equal Her1 Woman1))
+```
+
+Uses WB143.
+
+## WSC246 girl_will
+
+The woman held the girl against her will.
+
+**Pronoun:** "her" -- (A) The woman, (B) The girl.  **Answer:** (B) The girl
+
+```
+(instance Woman1 Woman)
+(instance Girl1 Woman)
+(instance Hold1 Grabbing)
+(agent Hold1 Woman1)
+(patient Hold1 Girl1)
+;; 'against her will'.
+(againstWillOf Hold1 Her1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Woman1)
+  (equal Her1 Girl1))
+(not
+  (equal Woman1 Girl1))
+
+(query (equal Her1 Girl1))
+```
+
+Uses WB143.
+
+## WSC247 parents_furious
+
+Pam's parents came home and found her having sex with her boyfriend, Paul. They were furious about it.
+
+**Pronoun:** "They" -- (A) Pam's parents, (B) Pam and Paul.  **Answer:** (A) Pam's parents
+
+```
+(instance Pam Woman)
+(instance Paul Man)
+(romanticPartner Paul Pam)
+(instance Parents1 GroupOfPeople)
+(instance Couple1 GroupOfPeople)
+(member Pam Couple1)
+(member Paul Couple1)
+(instance Sex1 HavingSex)
+(agent Sex1 Couple1)
+(instance Find1 Discovering)
+(agent Find1 Parents1)
+(patient Find1 Sex1)
+;; 'They were furious about it'.
+(resultAttribute Find1 They1 Anger)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Parents1)
+  (equal They1 Couple1))
+(not
+  (equal Parents1 Couple1))
+
+(query (equal They1 Parents1))
+```
+
+Uses WB144.
+
+## WSC248 couple_embarrassed
+
+Pam's parents came home and found her having sex with her boyfriend, Paul. They were embarrassed about it.
+
+**Pronoun:** "They" -- (A) Pam's parents, (B) Pam and Paul.  **Answer:** (B) Pam and Paul
+
+```
+(instance Pam Woman)
+(instance Paul Man)
+(romanticPartner Paul Pam)
+(instance Parents1 GroupOfPeople)
+(instance Couple1 GroupOfPeople)
+(member Pam Couple1)
+(member Paul Couple1)
+(instance Sex1 HavingSex)
+(agent Sex1 Couple1)
+(instance Find1 Discovering)
+(agent Find1 Parents1)
+(patient Find1 Sex1)
+;; 'They were embarrassed about it'.
+(resultAttribute Find1 They1 Embarrassment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Parents1)
+  (equal They1 Couple1))
+(not
+  (equal Parents1 Couple1))
+
+(query (equal They1 Couple1))
+```
+
+Uses WB144.
+
+## WSC249 doctor_retired
+
+Dr. Adams informed Kate that she had retired and presented several options for future treatment.
+
+**Pronoun:** "she" -- (A) Dr. Adams, (B) Kate.  **Answer:** (A) Dr. Adams
+
+```
+(instance Adams Woman)
+(attribute Adams MedicalDoctor)
+(instance Kate Woman)
+(instance Inform1 Stating)
+(agent Inform1 Adams)
+(destination Inform1 Kate)
+;; 'presented several options for future treatment'.
+(instance Present1 Stating)
+(agent Present1 Adams)
+(destination Present1 Kate)
+(subProcess Inform1 Present1)
+;; 'that she had retired', the reason for future treatment options.
+(reasonAttribute Present1 She1 Retired)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Adams)
+  (equal She1 Kate))
+(not
+  (equal Adams Kate))
+
+(query (equal She1 Adams))
+```
+
+Uses WB145.
+
+## WSC250 kate_cancer
+
+Dr. Adams informed Kate that she had cancer and presented several options for future treatment.
+
+**Pronoun:** "she" -- (A) Dr. Adams, (B) Kate.  **Answer:** (B) Kate
+
+```
+(instance Adams Woman)
+(attribute Adams MedicalDoctor)
+(instance Kate Woman)
+(instance Inform1 Stating)
+(agent Inform1 Adams)
+(destination Inform1 Kate)
+;; 'presented several options for future treatment'.
+(instance Present1 Stating)
+(agent Present1 Adams)
+(destination Present1 Kate)
+(subProcess Inform1 Present1)
+;; 'that she had cancer', the reason for treatment options.
+(reasonAttribute Present1 She1 Ill)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Adams)
+  (equal She1 Kate))
+(not
+  (equal Adams Kate))
+
+(query (equal She1 Kate))
+```
+
+Uses WB145.
+
+## WSC251 dan_compassionate
+
+Dan had to stop Bill from toying with the injured bird. He is very compassionate.
+
+**Pronoun:** "He" -- (A) Dan, (B) Bill.  **Answer:** (A) Dan
+
+```
+(instance Dan Man)
+(instance Bill Man)
+(instance Bird1 Bird)
+(instance Toying1 IntentionalProcess)
+(agent Toying1 Bill)
+(patient Toying1 Bird1)
+(instance Stop1 Intervening)
+(agent Stop1 Dan)
+(patient Stop1 Toying1)
+;; 'He is very compassionate'.
+(reasonAttribute Stop1 He1 Compassionate)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Dan)
+  (equal He1 Bill))
+(not
+  (equal Dan Bill))
+
+(query (equal He1 Dan))
+```
+
+Uses WB146.
+
+## WSC252 bill_cruel
+
+Dan had to stop Bill from toying with the injured bird. He is very cruel.
+
+**Pronoun:** "He" -- (A) Dan, (B) Bill.  **Answer:** (B) Bill
+
+```
+(instance Dan Man)
+(instance Bill Man)
+(instance Bird1 Bird)
+(instance Toying1 IntentionalProcess)
+(agent Toying1 Bill)
+(patient Toying1 Bird1)
+(instance Stop1 Intervening)
+(agent Stop1 Dan)
+(patient Stop1 Toying1)
+;; 'He is very cruel'.
+(reasonAttribute Stop1 He1 Cruel)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Dan)
+  (equal He1 Bill))
+(not
+  (equal Dan Bill))
+
+(query (equal He1 Bill))
+```
+
+Uses WB146.
+
+## WSC253 george_eager_though
+
+George got free tickets to the play, but he gave them to Eric, even though he was particularly eager to see it.
+
+**Pronoun:** "he" -- (A) George, (B) Eric.  **Answer:** (A) George
+
+```
+(instance George Man)
+(instance Eric Man)
+(instance Tickets1 Object)
+(instance Play1 DramaticPlay)
+(instance Give1 Giving)
+(agent Give1 George)
+(destination Give1 Eric)
+(patient Give1 Tickets1)
+;; 'even though he was particularly eager to see it'.
+(concessiveAttribute Give1 He1 EagerToSee)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 George)
+  (equal He1 Eric))
+(not
+  (equal George Eric))
+
+(query (equal He1 George))
+```
+
+Uses WB147.
+
+## WSC254 eric_eager_because
+
+George got free tickets to the play, but he gave them to Eric, because he was particularly eager to see it.
+
+**Pronoun:** "he" -- (A) George, (B) Eric.  **Answer:** (B) Eric
+
+```
+(instance George Man)
+(instance Eric Man)
+(instance Tickets1 Object)
+(instance Play1 DramaticPlay)
+(instance Give1 Giving)
+(agent Give1 George)
+(destination Give1 Eric)
+(patient Give1 Tickets1)
+;; 'because he was particularly eager to see it'.
+(reasonAttribute Give1 He1 EagerToSee)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 George)
+  (equal He1 Eric))
+(not
+  (equal George Eric))
+
+(query (equal He1 Eric))
+```
+
+Uses WB147.
+
+## WSC255 george_not_eager
+
+George got free tickets to the play, but he gave them to Eric, because he was not particularly eager to see it.
+
+**Pronoun:** "he" -- (A) George, (B) Eric.  **Answer:** (A) George
+
+```
+(instance George Man)
+(instance Eric Man)
+(instance Tickets1 Object)
+(instance Play1 DramaticPlay)
+(instance Give1 Giving)
+(agent Give1 George)
+(destination Give1 Eric)
+(patient Give1 Tickets1)
+;; 'because he was not particularly eager to see it'.
+(reasonAttribute Give1 He1 Uninterested)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 George)
+  (equal He1 Eric))
+(not
+  (equal George Eric))
+
+(query (equal He1 George))
+```
+
+Uses WB147.
+
+## WSC256 jane_not_hungry
+
+Jane gave Joan candy because she wasn't hungry.
+
+**Pronoun:** "she" -- (A) Jane, (B) Joan.  **Answer:** (A) Jane
+
+```
+(instance Jane Woman)
+(instance Joan Woman)
+(instance Candy1 Food)
+(instance Give1 Giving)
+(agent Give1 Jane)
+(destination Give1 Joan)
+(patient Give1 Candy1)
+;; 'because she wasn't hungry'.
+(reasonAttribute Give1 She1 Satiated)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Joan))
+(not
+  (equal Jane Joan))
+
+(query (equal She1 Jane))
+```
+
+Uses WB134.
+
+## WSC257 joan_hungry
+
+Jane gave Joan candy because she was hungry.
+
+**Pronoun:** "she" -- (A) Jane, (B) Joan.  **Answer:** (B) Joan
+
+```
+(instance Jane Woman)
+(instance Joan Woman)
+(instance Candy1 Food)
+(instance Give1 Giving)
+(agent Give1 Jane)
+(destination Give1 Joan)
+(patient Give1 Candy1)
+;; 'because she was hungry'.
+(reasonAttribute Give1 She1 Hungry)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jane)
+  (equal She1 Joan))
+(not
+  (equal Jane Joan))
+
+(query (equal She1 Joan))
+```
+
+Uses WB134.
+
+## WSC258 lemons_like_bulbs
+
+I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like light bulbs.
+
+**Pronoun:** "they" -- (A) lemons, (B) lemon trees.  **Answer:** (A) lemons
+
+```
+(instance Speaker1 Human)
+(instance Lemons1 Collection)
+(instance LemonA Fruit)
+(member LemonA Lemons1)
+(instance Trees1 Collection)
+(instance TreeA BotanicalTree)
+(member TreeA Trees1)
+(instance Picture1 ArtWork)
+(represents Picture1 Lemons1)
+(represents Picture1 Trees1)
+(instance Paint1 Painting)
+(agent Paint1 Speaker1)
+(result Paint1 Picture1)
+(manner Paint1 ProcessFailure)
+;; 'they came out looking more like light bulbs'.
+(looksLike They1 LightBulb)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Lemons1)
+  (equal They1 Trees1))
+(not
+  (equal Lemons1 Trees1))
+
+(query (equal They1 Lemons1))
+```
+
+Uses WB148.
+
+## WSC259 trees_like_poles
+
+I tried to paint a picture of an orchard, with lemons in the lemon trees, but they came out looking more like telephone poles.
+
+**Pronoun:** "they" -- (A) lemons, (B) lemon trees.  **Answer:** (B) lemon trees
+
+```
+(instance Speaker1 Human)
+(instance Lemons1 Collection)
+(instance LemonA Fruit)
+(member LemonA Lemons1)
+(instance Trees1 Collection)
+(instance TreeA BotanicalTree)
+(member TreeA Trees1)
+(instance Picture1 ArtWork)
+(represents Picture1 Lemons1)
+(represents Picture1 Trees1)
+(instance Paint1 Painting)
+(agent Paint1 Speaker1)
+(result Paint1 Picture1)
+(manner Paint1 ProcessFailure)
+;; 'they came out looking more like telephone poles'.
+(looksLike They1 TelephonePole)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Lemons1)
+  (equal They1 Trees1))
+(not
+  (equal Lemons1 Trees1))
+
+(query (equal They1 Trees1))
+```
+
+Uses WB148.
+
+## WSC260 james_was_refused
+
+James asked Robert for a favor but he was refused.
+
+**Pronoun:** "he" -- (A) James, (B) Robert.  **Answer:** (A) James
+
+```
+(instance James Man)
+(instance Robert Man)
+(instance Ask1 Requesting)
+(agent Ask1 James)
+(destination Ask1 Robert)
+(instance Refuse1 Refusing)
+(refers Refuse1 Ask1)
+;; 'but he was refused'.
+(destination Refuse1 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 James)
+  (equal He1 Robert))
+(not
+  (equal James Robert))
+
+(query (equal He1 James))
+```
+
+Uses WB149.
+
+## WSC261 robert_refused
+
+James asked Robert for a favor but he refused.
+
+**Pronoun:** "he" -- (A) James, (B) Robert.  **Answer:** (B) Robert
+
+```
+(instance James Man)
+(instance Robert Man)
+(instance Ask1 Requesting)
+(agent Ask1 James)
+(destination Ask1 Robert)
+(instance Refuse1 Refusing)
+(refers Refuse1 Ask1)
+;; 'but he refused'.
+(agent Refuse1 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 James)
+  (equal He1 Robert))
+(not
+  (equal James Robert))
+
+(query (equal He1 Robert))
+```
+
+Uses WB149.
+
+## WSC262 kirilov_less_popular
+
+Kirilov ceded the presidency to Shatov because he was less popular.
+
+**Pronoun:** "he" -- (A) Kirilov, (B) Shatov.  **Answer:** (A) Kirilov
+
+```
+(instance Kirilov Man)
+(instance Shatov Man)
+(instance Presidency1 Position)
+(instance Cede1 Giving)
+(agent Cede1 Kirilov)
+(destination Cede1 Shatov)
+(patient Cede1 Presidency1)
+;; 'because he was less popular'.
+(reasonAttribute Cede1 He1 LessPopular)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kirilov)
+  (equal He1 Shatov))
+(not
+  (equal Kirilov Shatov))
+
+(query (equal He1 Kirilov))
+```
+
+Uses WB150.
+
+## WSC263 shatov_more_popular
+
+Kirilov ceded the presidency to Shatov because he was more popular.
+
+**Pronoun:** "he" -- (A) Kirilov, (B) Shatov.  **Answer:** (B) Shatov
+
+```
+(instance Kirilov Man)
+(instance Shatov Man)
+(instance Presidency1 Position)
+(instance Cede1 Giving)
+(agent Cede1 Kirilov)
+(destination Cede1 Shatov)
+(patient Cede1 Presidency1)
+;; 'because he was more popular'.
+(reasonAttribute Cede1 He1 MorePopular)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kirilov)
+  (equal He1 Shatov))
+(not
+  (equal Kirilov Shatov))
+
+(query (equal He1 Shatov))
+```
+
+Uses WB150.
+
+## WSC264 emma_saw_open
+
+Emma did not pass the ball to Janie although she saw that she was open.
+
+**Pronoun:** "she" -- (A) Emma, (B) Janie.  **Answer:** (A) Emma
+
+```
+(instance Emma Woman)
+(instance Janie Woman)
+(instance Ball1 Ball)
+;; 'Emma did not pass the ball to Janie': the pass that did not happen.
+(instance Pass1 Giving)
+(agent Pass1 Emma)
+(destination Pass1 Janie)
+(patient Pass1 Ball1)
+(manner Pass1 ProcessFailure)
+;; 'although she saw that she [Janie] was open'.
+(concessiveAttribute Pass1 She1 AwareReceiverOpen)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emma)
+  (equal She1 Janie))
+(not
+  (equal Emma Janie))
+
+(query (equal She1 Emma))
+```
+
+Uses WB151.
+
+## WSC265 janie_was_open
+
+Emma did not pass the ball to Janie although she was open.
+
+**Pronoun:** "she" -- (A) Emma, (B) Janie.  **Answer:** (B) Janie
+
+```
+(instance Emma Woman)
+(instance Janie Woman)
+(instance Ball1 Ball)
+;; 'Emma did not pass the ball to Janie': the pass that did not happen.
+(instance Pass1 Giving)
+(agent Pass1 Emma)
+(destination Pass1 Janie)
+(patient Pass1 Ball1)
+(manner Pass1 ProcessFailure)
+;; 'although she was open'.
+(concessiveAttribute Pass1 She1 Unguarded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emma)
+  (equal She1 Janie))
+(not
+  (equal Emma Janie))
+
+(query (equal She1 Janie))
+```
+
+Uses WB151.
+
+## WSC266 butterfly_wing_broke
+
+I put the butterfly wing on the table and it broke.
+
+**Pronoun:** "it" -- (A) The butterfly wing, (B) The table.  **Answer:** (A) The butterfly wing
+
+```
+(instance Speaker1 Human)
+(instance Table1 Table)
+(instance Put1 Putting)
+(agent Put1 Speaker1)
+(destination Put1 Table1)
+;; 'and it broke'.
+(instance Break1 Damaging)
+(patient Break1 It1)
+(causes Put1 Break1)
+(instance Wing1 BodyPart)
+(attribute Wing1 Fragile)
+;; 'I put the butterfly wing on the table'.
+(patient Put1 Wing1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wing1)
+  (equal It1 Table1))
+(not
+  (equal Wing1 Table1))
+
+(query (equal It1 Wing1))
+```
+
+Uses WB152.
+
+## WSC267 table_broke
+
+I put the heavy book on the table and it broke.
+
+**Pronoun:** "it" -- (A) The heavy book, (B) The table.  **Answer:** (B) The table
+
+```
+(instance Speaker1 Human)
+(instance Table1 Table)
+(instance Put1 Putting)
+(agent Put1 Speaker1)
+(destination Put1 Table1)
+;; 'and it broke'.
+(instance Break1 Damaging)
+(patient Break1 It1)
+(causes Put1 Break1)
+(instance Book1 Book)
+(attribute Book1 Heavy)
+;; 'I put the heavy book on the table'.
+(patient Put1 Book1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Book1)
+  (equal It1 Table1))
+(not
+  (equal Book1 Table1))
+
+(query (equal It1 Table1))
+```
+
+Uses WB152.
+
+## WSC268 madonna_couldnt_stand
+
+Madonna fired her trainer because she couldn't stand her boyfriend.
+
+**Pronoun:** "she" -- (A) Madonna, (B) The trainer.  **Answer:** (A) Madonna
+
+```
+(instance Madonna Woman)
+(instance Trainer1 Woman)
+(employs Madonna Trainer1)
+(instance Fire1 TerminatingEmployment)
+(agent Fire1 Madonna)
+(patient Fire1 Trainer1)
+(instance Boyfriend1 Man)
+(romanticPartner Boyfriend1 Her1)
+;; 'she couldn't stand her boyfriend'.
+(instance Dislike1 Disliking)
+(experiencer Dislike1 She1)
+(patient Dislike1 Boyfriend1)
+(causes Dislike1 Fire1)
+(or
+  (equal Her1 Madonna)
+  (equal Her1 Trainer1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Madonna)
+  (equal She1 Trainer1))
+(not
+  (equal Madonna Trainer1))
+
+(query (equal She1 Madonna))
+```
+
+Uses WB153.
+
+## WSC269 trainer_slept_with
+
+Madonna fired her trainer because she slept with her boyfriend.
+
+**Pronoun:** "she" -- (A) Madonna, (B) The trainer.  **Answer:** (B) The trainer
+
+```
+(instance Madonna Woman)
+(instance Trainer1 Woman)
+(employs Madonna Trainer1)
+(instance Fire1 TerminatingEmployment)
+(agent Fire1 Madonna)
+(patient Fire1 Trainer1)
+(instance Boyfriend1 Man)
+(romanticPartner Boyfriend1 Her1)
+;; 'she slept with her boyfriend'.
+(instance Sex1 HavingSex)
+(agent Sex1 She1)
+(patient Sex1 Boyfriend1)
+(causes Sex1 Fire1)
+(or
+  (equal Her1 Madonna)
+  (equal Her1 Trainer1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Madonna)
+  (equal She1 Trainer1))
+(not
+  (equal Madonna Trainer1))
+
+(query (equal She1 Trainer1))
+```
+
+Uses WB153.
+
+## WSC270 madonnas_boyfriend
+
+Madonna fired her trainer because she slept with her boyfriend.
+
+**Pronoun:** "her" -- (A) Madonna, (B) The trainer.  **Answer:** (A) Madonna
+
+```
+(instance Madonna Woman)
+(instance Trainer1 Woman)
+(employs Madonna Trainer1)
+(instance Fire1 TerminatingEmployment)
+(agent Fire1 Madonna)
+(patient Fire1 Trainer1)
+(instance Boyfriend1 Man)
+(romanticPartner Boyfriend1 Her1)
+;; 'she slept with her boyfriend'.
+(instance Sex1 HavingSex)
+(agent Sex1 She1)
+(patient Sex1 Boyfriend1)
+(causes Sex1 Fire1)
+(or
+  (equal She1 Madonna)
+  (equal She1 Trainer1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Madonna)
+  (equal Her1 Trainer1))
+(not
+  (equal Madonna Trainer1))
+
+(query (equal Her1 Madonna))
+```
+
+Uses WB153.
+
+## WSC271 trainers_boyfriend
+
+Madonna fired her trainer because she couldn't stand her boyfriend.
+
+**Pronoun:** "her" -- (A) Madonna, (B) The trainer.  **Answer:** (B) The trainer
+
+```
+(instance Madonna Woman)
+(instance Trainer1 Woman)
+(employs Madonna Trainer1)
+(instance Fire1 TerminatingEmployment)
+(agent Fire1 Madonna)
+(patient Fire1 Trainer1)
+(instance Boyfriend1 Man)
+(romanticPartner Boyfriend1 Her1)
+;; 'she couldn't stand her boyfriend'.
+(instance Dislike1 Disliking)
+(experiencer Dislike1 She1)
+(patient Dislike1 Boyfriend1)
+(causes Dislike1 Fire1)
+(or
+  (equal She1 Madonna)
+  (equal She1 Trainer1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal Her1 Madonna)
+  (equal Her1 Trainer1))
+(not
+  (equal Madonna Trainer1))
+
+(query (equal Her1 Trainer1))
+```
+
+Uses WB153.
+
+## WSC272 rebecca_suspected
+
+Carol believed that Rebecca suspected that she had stolen the watch.
+
+**Pronoun:** "she" -- (A) Carol, (B) Rebecca.  **Answer:** (A) Carol
+
+```
+(instance Carol Woman)
+(instance Rebecca Woman)
+(instance Watch1 Artifact)
+(instance Steal1 Stealing)
+(agent Steal1 She1)
+(patient Steal1 Watch1)
+(instance Believe1 PsychologicalProcess)
+(agent Believe1 Carol)
+;; 'Carol believed that Rebecca suspected that she had stolen the watch'.
+(instance Suspect1 Suspecting)
+(agent Suspect1 Rebecca)
+(refers Suspect1 Steal1)
+(refers Believe1 Suspect1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Carol)
+  (equal She1 Rebecca))
+(not
+  (equal Carol Rebecca))
+
+(query (equal She1 Carol))
+```
+
+Uses WB154.
+
+## WSC273 rebecca_regretted
+
+Carol believed that Rebecca regretted that she had stolen the watch.
+
+**Pronoun:** "she" -- (A) Carol, (B) Rebecca.  **Answer:** (B) Rebecca
+
+```
+(instance Carol Woman)
+(instance Rebecca Woman)
+(instance Watch1 Artifact)
+(instance Steal1 Stealing)
+(agent Steal1 She1)
+(patient Steal1 Watch1)
+(instance Believe1 PsychologicalProcess)
+(agent Believe1 Carol)
+;; 'Carol believed that Rebecca regretted that she had stolen the watch'.
+(instance Regret1 Regretting)
+(agent Regret1 Rebecca)
+(refers Regret1 Steal1)
+(refers Believe1 Regret1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Carol)
+  (equal She1 Rebecca))
+(not
+  (equal Carol Rebecca))
+
+(query (equal She1 Rebecca))
+```
+
+Uses WB154.
+
+## WSC274 ovid_influenced_shakespeare
+
+This book introduced Shakespeare to Ovid; it was a major influence on his writing.
+
+**Pronoun:** "his" -- (A) Shakespeare, (B) Ovid.  **Answer:** (A) Shakespeare
+
+```
+(instance Book1 Book)
+(instance Shakespeare Man)
+(instance Ovid Man)
+(earlier
+  (WhenFn Ovid)
+  (WhenFn Shakespeare))
+;; 'This book introduced Shakespeare to Ovid'.
+(introducesWorkTo Book1 Shakespeare Ovid)
+;; 'it was a major influence on his writing'.
+(influenceOnWritingOf Book1 His1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Shakespeare)
+  (equal His1 Ovid))
+(not
+  (equal Shakespeare Ovid))
+
+(query (equal His1 Shakespeare))
+```
+
+Uses WB155.
+
+## WSC275 goethe_influenced
+
+This book introduced Shakespeare to Goethe; it was a major influence on his writing.
+
+**Pronoun:** "his" -- (A) Shakespeare, (B) Goethe.  **Answer:** (B) Goethe
+
+```
+(instance Book1 Book)
+(instance Shakespeare Man)
+(instance Goethe Man)
+(earlier
+  (WhenFn Shakespeare)
+  (WhenFn Goethe))
+;; 'This book introduced Shakespeare to Goethe'.
+(introducesWorkTo Book1 Shakespeare Goethe)
+;; 'it was a major influence on his writing'.
+(influenceOnWritingOf Book1 His1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Shakespeare)
+  (equal His1 Goethe))
+(not
+  (equal Shakespeare Goethe))
+
+(query (equal His1 Goethe))
+```
+
+Uses WB155.
+
+## WSC276 selection_of_ovid
+
+This book introduced Shakespeare to Ovid; it was a fine selection of his writing.
+
+**Pronoun:** "his" -- (A) Shakespeare, (B) Ovid.  **Answer:** (B) Ovid
+
+```
+(instance Book1 Book)
+(instance Shakespeare Man)
+(instance Ovid Man)
+(earlier
+  (WhenFn Ovid)
+  (WhenFn Shakespeare))
+;; 'This book introduced Shakespeare to Ovid'.
+(introducesWorkTo Book1 Shakespeare Ovid)
+;; 'it was a fine selection of his writing'.
+(selectionOfWritingOf Book1 His1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Shakespeare)
+  (equal His1 Ovid))
+(not
+  (equal Shakespeare Ovid))
+
+(query (equal His1 Ovid))
+```
+
+Uses WB155.
+
+## WSC277 selection_of_shakespeare
+
+This book introduced Shakespeare to Goethe; it was a fine selection of his writing.
+
+**Pronoun:** "his" -- (A) Shakespeare, (B) Goethe.  **Answer:** (A) Shakespeare
+
+```
+(instance Book1 Book)
+(instance Shakespeare Man)
+(instance Goethe Man)
+(earlier
+  (WhenFn Shakespeare)
+  (WhenFn Goethe))
+;; 'This book introduced Shakespeare to Goethe'.
+(introducesWorkTo Book1 Shakespeare Goethe)
+;; 'it was a fine selection of his writing'.
+(selectionOfWritingOf Book1 His1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Shakespeare)
+  (equal His1 Goethe))
+(not
+  (equal Shakespeare Goethe))
+
+(query (equal His1 Shakespeare))
+```
+
+Uses WB155.
+
+## WSC278 alice_good_luck
+
+Alice looked for her friend Jade in the crowd. Since she always has good luck, Alice spotted her quickly.
+
+**Pronoun:** "she" -- (A) Alice, (B) Jade.  **Answer:** (A) Alice
+
+```
+(instance Alice Woman)
+(instance Jade Woman)
+(friend Jade Alice)
+(instance Crowd1 GroupOfPeople)
+(member Jade Crowd1)
+(instance Spot1 Discovering)
+(agent Spot1 Alice)
+(patient Spot1 Jade)
+;; 'Since she always has good luck, Alice spotted her quickly'.
+(reasonAttribute Spot1 She1 Lucky)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Alice)
+  (equal She1 Jade))
+(not
+  (equal Alice Jade))
+
+(query (equal She1 Alice))
+```
+
+Uses WB156.
+
+## WSC279 jade_red_turban
+
+Alice looked for her friend Jade in the crowd. Since she always wears a red turban, Alice spotted her quickly.
+
+**Pronoun:** "she" -- (A) Alice, (B) Jade.  **Answer:** (B) Jade
+
+```
+(instance Alice Woman)
+(instance Jade Woman)
+(friend Jade Alice)
+(instance Crowd1 GroupOfPeople)
+(member Jade Crowd1)
+(instance Spot1 Discovering)
+(agent Spot1 Alice)
+(patient Spot1 Jade)
+;; 'Since she always wears a red turban': she stands out.
+(reasonAttribute Spot1 She1 Conspicuous)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Alice)
+  (equal She1 Jade))
+(not
+  (equal Alice Jade))
+
+(query (equal She1 Jade))
+```
+
+Uses WB156.
+
+## WSC280 ethan_was_it
+
+During a game of tag, Ethan chased Luke because he was "it".
+
+**Pronoun:** "he" -- (A) Ethan, (B) Luke.  **Answer:** (A) Ethan
+
+```
+(instance Ethan Man)
+(instance Luke Man)
+(instance Game1 Game)
+(contestParticipant Game1 Ethan)
+(contestParticipant Game1 Luke)
+;; 'Ethan chased Luke because he was "it"'.
+(instance Chase1 Pursuing)
+(agent Chase1 Ethan)
+(patient Chase1 Luke)
+(reasonAttribute Chase1 He1 ItInTag)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ethan)
+  (equal He1 Luke))
+(not
+  (equal Ethan Luke))
+
+(query (equal He1 Ethan))
+```
+
+Uses WB157.
+
+## WSC281 luke_was_it
+
+During a game of tag, Ethan ran from Luke because he was "it".
+
+**Pronoun:** "he" -- (A) Ethan, (B) Luke.  **Answer:** (B) Luke
+
+```
+(instance Ethan Man)
+(instance Luke Man)
+(instance Game1 Game)
+(contestParticipant Game1 Ethan)
+(contestParticipant Game1 Luke)
+;; 'Ethan ran from Luke because he was "it"'.
+(instance Flee1 Fleeing)
+(agent Flee1 Ethan)
+(origin Flee1 Luke)
+(reasonAttribute Flee1 He1 ItInTag)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ethan)
+  (equal He1 Luke))
+(not
+  (equal Ethan Luke))
+
+(query (equal He1 Luke))
+```
+
+Uses WB157.
+
+## WSC282 judges_stupid
+
+At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so stupid.
+
+**Pronoun:** "they" -- (A) the judges, (B) the chatbots.  **Answer:** (A) the judges
+
+```
+(instance Judges1 GroupOfPeople)
+(instance Chatbots1 Collection)
+;; 'the judges couldn't figure out which respondents were the chatbots'.
+(instance Figure1 Reasoning)
+(agent Figure1 Judges1)
+(refers Figure1 Chatbots1)
+(manner Figure1 ProcessFailure)
+;; 'because they were so stupid'.
+(reasonAttribute Figure1 They1 Stupid)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Judges1)
+  (equal They1 Chatbots1))
+(not
+  (equal Judges1 Chatbots1))
+
+(query (equal They1 Judges1))
+```
+
+Uses WB158.
+
+## WSC283 chatbots_advanced
+
+At the Loebner competition the judges couldn't figure out which respondents were the chatbots because they were so advanced.
+
+**Pronoun:** "they" -- (A) the judges, (B) the chatbots.  **Answer:** (B) the chatbots
+
+```
+(instance Judges1 GroupOfPeople)
+(instance Chatbots1 Collection)
+;; 'the judges couldn't figure out which respondents were the chatbots'.
+(instance Figure1 Reasoning)
+(agent Figure1 Judges1)
+(refers Figure1 Chatbots1)
+(manner Figure1 ProcessFailure)
+;; 'because they were so advanced'.
+(reasonAttribute Figure1 They1 Advanced)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Judges1)
+  (equal They1 Chatbots1))
+(not
+  (equal Judges1 Chatbots1))
+
+(query (equal They1 Chatbots1))
+```
+
+Uses WB158.
+
+## WSC284 old_password_forgettable
+
+The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Huntertropic wrestles" as it was easy to forget.
+
+**Pronoun:** "it" -- (A) GrWQWu8JyC, (B) willow-towered Canopy Huntertropic wrestles.  **Answer:** (A) GrWQWu8JyC
+
+```
+(instance User1 Human)
+(instance OldPassword ComputerPassword)
+(instance NewPassword ComputerPassword)
+(instance Change1 IntentionalProcess)
+(agent Change1 User1)
+(patient Change1 OldPassword)
+(result Change1 NewPassword)
+;; 'as it was easy to forget'.
+(reasonAttribute Change1 It1 EasyToForget)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 OldPassword)
+  (equal It1 NewPassword))
+(not
+  (equal OldPassword NewPassword))
+
+(query (equal It1 OldPassword))
+```
+
+Uses WB159.
+
+## WSC285 new_password_memorable
+
+The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Huntertropic wrestles" as it was easy to remember.
+
+**Pronoun:** "it" -- (A) GrWQWu8JyC, (B) willow-towered Canopy Huntertropic wrestles.  **Answer:** (B) willow-towered Canopy Huntertropic wrestles
+
+```
+(instance User1 Human)
+(instance OldPassword ComputerPassword)
+(instance NewPassword ComputerPassword)
+(instance Change1 IntentionalProcess)
+(agent Change1 User1)
+(patient Change1 OldPassword)
+(result Change1 NewPassword)
+;; 'as it was easy to remember'.
+(reasonAttribute Change1 It1 EasyToRemember)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 OldPassword)
+  (equal It1 NewPassword))
+(not
+  (equal OldPassword NewPassword))
+
+(query (equal It1 NewPassword))
+```
+
+Uses WB159.

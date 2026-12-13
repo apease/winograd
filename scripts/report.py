@@ -28,6 +28,11 @@ import json
 WSC = {w['id']: w for w in json.load(open(os.path.join(ROOT, 'data', 'wsc285.json')))}
 
 PROVERS = [("embedded", "Vampire (embedded)"), ("e", "E"), ("native", "SUPr")]
+
+# The schemas: sentences that share a main clause.  WSC001-252 are twin pairs
+# (odd, even); the end of the collection has a triple and two pairs of pairs.
+SCHEMAS = [(n, n + 1) for n in range(1, 253, 2)] + [(253, 254, 255)] + \
+    [(n, n + 1) for n in range(256, 286, 2)]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 SHORT = {"Theorem": "Thm", "ContradictoryAxioms": "ContrAx", "Timeout": "T/O",
          "GaveUp": "GaveUp", "CounterSatisfiable": "CSat", "Hang": "Hang", "Error": "Error"}
@@ -122,13 +127,13 @@ def build(rows, full_rows=None):
     out += ["### By twin pair", "",
             "A schema is solved when both twins are proved: the same main clause, with",
             "the pronoun resolved to a different candidate in each.", "",
-            "| prover | pairs with both twins proved | of |", "|---|---:|---:|"]
-    pairs = [(f"WSC{n:03d}", f"WSC{n + 1:03d}") for n in range(1, len(ids), 2)
-             if f"WSC{n:03d}" in ids and f"WSC{n + 1:03d}" in ids]
+            "| prover | schemas with every twin proved | of |", "|---|---:|---:|"]
+    pairs = [tuple(f"WSC{n:03d}" for n in g) for g in SCHEMAS
+             if all(f"WSC{n:03d}" in ids for n in g)]
     for b, name in PROVERS:
-        out.append(f"| {name} | {sum(proved(a, b) and proved(c, b) for a, c in pairs)} | {len(pairs)} |")
+        out.append(f"| {name} | {sum(all(proved(t, b) for t in pr) for pr in pairs)} | {len(pairs)} |")
     both_any = sum(all(any(proved(t, b) for b, _ in PROVERS) for t in pr) for pr in pairs)
-    out += ["", f"Pairs with both twins proved by some prover: **{both_any}** of {len(pairs)}.", ""]
+    out += ["", f"Schemas with every twin proved by some prover: **{both_any}** of {len(pairs)}.", ""]
 
     out += ["### Where the provers disagree", "",
             "| pattern (Vampire, E, SUPr) | problems |", "|---|---|"]

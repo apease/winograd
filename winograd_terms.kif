@@ -4,6 +4,17 @@
 ;; closest SUMO class or relation.
 
 ;; ------------------------------------------------------------ connectives
+;;
+;; The connectives assert the attribute of a SelfConnectedObject, or of
+;; anything when the attribute is a RelationalAttribute.  SUMO makes anything
+;; with a BiologicalAttribute (an emotion, a trait) an OrganicObject
+;; (Merge.kif:19771), which a Group, being a Collection, cannot be
+;; (Merge.kif:1354); BiologicalAttribute is an InternalAttribute, disjoint from
+;; RelationalAttribute (Merge.kif:1886).  "The judges were stupid" is about the
+;; judges, not the collection, so for a group the rules use the connective
+;; itself.  Artifacts and regions are not provably SelfConnectedObjects, which
+;; is why the RelationalAttribute case is needed (a clean knife, a large
+;; lake).
 
 (instance reasonAttribute TernaryPredicate)
 (domain reasonAttribute 1 Process)
@@ -18,7 +29,9 @@ purpose clause 'so that ?OBJ would be ?ATTR') attached to a sentence about
 (=>
   (and
     (reasonAttribute ?PROC ?OBJ ?ATTR)
-    (instance ?OBJ Object))
+    (or
+      (instance ?OBJ SelfConnectedObject)
+      (instance ?ATTR RelationalAttribute)))
   (attribute ?OBJ ?ATTR))
 
 (=>
@@ -38,7 +51,9 @@ that makes someone feel an emotion.")
 (=>
   (and
     (resultAttribute ?PROC ?OBJ ?ATTR)
-    (instance ?OBJ Object))
+    (or
+      (instance ?OBJ SelfConnectedObject)
+      (instance ?ATTR RelationalAttribute)))
   (attribute ?OBJ ?ATTR))
 
 (=>
@@ -58,7 +73,9 @@ which would normally be a reason against ?PROC: 'although ?OBJ is ?ATTR'.")
 (=>
   (and
     (concessiveAttribute ?PROC ?OBJ ?ATTR)
-    (instance ?OBJ Object))
+    (or
+      (instance ?OBJ SelfConnectedObject)
+      (instance ?ATTR RelationalAttribute)))
   (attribute ?OBJ ?ATTR))
 
 (=>
@@ -342,3 +359,558 @@ has done one a favor.")
 (instance Successful SubjectiveAssessmentAttribute)
 (documentation Successful EnglishLanguage "Of a person: having achieved wealth, status
 or other aims.")
+
+;; ---------------------------------------------------- batch 2: WSC 81-120
+
+(instance counterfactualAttribute TernaryPredicate)
+(domain counterfactualAttribute 1 Process)
+(domain counterfactualAttribute 2 Entity)
+(domain counterfactualAttribute 3 Attribute)
+(documentation counterfactualAttribute EnglishLanguage "(counterfactualAttribute
+?PROC ?OBJ ?ATTR) means that had ?PROC not occurred as it did, ?OBJ would have
+the &%Attribute ?ATTR: 'if ?PROC hadn't happened, ?OBJ would be ?ATTR'.")
+
+(instance successAttribute TernaryPredicate)
+(domain successAttribute 1 Process)
+(domain successAttribute 2 Entity)
+(domain successAttribute 3 Attribute)
+(documentation successAttribute EnglishLanguage "(successAttribute ?PROC ?OBJ
+?ATTR) means that had the attempt ?PROC succeeded, ?OBJ would have the
+&%Attribute ?ATTR.")
+
+(instance perceivedAs TernaryPredicate)
+(domain perceivedAs 1 Process)
+(domain perceivedAs 2 Entity)
+(domain perceivedAs 3 Attribute)
+(documentation perceivedAs EnglishLanguage "(perceivedAs ?PERC ?OBJ ?ATTR) means
+that in the &%Perception ?PERC, ?OBJ appeared to its perceiver to have the
+&%Attribute ?ATTR.")
+
+(subclass GoodLuck Process)
+(documentation GoodLuck EnglishLanguage "A run of events that turn out
+favorably for its &%experiencer by chance.")
+
+(subclass Swindling SocialInteraction)
+(documentation Swindling EnglishLanguage "Deceiving a person, the &%patient,
+in order to obtain money or goods from them.")
+
+(subclass Intervening IntentionalProcess)
+(documentation Intervening EnglishLanguage "An attempt by the &%agent to stop
+another agent's &%Process, the &%patient.")
+
+(subclass ImitatingABark Vocalizing)
+(documentation ImitatingABark EnglishLanguage "A non-canine making a sound like
+a dog's bark.  Unlike &%Barking, its agent need not be a &%Canine.")
+
+(subclass Juggling RecreationOrExercise)
+(documentation Juggling EnglishLanguage "Keeping several objects, the
+&%patient, in the air by repeatedly throwing and catching them.")
+
+(subclass Lying Stating)
+(documentation Lying EnglishLanguage "&%Stating something the &%agent knows to
+be false, in order to deceive.")
+
+(subclass ChewingGum Food)
+(documentation ChewingGum EnglishLanguage "A soft, sticky confection that is
+chewed but not swallowed.")
+
+(instance Departed RelationalAttribute)
+(documentation Departed EnglishLanguage "Having left the place in question.")
+
+(instance Arrived RelationalAttribute)
+(documentation Arrived EnglishLanguage "Having reached the place in question.")
+
+(instance MoneyGained RelationalAttribute)
+(documentation MoneyGained EnglishLanguage "Having obtained a sum of money.")
+
+(instance MoneyLost RelationalAttribute)
+(documentation MoneyLost EnglishLanguage "Having been deprived of a sum of money.")
+
+(instance Impatient TraitAttribute)
+(documentation Impatient EnglishLanguage "Unwilling to wait.")
+
+(instance Cautious TraitAttribute)
+(documentation Cautious EnglishLanguage "Careful to avoid danger.")
+
+(instance Charming SubjectiveAssessmentAttribute)
+(documentation Charming EnglishLanguage "Pleasing and attractive.")
+
+(instance Strange SubjectiveAssessmentAttribute)
+(documentation Strange EnglishLanguage "Of an agent: behaving in an unusual and
+unexpected way.")
+
+(instance Tasty TasteAttribute)
+(documentation Tasty EnglishLanguage "Pleasant to eat.")
+
+(instance Annoying SubjectiveAssessmentAttribute)
+(documentation Annoying EnglishLanguage "Causing others &%Annoyance.")
+
+(instance Impressive SubjectiveAssessmentAttribute)
+(documentation Impressive EnglishLanguage "Causing admiration in others.")
+
+(instance Ill BiologicalAttribute)
+(documentation Ill EnglishLanguage "Suffering from a &%DiseaseOrSyndrome; not
+&%Healthy.")
+
+(instance Underage RelationalAttribute)
+(documentation Underage EnglishLanguage "Below the age at which an activity is
+considered appropriate.")
+
+(instance Snobbish TraitAttribute)
+(documentation Snobbish EnglishLanguage "Looking down on people thought to be
+of lower social standing.")
+
+(instance Untruthful TraitAttribute)
+(documentation Untruthful EnglishLanguage "Inclined to say what is false.")
+
+(instance Credulous TraitAttribute)
+(documentation Credulous EnglishLanguage "Too ready to believe what one is told.")
+
+(instance Popular SubjectiveAssessmentAttribute)
+(documentation Popular EnglishLanguage "Liked or enjoyed by many people.")
+
+;; --------------------------------------------------- batch 3: WSC 121-160
+
+(instance favoritePiece BinaryPredicate)
+(domain favoritePiece 1 CognitiveAgent)
+(domain favoritePiece 2 MusicalComposition)
+(documentation favoritePiece EnglishLanguage "(favoritePiece ?AGENT ?PIECE) means
+that the &%MusicalComposition ?PIECE is one of ?AGENT's favorites, one she has
+long loved.")
+
+(instance looksLike BinaryPredicate)
+(domain looksLike 1 Object)
+(domain looksLike 2 Class)
+(documentation looksLike EnglishLanguage "(looksLike ?OBJ ?CLASS) means that ?OBJ
+(e.g. as depicted) looks more like an instance of ?CLASS than like what it is.")
+
+(instance influences BinaryPredicate)
+(domain influences 1 CognitiveAgent)
+(domain influences 2 CognitiveAgent)
+(documentation influences EnglishLanguage "(influences ?A ?B) means that the
+thought or work of ?A shaped that of ?B.")
+
+(subclass SandCastle Artifact)
+(documentation SandCastle EnglishLanguage "A model of a castle built of wet sand,
+usually on a beach.")
+
+(subclass KnockingOver Motion)
+(documentation KnockingOver EnglishLanguage "Making the &%patient fall from an
+upright position.")
+
+(subclass Knocking Impacting)
+(documentation Knocking EnglishLanguage "Striking a &%Door, the &%patient, to ask
+to be let in or to get the attention of someone inside.")
+
+(instance Broken PhysicalAttribute)
+(documentation Broken EnglishLanguage "Damaged so that it no longer works.")
+
+(instance Blocked RelationalAttribute)
+(documentation Blocked EnglishLanguage "Of a way: obstructed so that it cannot be
+passed.")
+
+(instance OutInSky RelationalAttribute)
+(documentation OutInSky EnglishLanguage "Of a celestial body: visible in the sky,
+not hidden by clouds.")
+
+(instance Safe SubjectiveAssessmentAttribute)
+(documentation Safe EnglishLanguage "Free of danger.")
+
+(instance Unsafe SubjectiveAssessmentAttribute)
+(documentation Unsafe EnglishLanguage "Dangerous.")
+
+(instance EagerToLearn PsychologicalAttribute)
+(documentation EagerToLearn EnglishLanguage "Strongly wanting to learn or acquire
+a skill.")
+
+(instance Proficient PsychologicalAttribute)
+(documentation Proficient EnglishLanguage "Having a skill to a high degree.")
+
+(instance Unprepared RelationalAttribute)
+(documentation Unprepared EnglishLanguage "Of an agent: not ready for what is
+coming.")
+
+(instance Insufficient RelationalAttribute)
+(documentation Insufficient EnglishLanguage "Of a provision or equipment: not
+enough for its purpose.")
+
+(instance Thick ShapeAttribute)
+(documentation Thick EnglishLanguage "Large in diameter or cross-section.")
+
+(instance Bold TraitAttribute)
+(documentation Bold EnglishLanguage "Willing to take risks; not afraid.")
+
+;; --------------------------------------------------- batch 4: WSC 161-200
+
+(instance attributeAt TernaryPredicate)
+(domain attributeAt 1 Object)
+(domain attributeAt 2 Process)
+(domain attributeAt 3 Attribute)
+(documentation attributeAt EnglishLanguage "(attributeAt ?OBJ ?PROC ?ATTR) means
+that ?OBJ had the &%Attribute ?ATTR at the time of ?PROC.")
+
+(instance militarilyStronger BinaryPredicate)
+(domain militarilyStronger 1 AutonomousAgent)
+(domain militarilyStronger 2 AutonomousAgent)
+(documentation militarilyStronger EnglishLanguage "(militarilyStronger ?A ?B) means
+that ?A's armed forces are much larger or better equipped than ?B's.")
+
+(instance inDangerFrom BinaryPredicate)
+(domain inDangerFrom 1 Object)
+(domain inDangerFrom 2 Object)
+(documentation inDangerFrom EnglishLanguage "(inDangerFrom ?X ?Y) means that ?Y
+threatens to harm ?X.")
+
+(instance fullOf BinaryPredicate)
+(domain fullOf 1 Object)
+(domain fullOf 2 Object)
+(documentation fullOf EnglishLanguage "(fullOf ?PLACE ?THING) means that ?PLACE is
+filled with ?THING, e.g. a room full of a group of people.")
+
+(instance cameToLiveIn BinaryPredicate)
+(domain cameToLiveIn 1 Object)
+(domain cameToLiveIn 2 Object)
+(documentation cameToLiveIn EnglishLanguage "(cameToLiveIn ?X ?PLACE) means that
+?X, an organism or a group of organisms, began to live in ?PLACE.")
+
+(instance shouldMakeMoreOf BinaryPredicate)
+(domain shouldMakeMoreOf 1 AutonomousAgent)
+(domain shouldMakeMoreOf 2 Object)
+(documentation shouldMakeMoreOf EnglishLanguage "(shouldMakeMoreOf ?A ?X) means that
+?A ought to produce more of the kind of thing ?X next time.")
+
+(instance shouldMakeFewerOf BinaryPredicate)
+(domain shouldMakeFewerOf 1 AutonomousAgent)
+(domain shouldMakeFewerOf 2 Object)
+(documentation shouldMakeFewerOf EnglishLanguage "(shouldMakeFewerOf ?A ?X) means
+that ?A ought to produce fewer of the kind of thing ?X next time.")
+
+(instance leftHoleIn BinaryPredicate)
+(domain leftHoleIn 1 Object)
+(domain leftHoleIn 2 Object)
+(documentation leftHoleIn EnglishLanguage "(leftHoleIn ?X ?Y) means that ?X, by
+passing through or into ?Y, left a hole in ?Y.")
+
+(instance admires BinaryPredicate)
+(domain admires 1 CognitiveAgent)
+(domain admires 2 CognitiveAgent)
+(documentation admires EnglishLanguage "(admires ?A ?B) means that ?A regards ?B with
+respect and approval.")
+
+(subclass Postponing IntentionalProcess)
+(documentation Postponing EnglishLanguage "Deciding to do the &%patient, a
+&%Process, later than planned.")
+
+(subclass Minnow Fish)
+(documentation Minnow EnglishLanguage "A small freshwater &%Fish.")
+
+(subclass SearchingForEvidence Investigating)
+(documentation SearchingForEvidence EnglishLanguage "Looking for physical evidence
+of a past event, which the search &%refers to.")
+
+(subclass Leftovers Food)
+(documentation Leftovers EnglishLanguage "Food left over from a meal and kept to be
+eaten later.")
+
+(subclass Crutch Device)
+(documentation Crutch EnglishLanguage "A support used under the arm to help someone
+with an injured leg walk.")
+
+(subclass Pin Device)
+(documentation Pin EnglishLanguage "A thin, pointed piece of metal with a head,
+used to fasten things.")
+
+(subclass Ink Mixture)
+(documentation Ink EnglishLanguage "A colored liquid used for writing.")
+
+(subclass FollowingExample IntentionalProcess)
+(documentation FollowingExample EnglishLanguage "Imitating the &%patient, another
+agent, in what one does.")
+
+(instance HardToPronounce SubjectiveAssessmentAttribute)
+(documentation HardToPronounce EnglishLanguage "Of a word or name: difficult to say.")
+
+(instance EasyToPronounce SubjectiveAssessmentAttribute)
+(documentation EasyToPronounce EnglishLanguage "Of a word or name: easy to say.")
+
+(instance Boring SubjectiveAssessmentAttribute)
+(documentation Boring EnglishLanguage "Not interesting.")
+
+(instance Remarkable SubjectiveAssessmentAttribute)
+(documentation Remarkable EnglishLanguage "Worthy of attention; extraordinary.")
+
+(instance Infancy BiologicalAttribute)
+(documentation Infancy EnglishLanguage "The attribute of being an infant, under about
+two years old.")
+
+(instance TwelveYearsOld BiologicalAttribute)
+(documentation TwelveYearsOld EnglishLanguage "Twelve years of age.")
+
+(instance TwelveMonthsOld BiologicalAttribute)
+(documentation TwelveMonthsOld EnglishLanguage "Twelve months of age.")
+
+(instance Persistent TraitAttribute)
+(documentation Persistent EnglishLanguage "Continuing firmly in spite of difficulty.")
+
+(instance Cooperative TraitAttribute)
+(documentation Cooperative EnglishLanguage "Willing to help or do what is asked.")
+
+(instance Healed BiologicalAttribute)
+(documentation Healed EnglishLanguage "Of a body part: recovered from an injury.")
+
+(instance Unnecessary SubjectiveAssessmentAttribute)
+(documentation Unnecessary EnglishLanguage "No longer needed.")
+
+(instance Majority RelationalAttribute)
+(documentation Majority EnglishLanguage "Of a group: more numerous than the others
+present.")
+
+(instance Minority RelationalAttribute)
+(documentation Minority EnglishLanguage "Of a group: less numerous than another group
+present.")
+
+(instance Unpopular SubjectiveAssessmentAttribute)
+(documentation Unpopular EnglishLanguage "Not liked by many people.")
+
+(instance TooFew RelationalAttribute)
+(documentation TooFew EnglishLanguage "Fewer than needed for the purpose.")
+
+(instance TooMany RelationalAttribute)
+(documentation TooMany EnglishLanguage "More than can be served for the purpose.")
+
+(instance Wide ShapeAttribute)
+(documentation Wide EnglishLanguage "Large from side to side.")
+
+(instance Narrow ShapeAttribute)
+(documentation Narrow EnglishLanguage "Small from side to side.")
+
+;; --------------------------------------------------- batch 5: WSC 201-285
+
+(instance looksOn TernaryPredicate)
+(domain looksOn 1 Object)
+(domain looksOn 2 Human)
+(domain looksOn 3 Attribute)
+(documentation looksOn EnglishLanguage "(looksOn ?GARMENT ?PERSON ?ATTR) means that
+?GARMENT, when worn by ?PERSON, looks to have the &%Attribute ?ATTR.")
+
+(instance gladTo BinaryPredicate)
+(domain gladTo 1 CognitiveAgent)
+(domain gladTo 2 Process)
+(documentation gladTo EnglishLanguage "(gladTo ?AGENT ?PROC) means that ?AGENT is
+happy to take part in ?PROC.")
+
+(instance takesPlaceOf BinaryPredicate)
+(domain takesPlaceOf 1 Human)
+(domain takesPlaceOf 2 Human)
+(documentation takesPlaceOf EnglishLanguage "(takesPlaceOf ?A ?B) means that ?A
+fills the role ?B used to fill.")
+
+(instance gotNoAnswerTo BinaryPredicate)
+(domain gotNoAnswerTo 1 AutonomousAgent)
+(domain gotNoAnswerTo 2 Process)
+(documentation gotNoAnswerTo EnglishLanguage "(gotNoAnswerTo ?AGENT ?PROC) means
+that ?AGENT received no response to the call or knock ?PROC.")
+
+(instance didNotAnswer BinaryPredicate)
+(domain didNotAnswer 1 AutonomousAgent)
+(domain didNotAnswer 2 Process)
+(documentation didNotAnswer EnglishLanguage "(didNotAnswer ?AGENT ?PROC) means that
+?AGENT did not respond to the call or knock ?PROC.")
+
+(instance heldAgainst BinaryPredicate)
+(domain heldAgainst 1 Process)
+(domain heldAgainst 2 Object)
+(documentation heldAgainst EnglishLanguage "(heldAgainst ?HOLD ?OBJ) means that in
+?HOLD the &%patient is held pressed against ?OBJ.")
+
+(instance againstWillOf BinaryPredicate)
+(domain againstWillOf 1 Process)
+(domain againstWillOf 2 CognitiveAgent)
+(documentation againstWillOf EnglishLanguage "(againstWillOf ?PROC ?AGENT) means that
+?PROC happens although ?AGENT does not want it to.")
+
+(instance romanticPartner BinaryPredicate)
+(domain romanticPartner 1 Human)
+(domain romanticPartner 2 Human)
+(documentation romanticPartner EnglishLanguage "(romanticPartner ?A ?B) means that
+?A is the boyfriend, girlfriend or lover of ?B.")
+
+(instance interrupts BinaryPredicate)
+(domain interrupts 1 Process)
+(domain interrupts 2 Process)
+(documentation interrupts EnglishLanguage "(interrupts ?P1 ?P2) means that ?P1 brings
+the ongoing ?P2 to an end.")
+
+(instance introducesWorkTo TernaryPredicate)
+(domain introducesWorkTo 1 Text)
+(domain introducesWorkTo 2 Human)
+(domain introducesWorkTo 3 Human)
+(documentation introducesWorkTo EnglishLanguage "(introducesWorkTo ?BOOK ?X ?Y) means
+that ?BOOK brought the work of one of ?X and ?Y to the other (the sentence 'the
+book introduced ?X to ?Y' does not say which).")
+
+(instance influenceOnWritingOf BinaryPredicate)
+(domain influenceOnWritingOf 1 Text)
+(domain influenceOnWritingOf 2 Human)
+(documentation influenceOnWritingOf EnglishLanguage "(influenceOnWritingOf ?TEXT ?X)
+means that reading ?TEXT shaped ?X's own writing.")
+
+(instance selectionOfWritingOf BinaryPredicate)
+(domain selectionOfWritingOf 1 Text)
+(domain selectionOfWritingOf 2 Human)
+(documentation selectionOfWritingOf EnglishLanguage "(selectionOfWritingOf ?TEXT ?X)
+means that ?TEXT is an anthology of ?X's writing.")
+
+(subclass Childhood Process)
+(documentation Childhood EnglishLanguage "The period of one's life as a child, which
+the child &%experiences.")
+
+(subclass SelfCalming IntentionalPsychologicalProcess)
+(documentation SelfCalming EnglishLanguage "Calming one's own anger, e.g. by counting
+to ten; the &%patient is the one calmed.")
+
+(subclass CallingDibs Stating)
+(documentation CallingDibs EnglishLanguage "Claiming something by calling 'Dibs!';
+the first to call gets it.")
+
+(subclass ChessPiece Artifact)
+(documentation ChessPiece EnglishLanguage "One of the pieces of a &%Chess set, owned
+by the player who plays it.")
+
+(subclass ChessMove IntentionalProcess)
+(documentation ChessMove EnglishLanguage "Moving a &%ChessPiece, the &%patient, in a
+game of &%Chess.")
+
+(subclass ChessCapture IntentionalProcess)
+(documentation ChessCapture EnglishLanguage "Taking an opponent's &%ChessPiece, the
+&%patient, in a game of &%Chess.")
+
+(subclass LandingGear Device)
+(documentation LandingGear EnglishLanguage "The wheels and struts under an aircraft
+that support it on the ground.")
+
+(subclass Patting Touching)
+(documentation Patting EnglishLanguage "Touching lightly and repeatedly with the flat
+of the hand.")
+
+(subclass Accepting IntentionalProcess)
+(documentation Accepting EnglishLanguage "Agreeing to take something, the &%patient,
+that is offered.")
+
+(subclass KeepingSilent IntentionalProcess)
+(documentation KeepingSilent EnglishLanguage "Deliberately not speaking for a time.")
+
+(subclass Concentrating IntentionalPsychologicalProcess)
+(documentation Concentrating EnglishLanguage "Directing one's attention on a task.")
+
+(subclass Disliking PsychologicalProcess)
+(documentation Disliking EnglishLanguage "Feeling aversion toward the &%patient; the
+&%experiencer is the one who feels it.")
+
+(subclass HavingSex SocialInteraction)
+(documentation HavingSex EnglishLanguage "Sexual intercourse between the &%agent and
+the &%patient, or among the members of the &%agent.")
+
+(subclass Suspecting PsychologicalProcess)
+(documentation Suspecting EnglishLanguage "Believing without proof that someone did
+something wrong, which the suspicion &%refers to.")
+
+(subclass Fleeing Translocation)
+(documentation Fleeing EnglishLanguage "Running away from something or someone, the
+&%origin.")
+
+(subclass TelephonePole StationaryArtifact)
+(documentation TelephonePole EnglishLanguage "A tall wooden pole that carries
+telephone or power lines.")
+
+(instance Dowdy SubjectiveAssessmentAttribute)
+(documentation Dowdy EnglishLanguage "Unfashionable and unattractive.")
+
+(instance Flattering SubjectiveAssessmentAttribute)
+(documentation Flattering EnglishLanguage "Making the wearer look attractive.")
+
+(instance FirstChoice RelationalAttribute)
+(documentation FirstChoice EnglishLanguage "Having got the option one preferred.")
+
+(instance SecondChoice RelationalAttribute)
+(documentation SecondChoice EnglishLanguage "Having had to take what was left.")
+
+(instance Prompt TimeAttribute)
+(documentation Prompt EnglishLanguage "Of a &%Process: done quickly, before others.")
+
+(instance DrivingAlone RelationalAttribute)
+(documentation DrivingAlone EnglishLanguage "Driving with no passenger.")
+
+(instance OnFoot RelationalAttribute)
+(documentation OnFoot EnglishLanguage "Having to walk to get somewhere.")
+
+(instance Satiated BiologicalAttribute)
+(documentation Satiated EnglishLanguage "Having eaten enough; not &%Hungry.")
+
+(instance TurnOver RelationalAttribute)
+(documentation TurnOver EnglishLanguage "Of a turn in a game: finished.")
+
+(instance TurnNext RelationalAttribute)
+(documentation TurnNext EnglishLanguage "Of a turn in a game: the next to be taken.")
+
+(instance Sympathetic SubjectiveAssessmentAttribute)
+(documentation Sympathetic EnglishLanguage "Showing pity for someone's trouble.")
+
+(instance Stern SubjectiveAssessmentAttribute)
+(documentation Stern EnglishLanguage "Showing disapproval.")
+
+(instance Aching BiologicalAttribute)
+(documentation Aching EnglishLanguage "Of a body part: hurting from effort.")
+
+(instance Dangling PhysicalAttribute)
+(documentation Dangling EnglishLanguage "Hanging loosely, unsupported from below.")
+
+(instance Compassionate TraitAttribute)
+(documentation Compassionate EnglishLanguage "Feeling pity for the suffering of
+others.")
+
+(instance Cruel TraitAttribute)
+(documentation Cruel EnglishLanguage "Willing to cause suffering.")
+
+(instance EagerToSee PsychologicalAttribute)
+(documentation EagerToSee EnglishLanguage "Very much wanting to see something.")
+
+(instance Uninterested PsychologicalAttribute)
+(documentation Uninterested EnglishLanguage "Not wanting to see or do something.")
+
+(instance LessPopular SubjectiveAssessmentAttribute)
+(documentation LessPopular EnglishLanguage "Liked by fewer people than another.")
+
+(instance MorePopular SubjectiveAssessmentAttribute)
+(documentation MorePopular EnglishLanguage "Liked by more people than another.")
+
+(instance AwareReceiverOpen PsychologicalAttribute)
+(documentation AwareReceiverOpen EnglishLanguage "Of a player: seeing that a teammate
+is unguarded.")
+
+(instance Unguarded RelationalAttribute)
+(documentation Unguarded EnglishLanguage "Of a player: free of defenders, able to
+receive a pass.")
+
+(instance Lucky RelationalAttribute)
+(documentation Lucky EnglishLanguage "Often favored by chance.")
+
+(instance Conspicuous SubjectiveAssessmentAttribute)
+(documentation Conspicuous EnglishLanguage "Easy to notice, e.g. because of
+distinctive clothing.")
+
+(instance ItInTag ContestAttribute)
+(documentation ItInTag EnglishLanguage "In the game of tag: the player who must chase
+and touch the others.")
+
+(instance Stupid TraitAttribute)
+(documentation Stupid EnglishLanguage "Lacking intelligence.")
+
+(instance Advanced SubjectiveAssessmentAttribute)
+(documentation Advanced EnglishLanguage "Highly developed; sophisticated.")
+
+(instance EasyToForget SubjectiveAssessmentAttribute)
+(documentation EasyToForget EnglishLanguage "Easily forgotten.")
+
+(instance EasyToRemember SubjectiveAssessmentAttribute)
+(documentation EasyToRemember EnglishLanguage "Easily remembered.")

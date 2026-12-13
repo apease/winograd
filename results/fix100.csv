@@ -1,0 +1,9 @@
+test,backend,status,seconds
+WSC099,embedded,Theorem,2.3
+WSC099,embedded,Timeout,62.4
+WSC099,e,Theorem,1.9
+WSC099,e,Timeout,62.1
+WSC100,embedded,Theorem,10.6
+WSC100,embedded,Timeout,62.3
+WSC100,e,Theorem,4.2
+WSC100,e,Timeout,62.6

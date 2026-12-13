@@ -771,3 +771,1843 @@
     (instance ?R Removing))
   (not
     (patient ?R ?D)))
+
+;; ---------------------------------------------------- batch 2: WSC 81-120
+
+;; WB62: without a run of good luck, the lucky contestant would not have won,
+;; and whoever would have lost without it is the lucky one.
+(=>
+  (and
+    (instance ?L GoodLuck)
+    (experiencer ?L ?A)
+    (counterfactualAttribute ?L ?X Won))
+  (not
+    (equal ?X ?A)))
+
+(=>
+  (and
+    (instance ?L GoodLuck)
+    (experiencer ?L ?A)
+    (counterfactualAttribute ?L ?X Lost))
+  (equal ?X ?A))
+
+;; WB63: had a traveler who set out late set out on time, he would have
+;; arrived; the one who would be gone by now is someone else.
+(=>
+  (and
+    (instance ?D Leaving)
+    (agent ?D ?B)
+    (manner ?D Delayed)
+    (counterfactualAttribute ?D ?X Arrived))
+  (equal ?X ?B))
+
+(=>
+  (and
+    (instance ?D Leaving)
+    (agent ?D ?B)
+    (manner ?D Delayed)
+    (counterfactualAttribute ?D ?X Departed))
+  (not
+    (equal ?X ?B)))
+
+;; WB64: a successful swindle enriches the swindler and costs the victim.
+(=>
+  (and
+    (instance ?S Swindling)
+    (agent ?S ?A)
+    (successAttribute ?S ?X MoneyGained))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Swindling)
+    (patient ?S ?V)
+    (successAttribute ?S ?X MoneyLost))
+  (equal ?X ?V))
+
+;; WB65: one does not move to a place because that place is hot; a coolness
+;; that motivates a move is the destination's.
+(=>
+  (and
+    (instance ?M Translocation)
+    (destination ?M ?D)
+    (reasonAttribute ?M ?X HotTemperature))
+  (not
+    (equal ?X ?D)))
+
+(=>
+  (and
+    (instance ?M Translocation)
+    (destination ?M ?D)
+    (reasonAttribute ?M ?X CoolTemperature))
+  (equal ?X ?D))
+
+;; WB66: a hunt fails through the hunter's impatience or the prey's caution;
+;; the hunter is not the hunted.
+(=>
+  (and
+    (instance ?H Hunting)
+    (manner ?H ProcessFailure)
+    (reasonAttribute ?H ?X Impatient))
+  (agent ?H ?X))
+
+(=>
+  (and
+    (instance ?H Hunting)
+    (manner ?H ProcessFailure)
+    (reasonAttribute ?H ?X Cautious))
+  (patient ?H ?X))
+
+(=>
+  (and
+    (instance ?H Pursuing)
+    (agent ?H ?A)
+    (patient ?H ?P))
+  (not
+    (equal ?A ?P)))
+
+;; WB67: a parent is not a baby, and a baby is not an adult.
+(=>
+  (parent ?C ?P)
+  (not
+    (instance ?P HumanBaby)))
+
+(=>
+  (instance ?X HumanBaby)
+  (not
+    (instance ?X HumanAdult)))
+
+;; WB68: chatting at a party is not strange behavior, and neither is stopping
+;; a person from barking.
+(=>
+  (and
+    (instance ?P Speaking)
+    (agent ?P ?B)
+    (eventLocated ?P ?Y)
+    (instance ?Y SocialParty))
+  (not
+    (attribute ?B Strange)))
+
+(=>
+  (and
+    (instance ?S Intervening)
+    (agent ?S ?A)
+    (patient ?S ?P)
+    (instance ?P ImitatingABark)
+    (agent ?P ?B)
+    (instance ?B Human))
+  (not
+    (attribute ?A Strange)))
+
+;; WB69: one does not yell at oneself.
+(=>
+  (and
+    (instance ?Y Yelling)
+    (agent ?Y ?A)
+    (destination ?Y ?D))
+  (not
+    (equal ?A ?D)))
+
+;; WB70: hunger explains an eating by the eater's hunger, tastiness by the
+;; food's; the eater is not what is eaten.
+(=>
+  (and
+    (instance ?E Eating)
+    (reasonAttribute ?E ?X Hungry))
+  (agent ?E ?X))
+
+(=>
+  (and
+    (instance ?E Eating)
+    (reasonAttribute ?E ?X Tasty))
+  (patient ?E ?X))
+
+(=>
+  (and
+    (instance ?E Eating)
+    (agent ?E ?A)
+    (patient ?E ?P))
+  (not
+    (equal ?A ?P)))
+
+;; WB71: one does not insert into a hole what already fills it; when a
+;; lock's keyhole is filled, the key that opens it is not in the keyhole;
+;; what one tries to get out of a place is in it.
+(=>
+  (and
+    (instance ?I Inserting)
+    (destination ?I ?H)
+    (fills ?G ?H)
+    (patient ?I ?X))
+  (not
+    (equal ?X ?G)))
+
+(=>
+  (and
+    (fills ?G ?H)
+    (hole ?H ?L)
+    (instance ?O Opening)
+    (patient ?O ?L)
+    (instrument ?O ?K))
+  (not
+    (located ?K ?H)))
+
+(=>
+  (and
+    (instance ?R Removing)
+    (origin ?R ?H)
+    (patient ?R ?X))
+  (located ?X ?H))
+
+;; WB72: whoever moves up to a place ends up there; what is at an object's top is
+;; not at its bottom; dogs do not get to the top of trees.
+(=>
+  (and
+    (instance ?C MotionUpward)
+    (agent ?C ?A)
+    (destination ?C ?T))
+  (located ?A ?T))
+
+(=>
+  (and
+    (top ?T ?O)
+    (bottom ?B ?O)
+    (located ?X ?T))
+  (not
+    (located ?X ?B)))
+
+(=>
+  (and
+    (instance ?D Canine)
+    (instance ?O BotanicalTree)
+    (top ?T ?O))
+  (not
+    (located ?D ?T)))
+
+;; WB73: what one has removed from a building is not part of it; what is
+;; repaired is an artifact.
+(=>
+  (and
+    (instance ?R Removing)
+    (origin ?R ?B)
+    (instance ?B Building)
+    (patient ?R ?X))
+  (not
+    (part ?X ?B)))
+
+(=>
+  (and
+    (instance ?R Repairing)
+    (patient ?R ?X))
+  (instance ?X Artifact))
+
+;; WB74: someone taken to a police station because of an injury is not the
+;; injured; someone taken to a hospital because of it is.
+(=>
+  (and
+    (instance ?I Injuring)
+    (patient ?I ?V)
+    (causes ?I ?T)
+    (instance ?T Translocation)
+    (patient ?T ?X)
+    (destination ?T ?P)
+    (instance ?P PoliceFacility))
+  (not
+    (equal ?X ?V)))
+
+(=>
+  (and
+    (instance ?I Injuring)
+    (patient ?I ?V)
+    (causes ?I ?T)
+    (instance ?T Translocation)
+    (patient ?T ?X)
+    (destination ?T ?P)
+    (instance ?P HospitalBuilding))
+  (equal ?X ?V))
+
+;; WB75: the emotion a perception causes is the perceiver's; what a perceiver
+;; perceives as having a quality is not the perceiver.
+(=>
+  (and
+    (instance ?H Perception)
+    (agent ?H ?A)
+    (resultAttribute ?H ?X ?E)
+    (instance ?E EmotionalState))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?H Perception)
+    (agent ?H ?A)
+    (perceivedAs ?H ?X ?ATTR))
+  (not
+    (equal ?X ?A)))
+
+;; WB76: illness explains a collapse by the one who collapses; concern
+;; explains a help by the helper.
+(=>
+  (and
+    (instance ?F Falling)
+    (patient ?F ?P)
+    (reasonAttribute ?F ?X Ill))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?H Helping)
+    (agent ?H ?A)
+    (reasonAttribute ?H ?X Concern))
+  (equal ?X ?A))
+
+;; WB77: one disapproves because others are underage, or because one is
+;; oneself a snob.
+(=>
+  (and
+    (instance ?D ExpressingDisapproval)
+    (agent ?D ?A)
+    (reasonAttribute ?D ?X Underage))
+  (not
+    (equal ?X ?A)))
+
+(=>
+  (and
+    (instance ?D ExpressingDisapproval)
+    (agent ?D ?A)
+    (reasonAttribute ?D ?X Snobbish))
+  (equal ?X ?A))
+
+;; WB78: untruthfulness explains a lie by the liar; credulity explains a
+;; writing by its writer.
+(=>
+  (and
+    (instance ?L Lying)
+    (agent ?L ?A)
+    (reasonAttribute ?L ?X Untruthful))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?W Writing)
+    (agent ?W ?A)
+    (reasonAttribute ?W ?X Credulous))
+  (equal ?X ?A))
+
+;; WB79: after selling a house one does not move into it; after buying one,
+;; one does not move out of it.
+(=>
+  (and
+    (instance ?S Selling)
+    (agent ?S ?A)
+    (patient ?S ?H)
+    (instance ?M Translocation)
+    (agent ?M ?A)
+    (earlier
+      (WhenFn ?S)
+      (WhenFn ?M)))
+  (not
+    (destination ?M ?H)))
+
+(=>
+  (and
+    (instance ?B Buying)
+    (agent ?B ?A)
+    (patient ?B ?H)
+    (instance ?M Translocation)
+    (agent ?M ?A)
+    (earlier
+      (WhenFn ?B)
+      (WhenFn ?M)))
+  (not
+    (origin ?M ?H)))
+
+;; WB80: good writing makes the text popular, and the emotions it causes are
+;; not the text's.
+(=>
+  (and
+    (instance ?W Writing)
+    (result ?W ?T)
+    (resultAttribute ?W ?X Popular))
+  (equal ?X ?T))
+
+(=>
+  (and
+    (instance ?W Writing)
+    (result ?W ?T)
+    (resultAttribute ?W ?X ?E)
+    (instance ?E EmotionalState))
+  (not
+    (equal ?X ?T)))
+
+;; --------------------------------------------------- batch 3: WSC 121-160
+
+;; WB81: having to stand instead because something is broken: it is a seat;
+;; having to sing instead: it is a musical instrument; a seat is not a
+;; musical instrument.
+(=>
+  (and
+    (agent ?S ?A)
+    (resultAttribute ?S ?A Standing)
+    (reasonAttribute ?S ?X Broken))
+  (instance ?X Seat))
+
+(=>
+  (and
+    (instance ?S Singing)
+    (reasonAttribute ?S ?X Broken))
+  (instance ?X MusicalInstrument))
+
+(=>
+  (instance ?X Seat)
+  (not
+    (instance ?X MusicalInstrument)))
+
+;; WB82: carrying something inside a container keeps the thing carried dry;
+;; carrying it over something keeps the thing below dry.
+(=>
+  (and
+    (instance ?C Carrying)
+    (patient ?C ?P)
+    (contains ?B ?P)
+    (reasonAttribute ?C ?X Dry))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?C Carrying)
+    (patient ?C ?P)
+    (orientation ?P ?B Above)
+    (reasonAttribute ?C ?X Dry))
+  (equal ?X ?B))
+
+;; WB83: one does not write the text one has borrowed, nor read as a source
+;; the text one is writing.
+(=>
+  (and
+    (instance ?B Borrowing)
+    (agent ?B ?A)
+    (patient ?B ?T)
+    (instance ?W Writing)
+    (agent ?W ?A))
+  (not
+    (result ?W ?T)))
+
+(=>
+  (and
+    (instance ?W Writing)
+    (agent ?W ?A)
+    (result ?W ?T)
+    (instance ?R Reading)
+    (agent ?R ?A))
+  (not
+    (patient ?R ?T)))
+
+;; WB84: the wind does not knock over a sand castle; water that reaches a sand
+;; castle knocks over the castle, not what stands in it.
+(=>
+  (and
+    (instance ?W Wind)
+    (causes ?W ?K)
+    (instance ?K KnockingOver)
+    (patient ?K ?X))
+  (not
+    (instance ?X SandCastle)))
+
+(=>
+  (and
+    (instance ?T WaterMotion)
+    (causes ?T ?K)
+    (instance ?K KnockingOver)
+    (located ?X ?Y)
+    (part ?Y ?C)
+    (instance ?C SandCastle))
+  (not
+    (patient ?K ?X)))
+
+;; WB85: the disappointment of an unanswered knock is the knocker's.
+(=>
+  (and
+    (instance ?K Knocking)
+    (agent ?K ?A)
+    (manner ?K ProcessFailure)
+    (resultAttribute ?K ?X Disappointment))
+  (equal ?X ?A))
+
+;; WB86: whoever is invited to come out of a place is in it; whoever is
+;; invited to come into it is not.
+(=>
+  (and
+    (instance ?I Requesting)
+    (destination ?I ?B)
+    (refers ?I ?C)
+    (instance ?C Translocation)
+    (agent ?C ?B)
+    (origin ?C ?H))
+  (located ?B ?H))
+
+(=>
+  (and
+    (instance ?I Requesting)
+    (destination ?I ?B)
+    (refers ?I ?C)
+    (instance ?C Translocation)
+    (agent ?C ?B)
+    (destination ?C ?H))
+  (not
+    (located ?B ?H)))
+
+;; WB87: one takes classes because one is eager to learn; one gives them
+;; because one is proficient.
+(=>
+  (and
+    (instance ?E EducationalProcess)
+    (experiencer ?E ?S)
+    (reasonAttribute ?E ?X EagerToLearn))
+  (equal ?X ?S))
+
+(=>
+  (and
+    (instance ?E EducationalProcess)
+    (agent ?E ?T)
+    (reasonAttribute ?E ?X Proficient))
+  (equal ?X ?T))
+
+;; WB88: a use that fails because something is blocked is a use of that
+;; thing; what one fails to reach because something is blocked is not that
+;; thing.
+(=>
+  (and
+    (manner ?U ProcessFailure)
+    (instrument ?U ?X)
+    (reasonAttribute ?U ?Y Blocked))
+  (equal ?X ?Y))
+
+(=>
+  (and
+    (instance ?R Arriving)
+    (manner ?R ProcessFailure)
+    (destination ?R ?D)
+    (reasonAttribute ?R ?Y Blocked))
+  (not
+    (equal ?D ?Y)))
+
+;; WB89: what is out in the sky is an astronomical body, which a cloud is not;
+;; a star is never gone.
+(=>
+  (attribute ?X OutInSky)
+  (instance ?X AstronomicalBody))
+
+(=>
+  (instance ?X Cloud)
+  (not
+    (instance ?X AstronomicalBody)))
+
+(=>
+  (instance ?X Star)
+  (not
+    (attribute ?X Departed)))
+
+;; WB90: one goes to a place because it is safe, and not because it is
+;; dangerous.
+(=>
+  (and
+    (instance ?M Translocation)
+    (destination ?M ?D)
+    (reasonAttribute ?M ?X Safe))
+  (equal ?X ?D))
+
+(=>
+  (and
+    (instance ?M Translocation)
+    (destination ?M ?D)
+    (reasonAttribute ?M ?X Unsafe))
+  (not
+    (equal ?X ?D)))
+
+;; WB91: domestic animals do not come out looking like people, and people do
+;; not come out looking like dogs.
+(=>
+  (and
+    (looksLike ?G Human)
+    (member ?M ?G))
+  (not
+    (instance ?M DomesticAnimal)))
+
+(=>
+  (looksLike ?G Canine)
+  (not
+    (instance ?G GroupOfPeople)))
+
+;; WB92: tucking someone into bed lets the tucker work and the one tucked in
+;; sleep.
+(=>
+  (and
+    (instance ?T Putting)
+    (patient ?T ?C)
+    (destination ?T ?B)
+    (instance ?B Bed)
+    (causes ?T ?W)
+    (instance ?W Working)
+    (agent ?W ?X))
+  (not
+    (equal ?X ?C)))
+
+(=>
+  (and
+    (instance ?T Putting)
+    (patient ?T ?C)
+    (destination ?T ?B)
+    (instance ?B Bed)
+    (causes ?T ?S)
+    (instance ?S Sleeping)
+    (experiencer ?S ?X))
+  (equal ?X ?C))
+
+;; WB93: only agents are unprepared; clothing is not an agent; agents are
+;; not 'not enough' for the cold.
+(=>
+  (attribute ?X Unprepared)
+  (instance ?X AutonomousAgent))
+
+(=>
+  (instance ?X Clothing)
+  (not
+    (instance ?X AutonomousAgent)))
+
+(=>
+  (attribute ?X Insufficient)
+  (not
+    (instance ?X AutonomousAgent)))
+
+;; WB94: the dead do not travel.
+(=>
+  (and
+    (instance ?T Translocation)
+    (agent ?T ?X))
+  (not
+    (attribute ?X Dead)))
+
+;; WB95: influence does not go back in time.
+(=>
+  (influences ?A ?B)
+  (not
+    (earlier
+      (WhenFn ?B)
+      (WhenFn ?A))))
+
+;; WB96: a cut fails because the thing cut is too thick or the tool too
+;; small.  (SUMO makes the instrument a patient too, so the rule says which
+;; of them is meant.)
+(=>
+  (and
+    (instance ?C Cutting)
+    (manner ?C ProcessFailure)
+    (instrument ?C ?I)
+    (reasonAttribute ?C ?X Thick))
+  (not
+    (equal ?X ?I)))
+
+(=>
+  (and
+    (instance ?C Cutting)
+    (manner ?C ProcessFailure)
+    (instrument ?C ?I)
+    (reasonAttribute ?C ?X Small))
+  (equal ?X ?I))
+
+;; WB97: an attack leads one to kill the attackers, not their victims, and to
+;; protect the victims, not the attackers.
+(=>
+  (and
+    (instance ?A Attack)
+    (patient ?A ?V)
+    (causes ?A ?K)
+    (instance ?K Killing)
+    (patient ?K ?Y))
+  (not
+    (equal ?Y ?V)))
+
+(=>
+  (and
+    (instance ?A Attack)
+    (agent ?A ?X)
+    (causes ?A ?G)
+    (instance ?G Protecting)
+    (patient ?G ?Y))
+  (not
+    (equal ?Y ?X)))
+
+;; WB98: boldness explains an attack by the attacker; the anxiety an attack
+;; causes is not the attacker's.
+(=>
+  (and
+    (instance ?A Attack)
+    (agent ?A ?X)
+    (reasonAttribute ?A ?Y Bold))
+  (equal ?Y ?X))
+
+(=>
+  (and
+    (instance ?A Attack)
+    (agent ?A ?X)
+    (resultAttribute ?A ?Y Anxiety))
+  (not
+    (equal ?Y ?X)))
+
+;; WB99: hands are not opened (Opening makes an aperture); eyes are not
+;; lowered.
+(=>
+  (and
+    (instance ?O Opening)
+    (patient ?O ?X))
+  (not
+    (instance ?X Hand)))
+
+(=>
+  (and
+    (instance ?M MotionDownward)
+    (patient ?M ?X))
+  (not
+    (instance ?X Eye)))
+
+;; --------------------------------------------------- batch 4: WSC 161-200
+
+;; WB100: one changes a name because the old one is hard to pronounce, or
+;; because the new one is easier to pronounce.
+(=>
+  (and
+    (instance ?R Naming)
+    (result ?R ?N)
+    (reasonAttribute ?R ?X HardToPronounce))
+  (not
+    (equal ?X ?N)))
+
+(=>
+  (and
+    (instance ?R Naming)
+    (result ?R ?N)
+    (reasonAttribute ?R ?X EasyToPronounce))
+  (equal ?X ?N))
+
+;; WB101: one who has left a building is not in it; whoever does something in
+;; a building is in it; one who returns to a place was not there.
+(=>
+  (and
+    (instance ?L Leaving)
+    (agent ?L ?X)
+    (origin ?L ?H)
+    (instance ?H Building))
+  (not
+    (located ?X ?H)))
+
+(=>
+  (and
+    (agent ?P ?X)
+    (eventLocated ?P ?H)
+    (instance ?H Building))
+  (located ?X ?H))
+
+(=>
+  (and
+    (instance ?R Returning)
+    (agent ?R ?X)
+    (destination ?R ?H))
+  (not
+    (located ?X ?H)))
+
+;; WB102: one does not turn on a device one has just been watching (it is
+;; on), nor turn off a device whose run one has put off (it is not running).
+(=>
+  (and
+    (instance ?W Seeing)
+    (agent ?W ?A)
+    (instrument ?W ?D)
+    (instance ?T TurningOnDevice)
+    (agent ?T ?A)
+    (earlier
+      (WhenFn ?W)
+      (WhenFn ?T)))
+  (not
+    (patient ?T ?D)))
+
+(=>
+  (and
+    (instance ?P Postponing)
+    (agent ?P ?A)
+    (patient ?P ?R)
+    (instrument ?R ?D)
+    (instance ?T TurningOffDevice)
+    (agent ?T ?A))
+  (not
+    (patient ?T ?D)))
+
+;; WB103: the dead are not alive.
+(=>
+  (attribute ?X Dead)
+  (not
+    (attribute ?X Living)))
+
+;; WB104: an infant is not twelve years old; one does not remember, as the
+;; last witness, what one saw at twelve months old.
+(=>
+  (attributeAt ?X ?P Infancy)
+  (not
+    (attributeAt ?X ?P TwelveYearsOld)))
+
+(=>
+  (and
+    (instance ?R Remembering)
+    (agent ?R ?A)
+    (patient ?R ?E))
+  (not
+    (attributeAt ?A ?E TwelveMonthsOld)))
+
+;; WB105: in a war, the militarily stronger side wins and the weaker loses;
+;; no one both wins and loses.
+(=>
+  (and
+    (instance ?W War)
+    (contestParticipant ?W ?A)
+    (contestParticipant ?W ?B)
+    (militarilyStronger ?A ?B))
+  (and
+    (attribute ?A Won)
+    (attribute ?B Lost)))
+
+(=>
+  (attribute ?X Won)
+  (not
+    (attribute ?X Lost)))
+
+;; WB106: a duck is in no danger from a minnow, nor a large fish from a bird.
+(=>
+  (and
+    (instance ?D Duck)
+    (instance ?M Minnow))
+  (not
+    (inDangerFrom ?D ?M)))
+
+(=>
+  (and
+    (instance ?F Fish)
+    (attribute ?F Large)
+    (instance ?B Bird))
+  (not
+    (inDangerFrom ?F ?B)))
+
+;; WB107: one does not search for evidence of one's own activity; no one is
+;; the agent of an event during a time before they existed.
+(=>
+  (and
+    (instance ?S SearchingForEvidence)
+    (agent ?S ?A)
+    (refers ?S ?E)
+    (agent ?E ?X))
+  (not
+    (equal ?A ?X)))
+
+(=>
+  (and
+    (during
+      (WhenFn ?E)
+      (WhenFn ?L))
+    (earlier
+      (WhenFn ?L)
+      (WhenFn ?X)))
+  (not
+    (agent ?E ?X)))
+
+;; WB108: investigators are cognitive agents, which fish are not; people do
+;; not come to live in the ocean.
+(=>
+  (and
+    (instance ?I Investigating)
+    (agent ?I ?A)
+    (member ?M ?A))
+  (instance ?M CognitiveAgent))
+
+(=>
+  (instance ?X Fish)
+  (not
+    (instance ?X CognitiveAgent)))
+
+(=>
+  (and
+    (cameToLiveIn ?G ?O)
+    (instance ?O WaterArea)
+    (member ?M ?G))
+  (not
+    (instance ?M Human)))
+
+;; WB109: persistence explains a long interview by the interviewer,
+;; cooperativeness by the interviewee.
+(=>
+  (and
+    (instance ?I Interviewing)
+    (agent ?I ?A)
+    (reasonAttribute ?I ?X Persistent))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?I Interviewing)
+    (destination ?I ?D)
+    (reasonAttribute ?I ?X Cooperative))
+  (equal ?X ?D))
+
+;; WB110: of the arresters and the arrested, the one trying to stop a crime is
+;; the arrester and the one committing it is the arrested.
+(=>
+  (and
+    (instance ?A PlacingUnderArrest)
+    (agent ?A ?P)
+    (patient ?A ?G)
+    (instance ?S Intervening)
+    (agent ?S ?X)
+    (patient ?S ?C)
+    (instance ?C CriminalAction)
+    (or
+      (equal ?X ?P)
+      (equal ?X ?G)))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?A PlacingUnderArrest)
+    (agent ?A ?P)
+    (patient ?A ?G)
+    (instance ?C CriminalAction)
+    (agent ?C ?X)
+    (or
+      (equal ?X ?P)
+      (equal ?X ?G)))
+  (equal ?X ?G))
+
+;; WB111: what has butter in it is food; leftovers are kept in containers; a
+;; container is not food.
+(=>
+  (and
+    (instance ?B Butter)
+    (part ?B ?X))
+  (instance ?X Food))
+
+(=>
+  (and
+    (contains ?X ?L)
+    (instance ?L Leftovers))
+  (instance ?X Container))
+
+(=>
+  (instance ?X Container)
+  (not
+    (instance ?X Food)))
+
+;; WB112: what heals is a body part; what becomes unnecessary is a device; a
+;; device is not a body part.
+(=>
+  (attribute ?X Healed)
+  (instance ?X AnatomicalStructure))
+
+(=>
+  (attribute ?X Unnecessary)
+  (instance ?X Device))
+
+(=>
+  (instance ?X Device)
+  (not
+    (instance ?X AnatomicalStructure)))
+
+;; WB113: the group a room is full of is the majority there, any other group
+;; in it a minority; a majority is not a minority.
+(=>
+  (fullOf ?R ?G)
+  (attribute ?G Majority))
+
+(=>
+  (and
+    (fullOf ?R ?G)
+    (located ?X ?R)
+    (instance ?X GroupOfPeople)
+    (not
+      (equal ?X ?G)))
+  (attribute ?X Minority))
+
+(=>
+  (attribute ?X Majority)
+  (not
+    (attribute ?X Minority)))
+
+;; WB114: one makes more of what is not unpopular, and fewer of what is not
+;; popular.
+(=>
+  (shouldMakeMoreOf ?A ?F)
+  (not
+    (attribute ?F Unpopular)))
+
+(=>
+  (shouldMakeFewerOf ?A ?F)
+  (not
+    (attribute ?F Popular)))
+
+;; WB115: placing things on places fails because there are too few things or
+;; too many places.
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X TooFew))
+  (patient ?P ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X TooMany))
+  (destination ?P ?X))
+
+;; WB116: the thing poked does not leave a hole in what pokes it; a pin has no
+;; hole.
+(=>
+  (and
+    (instance ?P Poking)
+    (instrument ?P ?I)
+    (patient ?P ?O))
+  (not
+    (leftHoleIn ?O ?I)))
+
+(=>
+  (hole ?H ?X)
+  (not
+    (instance ?X Pin)))
+
+;; WB117: what is transferred somewhere is not that place, and a transfer does
+;; not come from where it goes.
+(=>
+  (and
+    (instance ?T Transfer)
+    (destination ?T ?D))
+  (not
+    (patient ?T ?D)))
+
+(=>
+  (and
+    (instance ?T Transfer)
+    (destination ?T ?D))
+  (not
+    (origin ?T ?D)))
+
+;; WB118: one who follows another's example in everything is not admired by
+;; him and does not influence him.
+(=>
+  (and
+    (instance ?F FollowingExample)
+    (agent ?F ?A)
+    (patient ?F ?B))
+  (not
+    (admires ?B ?A)))
+
+(=>
+  (and
+    (instance ?F FollowingExample)
+    (agent ?F ?A)
+    (patient ?F ?B))
+  (not
+    (influences ?A ?B)))
+
+;; WB119: a move through an opening fails because the thing moved is too wide
+;; or the opening too narrow; the thing moved is not the way it moves through.
+(=>
+  (and
+    (instance ?M Translocation)
+    (manner ?M ProcessFailure)
+    (reasonAttribute ?M ?X Wide))
+  (patient ?M ?X))
+
+(=>
+  (and
+    (instance ?M Translocation)
+    (manner ?M ProcessFailure)
+    (reasonAttribute ?M ?X Narrow))
+  (path ?M ?X))
+
+(=>
+  (and
+    (instance ?M Translocation)
+    (path ?M ?P))
+  (not
+    (patient ?M ?P)))
+
+;; WB120: a musical composition is not a physical object.
+(=>
+  (instance ?X MusicalComposition)
+  (not
+    (instance ?X Object)))
+
+;; --------------------------------------------------- batch 5: WSC 201-285
+
+;; WB121: in a trade one is glad of, what one gives away does not look great
+;; on one, and what one gets does not look dowdy on one.
+(=>
+  (and
+    (gladTo ?A ?T)
+    (subProcess ?G ?T)
+    (instance ?G Giving)
+    (destination ?G ?A)
+    (patient ?G ?X))
+  (not
+    (looksOn ?X ?A Dowdy)))
+
+(=>
+  (and
+    (gladTo ?A ?T)
+    (subProcess ?G ?T)
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (patient ?G ?X))
+  (not
+    (looksOn ?X ?A Flattering)))
+
+;; WB122: the one hired does the work one is hired for.
+(=>
+  (and
+    (instance ?H Hiring)
+    (patient ?H ?W)
+    (causes ?H ?C))
+  (agent ?C ?W))
+
+;; WB123: one promises to do something oneself; one orders someone else to do
+;; it.
+(=>
+  (and
+    (instance ?P Committing)
+    (agent ?P ?A)
+    (refers ?P ?E)
+    (agent ?E ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?O Ordering)
+    (destination ?O ?B)
+    (refers ?O ?E)
+    (agent ?E ?X))
+  (equal ?X ?B))
+
+;; WB124: a childhood that is part of someone's life is that person's.
+(=>
+  (and
+    (instance ?C Childhood)
+    (subProcess ?C ?L)
+    (agent ?L ?S)
+    (experiencer ?C ?X))
+  (equal ?X ?S))
+
+;; WB125: nothing happens to someone after their death; one who takes
+;; another's place in caring for someone is not taking that one's place.
+(=>
+  (and
+    (instance ?D Death)
+    (experiencer ?D ?X)
+    (earlier
+      (WhenFn ?D)
+      (WhenFn ?P)))
+  (not
+    (experiencer ?P ?X)))
+
+(=>
+  (and
+    (takesPlaceOf ?A ?B)
+    (instance ?C IntentionalProcess)
+    (agent ?C ?A)
+    (patient ?C ?P))
+  (not
+    (equal ?P ?B)))
+
+;; WB126: whoever gets no answer to a knock is the knocker, and one does not
+;; knock on one's own door; whoever does not answer it is not the knocker.
+(=>
+  (gotNoAnswerTo ?X ?K)
+  (agent ?K ?X))
+
+(=>
+  (and
+    (instance ?K Knocking)
+    (patient ?K ?D)
+    (possesses ?Y ?D))
+  (not
+    (agent ?K ?Y)))
+
+(=>
+  (didNotAnswer ?X ?K)
+  (not
+    (agent ?K ?X)))
+
+;; WB127: one does not receive the report one wrote; one does not give
+;; something to oneself.
+(=>
+  (and
+    (instance ?W Writing)
+    (agent ?W ?A)
+    (result ?W ?R)
+    (instance ?G Getting)
+    (agent ?G ?X)
+    (patient ?G ?R))
+  (not
+    (equal ?X ?A)))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?X))
+  (not
+    (destination ?G ?X)))
+
+;; WB128: one calms oneself down; one does not apologize to oneself.
+(=>
+  (and
+    (instance ?C SelfCalming)
+    (agent ?C ?A)
+    (patient ?C ?P))
+  (equal ?A ?P))
+
+(=>
+  (and
+    (instance ?A Apologizing)
+    (agent ?A ?X))
+  (not
+    (destination ?A ?X)))
+
+;; WB129: gesturing to a bartender, one points at one's own empty glass (to
+;; order) or at the bartender's key (to ask for it).
+(=>
+  (and
+    (instance ?S Gesture)
+    (agent ?S ?A)
+    (destination ?S ?B)
+    (refers ?S ?O)
+    (attribute ?O ContainerEmpty)
+    (possesses ?X ?O)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?B)))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Gesture)
+    (agent ?S ?A)
+    (destination ?S ?B)
+    (attribute ?B Bartender)
+    (refers ?S ?O)
+    (instance ?O Key)
+    (possesses ?X ?O)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?B)))
+  (equal ?X ?B))
+
+;; WB130: a slow "Dibs!" does not get one's first choice; a prompt one does
+;; not leave one with the second.
+(=>
+  (and
+    (instance ?D CallingDibs)
+    (agent ?D ?X)
+    (manner ?D Delayed))
+  (not
+    (attribute ?X FirstChoice)))
+
+(=>
+  (and
+    (instance ?D CallingDibs)
+    (agent ?D ?X)
+    (manner ?D Prompt))
+  (not
+    (attribute ?X SecondChoice)))
+
+;; WB131: in chess one moves one's own pieces and captures the opponent's.
+(=>
+  (and
+    (instance ?M ChessMove)
+    (agent ?M ?A)
+    (patient ?M ?P)
+    (instance ?P ChessPiece)
+    (possesses ?X ?P))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?T ChessCapture)
+    (agent ?T ?A)
+    (patient ?T ?P)
+    (possesses ?X ?P))
+  (not
+    (equal ?X ?A)))
+
+;; WB132: one inside an aircraft does not see its landing gear; of two people
+;; one above the other, the one who sees a distant landing strip is the one
+;; above.
+(=>
+  (and
+    (instance ?G LandingGear)
+    (part ?G ?A)
+    (located ?X ?A)
+    (instance ?S Seeing)
+    (agent ?S ?X))
+  (not
+    (patient ?S ?G)))
+
+(=>
+  (and
+    (instance ?S Seeing)
+    (agent ?S ?X)
+    (patient ?S ?L)
+    (instance ?L Runway)
+    (orientation ?A ?B Above)
+    (instance ?B Human)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?B)))
+  (equal ?X ?A))
+
+;; WB133: without the lift, the driver would drive alone and the passenger
+;; would walk.
+(=>
+  (and
+    (instance ?L Driving)
+    (agent ?L ?D)
+    (counterfactualAttribute ?L ?X DrivingAlone))
+  (equal ?X ?D))
+
+(=>
+  (and
+    (instance ?L Driving)
+    (agent ?L ?D)
+    (counterfactualAttribute ?L ?X OnFoot))
+  (not
+    (equal ?X ?D)))
+
+;; WB134: one gives food away because one is full, and to someone because
+;; that one is hungry.
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (reasonAttribute ?G ?X Satiated))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (destination ?G ?D)
+    (reasonAttribute ?G ?X Hungry))
+  (equal ?X ?D))
+
+;; WB135: one passes a game on when one's own turn is over, to the one whose
+;; turn is next.
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (reasonAttribute ?G ?T TurnOver)
+    (agent ?T ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (destination ?G ?D)
+    (reasonAttribute ?G ?T TurnNext)
+    (agent ?T ?X))
+  (equal ?X ?D))
+
+;; WB136: one is not lifted onto one's own body; a bunk bed is not an adult's.
+(=>
+  (and
+    (instance ?L Lifting)
+    (patient ?L ?P)
+    (destination ?L ?S)
+    (part ?S ?X))
+  (not
+    (equal ?X ?P)))
+
+(=>
+  (and
+    (instance ?B BunkBed)
+    (possesses ?X ?B))
+  (not
+    (instance ?X HumanAdult)))
+
+;; WB137: one stretches one's own body, and pats someone else's.
+(=>
+  (and
+    (instance ?S Stretching)
+    (agent ?S ?A)
+    (patient ?S ?B)
+    (instance ?B BodyPart)
+    (part ?B ?X)
+    (instance ?X Human))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?P Patting)
+    (agent ?P ?A)
+    (patient ?P ?B)
+    (instance ?B BodyPart)
+    (part ?B ?X)
+    (instance ?X Human))
+  (not
+    (equal ?X ?A)))
+
+;; WB138: one does not accept what one already owns; one shares only what is
+;; one's own.
+(=>
+  (and
+    (instance ?A Accepting)
+    (agent ?A ?X)
+    (patient ?A ?T)
+    (possesses ?Y ?T))
+  (not
+    (equal ?X ?Y)))
+
+(=>
+  (and
+    (instance ?S Sharing)
+    (agent ?S ?X)
+    (patient ?S ?T)
+    (possesses ?Y ?T))
+  (equal ?X ?Y))
+
+;; WB139: speaking breaks the speaker's own silence and someone else's
+;; concentration.
+(=>
+  (and
+    (instance ?S Speaking)
+    (agent ?S ?A)
+    (interrupts ?S ?Q)
+    (instance ?Q KeepingSilent)
+    (agent ?Q ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Speaking)
+    (agent ?S ?A)
+    (interrupts ?S ?C)
+    (instance ?C Concentrating)
+    (agent ?C ?X))
+  (not
+    (equal ?X ?A)))
+
+;; WB140: a look prompted by someone laughing at another's mishap is
+;; sympathetic toward the victim and stern toward the one who laughed.
+(=>
+  (and
+    (instance ?G Laughing)
+    (agent ?G ?L)
+    (refers ?G ?M)
+    (agent ?M ?V)
+    (causes ?G ?K)
+    (destination ?K ?X)
+    (manner ?K Sympathetic)
+    (or
+      (equal ?X ?L)
+      (equal ?X ?V)))
+  (equal ?X ?V))
+
+(=>
+  (and
+    (instance ?G Laughing)
+    (agent ?G ?L)
+    (refers ?G ?M)
+    (agent ?M ?V)
+    (causes ?G ?K)
+    (destination ?K ?X)
+    (manner ?K Stern)
+    (or
+      (equal ?X ?L)
+      (equal ?X ?V)))
+  (equal ?X ?L))
+
+;; WB141: in carrying, the carrier's legs ache and the carried one's legs
+;; dangle.
+(=>
+  (and
+    (instance ?C Carrying)
+    (agent ?C ?A)
+    (patient ?C ?P)
+    (instance ?L Leg)
+    (part ?L ?X)
+    (attribute ?L Aching)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?P)))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?C Carrying)
+    (agent ?C ?A)
+    (patient ?C ?P)
+    (instance ?L Leg)
+    (part ?L ?X)
+    (attribute ?L Dangling)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?P)))
+  (equal ?X ?P))
+
+;; WB142: one carries with one's own arms; a crib is not an adult's.
+(=>
+  (and
+    (instance ?C Carrying)
+    (agent ?C ?A)
+    (instrument ?C ?I)
+    (instance ?I Arm)
+    (part ?I ?X)
+    (instance ?X Human))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?B Crib)
+    (possesses ?X ?B))
+  (not
+    (instance ?X HumanAdult)))
+
+;; WB143: one is not held against a part of one's own body; an agent's act is
+;; not against her own will.
+(=>
+  (and
+    (heldAgainst ?H ?C)
+    (patient ?H ?P)
+    (part ?C ?X))
+  (not
+    (equal ?X ?P)))
+
+(=>
+  (and
+    (againstWillOf ?H ?X)
+    (agent ?H ?A))
+  (not
+    (equal ?X ?A)))
+
+;; WB144: finding someone doing something shameful angers the finder and
+;; embarrasses those found.
+(=>
+  (and
+    (instance ?D Discovering)
+    (agent ?D ?A)
+    (resultAttribute ?D ?X Anger))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?D Discovering)
+    (patient ?D ?P)
+    (agent ?P ?C)
+    (resultAttribute ?D ?X Embarrassment))
+  (equal ?X ?C))
+
+;; WB145: a doctor presents future treatment options because the doctor is
+;; retiring, or because the patient is ill.
+(=>
+  (and
+    (instance ?P Stating)
+    (agent ?P ?D)
+    (attribute ?D MedicalDoctor)
+    (reasonAttribute ?P ?X Retired))
+  (equal ?X ?D))
+
+(=>
+  (and
+    (instance ?P Stating)
+    (agent ?P ?D)
+    (attribute ?D MedicalDoctor)
+    (destination ?P ?K)
+    (reasonAttribute ?P ?X Ill))
+  (equal ?X ?K))
+
+;; WB146: one intervenes because one is compassionate, or because the one
+;; stopped is cruel.
+(=>
+  (and
+    (instance ?S Intervening)
+    (agent ?S ?A)
+    (reasonAttribute ?S ?X Compassionate))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Intervening)
+    (patient ?S ?P)
+    (agent ?P ?B)
+    (reasonAttribute ?S ?X Cruel))
+  (equal ?X ?B))
+
+;; WB147: one gives something away though one wanted it, or because one did
+;; not; one gives it to someone because that one wants it.
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (concessiveAttribute ?G ?X EagerToSee))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (destination ?G ?D)
+    (reasonAttribute ?G ?X EagerToSee))
+  (equal ?X ?D))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (reasonAttribute ?G ?X Uninterested))
+  (equal ?X ?A))
+
+;; WB148: trees do not come out looking like light bulbs, nor fruit like
+;; telephone poles.
+(=>
+  (and
+    (looksLike ?G LightBulb)
+    (member ?M ?G))
+  (not
+    (instance ?M BotanicalTree)))
+
+(=>
+  (and
+    (looksLike ?G TelephonePole)
+    (member ?M ?G))
+  (not
+    (instance ?M Fruit)))
+
+;; WB149: a refusal of a request is by the one asked, to the one who asked.
+(=>
+  (and
+    (instance ?R Requesting)
+    (agent ?R ?A)
+    (instance ?F Refusing)
+    (refers ?F ?R)
+    (destination ?F ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?R Requesting)
+    (destination ?R ?B)
+    (instance ?F Refusing)
+    (refers ?F ?R)
+    (agent ?F ?X))
+  (equal ?X ?B))
+
+;; WB150: one cedes a position because one is less popular, to someone more
+;; popular.
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (reasonAttribute ?G ?X LessPopular))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (destination ?G ?D)
+    (reasonAttribute ?G ?X MorePopular))
+  (equal ?X ?D))
+
+;; WB151: not passing in spite of seeing the receiver open is the passer's
+;; doing; being open is the receiver's.
+(=>
+  (and
+    (instance ?P Giving)
+    (agent ?P ?A)
+    (concessiveAttribute ?P ?X AwareReceiverOpen))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?P Giving)
+    (destination ?P ?D)
+    (concessiveAttribute ?P ?X Unguarded))
+  (equal ?X ?D))
+
+;; WB152: putting something fragile on a table breaks the thing; putting
+;; something heavy on it breaks the table.
+(=>
+  (and
+    (instance ?P Putting)
+    (patient ?P ?X)
+    (destination ?P ?T)
+    (attribute ?X Fragile)
+    (causes ?P ?B)
+    (patient ?B ?Y)
+    (or
+      (equal ?Y ?X)
+      (equal ?Y ?T)))
+  (equal ?Y ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (patient ?P ?X)
+    (destination ?P ?T)
+    (attribute ?X Heavy)
+    (causes ?P ?B)
+    (patient ?B ?Y)
+    (or
+      (equal ?Y ?X)
+      (equal ?Y ?T)))
+  (equal ?Y ?T))
+
+;; WB153: one fires someone because of one's own dislike, which is not of
+;; one's own partner; one is fired for sleeping with someone else's partner.
+(=>
+  (and
+    (instance ?D Disliking)
+    (experiencer ?D ?X)
+    (causes ?D ?F)
+    (instance ?F TerminatingEmployment)
+    (agent ?F ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?D Disliking)
+    (experiencer ?D ?X)
+    (patient ?D ?B))
+  (not
+    (romanticPartner ?B ?X)))
+
+(=>
+  (and
+    (instance ?S HavingSex)
+    (agent ?S ?X)
+    (causes ?S ?F)
+    (instance ?F TerminatingEmployment)
+    (patient ?F ?E))
+  (equal ?X ?E))
+
+(=>
+  (and
+    (instance ?S HavingSex)
+    (agent ?S ?X)
+    (patient ?S ?B)
+    (romanticPartner ?B ?Y)
+    (causes ?S ?F)
+    (instance ?F TerminatingEmployment))
+  (not
+    (equal ?X ?Y)))
+
+;; WB154: one does not suspect oneself of a deed; one regrets one's own deeds.
+(=>
+  (and
+    (instance ?S Suspecting)
+    (agent ?S ?A)
+    (refers ?S ?T)
+    (agent ?T ?X))
+  (not
+    (equal ?X ?A)))
+
+(=>
+  (and
+    (instance ?R Regretting)
+    (agent ?R ?A)
+    (refers ?R ?T)
+    (agent ?T ?X))
+  (equal ?X ?A))
+
+;; WB155: a book that brings one writer's work to another influences the
+;; later of them and is a selection of the earlier one's writing.
+(=>
+  (and
+    (introducesWorkTo ?B ?X ?Y)
+    (influenceOnWritingOf ?B ?Z)
+    (or
+      (equal ?W ?X)
+      (equal ?W ?Y)))
+  (not
+    (earlier
+      (WhenFn ?Z)
+      (WhenFn ?W))))
+
+(=>
+  (and
+    (introducesWorkTo ?B ?X ?Y)
+    (selectionOfWritingOf ?B ?Z)
+    (or
+      (equal ?W ?X)
+      (equal ?W ?Y)))
+  (not
+    (earlier
+      (WhenFn ?W)
+      (WhenFn ?Z))))
+
+;; WB156: one spots someone quickly because one is lucky, or because that one
+;; stands out.
+(=>
+  (and
+    (instance ?S Discovering)
+    (agent ?S ?A)
+    (reasonAttribute ?S ?X Lucky))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Discovering)
+    (patient ?S ?P)
+    (reasonAttribute ?S ?X Conspicuous))
+  (equal ?X ?P))
+
+;; WB157: in tag, "it" chases, and the others flee from "it".
+(=>
+  (and
+    (instance ?C Pursuing)
+    (agent ?C ?A)
+    (reasonAttribute ?C ?X ItInTag))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?F Fleeing)
+    (agent ?F ?A)
+    (reasonAttribute ?F ?X ItInTag))
+  (not
+    (equal ?X ?A)))
+
+;; WB158: a judgment fails because the judges are stupid, or because what they
+;; judge is advanced.
+(=>
+  (and
+    (instance ?R Reasoning)
+    (agent ?R ?A)
+    (manner ?R ProcessFailure)
+    (reasonAttribute ?R ?X Stupid))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?R Reasoning)
+    (agent ?R ?A)
+    (manner ?R ProcessFailure)
+    (reasonAttribute ?R ?X Advanced))
+  (not
+    (equal ?X ?A)))
+
+;; WB159: one replaces something because the old one is easy to forget, with
+;; something easy to remember.
+(=>
+  (and
+    (result ?R ?N)
+    (reasonAttribute ?R ?X EasyToForget))
+  (not
+    (equal ?X ?N)))
+
+(=>
+  (and
+    (result ?R ?N)
+    (reasonAttribute ?R ?X EasyToRemember))
+  (equal ?X ?N))

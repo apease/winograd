@@ -6,7 +6,8 @@ root = ET.fromstring(raw.encode("utf-8").decode("utf-8").replace('encoding="ISO-
 def norm(s):
     s = " ".join((s or "").split())
     return (s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"')
-             .replace("\u201d", '"').replace("\u2014", "-").replace("\u2013", "-"))
+             .replace("\u201d", '"').replace("\u2014", "-").replace("\u2013", "-")
+             .replace("\u00c2", "").replace("\u00a0", " "))
 out = []
 for i, sc in enumerate(root.findall("schema"), 1):
     t = sc.find("text")

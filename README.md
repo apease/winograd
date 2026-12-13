@@ -4,8 +4,8 @@ The sentences of the Winograd Schema Challenge collection (WSC285, Levesque,
 Davis and Morgenstern), formalized in [SUMO](https://github.com/ontologyportal/sumo)
 (SUO-KIF) as Sigma-rs test queries (`.kif.tq`), and proved with the three
 theorem provers Sigma-rs drives: its embedded Vampire, the E prover, and its
-native prover SUPr.  This first batch covers WSC285 numbers 1-80 (40 twin
-pairs).
+native prover SUPr.  All 285 sentences are formalized (142 schemas: twin
+pairs, plus a triple and two pairs of pairs at the end of the collection).
 
 Each test states the sentence's main clause and the pronoun's clause, with a
 constant (`It1`, `He1`, `She1`, `They1`, `Them1`) for the pronoun that is
@@ -26,7 +26,7 @@ general rules; terms SUMO lacks are in `winograd_terms.kif`.
 | `controls/WSCnnn_slug_control.kif.tq` | the same facts asking for the wrong candidate; must not be proved (generated) |
 | `probe/consistency_probe.kif.tq` | full-KB probe for a contradiction between the background and SUMO |
 | `winograd_terms.kif` | the new terms, each placed under the closest SUMO term |
-| `background.kif` | the commonsense rules WB01-WB61 |
+| `background.kif` | the commonsense rules WB01-WB159 |
 | `winograd_problems.md` | the sentences with their formalizations (generated) |
 | `report.md` | method, results per prover, and findings |
 | `results/*.csv` | the latest runs: test, prover, SZS status, seconds |
