@@ -591,7 +591,12 @@ Controls proved by some prover (inconsistent tests): **0**.
   `ImaginaryPartFn` are uninterpreted, and Merge.kif:4888, 4906, 5489 and 5503
   with the `partition` of `Number` into `RealNumber`, `ImaginaryNumber` and
   `ComplexNumber` (Merge.kif:2015) let E derive that some number is both an
-  `Integer` and an `ImaginaryNumber`.
+  `Integer` and an `ImaginaryNumber`.  The cause is that the injectivity of
+  `SuccessorFn` and `PredecessorFn`, and their definitions as +1 and -1, held
+  for any argument, not just the `Integer`s of their domains: with the
+  functions' ranges, they made every number an `Integer` (and the
+  `ImaginaryPartFn` of anything a real number).  **Fixed** in Merge.kif by
+  adding `(instance ?N Integer)` conditions to those four axioms.
 * **`ContainerFull` is unsatisfiable** (Mid-level-ontology.kif:2776): a
   full container ?C has a hole ?H and `(fills ?S ?C)`.  `fills` takes a hole as
   its second argument, so ?C must be a `HoleRegion`, but Merge.kif:10600 says
@@ -633,8 +638,8 @@ Controls proved by some prover (inconsistent tests): **0**.
   `(lessThanOrEqualTo ?D 31)` (Merge.kif:9026), which makes ?D a
   `RealNumber`, and a `ComplexNumber` ?D cannot be one (Merge.kif:2208).
   The market fix above removes it.
-* **After the market fix**, Vampire finds no contradiction in the full KB
-  within 300 s, and E finds only the arithmetic one above (in 13 s).  The
+* **After the market and arithmetic fixes**, neither Vampire nor E finds a
+  contradiction in the full KB within 300 s.  The
   Waterspout contradiction also depended on a waterspout existing, which
   only "every class has an instance" asserted.
 * The full-KB contradictions are invisible with SInE selection on: no
