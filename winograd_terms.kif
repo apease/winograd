@@ -1172,3 +1172,62 @@ something one did will be found out.")
 (instance UnawarenessOfBorrowing ComparativeQuality)
 (documentation UnawarenessOfBorrowing EnglishLanguage "How unaware one is that
 something was borrowed.")
+
+(instance DrivingPleasure ComparativeQuality)
+(documentation DrivingPleasure EnglishLanguage "How pleasant a vehicle is to drive.")
+
+(instance Awkward ShapeAttribute)
+(documentation Awkward EnglishLanguage "Of a shape that is hard to fit into or
+with other things.")
+
+(instance Complete SubjectiveAssessmentAttribute)
+(documentation Complete EnglishLanguage "Finished, with nothing missing and no
+room left for more.")
+
+(instance ComputerSpeed ComparativeQuality)
+(documentation ComputerSpeed EnglishLanguage "How fast one's computer runs.")
+
+(instance FilesDownloaded ComparativeQuality)
+(documentation FilesDownloaded EnglishLanguage "How many files one has
+downloaded to one's computer.")
+
+(instance PreferenceForSignature ComparativeQuality)
+(documentation PreferenceForSignature EnglishLanguage "How much one prefers a
+writing device for signing one's name.")
+
+(instance DarknessOfMark ComparativeQuality)
+(documentation DarknessOfMark EnglishLanguage "How dark the marks a writing
+device makes are.")
+
+(instance DustingFrequency ComparativeQuality)
+(documentation DustingFrequency EnglishLanguage "How often something is dusted.")
+
+(instance DifficultyOfReach ComparativeQuality)
+(documentation DifficultyOfReach EnglishLanguage "How hard something is to reach.")
+
+(instance EaseAtBasketball ComparativeQuality)
+(documentation EaseAtBasketball EnglishLanguage "How easy one finds &%Basketball.")
+
+(instance BodyControl ComparativeQuality)
+(documentation BodyControl EnglishLanguage "How well one controls one's body movements.")
+
+(instance unexpectedlyGreaterByQuality TernaryPredicate)
+(domain unexpectedlyGreaterByQuality 1 Entity)
+(domain unexpectedlyGreaterByQuality 2 Entity)
+(domain unexpectedlyGreaterByQuality 3 ComparativeQuality)
+(documentation unexpectedlyGreaterByQuality EnglishLanguage
+"(unexpectedlyGreaterByQuality ?E1 ?E2 ?Q) means that ?E1 has more of ?Q than
+?E2, contrary to what the sentence it follows leads one to expect: the meaning
+of a comparison introduced by 'but'.  It does not entail &%greaterThanByQuality,
+because the correlations of rule WB160 are only what one normally expects.")
+
+(instance QualityAsEmployer ComparativeQuality)
+(documentation QualityAsEmployer EnglishLanguage "How good an employer one is.")
+
+(instance WorryAboutRetention ComparativeQuality)
+(documentation WorryAboutRetention EnglishLanguage "How much an employer worries
+about keeping employees.")
+
+(instance AttractivenessToBuy ComparativeQuality)
+(documentation AttractivenessToBuy EnglishLanguage "How attractive something is
+for a trader to buy rather than sell.")

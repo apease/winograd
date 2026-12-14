@@ -2966,3 +2966,98 @@
     (instance ?A Human)
     (instance ?D Human))
   (equal ?D ?A))
+
+;; WB199: a putting fails because the thing put is awkwardly shaped, or because
+;; the place it is put is already complete.
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Awkward))
+  (patient ?P ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Complete))
+  (destination ?P ?X))
+
+;; WB200: downloading more files slows a computer.
+(qualityAnticorrelation FilesDownloaded ComputerSpeed)
+
+;; WB201: one prefers to sign with what makes a darker mark.
+(qualityCorrelation DarknessOfMark PreferenceForSignature)
+
+;; WB202: what is harder to reach is dusted less often.
+(qualityAnticorrelation DifficultyOfReach DustingFrequency)
+
+;; WB203: one hands one's old clothes down to someone younger, and takes them
+;; from someone older.
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (destination ?G ?D)
+    (patient ?G ?C)
+    (instance ?C Clothing)
+    (possesses ?A ?C)
+    (instance ?D Human))
+  (greaterThanByQuality ?A ?D Oldness))
+
+(=>
+  (and
+    (instance ?G Getting)
+    (agent ?G ?A)
+    (origin ?G ?O)
+    (patient ?G ?C)
+    (instance ?C Clothing)
+    (possesses ?O ?C)
+    (instance ?O Human))
+  (greaterThanByQuality ?O ?A Oldness))
+
+;; WB204: of two entities, the one that unexpectedly has more of a quality is
+;; the one with less of a correlated quality ("came easier for Cynthia than
+;; Jennifer, but Jennifer had more control"); an anticorrelated one, the
+;; reverse.
+(=>
+  (and
+    (greaterThanByQuality ?A ?B ?Q1)
+    (qualityCorrelation ?Q1 ?Q2)
+    (unexpectedlyGreaterByQuality ?X ?Y ?Q2))
+  (equal ?X ?B))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B ?Q1)
+    (qualityAnticorrelation ?Q1 ?Q2)
+    (unexpectedlyGreaterByQuality ?X ?Y ?Q2))
+  (equal ?X ?A))
+
+;; WB205: body control makes basketball easy.
+(qualityCorrelation BodyControl EaseAtBasketball)
+
+;; WB206: a better employer worries less about keeping employees.
+(qualityAnticorrelation QualityAsEmployer WorryAboutRetention)
+
+;; WB207: one fails to see something because it is small, or because what it is
+;; on is large.
+(=>
+  (and
+    (instance ?S Seeing)
+    (manner ?S ProcessFailure)
+    (patient ?S ?P)
+    (reasonAttribute ?S ?X Small))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?S Seeing)
+    (manner ?S ProcessFailure)
+    (patient ?S ?P)
+    (located ?P ?L)
+    (reasonAttribute ?S ?X Large))
+  (equal ?X ?L))
+
+;; WB208: a trader buys what is priced lower.
+(qualityAnticorrelation Price AttractivenessToBuy)

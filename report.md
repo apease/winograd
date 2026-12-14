@@ -815,16 +815,77 @@ its conjecture.
   the new rules' predicates, their controls and the WG001-WG060 controls is
   otherwise clean (E's known timeout on WSC133 aside).
 
-Some of the sample's sentences are doubtful as written: WG047/048 ("Derrick
-greeted Craig ... but he did not respond to him because _ is humble"),
-WG051/052, WG081/082 (the blank is answered by a later clause of the same
-sentence) and WG084 ("the painting was too complete").  They will be
-formalized as their answers read, and noted.
+**Batch 5 (WG081-WG100, pairs 41-50).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG081/082) | 2/20 |
+| with WB199-WB208 | 20/20 | 20/20 |
+
+SUPr proves 4/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.  The 56 WSC285 tests that use a predicate of the new rules,
+their controls and the WG001-WG080 controls were rerun: all still proved (but
+for E's known timeout on WSC033), no control proved.
+
+* WG081/082 ("The _ car was a pleasure to drive but the red car was not")
+  need no background: the blank is answered by the sentence itself, and
+  SUMO's irreflexivity of `greaterThanByQuality` proves it.
+* **"But" breaks the comparative rule.**  "Playing basketball came easier for
+  Cynthia than Jennifer but _ had less control of their body movements" is
+  answered by Cynthia: the clause after "but" goes against the correlation
+  WB160 relies on, so WB160 alone would prove the wrong answer.  These are
+  stated with a new relation, `unexpectedlyGreaterByQuality`, which does not
+  entail `greaterThanByQuality`, and WB204: the one that unexpectedly has more
+  of a quality is the one with less of a correlated quality.
+* The rest: WB160 with correlation facts (WB200-WB202, WB206, WB208; WB208
+  reuses the `Price` quality of WB191), handing old clothes down to someone
+  younger (WB203, which reuses `Oldness` from WB181), a putting that fails
+  because the thing is awkward or the place complete (WB199, a sibling of
+  WSC285's WB03/WB04), and failing to see something small, or on something
+  large (WB207).
+
+**The sample in summary.**  All 100 sentences are formalized.
+
+| | Vampire | E | SUPr |
+|---|---:|---:|---:|
+| proved, all background | 100/100 | 99/100 | 15/100 |
+| proved, WSC285 rules (WB01-WB159) only | 7/100 | 7/100 | |
+| controls proved | 0/100 | 0/100 | 0/100 |
+
+* **The WSC285 rules carry little:** 7 of 100 sentences.  WB119 (passing
+  through an opening, with "too small/big" read as narrow/wide), WB154
+  (regretting one's own deeds, via SUMO's Apologizing as Regretting) and
+  WB03/WB04 (a putting that fails because the thing is too large or the
+  place too small) carried over unchanged; two more need nothing but SUMO.
+* **One general mechanism carries most of WinoGrande:** 64 of the 100
+  sentences are comparisons of two candidates through a quality, stated
+  with SUMO's `greaterThanByQuality` and resolved by WB160 (or WB204 after
+  "but") from a one-line `qualityCorrelation` or `qualityAnticorrelation`
+  fact.  WSC285 had almost no such sentences, which is why its rules do not
+  carry: WinoGrande's crowd-sourced twins are mostly built by flipping a
+  comparative or an antonym, WSC285's by changing a verb.
+* **New background:** WB160-WB208 (49 entries).  Two are general rules
+  (WB160, WB204); most of the rest are 37 one-line correlation facts, the
+  others specific rules like
+  WSC285's.  Where a quality recurred (`Price`, `Oldness`) the later
+  sentences reused it.
+* **Dataset quality:** 2 of the 100 labels appear wrong (WG045/046,
+  relabeled); several sentences are odd as written (WG047/048, WG051/052,
+  WG081/082, WG084, WG097/098).
+* **SUMO findings:** `allergic` cannot take a food class (WG035/036), and
+  Object and Process are no longer disjoint (WG049/050).
+
+The doubtful sentences: WG047/048 ("Derrick greeted Craig ... but he did not
+respond to him because _ is humble"), WG051/052, WG081/082 (the blank is
+answered by a later clause of the same sentence), WG084 ("the painting was too
+complete") and WG098 ("I did not see the sign on the billboard because the
+billboard was too huge").  They are formalized as their answers read.
 
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,
   239, 240); a longer limit or E's `--auto-schedule` may close the gap.
-* WinoGrande: formalize pairs 41-50 (WG081-WG100) of the sample, and record
-  for each how many new rules it needs.
+* WinoGrande: WB160's correlations are what one normally expects, but are
+  stated as strict; WB204's "but" sentences show they are defeasible.  A
+  second sample would show how many of the 37 correlation facts recur.

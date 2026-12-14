@@ -240,6 +240,51 @@ PATCHES = ["(instance Elena Woman)", "(instance Jessica Woman)",
            "(refers Ask3 Mend1)", "(agent Mend1 Elena)",
            "(instance Patches1 Fabric)", "(instrument Mend1 Patches1)"]
 
+CARS = ["(instance BlueCar1 Automobile)", "(attribute BlueCar1 Blue)",
+        "(instance RedCar1 Automobile)", "(attribute RedCar1 Red)"]
+
+SHAPE = ["(instance Mom1 Woman)", "(instance Shape1 Artifact)", "(instance Painting1 PaintedPicture)",
+         ";; 'My mom didn't fit the shape into the painting'.",
+         "(instance Put1 Putting)", "(agent Put1 Mom1)", "(patient Put1 Shape1)",
+         "(destination Put1 Painting1)", "(manner Put1 ProcessFailure)"]
+
+COMPUTERS = ["(instance Victoria Woman)", "(instance Carrie Woman)"]
+
+SIGNATURE = ["(instance Student1 Human)", "(instance Pen1 WritingDevice)",
+             "(instance Pencil1 Pencil)",
+             ";; 'The student liked writing their signature with a pen instead of a pencil'.",
+             "(greaterThanByQuality Pen1 Pencil1 PreferenceForSignature)"]
+
+DUSTING = ["(instance Jan Woman)", "(instance Fan1 ElectricFan)", "(instance Dresser1 ChestOrCabinet)",
+           ";; 'she dusted the dresser more frequently than the fan'.",
+           "(greaterThanByQuality Dresser1 Fan1 DustingFrequency)"]
+
+CLOTHES = ["(instance Tanya Woman)", "(instance Samantha Woman)",
+           ";; 'Tanya was an adult while Samantha was young and still had room to grow'.",
+           "(instance Tanya HumanAdult)", "(instance Samantha HumanChild)",
+           "(greaterThanByQuality Tanya Samantha Oldness)",
+           "(instance Clothes2 Clothing)"]
+
+BASKETBALL = ["(instance Cynthia Woman)", "(instance Jennifer Woman)",
+              ";; 'Playing basketball came easier for Cynthia than Jennifer'.",
+              "(greaterThanByQuality Cynthia Jennifer EaseAtBasketball)"]
+
+EMPLOYERS = ["(instance Michael Man)", "(instance Joel Man)",
+             ";; 'Michael was a better employer than Joel'.",
+             "(greaterThanByQuality Michael Joel QualityAsEmployer)"]
+
+BILLBOARD = ["(instance Speaker1 Human)", "(instance Sign1 Sign)",
+             "(instance Billboard1 DisplayArtifact)", "(located Sign1 Billboard1)",
+             ";; 'I did not see the sign on the billboard on the highway'.",
+             "(instance See1 Seeing)", "(agent See1 Speaker1)", "(patient See1 Sign1)",
+             "(manner See1 ProcessFailure)"]
+
+TRADER = ["(instance Trader1 Human)", "(instance Wool1 Wool)", "(instance Cotton1 Cotton)",
+          ";; 'The commodities trader decided to buy wool and sell cotton'.",
+          "(instance Buy1 Buying)", "(agent Buy1 Trader1)", "(patient Buy1 Wool1)",
+          "(instance Sell1 Selling)", "(agent Sell1 Trader1)", "(patient Sell1 Cotton1)",
+          "(greaterThanByQuality Wool1 Cotton1 AttractivenessToBuy)"]
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
 
@@ -533,4 +578,86 @@ PROBLEMS = [
       PATCHES + [";; 'she gave her some she bought at the store'.",
                  "(instance Give2 Giving)", "(agent Give2 She1)", "(destination Give2 Other1)",
                  "(patient Give2 Patches1)"], ["WB198"], other=True),
+    P(81, "blue_car_pleasure", "It1", ["BlueCar1", "RedCar1"],
+      CARS + [";; 'The blue car was a pleasure to drive but the red car was not'.",
+              "(greaterThanByQuality It1 RedCar1 DrivingPleasure)",
+              ";; 'as the blue car was very expensive'.",
+              "(greaterThanByQuality BlueCar1 RedCar1 Price)"], []),
+    P(82, "red_car_not_pleasure", "It1", ["BlueCar1", "RedCar1"],
+      CARS + [";; 'The blue car was a pleasure to drive but the red car was not'.",
+              "(greaterThanByQuality BlueCar1 It1 DrivingPleasure)",
+              ";; 'as the red car was very cheap'.",
+              "(greaterThanByQuality BlueCar1 RedCar1 Price)"], []),
+    P(83, "shape_too_awkward", "It1", ["Shape1", "Painting1"],
+      SHAPE + [";; 'because the shape was too awkward'.", "(reasonAttribute Put1 It1 Awkward)"],
+      ["WB199"]),
+    P(84, "painting_too_complete", "It1", ["Shape1", "Painting1"],
+      SHAPE + [";; 'because the painting was too complete' (it had no room left).",
+               "(reasonAttribute Put1 It1 Complete)"], ["WB199"]),
+    P(85, "victoria_faster_fewer_files", "She1", ["Victoria", "Carrie"],
+      COMPUTERS + [";; 'The computer of Victoria ran faster than that of Carrie'.",
+                   "(greaterThanByQuality Victoria Carrie ComputerSpeed)",
+                   ";; 'because she downloaded less files'.",
+                   "(greaterThanByQuality Other1 She1 FilesDownloaded)"], ["WB160", "WB200"],
+      other=True),
+    P(86, "carrie_faster_fewer_files", "She1", ["Victoria", "Carrie"],
+      COMPUTERS + [";; 'The computer of Victoria ran slower than that of Carrie'.",
+                   "(greaterThanByQuality Carrie Victoria ComputerSpeed)",
+                   ";; 'because she downloaded less files'.",
+                   "(greaterThanByQuality Other1 She1 FilesDownloaded)"], ["WB160", "WB200"],
+      other=True),
+    P(87, "pen_showed_darker", "It1", ["Pen1", "Pencil1"],
+      SIGNATURE + [";; 'because the pen showed up darker'.",
+                   "(greaterThanByQuality It1 Other1 DarknessOfMark)"], ["WB160", "WB201"],
+      other=True),
+    P(88, "pencil_showed_lighter", "It1", ["Pen1", "Pencil1"],
+      SIGNATURE + [";; 'because the pencil showed up lighter'.",
+                   "(greaterThanByQuality Other1 It1 DarknessOfMark)"], ["WB160", "WB201"],
+      other=True),
+    P(89, "fan_harder_to_reach", "It1", ["Fan1", "Dresser1"],
+      DUSTING + [";; 'because the fan was more difficult to reach'.",
+                 "(greaterThanByQuality It1 Other1 DifficultyOfReach)"], ["WB160", "WB202"],
+      other=True),
+    P(90, "dresser_easier_to_reach", "It1", ["Fan1", "Dresser1"],
+      DUSTING + [";; 'because the dresser was easier to reach'.",
+                 "(greaterThanByQuality Other1 It1 DifficultyOfReach)"], ["WB160", "WB202"],
+      other=True),
+    P(91, "tanya_gave_old_clothes", "She1", ["Tanya", "Samantha"],
+      CLOTHES + [";; 'so she gave her her old clothes'.",
+                 "(possesses She1 Clothes2)",
+                 "(instance Give4 Giving)", "(agent Give4 She1)", "(destination Give4 Other1)",
+                 "(patient Give4 Clothes2)"], ["WB203"], other=True),
+    P(92, "samantha_took_old_clothes", "She1", ["Tanya", "Samantha"],
+      CLOTHES + [";; 'so she took her old clothes'.",
+                 "(possesses Other1 Clothes2)",
+                 "(instance Take1 Getting)", "(agent Take1 She1)", "(origin Take1 Other1)",
+                 "(patient Take1 Clothes2)"], ["WB203"], other=True),
+    P(93, "cynthia_less_control", "She1", ["Cynthia", "Jennifer"],
+      BASKETBALL + [";; 'but she had less control of their body movements'.",
+                    "(unexpectedlyGreaterByQuality Other1 She1 BodyControl)"],
+      ["WB204", "WB205"], other=True),
+    P(94, "jennifer_more_control", "She1", ["Cynthia", "Jennifer"],
+      BASKETBALL + [";; 'but she had more control of their body movements'.",
+                    "(unexpectedlyGreaterByQuality She1 Other1 BodyControl)"],
+      ["WB204", "WB205"], other=True),
+    P(95, "michael_no_retention_worry", "He1", ["Michael", "Joel"],
+      EMPLOYERS + [";; 'so he did not have to worry about retaining employees'.",
+                   "(greaterThanByQuality Other1 He1 WorryAboutRetention)"], ["WB160", "WB206"],
+      other=True),
+    P(96, "joel_retention_worry", "He1", ["Michael", "Joel"],
+      EMPLOYERS + [";; 'so he had to worry about retaining employees'.",
+                   "(greaterThanByQuality He1 Other1 WorryAboutRetention)"], ["WB160", "WB206"],
+      other=True),
+    P(97, "sign_too_tiny", "It1", ["Sign1", "Billboard1"],
+      BILLBOARD + [";; 'because the sign was too tiny'.", "(reasonAttribute See1 It1 Small)"],
+      ["WB207"]),
+    P(98, "billboard_too_huge", "It1", ["Sign1", "Billboard1"],
+      BILLBOARD + [";; 'because the billboard was too huge'.", "(reasonAttribute See1 It1 Large)"],
+      ["WB207"]),
+    P(99, "wool_priced_low", "It1", ["Wool1", "Cotton1"],
+      TRADER + [";; 'because the wool was priced low'.",
+                "(greaterThanByQuality Other1 It1 Price)"], ["WB160", "WB208"], other=True),
+    P(100, "cotton_priced_high", "It1", ["Wool1", "Cotton1"],
+       TRADER + [";; 'because the cotton was priced high'.",
+                 "(greaterThanByQuality It1 Other1 Price)"], ["WB160", "WB208"], other=True),
 ]

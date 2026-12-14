@@ -147,7 +147,7 @@ def sumo_symbols(node, out):
         out.add(node[3])
     if head in ("reasonAttribute", "resultAttribute", "concessiveAttribute") and isinstance(node[3], str):
         out.add(node[3])
-    if head == "greaterThanByQuality" and isinstance(node[3], str):
+    if head in ("greaterThanByQuality", "unexpectedlyGreaterByQuality") and isinstance(node[3], str):
         out.add(node[3])
     if head in ("material", "hinders") and isinstance(node[1 if head == "material" else 2], str):
         out.add(node[1 if head == "material" else 2])

@@ -2762,3 +2762,667 @@ Elena was asked by Jessica to put patches in the holes in her pants; _ gave her 
 ```
 
 Uses WB198.
+
+## WG081 blue_car_pleasure
+
+The _ car was a pleasure to drive but the red car was not as the blue car was very expensive.
+
+**Pronoun:** "_" -- (A) blue, (B) red.  **Answer:** (A) blue
+
+```
+(instance BlueCar1 Automobile)
+(attribute BlueCar1 Blue)
+(instance RedCar1 Automobile)
+(attribute RedCar1 Red)
+;; 'The blue car was a pleasure to drive but the red car was not'.
+(greaterThanByQuality It1 RedCar1 DrivingPleasure)
+;; 'as the blue car was very expensive'.
+(greaterThanByQuality BlueCar1 RedCar1 Price)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 BlueCar1)
+  (equal It1 RedCar1))
+(not
+  (equal BlueCar1 RedCar1))
+
+(query (equal It1 BlueCar1))
+```
+
+## WG082 red_car_not_pleasure
+
+The blue car was a pleasure to drive but the _ car was not as the red car was very cheap.
+
+**Pronoun:** "_" -- (A) blue, (B) red.  **Answer:** (B) red
+
+```
+(instance BlueCar1 Automobile)
+(attribute BlueCar1 Blue)
+(instance RedCar1 Automobile)
+(attribute RedCar1 Red)
+;; 'The blue car was a pleasure to drive but the red car was not'.
+(greaterThanByQuality BlueCar1 It1 DrivingPleasure)
+;; 'as the red car was very cheap'.
+(greaterThanByQuality BlueCar1 RedCar1 Price)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 BlueCar1)
+  (equal It1 RedCar1))
+(not
+  (equal BlueCar1 RedCar1))
+
+(query (equal It1 RedCar1))
+```
+
+## WG083 shape_too_awkward
+
+My mom didn't fit the shape into the painting, because the _ was too awkward.
+
+**Pronoun:** "_" -- (A) shape, (B) painting.  **Answer:** (A) shape
+
+```
+(instance Mom1 Woman)
+(instance Shape1 Artifact)
+(instance Painting1 PaintedPicture)
+;; 'My mom didn't fit the shape into the painting'.
+(instance Put1 Putting)
+(agent Put1 Mom1)
+(patient Put1 Shape1)
+(destination Put1 Painting1)
+(manner Put1 ProcessFailure)
+;; 'because the shape was too awkward'.
+(reasonAttribute Put1 It1 Awkward)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Shape1)
+  (equal It1 Painting1))
+(not
+  (equal Shape1 Painting1))
+
+(query (equal It1 Shape1))
+```
+
+Uses WB199.
+
+## WG084 painting_too_complete
+
+My mom didn't fit the shape into the painting, because the _ was too complete.
+
+**Pronoun:** "_" -- (A) shape, (B) painting.  **Answer:** (B) painting
+
+```
+(instance Mom1 Woman)
+(instance Shape1 Artifact)
+(instance Painting1 PaintedPicture)
+;; 'My mom didn't fit the shape into the painting'.
+(instance Put1 Putting)
+(agent Put1 Mom1)
+(patient Put1 Shape1)
+(destination Put1 Painting1)
+(manner Put1 ProcessFailure)
+;; 'because the painting was too complete' (it had no room left).
+(reasonAttribute Put1 It1 Complete)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Shape1)
+  (equal It1 Painting1))
+(not
+  (equal Shape1 Painting1))
+
+(query (equal It1 Painting1))
+```
+
+Uses WB199.
+
+## WG085 victoria_faster_fewer_files
+
+The computer of Victoria ran faster than that of Carrie because _ downloaded less files.
+
+**Pronoun:** "_" -- (A) Victoria, (B) Carrie.  **Answer:** (A) Victoria
+
+```
+(instance Victoria Woman)
+(instance Carrie Woman)
+;; 'The computer of Victoria ran faster than that of Carrie'.
+(greaterThanByQuality Victoria Carrie ComputerSpeed)
+;; 'because she downloaded less files'.
+(greaterThanByQuality Other1 She1 FilesDownloaded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Victoria)
+  (equal She1 Carrie))
+(not
+  (equal Victoria Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Victoria)))
+
+(query (equal She1 Victoria))
+```
+
+Uses WB160, WB200.
+
+## WG086 carrie_faster_fewer_files
+
+The computer of Victoria ran slower than that of Carrie because _ downloaded less files.
+
+**Pronoun:** "_" -- (A) Victoria, (B) Carrie.  **Answer:** (B) Carrie
+
+```
+(instance Victoria Woman)
+(instance Carrie Woman)
+;; 'The computer of Victoria ran slower than that of Carrie'.
+(greaterThanByQuality Carrie Victoria ComputerSpeed)
+;; 'because she downloaded less files'.
+(greaterThanByQuality Other1 She1 FilesDownloaded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Victoria)
+  (equal She1 Carrie))
+(not
+  (equal Victoria Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Victoria)))
+
+(query (equal She1 Carrie))
+```
+
+Uses WB160, WB200.
+
+## WG087 pen_showed_darker
+
+The student liked writing their signature with a pen instead of a pencil, because the _ showed up darker.
+
+**Pronoun:** "_" -- (A) pen, (B) pencil.  **Answer:** (A) pen
+
+```
+(instance Student1 Human)
+(instance Pen1 WritingDevice)
+(instance Pencil1 Pencil)
+;; 'The student liked writing their signature with a pen instead of a pencil'.
+(greaterThanByQuality Pen1 Pencil1 PreferenceForSignature)
+;; 'because the pen showed up darker'.
+(greaterThanByQuality It1 Other1 DarknessOfMark)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pen1)
+  (equal It1 Pencil1))
+(not
+  (equal Pen1 Pencil1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pen1)
+    (equal Other1 Pencil1))
+  (and
+    (equal It1 Pencil1)
+    (equal Other1 Pen1)))
+
+(query (equal It1 Pen1))
+```
+
+Uses WB160, WB201.
+
+## WG088 pencil_showed_lighter
+
+The student liked writing their signature with a pen instead of a pencil, because the _ showed up lighter.
+
+**Pronoun:** "_" -- (A) pen, (B) pencil.  **Answer:** (B) pencil
+
+```
+(instance Student1 Human)
+(instance Pen1 WritingDevice)
+(instance Pencil1 Pencil)
+;; 'The student liked writing their signature with a pen instead of a pencil'.
+(greaterThanByQuality Pen1 Pencil1 PreferenceForSignature)
+;; 'because the pencil showed up lighter'.
+(greaterThanByQuality Other1 It1 DarknessOfMark)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pen1)
+  (equal It1 Pencil1))
+(not
+  (equal Pen1 Pencil1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pen1)
+    (equal Other1 Pencil1))
+  (and
+    (equal It1 Pencil1)
+    (equal Other1 Pen1)))
+
+(query (equal It1 Pencil1))
+```
+
+Uses WB160, WB201.
+
+## WG089 fan_harder_to_reach
+
+At Jan's home, she dusted the dresser more frequently than the fan, because the _ was more difficult to reach.
+
+**Pronoun:** "_" -- (A) fan, (B) dresser.  **Answer:** (A) fan
+
+```
+(instance Jan Woman)
+(instance Fan1 ElectricFan)
+(instance Dresser1 ChestOrCabinet)
+;; 'she dusted the dresser more frequently than the fan'.
+(greaterThanByQuality Dresser1 Fan1 DustingFrequency)
+;; 'because the fan was more difficult to reach'.
+(greaterThanByQuality It1 Other1 DifficultyOfReach)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Fan1)
+  (equal It1 Dresser1))
+(not
+  (equal Fan1 Dresser1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Fan1)
+    (equal Other1 Dresser1))
+  (and
+    (equal It1 Dresser1)
+    (equal Other1 Fan1)))
+
+(query (equal It1 Fan1))
+```
+
+Uses WB160, WB202.
+
+## WG090 dresser_easier_to_reach
+
+At Jan's home, she dusted the dresser more frequently than the fan, because the _ was easier to reach.
+
+**Pronoun:** "_" -- (A) fan, (B) dresser.  **Answer:** (B) dresser
+
+```
+(instance Jan Woman)
+(instance Fan1 ElectricFan)
+(instance Dresser1 ChestOrCabinet)
+;; 'she dusted the dresser more frequently than the fan'.
+(greaterThanByQuality Dresser1 Fan1 DustingFrequency)
+;; 'because the dresser was easier to reach'.
+(greaterThanByQuality Other1 It1 DifficultyOfReach)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Fan1)
+  (equal It1 Dresser1))
+(not
+  (equal Fan1 Dresser1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Fan1)
+    (equal Other1 Dresser1))
+  (and
+    (equal It1 Dresser1)
+    (equal Other1 Fan1)))
+
+(query (equal It1 Dresser1))
+```
+
+Uses WB160, WB202.
+
+## WG091 tanya_gave_old_clothes
+
+Tanya was an adult while Samantha was young and still had room to grow , so _ gave her her old clothes.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Samantha.  **Answer:** (A) Tanya
+
+```
+(instance Tanya Woman)
+(instance Samantha Woman)
+;; 'Tanya was an adult while Samantha was young and still had room to grow'.
+(instance Tanya HumanAdult)
+(instance Samantha HumanChild)
+(greaterThanByQuality Tanya Samantha Oldness)
+(instance Clothes2 Clothing)
+;; 'so she gave her her old clothes'.
+(possesses She1 Clothes2)
+(instance Give4 Giving)
+(agent Give4 She1)
+(destination Give4 Other1)
+(patient Give4 Clothes2)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Samantha))
+(not
+  (equal Tanya Samantha))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Samantha))
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Tanya))
+```
+
+Uses WB203.
+
+## WG092 samantha_took_old_clothes
+
+Tanya was an adult while Samantha was young and still had room to grow , so _ took her old clothes.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Samantha.  **Answer:** (B) Samantha
+
+```
+(instance Tanya Woman)
+(instance Samantha Woman)
+;; 'Tanya was an adult while Samantha was young and still had room to grow'.
+(instance Tanya HumanAdult)
+(instance Samantha HumanChild)
+(greaterThanByQuality Tanya Samantha Oldness)
+(instance Clothes2 Clothing)
+;; 'so she took her old clothes'.
+(possesses Other1 Clothes2)
+(instance Take1 Getting)
+(agent Take1 She1)
+(origin Take1 Other1)
+(patient Take1 Clothes2)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Samantha))
+(not
+  (equal Tanya Samantha))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Samantha))
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Samantha))
+```
+
+Uses WB203.
+
+## WG093 cynthia_less_control
+
+Playing basketball came easier for Cynthia than Jennifer but _ had less control of their body movements.
+
+**Pronoun:** "_" -- (A) Cynthia, (B) Jennifer.  **Answer:** (A) Cynthia
+
+```
+(instance Cynthia Woman)
+(instance Jennifer Woman)
+;; 'Playing basketball came easier for Cynthia than Jennifer'.
+(greaterThanByQuality Cynthia Jennifer EaseAtBasketball)
+;; 'but she had less control of their body movements'.
+(unexpectedlyGreaterByQuality Other1 She1 BodyControl)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Cynthia)
+  (equal She1 Jennifer))
+(not
+  (equal Cynthia Jennifer))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Jennifer))
+  (and
+    (equal She1 Jennifer)
+    (equal Other1 Cynthia)))
+
+(query (equal She1 Cynthia))
+```
+
+Uses WB204, WB205.
+
+## WG094 jennifer_more_control
+
+Playing basketball came easier for Cynthia than Jennifer but _ had more control of their body movements.
+
+**Pronoun:** "_" -- (A) Cynthia, (B) Jennifer.  **Answer:** (B) Jennifer
+
+```
+(instance Cynthia Woman)
+(instance Jennifer Woman)
+;; 'Playing basketball came easier for Cynthia than Jennifer'.
+(greaterThanByQuality Cynthia Jennifer EaseAtBasketball)
+;; 'but she had more control of their body movements'.
+(unexpectedlyGreaterByQuality She1 Other1 BodyControl)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Cynthia)
+  (equal She1 Jennifer))
+(not
+  (equal Cynthia Jennifer))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Jennifer))
+  (and
+    (equal She1 Jennifer)
+    (equal Other1 Cynthia)))
+
+(query (equal She1 Jennifer))
+```
+
+Uses WB204, WB205.
+
+## WG095 michael_no_retention_worry
+
+Michael was a better employer than Joel so _ did not have to worry about retaining employees.
+
+**Pronoun:** "_" -- (A) Michael, (B) Joel.  **Answer:** (A) Michael
+
+```
+(instance Michael Man)
+(instance Joel Man)
+;; 'Michael was a better employer than Joel'.
+(greaterThanByQuality Michael Joel QualityAsEmployer)
+;; 'so he did not have to worry about retaining employees'.
+(greaterThanByQuality Other1 He1 WorryAboutRetention)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Joel))
+(not
+  (equal Michael Joel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Joel))
+  (and
+    (equal He1 Joel)
+    (equal Other1 Michael)))
+
+(query (equal He1 Michael))
+```
+
+Uses WB160, WB206.
+
+## WG096 joel_retention_worry
+
+Michael was a better employer than Joel so _ had to worry about retaining employees.
+
+**Pronoun:** "_" -- (A) Michael, (B) Joel.  **Answer:** (B) Joel
+
+```
+(instance Michael Man)
+(instance Joel Man)
+;; 'Michael was a better employer than Joel'.
+(greaterThanByQuality Michael Joel QualityAsEmployer)
+;; 'so he had to worry about retaining employees'.
+(greaterThanByQuality He1 Other1 WorryAboutRetention)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Joel))
+(not
+  (equal Michael Joel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Joel))
+  (and
+    (equal He1 Joel)
+    (equal Other1 Michael)))
+
+(query (equal He1 Joel))
+```
+
+Uses WB160, WB206.
+
+## WG097 sign_too_tiny
+
+I did not see the sign on the billboard on the highway because the _ was too tiny.
+
+**Pronoun:** "_" -- (A) sign, (B) billboard.  **Answer:** (A) sign
+
+```
+(instance Speaker1 Human)
+(instance Sign1 Sign)
+(instance Billboard1 DisplayArtifact)
+(located Sign1 Billboard1)
+;; 'I did not see the sign on the billboard on the highway'.
+(instance See1 Seeing)
+(agent See1 Speaker1)
+(patient See1 Sign1)
+(manner See1 ProcessFailure)
+;; 'because the sign was too tiny'.
+(reasonAttribute See1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sign1)
+  (equal It1 Billboard1))
+(not
+  (equal Sign1 Billboard1))
+
+(query (equal It1 Sign1))
+```
+
+Uses WB207.
+
+## WG098 billboard_too_huge
+
+I did not see the sign on the billboard on the highway because  the _ was too huge.
+
+**Pronoun:** "_" -- (A) sign, (B) billboard.  **Answer:** (B) billboard
+
+```
+(instance Speaker1 Human)
+(instance Sign1 Sign)
+(instance Billboard1 DisplayArtifact)
+(located Sign1 Billboard1)
+;; 'I did not see the sign on the billboard on the highway'.
+(instance See1 Seeing)
+(agent See1 Speaker1)
+(patient See1 Sign1)
+(manner See1 ProcessFailure)
+;; 'because the billboard was too huge'.
+(reasonAttribute See1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sign1)
+  (equal It1 Billboard1))
+(not
+  (equal Sign1 Billboard1))
+
+(query (equal It1 Billboard1))
+```
+
+Uses WB207.
+
+## WG099 wool_priced_low
+
+The commodities trader decided to buy wool and sell cotton because the _ was priced low.
+
+**Pronoun:** "_" -- (A) wool, (B) cotton.  **Answer:** (A) wool
+
+```
+(instance Trader1 Human)
+(instance Wool1 Wool)
+(instance Cotton1 Cotton)
+;; 'The commodities trader decided to buy wool and sell cotton'.
+(instance Buy1 Buying)
+(agent Buy1 Trader1)
+(patient Buy1 Wool1)
+(instance Sell1 Selling)
+(agent Sell1 Trader1)
+(patient Sell1 Cotton1)
+(greaterThanByQuality Wool1 Cotton1 AttractivenessToBuy)
+;; 'because the wool was priced low'.
+(greaterThanByQuality Other1 It1 Price)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wool1)
+  (equal It1 Cotton1))
+(not
+  (equal Wool1 Cotton1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Wool1)
+    (equal Other1 Cotton1))
+  (and
+    (equal It1 Cotton1)
+    (equal Other1 Wool1)))
+
+(query (equal It1 Wool1))
+```
+
+Uses WB160, WB208.
+
+## WG100 cotton_priced_high
+
+The commodities trader decided to buy wool and sell cotton because the _ was priced high.
+
+**Pronoun:** "_" -- (A) wool, (B) cotton.  **Answer:** (B) cotton
+
+```
+(instance Trader1 Human)
+(instance Wool1 Wool)
+(instance Cotton1 Cotton)
+;; 'The commodities trader decided to buy wool and sell cotton'.
+(instance Buy1 Buying)
+(agent Buy1 Trader1)
+(patient Buy1 Wool1)
+(instance Sell1 Selling)
+(agent Sell1 Trader1)
+(patient Sell1 Cotton1)
+(greaterThanByQuality Wool1 Cotton1 AttractivenessToBuy)
+;; 'because the cotton was priced high'.
+(greaterThanByQuality It1 Other1 Price)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wool1)
+  (equal It1 Cotton1))
+(not
+  (equal Wool1 Cotton1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Wool1)
+    (equal Other1 Cotton1))
+  (and
+    (equal It1 Cotton1)
+    (equal Other1 Wool1)))
+
+(query (equal It1 Cotton1))
+```
+
+Uses WB160, WB208.
