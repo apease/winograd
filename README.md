@@ -26,8 +26,12 @@ general rules; terms SUMO lacks are in `winograd_terms.kif`.
 | `controls/WSCnnn_slug_control.kif.tq` | the same facts asking for the wrong candidate; must not be proved (generated) |
 | `probe/consistency_probe.kif.tq` | full-KB probe for a contradiction between the background and SUMO |
 | `winograd_terms.kif` | the new terms, each placed under the closest SUMO term |
-| `background.kif` | the commonsense rules WB01-WB159 |
+| `background.kif` | the commonsense rules WB01-WB198 (WB160 on are for WinoGrande) |
 | `winograd_problems.md` | the sentences with their formalizations (generated) |
+| `data/winogrande_dev.jsonl` | the WinoGrande 1.1 dev set (allenai/winogrande, CC-BY) |
+| `data/winogrande_sample.json` | 50 twin pairs drawn from it by `scripts/sample_winogrande.py` |
+| `scripts/winogrande_data.py` | their formalizations (`generate.py --collection wg`) |
+| `winogrande/` | the WinoGrande tests, controls and problem list (generated) |
 | `report.md` | method, results per prover, and findings |
 | `results/*.csv` | the latest runs: test, prover, SZS status, seconds |
 | `update.sh` | regenerates the tests, commits, and (unless `--no-push`) creates the GitHub repository and pushes |

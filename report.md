@@ -666,11 +666,165 @@ Controls proved by some prover (inconsistent tests): **0**.
 * **SUPr** proves fewer than half of the tests, and prints no proofs, so its
   Theorems cannot be checked for use of the conjecture.
 
+## WinoGrande sample
+
+A second collection tests how far the WSC285 rules carry.
+`scripts/sample_winogrande.py` draws 50 twin pairs (100 sentences) at random
+(seed 20261213) from the 284 complete pairs of the WinoGrande 1.1 dev set
+(allenai/winogrande, CC-BY; `data/winogrande_dev.jsonl`) into
+`data/winogrande_sample.json`.  The formalizations are in
+`scripts/winogrande_data.py`; `scripts/generate.py --collection wg` writes
+`winogrande/tests/WGnnn_slug.kif.tq`, `winogrande/controls/` and
+`winogrande/winogrande_problems.md`.  The tests use the same knowledge base,
+background and term files as WSC285, so a rule added for WinoGrande must not
+break a WSC285 test or control.
+
+**Batch 1 (WG001-WG020, pairs 1-10).**  Each sentence was first formalized and
+run against the 158 WSC285 rules alone:
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG017/018) | 2/20 |
+| with WB160-WB169 | 20/20 | 20/20 |
+
+SUPr proves 1/20 (WG015).  No control is proved by any prover, and every
+Vampire and E proof uses its conjecture.  The 23 WSC285 tests that use a
+predicate the new rules mention (and their controls) were rerun: all still
+proved, no control proved.
+
+Only WB119 (a move through an opening fails because the thing is too wide or
+the opening too narrow) carried over, and only by reading "too small" and
+"too big" as narrow and wide.  The other 18 needed new background, of two
+kinds:
+
+* **One general rule, WB160, for comparatives.**  12 of the 20 sentences
+  contrast two candidates and give a reason in terms of a quality ("Cynthia
+  had to pee but Betty did not, as _ had a very small bladder").  These are
+  stated with SUMO's `greaterThanByQuality`; WB160 says that of two entities
+  the one with more of a quality does not have less of a correlated quality
+  (`qualityCorrelation`) nor more of an anticorrelated one
+  (`qualityAnticorrelation`).  Each pair then needs one correlation fact
+  (WB161, WB162, WB165, WB166, WB167, WB169), e.g.
+  `(qualityAnticorrelation BladderCapacity UrinaryUrgency)`.  WSC285 had no
+  such rule because its sentences rarely compare.
+* **Specific rules** for the other three pairs: renting and leasing out a
+  house (WB163), fabric and guns (WB164), and punishment versus compensation
+  for damage (WB168).
+
+WB164 states that fabric is not rigid and a gun is not pliable, which SUMO's
+`(contraryAttribute Rigid Pliable)` already entails: SInE leaves that axiom out
+of the problems that mention `Rigid` (WG008 timed out without it, and the
+full knowledge base is too large for the provers in 120 s).
+
+**Batch 2 (WG021-WG040, pairs 11-20).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 1/20 (WG034) | 1/20 |
+| with WB160-WB179 | 20/20 | 19/20 (WG036 times out) |
+
+SUPr proves 6/20.  No control is proved, and every Vampire and E proof uses its
+conjecture.
+
+* WG034 ("Robert's first reaction was to laugh, and _ became apologetic") is
+  proved by WSC285's WB154, "one regrets one's own deeds": SUMO makes
+  `Apologizing` a subclass of `Regretting`.  This is the first WSC285 rule
+  that carried over unchanged.
+* WB160 again carries the comparatives: 12 of the 20 sentences, each needing
+  only a correlation fact (WB171, WB173-WB175, WB178, WB179).
+* The other six needed specific rules: returning what one borrowed (WB170),
+  finding something because it is large or its place short (WB172, a sibling
+  of WSC285's WB156), laughing at a mishap angering its victim (WB176), and
+  allergy (WB177).
+* **SUMO finding:** `allergic` takes a subclass of `Substance` as its second
+  argument (`domainSubclass`), but foods such as `Groundnut` are
+  `FruitOrVegetable`, hence `CorpuscularObject`, which SUMO makes disjoint
+  from `Substance`.  So `(allergic Dennis Groundnut)` contradicts SUMO: a
+  first formalization of WG035/036 was proved without its conjecture.  The
+  tests now state the allergy as one to `PeanutProtein` (a new subclass of
+  `Protein`) that groundnuts contain.  SUMO could either keep the
+  substance reading and add the proteins, or widen the domain to `Object`.
+
+**Batch 3 (WG041-WG060, pairs 21-30).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG057/058) | 2/20 |
+| with WB180-WB188 | 20/20 | 20/20 |
+
+SUPr proves none.  No control is proved, and every Vampire and E proof uses its
+conjecture.  The 33 WSC285 tests that use a predicate of the new rules, their
+controls and the WG001-WG040 controls were rerun: all still proved (but for
+E's known timeout on WSC133), no control proved.
+
+* WG057/058 (candles that do not fit into oranges: "the candles were too
+  big", "the oranges were too small") are proved by WSC285's WB03 and WB04,
+  the trophy-and-suitcase rules, unchanged.
+* WB160 carries 14 of the 20 (seven pairs), each with a correlation fact
+  (WB180-WB185, WB187).  WG055/056 (pho: cilantro too bitter, beef too
+  savory) use SUMO's own taste attributes `Bitterness` and `UmamiTaste` with
+  `greaterThanByQuality`, and one rule that herbs are more bitter and meat more
+  savory than each other (WB186).
+* **Mislabeled problems.**  WinoGrande labels "Nick struggled with unresolved
+  trauma that Ian couldn't understand, since _ had never experienced
+  childhood abuse" as Nick, and its twin ("had frequently experienced") as
+  Ian; the labels appear swapped.  The first run proved both controls.  The
+  generator now takes a `relabel` reason: WG045/046 ask for the commonsense
+  answers, and their headers record WinoGrande's label and why it was
+  changed.
+* **SUMO finding: objects and processes are not disjoint.**  WG049/050 ("I
+  had to read an entire story for class tomorrow.  Luckily, the _ was short /
+  canceled") should follow from SUMO alone: what has an `attribute` is an
+  `Object`, what has a `manner` a `Process`.  But `(partition Physical Object
+  Process)` is commented out in Merge.kif (since commit feacdc5b, "Fixed
+  Most of the Diagnostic Errors In SUMO"), and nothing else makes the two
+  disjoint, so SUMO cannot tell a story from a class.  WB188 states the
+  disjointness only for texts and educational processes.  Restoring the
+  partition would be the better fix, if whatever made it fail its diagnostics
+  can be corrected.
+
+**Batch 4 (WG061-WG080, pairs 31-40).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB189-WB198 | 20/20 | 20/20 |
+
+SUPr proves 4/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.
+
+* None of the 158 WSC285 rules applies to any sentence of this batch.
+* WB160 carries 14 of the 20, with correlation facts WB189, WB191, WB192,
+  WB194-WB196.  The others: asking about a wedding because one is the best
+  man, or asking the one getting married (WB190); declining to use a tool
+  because it is cheap or because one's own thing is expensive (WB193); the
+  borrower, not the owner, worrying that a borrowing will be found out
+  (WB197); and not doing what one asked another to do, with materials going
+  to the one doing the task (WB198).
+* **SUMO interaction:** the first WB193 proved the WG070 control.  SUMO makes
+  `instrument` a subrelation of `patient`, and its `Ironing` axiom
+  (Mid-level-ontology.kif:35493) adds further patients (a superficial part,
+  a heated instrument), so "the patient of the use" matched several things
+  and gave a contradiction.  The rule now names the refuser's own
+  possession.
+* WB198 ("one does not do what one asked someone else to do") at first made
+  the WG051/052 controls provable: those formalized "Maria planned to spring
+  clean and told Katrina they should help too" as a request about the
+  cleaning, which Maria does herself.  The request is now, as the sentence
+  says, for help with the cleaning.  The rerun of the 29 WSC285 tests using
+  the new rules' predicates, their controls and the WG001-WG060 controls is
+  otherwise clean (E's known timeout on WSC133 aside).
+
+Some of the sample's sentences are doubtful as written: WG047/048 ("Derrick
+greeted Craig ... but he did not respond to him because _ is humble"),
+WG051/052, WG081/082 (the blank is answered by a later clause of the same
+sentence) and WG084 ("the painting was too complete").  They will be
+formalized as their answers read, and noted.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,
   239, 240); a longer limit or E's `--auto-schedule` may close the gap.
-* The rules are deliberately general, but each was written for one schema;
-  a second collection (for example a sample of WinoGrande) would show how
-  far they carry.
+* WinoGrande: formalize pairs 41-50 (WG081-WG100) of the sample, and record
+  for each how many new rules it needs.

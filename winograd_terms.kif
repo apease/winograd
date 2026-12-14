@@ -921,3 +921,254 @@ and touch the others.")
 
 (instance EasyToRemember SubjectiveAssessmentAttribute)
 (documentation EasyToRemember EnglishLanguage "Easily remembered.")
+
+;; ------------------------------------------------------------ WinoGrande
+;;
+;; Qualities compared with SUMO's greaterThanByQuality, and the correlations
+;; between them that rule WB160 of background.kif uses.
+
+(subclass ComparativeQuality Attribute)
+(documentation ComparativeQuality EnglishLanguage "An &%Attribute that one entity
+can have more or less of than another, as compared with &%greaterThanByQuality:
+a degree, an amount of use, or a strength of preference.")
+
+(instance qualityCorrelation BinaryPredicate)
+(instance qualityCorrelation SymmetricRelation)
+(domain qualityCorrelation 1 ComparativeQuality)
+(domain qualityCorrelation 2 ComparativeQuality)
+(documentation qualityCorrelation EnglishLanguage "(qualityCorrelation ?Q1 ?Q2)
+means that, of two entities, the one with more of ?Q1 normally has more of ?Q2:
+having more of the one is a reason for having more of the other.")
+
+(instance qualityAnticorrelation BinaryPredicate)
+(instance qualityAnticorrelation SymmetricRelation)
+(domain qualityAnticorrelation 1 ComparativeQuality)
+(domain qualityAnticorrelation 2 ComparativeQuality)
+(documentation qualityAnticorrelation EnglishLanguage "(qualityAnticorrelation
+?Q1 ?Q2) means that, of two entities, the one with more of ?Q1 normally has
+less of ?Q2.")
+
+(instance UrinaryUrgency ComparativeQuality)
+(documentation UrinaryUrgency EnglishLanguage "How urgently one needs to urinate.")
+
+(instance BladderCapacity ComparativeQuality)
+(documentation BladderCapacity EnglishLanguage "How much urine one's &%Bladder holds.")
+
+(instance LikingForVodka ComparativeQuality)
+(documentation LikingForVodka EnglishLanguage "How much one likes to drink &%Vodka.")
+
+(instance LikingForWhiskey ComparativeQuality)
+(documentation LikingForWhiskey EnglishLanguage "How much one likes to drink &%Whiskey.")
+
+(instance LikingForClearLiquor ComparativeQuality)
+(documentation LikingForClearLiquor EnglishLanguage "How much one likes clear
+(colorless) distilled alcoholic beverages, such as &%Vodka.")
+
+(instance LikingForDarkLiquor ComparativeQuality)
+(documentation LikingForDarkLiquor EnglishLanguage "How much one likes dark
+(brown) distilled alcoholic beverages, such as &%Whiskey.")
+
+(instance SkinHealth ComparativeQuality)
+(documentation SkinHealth EnglishLanguage "How healthy one's &%Skin is.")
+
+(instance MoisturizerUse ComparativeQuality)
+(documentation MoisturizerUse EnglishLanguage "How much skin moisturizer one uses.")
+
+(instance SupportForSelfPublishing ComparativeQuality)
+(documentation SupportForSelfPublishing EnglishLanguage "How much one favors an
+artist's publishing their own work, without a publisher.")
+
+(instance SupportForHandsOnPublishing ComparativeQuality)
+(documentation SupportForHandsOnPublishing EnglishLanguage "How much one favors
+an artist's taking part directly in publishing their work.")
+
+(instance RelianceOnGuideDog ComparativeQuality)
+(documentation RelianceOnGuideDog EnglishLanguage "How much one relies on a
+guide dog (a seeing-eye dog) to get about.")
+
+(instance VisualImpairment ComparativeQuality)
+(documentation VisualImpairment EnglishLanguage "How impaired one's sight is; a
+&%Blind person has the most.")
+
+(instance Cleanliness ComparativeQuality)
+(documentation Cleanliness EnglishLanguage "How &%Clean something is.")
+
+(instance TimeSpentIn ComparativeQuality)
+(documentation TimeSpentIn EnglishLanguage "How much time people spend in a place.")
+
+(instance ChoiceWhenHungry ComparativeQuality)
+(documentation ChoiceWhenHungry EnglishLanguage "How strongly a hungry person
+chooses a food over others.")
+
+(instance Satiety ComparativeQuality)
+(documentation Satiety EnglishLanguage "How filling a food is.")
+
+(instance EarlinessOfTreatment ComparativeQuality)
+(documentation EarlinessOfTreatment EnglishLanguage "How early in a procedure a
+body part is treated (pierced, cut, injected).")
+
+(instance Numbness ComparativeQuality)
+(documentation Numbness EnglishLanguage "How numb a body part is.")
+
+(instance Sensitivity ComparativeQuality)
+(documentation Sensitivity EnglishLanguage "How sensitive to pain a body part is.")
+
+(instance FrequencyOfEatingOut ComparativeQuality)
+(documentation FrequencyOfEatingOut EnglishLanguage "How often one eats at a &%Restaurant.")
+
+(instance CookingSkill ComparativeQuality)
+(documentation CookingSkill EnglishLanguage "How well one cooks.")
+
+(instance Shyness ComparativeQuality)
+(documentation Shyness EnglishLanguage "How shy one is.")
+
+(instance Quietness ComparativeQuality)
+(documentation Quietness EnglishLanguage "How quiet one is being.")
+
+(instance EmbarrassingBehavior ComparativeQuality)
+(documentation EmbarrassingBehavior EnglishLanguage "How embarrassing one's
+behavior is to those one is with.")
+
+(instance VirusAdhesion ComparativeQuality)
+(documentation VirusAdhesion EnglishLanguage "How well a &%Virus sticks to a surface.")
+
+(instance AntiviralDeterrence ComparativeQuality)
+(documentation AntiviralDeterrence EnglishLanguage "How much a surface carries
+substances that deter viruses.")
+
+(instance Heartbreak ComparativeQuality)
+(documentation Heartbreak EnglishLanguage "How badly someone has hurt one in love.")
+
+(instance RomanticLove ComparativeQuality)
+(documentation RomanticLove EnglishLanguage "How much one is (or was) in love
+with someone.")
+
+(subclass PeanutProtein Protein)
+(documentation PeanutProtein EnglishLanguage "The &%Protein of &%Groundnuts
+(peanuts), to which some people are &%allergic.")
+
+(instance ApprovalOfSmallTree ComparativeQuality)
+(documentation ApprovalOfSmallTree EnglishLanguage "How much one approves of a
+small (Christmas) tree.")
+
+(instance PreferredTreeSize ComparativeQuality)
+(documentation PreferredTreeSize EnglishLanguage "How large a (Christmas) tree
+one wants.")
+
+(instance Repainting ComparativeQuality)
+(documentation Repainting EnglishLanguage "How much something is being painted again.")
+
+(instance Oldness ComparativeQuality)
+(documentation Oldness EnglishLanguage "How old something is.")
+
+(instance PsychologicalTrauma ComparativeQuality)
+(documentation PsychologicalTrauma EnglishLanguage "How much one suffers from
+psychological trauma.")
+
+(instance ChildhoodAbuse ComparativeQuality)
+(documentation ChildhoodAbuse EnglishLanguage "How much abuse one suffered as a child.")
+
+(instance Aloofness ComparativeQuality)
+(documentation Aloofness EnglishLanguage "How little one responds to others'
+approaches, e.g. by not returning a greeting.")
+
+(instance Humility ComparativeQuality)
+(documentation Humility EnglishLanguage "How humble one is.")
+
+(instance Arrogance ComparativeQuality)
+(documentation Arrogance EnglishLanguage "How arrogant one is.")
+
+(instance Canceled RelationalAttribute)
+(documentation Canceled EnglishLanguage "The &%manner of a &%Process that was
+planned but called off.")
+
+(instance EagernessToClean ComparativeQuality)
+(documentation EagernessToClean EnglishLanguage "How eager one is to do a cleaning.")
+
+(instance ExpectationOfHelp ComparativeQuality)
+(documentation ExpectationOfHelp EnglishLanguage "How much one expects others to
+help with a task.")
+
+(instance AvoidanceOfChores ComparativeQuality)
+(documentation AvoidanceOfChores EnglishLanguage "How much one avoids household chores.")
+
+(instance EaseAtChess ComparativeQuality)
+(documentation EaseAtChess EnglishLanguage "How easy one finds &%Chess.")
+
+(instance AnalyticalAbility ComparativeQuality)
+(documentation AnalyticalAbility EnglishLanguage "How analytical one's mind is.")
+
+(instance PriorUse ComparativeQuality)
+(documentation PriorUse EnglishLanguage "How much an artifact has been used before.")
+
+(instance Affordability ComparativeQuality)
+(documentation Affordability EnglishLanguage "How affordable something is.")
+
+(instance AccountabilityInCourt ComparativeQuality)
+(documentation AccountabilityInCourt EnglishLanguage "How much one must account
+for oneself before a court.")
+
+(instance DutyToAppearInCourt ComparativeQuality)
+(documentation DutyToAppearInCourt EnglishLanguage "How much one is obliged to
+appear before a court as a party.")
+
+(instance JudicialAuthority ComparativeQuality)
+(documentation JudicialAuthority EnglishLanguage "How much authority one has to
+judge a case.")
+
+(instance BestMan SocialRole)
+(documentation BestMan EnglishLanguage "The role of the bridegroom's chief
+attendant at a &%Wedding.")
+
+(instance Engaged SocialRole)
+(documentation Engaged EnglishLanguage "The role of someone who has agreed to marry.")
+
+(instance ChoiceToImpress ComparativeQuality)
+(documentation ChoiceToImpress EnglishLanguage "How strongly one chooses
+something to impress others with.")
+
+(instance Price ComparativeQuality)
+(documentation Price EnglishLanguage "How expensive something is.")
+
+(instance PhoneSpeed ComparativeQuality)
+(documentation PhoneSpeed EnglishLanguage "How fast one's phone runs.")
+
+(instance AppsRunning ComparativeQuality)
+(documentation AppsRunning EnglishLanguage "How many applications are running
+on one's phone.")
+
+(instance Cheap SubjectiveAssessmentAttribute)
+(documentation Cheap EnglishLanguage "Low in price, and so possibly of poor quality.")
+
+(instance Expensive SubjectiveAssessmentAttribute)
+(documentation Expensive EnglishLanguage "High in price.")
+
+(instance SuccessInJobApplication ComparativeQuality)
+(documentation SuccessInJobApplication EnglishLanguage "How far one has got in
+applying for a job.")
+
+(instance BackgroundCheckSuccess ComparativeQuality)
+(documentation BackgroundCheckSuccess EnglishLanguage "How well one did in a
+background check.")
+
+(instance BodyArmorUse ComparativeQuality)
+(documentation BodyArmorUse EnglishLanguage "How much one wears body armor.")
+
+(instance PoliceRole ComparativeQuality)
+(documentation PoliceRole EnglishLanguage "How much one takes part in police
+work as an officer.")
+
+(instance FocusOnPosture ComparativeQuality)
+(documentation FocusOnPosture EnglishLanguage "How much one attends to one's posture.")
+
+(instance ModelingAmbition ComparativeQuality)
+(documentation ModelingAmbition EnglishLanguage "How much one wants to become a
+fashion model.")
+
+(instance ConcernAboutDiscovery ComparativeQuality)
+(documentation ConcernAboutDiscovery EnglishLanguage "How much one worries that
+something one did will be found out.")
+
+(instance UnawarenessOfBorrowing ComparativeQuality)
+(documentation UnawarenessOfBorrowing EnglishLanguage "How unaware one is that
+something was borrowed.")

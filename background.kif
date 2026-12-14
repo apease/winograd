@@ -2611,3 +2611,358 @@
     (result ?R ?N)
     (reasonAttribute ?R ?X EasyToRemember))
   (equal ?X ?N))
+
+;; ------------------------------------------------------------ WinoGrande
+
+;; WB160: of two entities, the one with more of a quality does not have less of
+;; a correlated quality, nor more of an anticorrelated one.
+(=>
+  (and
+    (greaterThanByQuality ?A ?B ?Q1)
+    (qualityCorrelation ?Q1 ?Q2))
+  (not
+    (greaterThanByQuality ?B ?A ?Q2)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B ?Q1)
+    (qualityAnticorrelation ?Q1 ?Q2))
+  (not
+    (greaterThanByQuality ?A ?B ?Q2)))
+
+;; WB161: a larger bladder makes one less urgently need to urinate.
+(qualityAnticorrelation BladderCapacity UrinaryUrgency)
+
+;; WB162: vodka is a clear liquor and whiskey a dark one.
+(qualityCorrelation LikingForClearLiquor LikingForVodka)
+
+(qualityCorrelation LikingForDarkLiquor LikingForWhiskey)
+
+;; WB163: one does not rent what one owns, and does not damage a building one
+;; leases out.
+(=>
+  (and
+    (instance ?R Renting)
+    (agent ?R ?A)
+    (patient ?R ?H)
+    (possesses ?O ?H))
+  (not
+    (equal ?A ?O)))
+
+(=>
+  (and
+    (instance ?L Lending)
+    (agent ?L ?A)
+    (patient ?L ?H)
+    (instance ?H Building)
+    (instance ?D Damaging)
+    (agent ?D ?X)
+    (patient ?D ?W)
+    (part ?W ?H))
+  (not
+    (equal ?X ?A)))
+
+;; WB164: fabric is pliable, not rigid; a gun is rigid, not pliable.  (SUMO's
+;; (contraryAttribute Rigid Pliable) entails the negations, but SInE leaves it
+;; out of the problems that mention Rigid, so they are stated.)
+(=>
+  (instance ?F Fabric)
+  (and
+    (attribute ?F Pliable)
+    (not
+      (attribute ?F Rigid))))
+
+(=>
+  (instance ?G Gun)
+  (and
+    (attribute ?G Rigid)
+    (not
+      (attribute ?G Pliable))))
+
+;; WB165: healthier skin needs less moisturizer.
+(qualityAnticorrelation SkinHealth MoisturizerUse)
+
+;; WB166: favoring self-publishing is favoring a hands-on approach to it.
+(qualityCorrelation SupportForSelfPublishing SupportForHandsOnPublishing)
+
+;; WB167: the more impaired one's sight, the more one relies on a guide dog.
+(qualityCorrelation VisualImpairment RelianceOnGuideDog)
+
+;; WB168: one is punished for damage one did; compensation for damage goes to
+;; the owner of what was damaged.
+(=>
+  (and
+    (instance ?P Punishing)
+    (destination ?P ?X)
+    (instance ?D Damaging)
+    (causes ?D ?P)
+    (agent ?D ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (destination ?G ?X)
+    (instance ?D Damaging)
+    (causes ?D ?G)
+    (patient ?D ?O)
+    (possesses ?Y ?O))
+  (equal ?X ?Y))
+
+;; WB169: the more time people spend in a place, the less clean it is.
+(qualityAnticorrelation TimeSpentIn Cleanliness)
+
+;; WB170: one returns what one borrowed, to the one who lent it.
+(=>
+  (and
+    (instance ?R Giving)
+    (agent ?R ?A)
+    (instance ?B Borrowing)
+    (agent ?B ?X)
+    (causes ?B ?R))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?R Giving)
+    (destination ?R ?D)
+    (instance ?L Lending)
+    (agent ?L ?X)
+    (causes ?L ?R))
+  (equal ?X ?D))
+
+;; WB171: when hungry one chooses the more filling food.
+(qualityCorrelation Satiety ChoiceWhenHungry)
+
+;; WB172: one finds something easily because it is large, or because the place
+;; it is in is short.
+(=>
+  (and
+    (instance ?F Discovering)
+    (patient ?F ?P)
+    (reasonAttribute ?F ?X Large))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?F Discovering)
+    (patient ?F ?P)
+    (located ?P ?L)
+    (reasonAttribute ?F ?X Short))
+  (equal ?X ?L))
+
+;; WB173: a numb body part is treated first, a sensitive one last.
+(qualityCorrelation Numbness EarlinessOfTreatment)
+
+(qualityAnticorrelation Sensitivity EarlinessOfTreatment)
+
+;; WB174: the better one cooks, the less often one eats out.
+(qualityAnticorrelation CookingSkill FrequencyOfEatingOut)
+
+;; WB175: shy people are quiet, and are not the embarrassing ones.
+(qualityCorrelation Shyness Quietness)
+
+(qualityAnticorrelation Shyness EmbarrassingBehavior)
+
+;; WB176: laughing at someone's mishap angers that someone, not the one who
+;; laughs.  (That one apologizes for one's own acts is WB154: Apologizing is a
+;; subclass of Regretting.)
+(=>
+  (and
+    (instance ?G Laughing)
+    (agent ?G ?L)
+    (refers ?G ?M)
+    (agent ?M ?V)
+    (resultAttribute ?G ?X Anger)
+    (or
+      (equal ?X ?L)
+      (equal ?X ?V)))
+  (equal ?X ?V))
+
+;; WB177: peanuts contain peanut protein; one does not cook a dish with
+;; something one is allergic to in it; an eating that leads to calling an
+;; ambulance is by someone allergic to something in what was eaten.
+(=>
+  (instance ?N Groundnut)
+  (exists (?P)
+    (and
+      (instance ?P PeanutProtein)
+      (part ?P ?N))))
+
+(=>
+  (and
+    (instance ?K Cooking)
+    (agent ?K ?X)
+    (result ?K ?F)
+    (part ?P ?F)
+    (instance ?P ?C)
+    (allergic ?Y ?C))
+  (not
+    (equal ?X ?Y)))
+
+(=>
+  (and
+    (instance ?E Eating)
+    (agent ?E ?X)
+    (patient ?E ?F)
+    (part ?P ?F)
+    (instance ?P ?C)
+    (allergic ?Y ?C)
+    (causes ?E ?K)
+    (refers ?K ?A)
+    (instance ?A Ambulance))
+  (equal ?X ?Y))
+
+;; WB178: the more a surface deters viruses, the less they stick to it.
+(qualityAnticorrelation AntiviralDeterrence VirusAdhesion)
+
+;; WB179: the more one loves someone, the more they can break one's heart.
+(qualityCorrelation RomanticLove Heartbreak)
+
+;; WB180: the bigger the tree one wants, the less one approves of a small one.
+(qualityAnticorrelation PreferredTreeSize ApprovalOfSmallTree)
+
+;; WB181: the older a thing, the more it is repainted.
+(qualityCorrelation Oldness Repainting)
+
+;; WB182: childhood abuse leads to psychological trauma.
+(qualityCorrelation ChildhoodAbuse PsychologicalTrauma)
+
+;; WB183: arrogant people are aloof; humble ones are not.
+(qualityCorrelation Arrogance Aloofness)
+
+(qualityAnticorrelation Humility Aloofness)
+
+;; WB184: the one eager to clean expects help; the one who is not avoids it.
+(qualityCorrelation EagernessToClean ExpectationOfHelp)
+
+(qualityAnticorrelation EagernessToClean AvoidanceOfChores)
+
+;; WB185: an analytical mind makes chess easy.
+(qualityCorrelation AnalyticalAbility EaseAtChess)
+
+;; WB186: herbs are more bitter than meat, and meat more savory than herbs.
+(=>
+  (and
+    (instance ?H CulinaryHerb)
+    (instance ?M Meat))
+  (and
+    (greaterThanByQuality ?H ?M Bitterness)
+    (greaterThanByQuality ?M ?H UmamiTaste)))
+
+;; WB187: used things are more affordable than new ones.
+(qualityCorrelation PriorUse Affordability)
+
+;; WB188: a text is not a process, and an educational process (a class) is not
+;; an object.  (SUMO's (partition Physical Object Process) would entail both,
+;; but it is commented out in Merge.kif.)
+(=>
+  (instance ?T Text)
+  (not
+    (instance ?T Process)))
+
+(=>
+  (instance ?E EducationalProcess)
+  (not
+    (instance ?E Object)))
+
+;; WB189: the party who must account to a court must appear before it, and does
+;; not judge it.
+(qualityCorrelation AccountabilityInCourt DutyToAppearInCourt)
+
+(qualityAnticorrelation AccountabilityInCourt JudicialAuthority)
+
+;; WB190: asked about a wedding, one asks because one is its best man, and
+;; asks the one getting married.
+(=>
+  (and
+    (instance ?Q Questioning)
+    (agent ?Q ?A)
+    (refers ?Q ?W)
+    (instance ?W Wedding)
+    (reasonAttribute ?Q ?X BestMan))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?Q Questioning)
+    (destination ?Q ?D)
+    (refers ?Q ?W)
+    (instance ?W Wedding)
+    (reasonAttribute ?Q ?X Engaged))
+  (equal ?X ?D))
+
+;; WB191: one impresses with the more expensive.
+(qualityCorrelation Price ChoiceToImpress)
+
+;; WB192: running more apps slows a phone.
+(qualityAnticorrelation AppsRunning PhoneSpeed)
+
+;; WB193: one declines to use a tool on something because the tool is cheap, or
+;; because one's own thing it would be used on is expensive.
+(=>
+  (and
+    (instance ?R Refusing)
+    (patient ?R ?U)
+    (instrument ?U ?I)
+    (reasonAttribute ?R ?X Cheap))
+  (equal ?X ?I))
+
+(=>
+  (and
+    (instance ?R Refusing)
+    (agent ?R ?A)
+    (patient ?R ?U)
+    (patient ?U ?P)
+    (possesses ?A ?P)
+    (reasonAttribute ?R ?X Expensive))
+  (equal ?X ?P))
+
+;; WB194: passing a background check advances a job application.
+(qualityCorrelation BackgroundCheckSuccess SuccessInJobApplication)
+
+;; WB195: police officers wear body armor.
+(qualityCorrelation PoliceRole BodyArmorUse)
+
+;; WB196: wanting to be a model makes one attend to one's posture.
+(qualityCorrelation ModelingAmbition FocusOnPosture)
+
+;; WB197: of the one who borrows something and its owner, the borrower worries
+;; more about the borrowing being found out, and the owner is the less aware of
+;; it.
+(=>
+  (and
+    (instance ?B Borrowing)
+    (agent ?B ?A)
+    (patient ?B ?O)
+    (possesses ?P ?O)
+    (not
+      (equal ?A ?P)))
+  (and
+    (greaterThanByQuality ?A ?P ConcernAboutDiscovery)
+    (greaterThanByQuality ?P ?A UnawarenessOfBorrowing)))
+
+;; WB198: one does not do what one asked someone else to do; materials given
+;; for a task go to the one doing it.
+(=>
+  (and
+    (instance ?R Requesting)
+    (agent ?R ?A)
+    (destination ?R ?D)
+    (refers ?R ?T)
+    (agent ?T ?X)
+    (not
+      (equal ?A ?D)))
+  (not
+    (equal ?X ?A)))
+
+(=>
+  (and
+    (instance ?G Giving)
+    (patient ?G ?M)
+    (destination ?G ?D)
+    (instrument ?T ?M)
+    (agent ?T ?A)
+    (instance ?A Human)
+    (instance ?D Human))
+  (equal ?D ?A))
