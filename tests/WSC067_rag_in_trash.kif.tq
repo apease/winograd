@@ -31,7 +31,7 @@
   (WhenFn Clean1)
   (WhenFn Put1))
 ;; 'then I put it in the trash'.
-(instance Trash1 WasteContainer)
+(instance Trash1 Wastebasket)
 (destination Put1 Trash1)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or

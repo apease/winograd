@@ -24,7 +24,7 @@
 (instance Party1 SocialParty)
 (instance Act1 IntentionalProcess)
 (agent Act1 Daughter1)
-(eventLocated Act1 Party1)
+(subProcess Act1 Party1)
 ;; 'Alice tried frantically to stop her daughter from ...'.
 (instance Stop1 Intervening)
 (agent Stop1 Alice)
@@ -41,7 +41,6 @@
   (equal Alice Daughter1))
 ;; Types implied by relation domains (Sigma-rs reads domains only as
 ;; preconditions, so they are stated).
-(instance Party1 Object)
 (instance She1 Object)
 
 (query

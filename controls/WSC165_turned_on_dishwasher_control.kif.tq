@@ -34,7 +34,7 @@
 (instrument Watch1 TV1)
 (instance Show1 Broadcasting)
 (patient Watch1 Show1)
-(attribute Show1 Boring)
+(manner Show1 Boring)
 ;; 'he changed his mind and turned it on'.
 (instance TurnOn1 TurningOnDevice)
 (agent TurnOn1 Fred)

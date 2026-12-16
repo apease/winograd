@@ -16,7 +16,7 @@
 
 (instance Mark Man)
 (instance Pete Man)
-(instance Lie1 Lying)
+(instance Lie1 TellingALie)
 (agent Lie1 Mark)
 (destination Lie1 Pete)
 (refers Lie1 Mark)

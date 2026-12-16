@@ -36,6 +36,7 @@
   (equal Map1 Building1))
 ;; Types implied by relation domains (Sigma-rs reads domains only as
 ;; preconditions, so they are stated).
+(instance Map1 Object)
 (instance It1 Entity)
 
 (query

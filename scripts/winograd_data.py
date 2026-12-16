@@ -460,7 +460,7 @@ PROBLEMS = [
       CONCERT + [";; 'and it continued': no contrast with the rain's starting.",
                  "(not (inSpiteOf It1 Rain1))"], ["WB51"]),
     P(67, "rag_in_trash", "It1", ["Rag1", "Knife1"],
-      RAG + [";; 'then I put it in the trash'.", "(instance Trash1 WasteContainer)",
+      RAG + [";; 'then I put it in the trash'.", "(instance Trash1 Wastebasket)",
              "(destination Put1 Trash1)"], ["WB53"]),
     P(68, "knife_in_drawer", "It1", ["Rag1", "Knife1"],
       RAG + [";; 'then I put it in the drawer'.", "(instance Drawer1 Compartment)",
@@ -518,7 +518,7 @@ REPLACE = ["(instance Adam Man)", "(instance Bob Man)", "(instance Work1 Buildin
 
 CON = ["(instance ConArtist1 Human)", "(instance Sam Man)",
        ";; 'If the con artist had succeeded in fooling Sam'.",
-       "(instance Fool1 Swindling)", "(agent Fool1 ConArtist1)", "(patient Fool1 Sam)"]
+       "(instance Fool1 Defrauding)", "(agent Fool1 ConArtist1)", "(patient Fool1 Sam)"]
 
 DOG_LAWN = ["(instance Dog1 DomesticDog)", "(instance Lawn1 Lawn)", "(located Dog1 Lawn1)",
             "(instance Tree1 BotanicalTree)", "(instance Spot1 LandArea)",
@@ -538,7 +538,7 @@ BIRTH = ["(instance Anne Woman)", "(instance Daughter1 Human)", "(daughter Daugh
 
 ALICE = ["(instance Alice Woman)", "(instance Daughter1 Human)", "(daughter Daughter1 Alice)",
          "(instance Party1 SocialParty)", "(instance Act1 IntentionalProcess)",
-         "(agent Act1 Daughter1)", "(eventLocated Act1 Party1)",
+         "(agent Act1 Daughter1)", "(subProcess Act1 Party1)",
          ";; 'Alice tried frantically to stop her daughter from ...'.",
          "(instance Stop1 Intervening)", "(agent Stop1 Alice)", "(patient Stop1 Act1)",
          ";; 'why she was behaving so strangely'.", "(attribute She1 Strange)"]
@@ -605,7 +605,7 @@ LOVE = ["(instance Sam Man)", "(instance Amy Woman)",
         "(patient Disapprove1 Couple1)"]
 
 LIES = ["(instance Mark Man)", "(instance Pete Man)",
-        "(instance Lie1 Lying)", "(agent Lie1 Mark)", "(destination Lie1 Pete)",
+        "(instance Lie1 TellingALie)", "(agent Lie1 Mark)", "(destination Lie1 Pete)",
         "(refers Lie1 Mark)",
         ";; 'which Pete included in his book'.",
         "(instance Book1 Book)", "(instance Write1 Writing)", "(agent Write1 Pete)",
@@ -1005,7 +1005,7 @@ DISHWASHER = ["(instance Fred Man)", "(instance Dishwasher1 Dishwasher)",
               "(patient Postpone1 Run1)",
               "(instance Watch1 Seeing)", "(agent Watch1 Fred)", "(instrument Watch1 TV1)",
               "(instance Show1 Broadcasting)", "(patient Watch1 Show1)",
-              "(attribute Show1 Boring)"]
+              "(manner Show1 Boring)"]
 
 GGF = ["(instance Speaker1 Human)", "(instance Fred Man)", "(instance GreatGrandfather1 Man)",
        ";; 'the only man still alive who remembers my great-grandfather': Fred is",

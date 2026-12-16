@@ -2125,7 +2125,7 @@ I used an old rag to clean the knife, and then I put it in the trash.
   (WhenFn Clean1)
   (WhenFn Put1))
 ;; 'then I put it in the trash'.
-(instance Trash1 WasteContainer)
+(instance Trash1 Wastebasket)
 (destination Put1 Trash1)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
@@ -2676,7 +2676,7 @@ If the con artist has succeeded in fooling Sam, he would have gotten a lot of mo
 (instance ConArtist1 Human)
 (instance Sam Man)
 ;; 'If the con artist had succeeded in fooling Sam'.
-(instance Fool1 Swindling)
+(instance Fool1 Defrauding)
 (agent Fool1 ConArtist1)
 (patient Fool1 Sam)
 ;; 'he would have gotten a lot of money'.
@@ -2703,7 +2703,7 @@ If the con artist has succeeded in fooling Sam, he would have lost a lot of mone
 (instance ConArtist1 Human)
 (instance Sam Man)
 ;; 'If the con artist had succeeded in fooling Sam'.
-(instance Fool1 Swindling)
+(instance Fool1 Defrauding)
 (agent Fool1 ConArtist1)
 (patient Fool1 Sam)
 ;; 'he would have lost a lot of money'.
@@ -2913,7 +2913,7 @@ Alice tried frantically to stop her daughter from chatting at the party, leaving
 (instance Party1 SocialParty)
 (instance Act1 IntentionalProcess)
 (agent Act1 Daughter1)
-(eventLocated Act1 Party1)
+(subProcess Act1 Party1)
 ;; 'Alice tried frantically to stop her daughter from ...'.
 (instance Stop1 Intervening)
 (agent Stop1 Alice)
@@ -2947,7 +2947,7 @@ Alice tried frantically to stop her daughter from barking at the party, leaving 
 (instance Party1 SocialParty)
 (instance Act1 IntentionalProcess)
 (agent Act1 Daughter1)
-(eventLocated Act1 Party1)
+(subProcess Act1 Party1)
 ;; 'Alice tried frantically to stop her daughter from ...'.
 (instance Stop1 Intervening)
 (agent Stop1 Alice)
@@ -3645,7 +3645,7 @@ Mark told Pete many lies about himself, which Pete included in his book. He shou
 ```
 (instance Mark Man)
 (instance Pete Man)
-(instance Lie1 Lying)
+(instance Lie1 TellingALie)
 (agent Lie1 Mark)
 (destination Lie1 Pete)
 (refers Lie1 Mark)
@@ -3678,7 +3678,7 @@ Mark told Pete many lies about himself, which Pete included in his book. He shou
 ```
 (instance Mark Man)
 (instance Pete Man)
-(instance Lie1 Lying)
+(instance Lie1 TellingALie)
 (agent Lie1 Mark)
 (destination Lie1 Pete)
 (refers Lie1 Mark)
@@ -5296,7 +5296,7 @@ Fred was supposed to run the dishwasher, but he put it off, because he wanted to
 (instrument Watch1 TV1)
 (instance Show1 Broadcasting)
 (patient Watch1 Show1)
-(attribute Show1 Boring)
+(manner Show1 Boring)
 ;; 'he changed his mind and turned it on'.
 (instance TurnOn1 TurningOnDevice)
 (agent TurnOn1 Fred)
@@ -5338,7 +5338,7 @@ Fred was supposed to run the dishwasher, but he put it off, because he wanted to
 (instrument Watch1 TV1)
 (instance Show1 Broadcasting)
 (patient Watch1 Show1)
-(attribute Show1 Boring)
+(manner Show1 Boring)
 ;; 'he changed his mind and turned it off'.
 (instance TurnOff1 TurningOffDevice)
 (agent TurnOff1 Fred)

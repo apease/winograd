@@ -20,7 +20,7 @@
 (instance ConArtist1 Human)
 (instance Sam Man)
 ;; 'If the con artist had succeeded in fooling Sam'.
-(instance Fool1 Swindling)
+(instance Fool1 Defrauding)
 (agent Fool1 ConArtist1)
 (patient Fool1 Sam)
 ;; 'he would have gotten a lot of money'.

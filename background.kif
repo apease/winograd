@@ -622,7 +622,7 @@
     (instance ?P Putting)
     (patient ?P ?X)
     (destination ?P ?T)
-    (instance ?T WasteContainer))
+    (instance ?T Wastebasket))
   (not
     (attribute ?X Clean)))
 
@@ -813,14 +813,14 @@
 ;; WB64: a successful swindle enriches the swindler and costs the victim.
 (=>
   (and
-    (instance ?S Swindling)
+    (instance ?S Defrauding)
     (agent ?S ?A)
     (successAttribute ?S ?X MoneyGained))
   (equal ?X ?A))
 
 (=>
   (and
-    (instance ?S Swindling)
+    (instance ?S Defrauding)
     (patient ?S ?V)
     (successAttribute ?S ?X MoneyLost))
   (equal ?X ?V))
@@ -883,7 +883,7 @@
   (and
     (instance ?P Speaking)
     (agent ?P ?B)
-    (eventLocated ?P ?Y)
+    (subProcess ?P ?Y)
     (instance ?Y SocialParty))
   (not
     (attribute ?B Strange)))
@@ -1081,7 +1081,7 @@
 ;; writing by its writer.
 (=>
   (and
-    (instance ?L Lying)
+    (instance ?L TellingALie)
     (agent ?L ?A)
     (reasonAttribute ?L ?X Untruthful))
   (equal ?X ?A))
