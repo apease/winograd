@@ -2004,9 +2004,11 @@ They broadcast an announcement, but a subway came into the station and I couldn'
 (instance Hear1 Hearing)
 (agent Hear1 Speaker1)
 (manner Hear1 ProcessFailure)
-;; 'I couldn't hear over it'.
+;; 'I couldn't hear over it': over the noise it made.
 (patient Hear1 Announcement1)
-(heardOver Hear1 It1)
+(instance Noise1 RadiatingSound)
+(origin Noise1 It1)
+(heardOver Hear1 Noise1)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
   (equal It1 Announcement1)

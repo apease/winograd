@@ -562,11 +562,20 @@
   (not
     (manner ?S ProcessFailure)))
 
-;; WB48: what one hears something over is not what one hears.
+;; WB48: what one hears something over is not what one hears, and neither is
+;; the thing that makes that noise.
 (=>
   (heardOver ?H ?N)
   (not
     (patient ?H ?N)))
+
+(=>
+  (and
+    (heardOver ?H ?N)
+    (origin ?N ?SOURCE)
+    (patient ?H ?HEARD))
+  (not
+    (equal ?SOURCE ?HEARD)))
 
 ;; WB49: someone in a station does not fail to hear a train arriving there.
 (=>

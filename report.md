@@ -82,8 +82,15 @@ among others: `Thanking`, `Helping`, `Telephoning`, `Questioning`, `Answering`,
 `DrinkingWater`, `Backpack`, `PotOrPan`, `Compartment` (SUMO's documentation
 names a drawer as an example), `Stairway`, `Sculpture`, `Map`, `Library`.
 
-**New terms** (`winograd_terms.kif`), each with domains, documentation and a
-SUMO superclass or superrelation:
+**New terms** (`winograd_terms.kif`), each with domains, documentation, a
+SUMO superclass or superrelation, termFormat, and axioms that state at least
+what its documentation says: for example, `heardOver` says that one agent
+hears both the heard sound and the competing `RadiatingSound`, which an object
+in `Motion` gives off, and that a successful hearing tells the hearer something
+new; `Refusing` says that the requester desires something and believes the
+refuser can bring it about, and that the refuser says they will not.  Each
+`ComparativeQuality` has a rule tying the degree to what it measures, such as
+`desires` to drink vodka for `LikingForVodka`.  The new terms are:
 
 * connectives: `reasonAttribute`, `resultAttribute`, `concessiveAttribute`,
   `inSpiteOf`;
