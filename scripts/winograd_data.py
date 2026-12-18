@@ -924,7 +924,7 @@ PROBLEMS += [
                "(reasonAttribute Go1 It1 Safe)"], ["WB90"]),
     P(142, "ocean_beach_dangerous", "It1", ["Lake1", "OceanBeach1"],
       SHARK + [";; 'so it was a dangerous place to swim'.",
-               "(reasonAttribute Go1 It1 Unsafe)"], ["WB90"]),
+               "(reasonAttribute Go1 It1 Dangerous)"], ["WB90"]),
     P(143, "shepherds_like_golfers", "They1", ["Shepherds1", "Sheep1"],
       SHEPHERDS + [";; 'they ended up looking more like golfers'.",
                    "(looksLike They1 Human)"], ["WB91"]),
@@ -1726,3 +1726,13 @@ PROBLEMS += [
       PASSWORD + [";; 'as it was easy to remember'.",
                   "(reasonAttribute Change1 It1 EasyToRemember)"], ["WB159"]),
 ]
+
+# Problems left out of the tests: their answers ascribe emotions or character
+# traits to animals, which is anthropomorphization.  Their formalizations above
+# are kept for reference.
+EXCLUDED = {
+    89: "ascribes impatience to a cat",
+    90: "ascribes caution to a mouse",
+    157: "ascribes boldness to foxes",
+    158: "ascribes nervousness to chickens",
+}

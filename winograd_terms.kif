@@ -144,6 +144,7 @@ which would normally be a reason against ?PROC: 'although ?OBJ is ?ATTR'.")
 ?A did better than ?B in ?PROC, e.g. on a test.")
 (termFormat EnglishWrittenLanguage outperforms "outperforms")
 (format EnglishWrittenLanguage outperforms "%1 does %n outperform %2 in %3")
+(relatedInternalConcept outperforms Contest)
 
 (=>
   (outperforms ?A ?B ?PROC)
@@ -201,6 +202,7 @@ which would normally be a reason against ?PROC: 'although ?OBJ is ?ATTR'.")
 &%Hearing ?HEAR is of something else, against the competing sound of ?NOISE.")
 (termFormat EnglishWrittenLanguage heardOver "heard over")
 (format EnglishWrittenLanguage heardOver "%1 is %n heard over %2")
+(relatedInternalConcept heardOver Hearing)
 
 (=>
   (and
@@ -222,6 +224,7 @@ which would normally be a reason against ?PROC: 'although ?OBJ is ?ATTR'.")
 blocks the passage through ?CONDUIT.")
 (termFormat EnglishWrittenLanguage clogs "clogs")
 (format EnglishWrittenLanguage clogs "%1 does %n clog %2")
+(relatedInternalConcept clogs Drain)
 
 (=>
   (clogs ?STUFF ?CONDUIT)
@@ -245,6 +248,7 @@ blocks the passage through ?CONDUIT.")
 that ?A has to be moved before ?B can be moved.")
 (termFormat EnglishWrittenLanguage mustBeMovedBefore "must be moved before")
 (format EnglishWrittenLanguage mustBeMovedBefore "%1 must %n be moved before %2")
+(relatedInternalConcept mustBeMovedBefore Putting)
 
 (=>
   (mustBeMovedBefore ?A ?B)
@@ -289,6 +293,7 @@ for.  The &%agent refuses; the &%destination is the one refused.")
 (documentation Advocating EnglishWrittenLanguage "Publicly arguing for a course of action;
 what is advocated is what the &%Advocating &%refers to.")
 (termFormat EnglishWrittenLanguage Advocating "advocating")
+(relatedInternalConcept Advocating Persuading)
 
 (=>
   (and
@@ -302,6 +307,7 @@ what is advocated is what the &%Advocating &%refers to.")
 (documentation Overtaking EnglishWrittenLanguage "A &%Translocation in which the &%patient
 moves past the &%overtaken object, which is moving in the same direction.")
 (termFormat EnglishWrittenLanguage Overtaking "overtaking")
+(relatedInternalConcept Overtaking overtaken)
 
 (=>
   (and
@@ -337,6 +343,7 @@ the object moved past in the &%Overtaking ?O.")
 (documentation Lifting EnglishWrittenLanguage "A &%Transfer in which the &%agent raises the
 &%patient off the ground.")
 (termFormat EnglishWrittenLanguage Lifting "lifting")
+(relatedInternalConcept Lifting Heavy)
 
 (=>
   (and
@@ -354,6 +361,7 @@ the object moved past in the &%Overtaking ?O.")
 (documentation Yelling EnglishWrittenLanguage "&%Speaking loudly and angrily at the
 &%destination.")
 (termFormat EnglishWrittenLanguage Yelling "yelling")
+(relatedInternalConcept Yelling Anger)
 
 (=>
   (and
@@ -390,6 +398,7 @@ tries to ease the distress of the &%patient.")
 (documentation Bullying EnglishWrittenLanguage "A &%SocialInteraction in which the &%agent
 repeatedly intimidates or harms the &%patient, who is weaker.")
 (termFormat EnglishWrittenLanguage Bullying "bullying")
+(relatedInternalConcept Bullying Threatening)
 
 (=>
   (and
@@ -442,6 +451,7 @@ frees the &%patient from harm or danger.")
 (documentation Persuading EnglishWrittenLanguage "A &%LinguisticCommunication in which the
 &%agent tries to make the &%destination believe something.")
 (termFormat EnglishWrittenLanguage Persuading "persuading")
+(relatedInternalConcept Persuading Advocating)
 
 (=>
   (and
@@ -474,6 +484,7 @@ frees the &%patient from harm or danger.")
 (documentation IgnoringAFavor EnglishWrittenLanguage "Acting as though a favor one received
 had never happened.  The &%agent is the one who received the favor.")
 (termFormat EnglishWrittenLanguage IgnoringAFavor "ignoring a favor")
+(relatedInternalConcept IgnoringAFavor Ungrateful)
 
 (=>
   (and
@@ -493,6 +504,7 @@ had never happened.  The &%agent is the one who received the favor.")
 (documentation TrafficAccident EnglishWrittenLanguage "An accident in which a road vehicle
 collides with something.")
 (termFormat EnglishWrittenLanguage TrafficAccident "traffic accident")
+(relatedInternalConcept TrafficAccident Driving)
 
 (=>
   (instance ?ACC TrafficAccident)
@@ -509,6 +521,7 @@ collides with something.")
 (documentation Trophy EnglishWrittenLanguage "An &%Artifact, such as a cup or statuette,
 awarded to the winner of a &%Contest.")
 (termFormat EnglishWrittenLanguage Trophy "trophy")
+(relatedInternalConcept Trophy Won)
 
 (=>
   (instance ?T Trophy)
@@ -521,6 +534,7 @@ awarded to the winner of a &%Contest.")
 (documentation Suitcase EnglishWrittenLanguage "A &%Container with a handle, for carrying
 clothes and belongings when traveling.")
 (termFormat EnglishWrittenLanguage Suitcase "suitcase")
+(relatedInternalConcept Suitcase Carrying)
 
 (=>
   (instance ?S Suitcase)
@@ -532,6 +546,7 @@ clothes and belongings when traveling.")
 (subclass Stage StationaryArtifact)
 (documentation Stage EnglishWrittenLanguage "A raised platform on which performers stand.")
 (termFormat EnglishWrittenLanguage Stage "stage")
+(relatedInternalConcept Stage Performance)
 
 (=>
   (instance ?S Stage)
@@ -545,6 +560,7 @@ clothes and belongings when traveling.")
 (documentation Bookcase EnglishWrittenLanguage "A piece of &%Furniture with shelves for
 holding books.")
 (termFormat EnglishWrittenLanguage Bookcase "bookcase")
+(relatedInternalConcept Bookcase Book)
 
 (=>
   (instance ?B Bookcase)
@@ -565,6 +581,7 @@ holding books.")
 (documentation Drain EnglishWrittenLanguage "An &%Artifact, a pipe or opening, through which
 waste water flows away.")
 (termFormat EnglishWrittenLanguage Drain "drain")
+(relatedInternalConcept Drain clogs)
 
 (=>
   (instance ?D Drain)
@@ -577,6 +594,7 @@ waste water flows away.")
 (subclass Rag Fabric)
 (documentation Rag EnglishWrittenLanguage "A piece of old cloth, used for cleaning.")
 (termFormat EnglishWrittenLanguage Rag "rag")
+(relatedInternalConcept Rag Cleaning)
 
 (=>
   (instance ?R Rag)
@@ -591,6 +609,7 @@ waste water flows away.")
 (documentation Pillar EnglishWrittenLanguage "A tall vertical structure that supports part of
 a building.")
 (termFormat EnglishWrittenLanguage Pillar "pillar")
+(relatedInternalConcept Pillar Building)
 
 (=>
   (instance ?P Pillar)
@@ -604,6 +623,9 @@ a building.")
 (documentation LivingRoom EnglishWrittenLanguage "A &%Room of a residence for relaxing and
 receiving guests.")
 (termFormat EnglishWrittenLanguage LivingRoom "living room")
+(disjoint LivingRoom Kitchen)
+(disjoint LivingRoom Bedroom)
+(disjoint LivingRoom Bathroom)
 
 (=>
   (instance ?L LivingRoom)
@@ -675,6 +697,7 @@ issue.")
 (documentation HighlyPlaced EnglishWrittenLanguage "Located high above the ground or floor,
 e.g. a high shelf.")
 (termFormat EnglishWrittenLanguage HighlyPlaced "highly placed")
+(relatedInternalConcept HighlyPlaced Above)
 
 (=>
   (attribute ?X HighlyPlaced)
@@ -687,6 +710,7 @@ e.g. a high shelf.")
 (instance Heavy SizeAttribute)
 (documentation Heavy EnglishWrittenLanguage "Of great weight, relative to what is at issue.")
 (termFormat EnglishWrittenLanguage Heavy "heavy")
+(relatedInternalConcept Heavy Lightened)
 
 (=>
   (and
@@ -777,6 +801,7 @@ began a race or other &%Contest badly.")
 (instance Unanchored RelationalAttribute)
 (documentation Unanchored EnglishWrittenLanguage "Not fastened to what it rests on.")
 (termFormat EnglishWrittenLanguage Unanchored "unanchored")
+(relatedInternalConcept Unanchored Anchor)
 
 (=>
   (and
@@ -792,6 +817,7 @@ began a race or other &%Contest badly.")
 (instance Unlevel ShapeAttribute)
 (documentation Unlevel EnglishWrittenLanguage "Of a surface: not horizontal, tilted.")
 (termFormat EnglishWrittenLanguage Unlevel "unlevel")
+(contraryAttribute Unlevel Flat)
 
 (=>
   (and
@@ -820,6 +846,7 @@ do.")
 (documentation Unavailable EnglishWrittenLanguage "Not free or reachable to take part in
 something, e.g. to take a telephone call.")
 (termFormat EnglishWrittenLanguage Unavailable "unavailable")
+(relatedInternalConcept Unavailable Accessible)
 
 (=>
   (and
@@ -863,6 +890,7 @@ from where something happens.")
 (instance Nosy TraitAttribute)
 (documentation Nosy EnglishWrittenLanguage "Prying into other people's affairs.")
 (termFormat EnglishWrittenLanguage Nosy "nosy")
+(relatedInternalConcept Nosy Indiscreet)
 
 (=>
   (attribute ?A Nosy)
@@ -878,6 +906,7 @@ from where something happens.")
 (instance Indiscreet TraitAttribute)
 (documentation Indiscreet EnglishWrittenLanguage "Revealing what should be kept private.")
 (termFormat EnglishWrittenLanguage Indiscreet "indiscreet")
+(relatedInternalConcept Indiscreet Nosy)
 
 (=>
   (attribute ?A Indiscreet)
@@ -889,6 +918,7 @@ from where something happens.")
 (instance Accessible RelationalAttribute)
 (documentation Accessible EnglishWrittenLanguage "Within easy reach; handy.")
 (termFormat EnglishWrittenLanguage Accessible "accessible")
+(relatedInternalConcept Accessible Unavailable)
 
 (=>
   (attribute ?X Accessible)
@@ -902,6 +932,7 @@ from where something happens.")
 (instance Lightened RelationalAttribute)
 (documentation Lightened EnglishWrittenLanguage "Made lighter in weight than before.")
 (termFormat EnglishWrittenLanguage Lightened "lightened")
+(relatedInternalConcept Lightened Heavy)
 
 (=>
   (attribute ?X Lightened)
@@ -931,6 +962,7 @@ from where something happens.")
 (instance HighQuality SubjectiveAssessmentAttribute)
 (documentation HighQuality EnglishWrittenLanguage "Very good of its kind.")
 (termFormat EnglishWrittenLanguage HighQuality "high quality")
+(relatedInternalConcept HighQuality Expensive)
 
 (=>
   (attribute ?X HighQuality)
@@ -944,6 +976,7 @@ from where something happens.")
 (instance Brief TimeAttribute)
 (documentation Brief EnglishWrittenLanguage "Of a &%Process: lasting a short time.")
 (termFormat EnglishWrittenLanguage Brief "brief")
+(relatedInternalConcept Brief Prompt)
 
 (=>
   (manner ?PROC Brief)
@@ -992,6 +1025,7 @@ than scheduled.")
 (documentation Generous EnglishWrittenLanguage "Willing to give money, help or time to
 others.")
 (termFormat EnglishWrittenLanguage Generous "generous")
+(contraryAttribute Generous Greedy)
 
 (=>
   (attribute ?A Generous)
@@ -1062,6 +1096,19 @@ or other aims.")
 (documentation counterfactualAttribute EnglishWrittenLanguage "(counterfactualAttribute
 ?PROC ?OBJ ?ATTR) means that had ?PROC not occurred as it did, ?OBJ would have
 the &%Attribute ?ATTR: 'if ?PROC hadn't happened, ?OBJ would be ?ATTR'.")
+(termFormat EnglishWrittenLanguage counterfactualAttribute "counterfactual attribute")
+(format EnglishWrittenLanguage counterfactualAttribute "had %1 not happened, %2 would %n be %3")
+(relatedInternalConcept counterfactualAttribute resultAttribute)
+
+(=>
+  (and
+    (counterfactualAttribute ?PROC ?OBJ ?ATTR)
+    (instance ?OBJ Object))
+  (holdsDuring
+    (ImmediateFutureFn
+      (WhenFn ?PROC))
+    (not
+      (attribute ?OBJ ?ATTR))))
 
 (instance successAttribute TernaryPredicate)
 (domain successAttribute 1 Process)
@@ -1070,6 +1117,13 @@ the &%Attribute ?ATTR: 'if ?PROC hadn't happened, ?OBJ would be ?ATTR'.")
 (documentation successAttribute EnglishWrittenLanguage "(successAttribute ?PROC ?OBJ
 ?ATTR) means that had the attempt ?PROC succeeded, ?OBJ would have the
 &%Attribute ?ATTR.")
+(termFormat EnglishWrittenLanguage successAttribute "success attribute")
+(format EnglishWrittenLanguage successAttribute "had %1 succeeded, %2 would %n be %3")
+(relatedInternalConcept successAttribute resultAttribute)
+
+(=>
+  (successAttribute ?PROC ?OBJ ?ATTR)
+  (instance ?PROC IntentionalProcess))
 
 (instance perceivedAs TernaryPredicate)
 (domain perceivedAs 1 Process)
@@ -1078,83 +1132,387 @@ the &%Attribute ?ATTR: 'if ?PROC hadn't happened, ?OBJ would be ?ATTR'.")
 (documentation perceivedAs EnglishWrittenLanguage "(perceivedAs ?PERC ?OBJ ?ATTR) means
 that in the &%Perception ?PERC, ?OBJ appeared to its perceiver to have the
 &%Attribute ?ATTR.")
+(termFormat EnglishWrittenLanguage perceivedAs "perceived as")
+(format EnglishWrittenLanguage perceivedAs "in %1, %2 is %n perceived as %3")
+(relatedInternalConcept perceivedAs Perception)
+
+(=>
+  (perceivedAs ?PERC ?OBJ ?ATTR)
+  (and
+    (instance ?PERC Perception)
+    (patient ?PERC ?OBJ)))
+
+(=>
+  (and
+    (perceivedAs ?PERC ?OBJ ?ATTR)
+    (experiencer ?PERC ?AGENT))
+  (holdsDuring
+    (WhenFn ?PERC)
+    (believes ?AGENT
+      (property ?OBJ ?ATTR))))
 
 (subclass GoodLuck Process)
 (documentation GoodLuck EnglishWrittenLanguage "A run of events that turn out
 favorably for its &%experiencer by chance.")
+(termFormat EnglishWrittenLanguage GoodLuck "good luck")
+(relatedInternalConcept GoodLuck Lucky)
+
+(=>
+  (instance ?LUCK GoodLuck)
+  (not
+    (exists (?AGENT)
+      (agent ?LUCK ?AGENT))))
 
 
 (subclass Intervening IntentionalProcess)
 (documentation Intervening EnglishWrittenLanguage "An attempt by the &%agent to stop
 another agent's &%Process, the &%patient.")
+(termFormat EnglishWrittenLanguage Intervening "intervening")
+(relatedInternalConcept Intervening Rescuing)
+
+(=>
+  (and
+    (instance ?INT Intervening)
+    (agent ?INT ?AGENT)
+    (patient ?INT ?PROC))
+  (and
+    (instance ?PROC Process)
+    (not
+      (agent ?PROC ?AGENT))))
+
+(=>
+  (and
+    (instance ?INT Intervening)
+    (agent ?INT ?AGENT)
+    (patient ?INT ?PROC))
+  (hasPurposeForAgent ?INT ?AGENT
+    (exists (?END)
+      (and
+        (instance ?END Process)
+        (causes ?INT ?END)
+        (meetsTemporally
+          (WhenFn ?PROC)
+          (WhenFn ?INT))))))
 
 (subclass ImitatingABark Vocalizing)
 (documentation ImitatingABark EnglishWrittenLanguage "A non-canine making a sound like
 a dog's bark.  Unlike &%Barking, its agent need not be a &%Canine.")
+(termFormat EnglishWrittenLanguage ImitatingABark "imitating a bark")
+(relatedInternalConcept ImitatingABark Barking)
+
+(=>
+  (instance ?IMIT ImitatingABark)
+  (not
+    (instance ?IMIT Barking)))
+
+(=>
+  (and
+    (instance ?IMIT ImitatingABark)
+    (agent ?IMIT ?AGENT)
+    (instance ?AGENT Animal))
+  (not
+    (instance ?AGENT Canine)))
 
 (subclass Juggling RecreationOrExercise)
 (documentation Juggling EnglishWrittenLanguage "Keeping several objects, the
 &%patient, in the air by repeatedly throwing and catching them.")
+(termFormat EnglishWrittenLanguage Juggling "juggling")
+(relatedInternalConcept Juggling Throwing)
+
+(=>
+  (and
+    (instance ?JUG Juggling)
+    (patient ?JUG ?OBJ))
+  (exists (?THROW ?CATCH)
+    (and
+      (instance ?THROW Throwing)
+      (instance ?CATCH Catching)
+      (patient ?THROW ?OBJ)
+      (patient ?CATCH ?OBJ)
+      (subProcess ?THROW ?JUG)
+      (subProcess ?CATCH ?JUG))))
 
 
 (subclass ChewingGum Food)
 (documentation ChewingGum EnglishWrittenLanguage "A soft, sticky confection that is
 chewed but not swallowed.")
+(termFormat EnglishWrittenLanguage ChewingGum "chewing gum")
+(relatedInternalConcept ChewingGum Chewing)
+
+(=>
+  (instance ?GUM ChewingGum)
+  (capability Chewing patient ?GUM))
+
+(=>
+  (and
+    (instance ?GUM ChewingGum)
+    (instance ?CHEW Chewing)
+    (patient ?CHEW ?GUM)
+    (agent ?CHEW ?AGENT))
+  (hasPurposeForAgent ?GUM ?AGENT
+    (not
+      (exists (?SWALLOW)
+        (and
+          (instance ?SWALLOW Swallowing)
+          (patient ?SWALLOW ?GUM))))))
 
 (instance Departed RelationalAttribute)
 (documentation Departed EnglishWrittenLanguage "Having left the place in question.")
+(termFormat EnglishWrittenLanguage Departed "departed")
+(relatedInternalConcept Departed Arrived)
+
+(=>
+  (attribute ?X Departed)
+  (exists (?LEAVE)
+    (and
+      (instance ?LEAVE Leaving)
+      (or
+        (agent ?LEAVE ?X)
+        (patient ?LEAVE ?X)))))
 
 (instance Arrived RelationalAttribute)
 (documentation Arrived EnglishWrittenLanguage "Having reached the place in question.")
+(termFormat EnglishWrittenLanguage Arrived "arrived")
+
+(=>
+  (attribute ?X Arrived)
+  (exists (?ARRIVE)
+    (and
+      (instance ?ARRIVE Arriving)
+      (or
+        (agent ?ARRIVE ?X)
+        (patient ?ARRIVE ?X)))))
 
 (instance MoneyGained RelationalAttribute)
 (documentation MoneyGained EnglishWrittenLanguage "Having obtained a sum of money.")
+(termFormat EnglishWrittenLanguage MoneyGained "money gained")
+(contraryAttribute MoneyGained MoneyLost)
+
+(=>
+  (attribute ?A MoneyGained)
+  (exists (?GET ?MONEY)
+    (and
+      (instance ?GET Getting)
+      (destination ?GET ?A)
+      (patient ?GET ?MONEY)
+      (instance ?MONEY Currency))))
 
 (instance MoneyLost RelationalAttribute)
 (documentation MoneyLost EnglishWrittenLanguage "Having been deprived of a sum of money.")
+(termFormat EnglishWrittenLanguage MoneyLost "money lost")
+
+(=>
+  (attribute ?A MoneyLost)
+  (exists (?LOSS ?MONEY)
+    (and
+      (instance ?LOSS Transfer)
+      (origin ?LOSS ?A)
+      (patient ?LOSS ?MONEY)
+      (instance ?MONEY Currency))))
 
 (instance Impatient TraitAttribute)
 (documentation Impatient EnglishWrittenLanguage "Unwilling to wait.")
+(termFormat EnglishWrittenLanguage Impatient "impatient")
+(relatedInternalConcept Impatient Annoyance)
+
+(=>
+  (attribute ?A Impatient)
+  (instance ?A Human))
+
+(=>
+  (and
+    (attribute ?A Impatient)
+    (experiencer ?PROC ?A)
+    (manner ?PROC Delayed))
+  (holdsDuring
+    (WhenFn ?PROC)
+    (attribute ?A Annoyance)))
 
 (instance Cautious TraitAttribute)
 (documentation Cautious EnglishWrittenLanguage "Careful to avoid danger.")
+(termFormat EnglishWrittenLanguage Cautious "cautious")
+(contraryAttribute Cautious Bold)
+
+(=>
+  (attribute ?A Cautious)
+  (instance ?A Human))
+
+(=>
+  (attribute ?A Cautious)
+  (desires ?A
+    (not
+      (exists (?X)
+        (inDangerFrom ?A ?X)))))
 
 (instance Charming SubjectiveAssessmentAttribute)
 (documentation Charming EnglishWrittenLanguage "Pleasing and attractive.")
+(termFormat EnglishWrittenLanguage Charming "charming")
+(relatedInternalConcept Charming Happiness)
+
+(=>
+  (attribute ?X Charming)
+  (exists (?SEE ?AGENT)
+    (and
+      (instance ?SEE Perception)
+      (patient ?SEE ?X)
+      (experiencer ?SEE ?AGENT)
+      (holdsDuring
+        (WhenFn ?SEE)
+        (attribute ?AGENT Happiness)))))
 
 (instance Strange SubjectiveAssessmentAttribute)
 (documentation Strange EnglishWrittenLanguage "Of an agent: behaving in an unusual and
 unexpected way.")
+(termFormat EnglishWrittenLanguage Strange "strange")
+(relatedInternalConcept Strange Remarkable)
+
+(=>
+  (attribute ?X Strange)
+  (exists (?PERC)
+    (and
+      (instance ?PERC Perception)
+      (perceivedAs ?PERC ?X Strange))))
 
 (instance Tasty TasteAttribute)
 (documentation Tasty EnglishWrittenLanguage "Pleasant to eat.")
+(termFormat EnglishWrittenLanguage Tasty "tasty")
+(relatedInternalConcept Tasty Eating)
+
+(=>
+  (attribute ?X Tasty)
+  (instance ?X Food))
 
 (instance Annoying SubjectiveAssessmentAttribute)
 (documentation Annoying EnglishWrittenLanguage "Causing others &%Annoyance.")
+(termFormat EnglishWrittenLanguage Annoying "annoying")
+(relatedInternalConcept Annoying Annoyance)
+
+(=>
+  (property ?X Annoying)
+  (exists (?PERC ?AGENT)
+    (and
+      (instance ?PERC Perception)
+      (patient ?PERC ?X)
+      (experiencer ?PERC ?AGENT)
+      (holdsDuring
+        (WhenFn ?PERC)
+        (attribute ?AGENT Annoyance)))))
 
 (instance Impressive SubjectiveAssessmentAttribute)
 (documentation Impressive EnglishWrittenLanguage "Causing admiration in others.")
+(termFormat EnglishWrittenLanguage Impressive "impressive")
+(relatedInternalConcept Impressive admires)
+
+(=>
+  (property ?X Impressive)
+  (exists (?PERC ?AGENT)
+    (and
+      (instance ?PERC Perception)
+      (patient ?PERC ?X)
+      (experiencer ?PERC ?AGENT))))
 
 (instance Ill BiologicalAttribute)
 (documentation Ill EnglishWrittenLanguage "Suffering from a &%DiseaseOrSyndrome; not
 &%Healthy.")
+(termFormat EnglishWrittenLanguage Ill "ill")
+(contraryAttribute Ill Healthy)
+
+(=>
+  (attribute ?X Ill)
+  (instance ?X Organism))
+
+(=>
+  (attribute ?X Ill)
+  (exists (?DIS)
+    (and
+      (instance ?DIS DiseaseOrSyndrome)
+      (attribute ?X ?DIS))))
 
 (instance Underage RelationalAttribute)
 (documentation Underage EnglishWrittenLanguage "Below the age at which an activity is
 considered appropriate.")
+(termFormat EnglishWrittenLanguage Underage "underage")
+(relatedInternalConcept Underage HumanChild)
+
+(=>
+  (attribute ?X Underage)
+  (instance ?X Human))
+
+(=>
+  (and
+    (attribute ?X Underage)
+    (age ?X ?AGE))
+  (lessThan ?AGE
+    (MeasureFn 21 YearDuration)))
 
 (instance Snobbish TraitAttribute)
 (documentation Snobbish EnglishWrittenLanguage "Looking down on people thought to be
 of lower social standing.")
+(termFormat EnglishWrittenLanguage Snobbish "snobbish")
+(relatedInternalConcept Snobbish Arrogance)
+
+(=>
+  (attribute ?X Snobbish)
+  (instance ?X Human))
+
+(=>
+  (attribute ?X Snobbish)
+  (exists (?OTHER)
+    (and
+      (instance ?OTHER Human)
+      (dislikes ?X ?OTHER))))
 
 (instance Untruthful TraitAttribute)
 (documentation Untruthful EnglishWrittenLanguage "Inclined to say what is false.")
+(termFormat EnglishWrittenLanguage Untruthful "untruthful")
+(relatedInternalConcept Untruthful TellingALie)
+
+(=>
+  (attribute ?X Untruthful)
+  (instance ?X Human))
+
+(=>
+  (attribute ?X Untruthful)
+  (exists (?LIE)
+    (and
+      (instance ?LIE TellingALie)
+      (agent ?LIE ?X))))
 
 (instance Credulous TraitAttribute)
 (documentation Credulous EnglishWrittenLanguage "Too ready to believe what one is told.")
+(termFormat EnglishWrittenLanguage Credulous "credulous")
+(relatedInternalConcept Credulous believes)
+
+(=>
+  (attribute ?X Credulous)
+  (instance ?X Human))
+
+(=>
+  (attribute ?X Credulous)
+  (exists (?LIE)
+    (and
+      (instance ?LIE TellingALie)
+      (destination ?LIE ?X)
+      (believes ?X
+        (exists (?WHAT)
+          (refers ?LIE ?WHAT))))))
 
 (instance Popular SubjectiveAssessmentAttribute)
 (documentation Popular EnglishWrittenLanguage "Liked or enjoyed by many people.")
+(termFormat EnglishWrittenLanguage Popular "popular")
+(contraryAttribute Popular Unpopular)
+(relatedInternalConcept Popular Famous)
+
+(=>
+  (attribute ?X Popular)
+  (exists (?GROUP)
+    (and
+      (instance ?GROUP GroupOfPeople)
+      (forall (?MEMBER)
+        (=>
+          (member ?MEMBER ?GROUP)
+          (not
+            (dislikes ?MEMBER ?X)))))))
 
 ;; --------------------------------------------------- batch 3: WSC 121-160
 
@@ -1164,68 +1522,242 @@ of lower social standing.")
 (documentation favoritePiece EnglishWrittenLanguage "(favoritePiece ?AGENT ?PIECE) means
 that the &%MusicalComposition ?PIECE is one of ?AGENT's favorites, one she has
 long loved.")
+(termFormat EnglishWrittenLanguage favoritePiece "favorite piece")
+(format EnglishWrittenLanguage favoritePiece "%2 is %n a favorite piece of %1")
+(relatedInternalConcept favoritePiece MusicalComposition)
+
+(=>
+  (favoritePiece ?AGENT ?PIECE)
+  (not
+    (dislikes ?AGENT ?PIECE)))
 
 (instance looksLike BinaryPredicate)
 (domain looksLike 1 Object)
-(domain looksLike 2 Class)
+(domain looksLike 2 SetOrClass)
 (documentation looksLike EnglishWrittenLanguage "(looksLike ?OBJ ?CLASS) means that ?OBJ
 (e.g. as depicted) looks more like an instance of ?CLASS than like what it is.")
+(termFormat EnglishWrittenLanguage looksLike "looks like")
+(format EnglishWrittenLanguage looksLike "%1 does %n look like a %2")
+(relatedInternalConcept looksLike perceivedAs)
+
+(=>
+  (looksLike ?OBJ ?CLASS)
+  (not
+    (instance ?OBJ ?CLASS)))
+
+(=>
+  (looksLike ?OBJ ?CLASS)
+  (exists (?SEE ?AGENT)
+    (and
+      (instance ?SEE Seeing)
+      (patient ?SEE ?OBJ)
+      (experiencer ?SEE ?AGENT)
+      (holdsDuring
+        (WhenFn ?SEE)
+        (believes ?AGENT
+          (instance ?OBJ ?CLASS))))))
 
 (instance influences BinaryPredicate)
 (domain influences 1 CognitiveAgent)
 (domain influences 2 CognitiveAgent)
 (documentation influences EnglishWrittenLanguage "(influences ?A ?B) means that the
 thought or work of ?A shaped that of ?B.")
+(termFormat EnglishWrittenLanguage influences "influences")
+(format EnglishWrittenLanguage influences "%1 does %n influence %2")
+(relatedInternalConcept influences influenceOnWritingOf)
+
+(=>
+  (influences ?A ?B)
+  (not
+    (equal ?A ?B)))
+
+(=>
+  (influences ?A ?B)
+  (exists (?PROC ?PROC2)
+    (and
+      (agent ?PROC ?A)
+      (causes ?PROC ?PROC2)
+      (agent ?PROC2 ?B))))
 
 (subclass SandCastle Artifact)
 (documentation SandCastle EnglishWrittenLanguage "A model of a castle built of wet sand,
 usually on a beach.")
+(termFormat EnglishWrittenLanguage SandCastle "sand castle")
+(relatedInternalConcept SandCastle Soil)
+
+(=>
+  (instance ?SC SandCastle)
+  (material Soil ?SC))
 
 (subclass KnockingOver Motion)
 (documentation KnockingOver EnglishWrittenLanguage "Making the &%patient fall from an
 upright position.")
+(termFormat EnglishWrittenLanguage KnockingOver "knocking over")
+(relatedInternalConcept KnockingOver Falling)
+
+(=>
+  (and
+    (instance ?KNOCK KnockingOver)
+    (patient ?KNOCK ?OBJ))
+  (exists (?FALL)
+    (and
+      (instance ?FALL Falling)
+      (experiencer ?FALL ?OBJ)
+      (causes ?KNOCK ?FALL))))
 
 (subclass Knocking Impacting)
 (documentation Knocking EnglishWrittenLanguage "Striking a &%Door, the &%patient, to ask
 to be let in or to get the attention of someone inside.")
+(termFormat EnglishWrittenLanguage Knocking "knocking")
+(relatedInternalConcept Knocking gotNoAnswerTo)
+
+(=>
+  (and
+    (instance ?KNOCK Knocking)
+    (patient ?KNOCK ?DOOR))
+  (instance ?DOOR Door))
+
+(=>
+  (and
+    (instance ?KNOCK Knocking)
+    (agent ?KNOCK ?AGENT))
+  (exists (?INSIDE)
+    (hasPurposeForAgent ?KNOCK ?AGENT
+      (exists (?ANSWER)
+        (and
+          (instance ?ANSWER Communication)
+          (agent ?ANSWER ?INSIDE)
+          (destination ?ANSWER ?AGENT))))))
 
 (instance Broken PhysicalAttribute)
 (documentation Broken EnglishWrittenLanguage "Damaged so that it no longer works.")
+(termFormat EnglishWrittenLanguage Broken "broken")
+(relatedInternalConcept Broken Repairing)
+
+(=>
+  (attribute ?X Broken)
+  (instance ?X Artifact))
+
+(=>
+  (attribute ?X Broken)
+  (exists (?DAMAGE)
+    (and
+      (instance ?DAMAGE Damaging)
+      (patient ?DAMAGE ?X))))
 
 (instance Blocked RelationalAttribute)
 (documentation Blocked EnglishWrittenLanguage "Of a way: obstructed so that it cannot be
 passed.")
+(termFormat EnglishWrittenLanguage Blocked "blocked")
+(relatedInternalConcept Blocked hinders)
+
+(=>
+  (attribute ?WAY Blocked)
+  (not
+    (exists (?MOVE)
+      (and
+        (instance ?MOVE Translocation)
+        (path ?MOVE ?WAY)))))
 
 (instance OutInSky RelationalAttribute)
 (documentation OutInSky EnglishWrittenLanguage "Of a celestial body: visible in the sky,
 not hidden by clouds.")
+(termFormat EnglishWrittenLanguage OutInSky "out in the sky")
+(relatedInternalConcept OutInSky Seeing)
+
+(=>
+  (attribute ?BODY OutInSky)
+  (instance ?BODY AstronomicalBody))
 
 (instance Safe SubjectiveAssessmentAttribute)
 (documentation Safe EnglishWrittenLanguage "Free of danger.")
+(termFormat EnglishWrittenLanguage Safe "safe")
+(contraryAttribute Safe Dangerous)
 
-(instance Unsafe SubjectiveAssessmentAttribute)
-(documentation Unsafe EnglishWrittenLanguage "Dangerous.")
+(=>
+  (attribute ?X Safe)
+  (not
+    (exists (?HARM)
+      (and
+        (instance ?HARM Damaging)
+        (instrument ?HARM ?X)))))
+
 
 (instance EagerToLearn PsychologicalAttribute)
 (documentation EagerToLearn EnglishWrittenLanguage "Strongly wanting to learn or acquire
 a skill.")
+(termFormat EnglishWrittenLanguage EagerToLearn "eager to learn")
+(relatedInternalConcept EagerToLearn Learning)
+
+(=>
+  (attribute ?A EagerToLearn)
+  (desires ?A
+    (exists (?LEARN)
+      (and
+        (instance ?LEARN Learning)
+        (agent ?LEARN ?A)))))
 
 (instance Proficient PsychologicalAttribute)
 (documentation Proficient EnglishWrittenLanguage "Having a skill to a high degree.")
+(termFormat EnglishWrittenLanguage Proficient "proficient")
+(relatedInternalConcept Proficient hasSkill)
+
+(=>
+  (attribute ?A Proficient)
+  (exists (?CLASS)
+    (and
+      (subclass ?CLASS Process)
+      (hasSkill ?CLASS ?A))))
 
 (instance Unprepared RelationalAttribute)
 (documentation Unprepared EnglishWrittenLanguage "Of an agent: not ready for what is
 coming.")
+(termFormat EnglishWrittenLanguage Unprepared "unprepared")
+(contraryAttribute Unprepared WellPrepared)
+
+(=>
+  (attribute ?A Unprepared)
+  (instance ?A AutonomousAgent))
 
 (instance Insufficient RelationalAttribute)
 (documentation Insufficient EnglishWrittenLanguage "Of a provision or equipment: not
 enough for its purpose.")
+(termFormat EnglishWrittenLanguage Insufficient "insufficient")
+(relatedInternalConcept Insufficient TooFew)
+
+(=>
+  (attribute ?X Insufficient)
+  (exists (?NEED ?AGENT)
+    (and
+      (needs ?AGENT ?NEED)
+      (not
+        (equal ?NEED ?X)))))
 
 (instance Thick ShapeAttribute)
 (documentation Thick EnglishWrittenLanguage "Large in diameter or cross-section.")
+(termFormat EnglishWrittenLanguage Thick "thick")
+(relatedInternalConcept Thick Wide)
+
+(=>
+  (attribute ?X Thick)
+  (exists (?D)
+    (diameter ?X ?D)))
 
 (instance Bold TraitAttribute)
 (documentation Bold EnglishWrittenLanguage "Willing to take risks; not afraid.")
+(termFormat EnglishWrittenLanguage Bold "bold")
+(relatedInternalConcept Bold Fear)
+
+(=>
+  (attribute ?A Bold)
+  (instance ?A Human))
+
+(=>
+  (and
+    (attribute ?A Bold)
+    (inDangerFrom ?A ?X))
+  (not
+    (attribute ?A Fear)))
 
 ;; --------------------------------------------------- batch 4: WSC 161-200
 
@@ -1235,141 +1767,546 @@ enough for its purpose.")
 (domain attributeAt 3 Attribute)
 (documentation attributeAt EnglishWrittenLanguage "(attributeAt ?OBJ ?PROC ?ATTR) means
 that ?OBJ had the &%Attribute ?ATTR at the time of ?PROC.")
+(termFormat EnglishWrittenLanguage attributeAt "attribute at")
+(format EnglishWrittenLanguage attributeAt "%1 is %n %3 at the time of %2")
+(relatedInternalConcept attributeAt attribute)
+
+(=>
+  (attributeAt ?OBJ ?PROC ?ATTR)
+  (holdsDuring
+    (WhenFn ?PROC)
+    (attribute ?OBJ ?ATTR)))
 
 (instance militarilyStronger BinaryPredicate)
 (domain militarilyStronger 1 AutonomousAgent)
 (domain militarilyStronger 2 AutonomousAgent)
 (documentation militarilyStronger EnglishWrittenLanguage "(militarilyStronger ?A ?B) means
 that ?A's armed forces are much larger or better equipped than ?B's.")
+(termFormat EnglishWrittenLanguage militarilyStronger "militarily stronger")
+(format EnglishWrittenLanguage militarilyStronger "%1 is %n militarily stronger than %2")
+(relatedInternalConcept militarilyStronger MilitaryForce)
+
+(=>
+  (militarilyStronger ?A ?B)
+  (not
+    (militarilyStronger ?B ?A)))
+
+(=>
+  (militarilyStronger ?A ?B)
+  (not
+    (equal ?A ?B)))
 
 (instance inDangerFrom BinaryPredicate)
 (domain inDangerFrom 1 Object)
 (domain inDangerFrom 2 Object)
 (documentation inDangerFrom EnglishWrittenLanguage "(inDangerFrom ?X ?Y) means that ?Y
 threatens to harm ?X.")
+(termFormat EnglishWrittenLanguage inDangerFrom "in danger from")
+(format EnglishWrittenLanguage inDangerFrom "%1 is %n in danger from %2")
+(relatedInternalConcept inDangerFrom Dangerous)
+
+(=>
+  (inDangerFrom ?X ?Y)
+  (not
+    (equal ?X ?Y)))
+
+(=>
+  (inDangerFrom ?X ?Y)
+  (modalAttribute
+    (exists (?HARM)
+      (and
+        (instance ?HARM Damaging)
+        (instrument ?HARM ?Y)
+        (patient ?HARM ?X)))
+    Possibility))
 
 (instance fullOf BinaryPredicate)
 (domain fullOf 1 Object)
 (domain fullOf 2 Object)
 (documentation fullOf EnglishWrittenLanguage "(fullOf ?PLACE ?THING) means that ?PLACE is
 filled with ?THING, e.g. a room full of a group of people.")
+(termFormat EnglishWrittenLanguage fullOf "full of")
+(format EnglishWrittenLanguage fullOf "%1 is %n full of %2")
+(relatedInternalConcept fullOf ContainerFull)
+
+(=>
+  (fullOf ?PLACE ?THING)
+  (located ?THING ?PLACE))
+
+(=>
+  (fullOf ?PLACE ?THING)
+  (not
+    (equal ?PLACE ?THING)))
 
 (instance cameToLiveIn BinaryPredicate)
 (domain cameToLiveIn 1 Object)
 (domain cameToLiveIn 2 Object)
 (documentation cameToLiveIn EnglishWrittenLanguage "(cameToLiveIn ?X ?PLACE) means that
 ?X, an organism or a group of organisms, began to live in ?PLACE.")
+(termFormat EnglishWrittenLanguage cameToLiveIn "came to live in")
+(format EnglishWrittenLanguage cameToLiveIn "%1 did %n come to live in %2")
+(relatedInternalConcept cameToLiveIn inhabits)
+
+(=>
+  (and
+    (cameToLiveIn ?X ?PLACE)
+    (instance ?X Organism))
+  (exists (?TIME)
+    (and
+      (holdsDuring ?TIME
+        (inhabits ?X ?PLACE))
+      (holdsDuring
+        (ImmediatePastFn ?TIME)
+        (not
+          (inhabits ?X ?PLACE))))))
 
 (instance shouldMakeMoreOf BinaryPredicate)
 (domain shouldMakeMoreOf 1 AutonomousAgent)
 (domain shouldMakeMoreOf 2 Object)
 (documentation shouldMakeMoreOf EnglishWrittenLanguage "(shouldMakeMoreOf ?A ?X) means that
 ?A ought to produce more of the kind of thing ?X next time.")
+(termFormat EnglishWrittenLanguage shouldMakeMoreOf "should make more of")
+(format EnglishWrittenLanguage shouldMakeMoreOf "%1 should %n make more of %2")
+(disjointRelation shouldMakeMoreOf shouldMakeFewerOf)
+
+(=>
+  (shouldMakeMoreOf ?A ?X)
+  (not
+    (shouldMakeFewerOf ?A ?X)))
+
+(=>
+  (shouldMakeMoreOf ?A ?X)
+  (exists (?MAKE)
+    (and
+      (instance ?MAKE Making)
+      (agent ?MAKE ?A)
+      (result ?MAKE ?X))))
 
 (instance shouldMakeFewerOf BinaryPredicate)
 (domain shouldMakeFewerOf 1 AutonomousAgent)
 (domain shouldMakeFewerOf 2 Object)
 (documentation shouldMakeFewerOf EnglishWrittenLanguage "(shouldMakeFewerOf ?A ?X) means
 that ?A ought to produce fewer of the kind of thing ?X next time.")
+(termFormat EnglishWrittenLanguage shouldMakeFewerOf "should make fewer of")
+(format EnglishWrittenLanguage shouldMakeFewerOf "%1 should %n make fewer of %2")
+
+(=>
+  (shouldMakeFewerOf ?A ?X)
+  (not
+    (shouldMakeMoreOf ?A ?X)))
+
+(=>
+  (shouldMakeFewerOf ?A ?X)
+  (exists (?MAKE)
+    (and
+      (instance ?MAKE Making)
+      (agent ?MAKE ?A)
+      (result ?MAKE ?X))))
 
 (instance leftHoleIn BinaryPredicate)
 (domain leftHoleIn 1 Object)
 (domain leftHoleIn 2 Object)
 (documentation leftHoleIn EnglishWrittenLanguage "(leftHoleIn ?X ?Y) means that ?X, by
 passing through or into ?Y, left a hole in ?Y.")
+(termFormat EnglishWrittenLanguage leftHoleIn "left a hole in")
+(format EnglishWrittenLanguage leftHoleIn "%1 did %n leave a hole in %2")
+(relatedInternalConcept leftHoleIn hole)
+
+(=>
+  (leftHoleIn ?X ?Y)
+  (exists (?HOLE)
+    (hole ?HOLE ?Y)))
+
+(=>
+  (leftHoleIn ?X ?Y)
+  (not
+    (equal ?X ?Y)))
 
 (instance admires BinaryPredicate)
 (domain admires 1 CognitiveAgent)
 (domain admires 2 CognitiveAgent)
 (documentation admires EnglishWrittenLanguage "(admires ?A ?B) means that ?A regards ?B with
 respect and approval.")
+(termFormat EnglishWrittenLanguage admires "admires")
+(format EnglishWrittenLanguage admires "%1 does %n admire %2")
+(relatedInternalConcept admires Impressive)
+
+(=>
+  (admires ?A ?B)
+  (not
+    (dislikes ?A ?B)))
 
 (subclass Postponing IntentionalProcess)
 (documentation Postponing EnglishWrittenLanguage "Deciding to do the &%patient, a
 &%Process, later than planned.")
+(termFormat EnglishWrittenLanguage Postponing "postponing")
+(relatedInternalConcept Postponing Delayed)
+
+(=>
+  (and
+    (instance ?POST Postponing)
+    (patient ?POST ?PROC))
+  (and
+    (instance ?PROC Process)
+    (earlier
+      (WhenFn ?POST)
+      (WhenFn ?PROC))))
 
 (subclass Minnow Fish)
 (documentation Minnow EnglishWrittenLanguage "A small freshwater &%Fish.")
+(termFormat EnglishWrittenLanguage Minnow "minnow")
+(relatedInternalConcept Minnow FreshWaterArea)
+
+(=>
+  (instance ?FISH Minnow)
+  (exists (?WATER)
+    (and
+      (instance ?WATER FreshWaterArea)
+      (inhabits ?FISH ?WATER))))
 
 (subclass SearchingForEvidence Investigating)
 (documentation SearchingForEvidence EnglishWrittenLanguage "Looking for physical evidence
 of a past event, which the search &%refers to.")
+(termFormat EnglishWrittenLanguage SearchingForEvidence "searching for evidence")
+(relatedInternalConcept SearchingForEvidence Investigating)
+
+(=>
+  (and
+    (instance ?SEARCH SearchingForEvidence)
+    (refers ?SEARCH ?EVENT)
+    (instance ?EVENT Process))
+  (earlier
+    (WhenFn ?EVENT)
+    (WhenFn ?SEARCH)))
 
 (subclass Leftovers Food)
 (documentation Leftovers EnglishWrittenLanguage "Food left over from a meal and kept to be
 eaten later.")
+(termFormat EnglishWrittenLanguage Leftovers "leftovers")
+(relatedInternalConcept Leftovers Meal)
+
+(=>
+  (instance ?FOOD Leftovers)
+  (exists (?MEAL)
+    (and
+      (instance ?MEAL Meal)
+      (earlier
+        (WhenFn ?MEAL)
+        (WhenFn ?FOOD))
+      (not
+        (exists (?EAT)
+          (and
+            (instance ?EAT Eating)
+            (patient ?EAT ?FOOD)
+            (during
+              (WhenFn ?EAT)
+              (WhenFn ?MEAL))))))))
 
 (subclass Crutch Device)
 (documentation Crutch EnglishWrittenLanguage "A support used under the arm to help someone
 with an injured leg walk.")
+(termFormat EnglishWrittenLanguage Crutch "crutch")
+(relatedInternalConcept Crutch Walking)
+
+(=>
+  (instance ?CRUTCH Crutch)
+  (hasPurpose ?CRUTCH
+    (exists (?WALK)
+      (and
+        (instance ?WALK Walking)
+        (instrument ?WALK ?CRUTCH)))))
 
 (subclass Pin Device)
 (documentation Pin EnglishWrittenLanguage "A thin, pointed piece of metal with a head,
 used to fasten things.")
+(termFormat EnglishWrittenLanguage Pin "pin")
+(relatedInternalConcept Pin Attaching)
+
+(=>
+  (instance ?PIN Pin)
+  (hasPurpose ?PIN
+    (exists (?ATTACH)
+      (and
+        (instance ?ATTACH Attaching)
+        (instrument ?ATTACH ?PIN)))))
+
+(=>
+  (instance ?PIN Pin)
+  (material Metal ?PIN))
 
 (subclass Ink Mixture)
 (documentation Ink EnglishWrittenLanguage "A colored liquid used for writing.")
+(termFormat EnglishWrittenLanguage Ink "ink")
+(relatedInternalConcept Ink Writing)
+
+(=>
+  (instance ?INK Ink)
+  (hasPurpose ?INK
+    (exists (?WRITE)
+      (and
+        (instance ?WRITE Writing)
+        (resource ?WRITE ?INK)))))
+
+(=>
+  (instance ?INK Ink)
+  (attribute ?INK Liquid))
 
 (subclass FollowingExample IntentionalProcess)
 (documentation FollowingExample EnglishWrittenLanguage "Imitating the &%patient, another
 agent, in what one does.")
+(termFormat EnglishWrittenLanguage FollowingExample "following an example")
+(relatedInternalConcept FollowingExample influences)
+
+(=>
+  (and
+    (instance ?FOLLOW FollowingExample)
+    (agent ?FOLLOW ?A)
+    (patient ?FOLLOW ?B))
+  (and
+    (not
+      (equal ?A ?B))
+    (exists (?PROC1 ?PROC2 ?CLASS)
+      (and
+        (instance ?PROC1 ?CLASS)
+        (instance ?PROC2 ?CLASS)
+        (subclass ?CLASS Process)
+        (agent ?PROC1 ?B)
+        (agent ?PROC2 ?A)
+        (earlier
+          (WhenFn ?PROC1)
+          (WhenFn ?PROC2))))))
 
 (instance HardToPronounce SubjectiveAssessmentAttribute)
 (documentation HardToPronounce EnglishWrittenLanguage "Of a word or name: difficult to say.")
+(termFormat EnglishWrittenLanguage HardToPronounce "hard to pronounce")
+(contraryAttribute HardToPronounce EasyToPronounce)
+
+(=>
+  (property ?X HardToPronounce)
+  (instance ?X LinguisticExpression))
 
 (instance EasyToPronounce SubjectiveAssessmentAttribute)
 (documentation EasyToPronounce EnglishWrittenLanguage "Of a word or name: easy to say.")
+(termFormat EnglishWrittenLanguage EasyToPronounce "easy to pronounce")
+
+(=>
+  (property ?X EasyToPronounce)
+  (instance ?X LinguisticExpression))
 
 (instance Boring SubjectiveAssessmentAttribute)
 (documentation Boring EnglishWrittenLanguage "Not interesting.")
+(termFormat EnglishWrittenLanguage Boring "boring")
+(contraryAttribute Boring Remarkable)
+(relatedInternalConcept Boring Boredom)
+
+(=>
+  (and
+    (manner ?PROC Boring)
+    (experiencer ?PROC ?AGENT))
+  (holdsDuring
+    (WhenFn ?PROC)
+    (attribute ?AGENT Boredom)))
 
 (instance Remarkable SubjectiveAssessmentAttribute)
 (documentation Remarkable EnglishWrittenLanguage "Worthy of attention; extraordinary.")
+(termFormat EnglishWrittenLanguage Remarkable "remarkable")
+
+(=>
+  (property ?X Remarkable)
+  (exists (?PERC)
+    (and
+      (instance ?PERC Perception)
+      (patient ?PERC ?X))))
 
 (instance Infancy BiologicalAttribute)
 (documentation Infancy EnglishWrittenLanguage "The attribute of being an infant, under about
 two years old.")
+(termFormat EnglishWrittenLanguage Infancy "infancy")
+(contraryAttribute Infancy TwelveYearsOld)
+(relatedInternalConcept Infancy HumanBaby)
+
+(=>
+  (and
+    (attribute ?X Infancy)
+    (age ?X ?AGE))
+  (lessThan ?AGE
+    (MeasureFn 2 YearDuration)))
 
 (instance TwelveYearsOld BiologicalAttribute)
 (documentation TwelveYearsOld EnglishWrittenLanguage "Twelve years of age.")
+(termFormat EnglishWrittenLanguage TwelveYearsOld "twelve years old")
+
+(=>
+  (attribute ?X TwelveYearsOld)
+  (age ?X
+    (MeasureFn 12 YearDuration)))
 
 (instance TwelveMonthsOld BiologicalAttribute)
 (documentation TwelveMonthsOld EnglishWrittenLanguage "Twelve months of age.")
+(termFormat EnglishWrittenLanguage TwelveMonthsOld "twelve months old")
+(relatedInternalConcept TwelveMonthsOld Infancy)
+
+(=>
+  (attribute ?X TwelveMonthsOld)
+  (age ?X
+    (MeasureFn 12 MonthDuration)))
 
 (instance Persistent TraitAttribute)
 (documentation Persistent EnglishWrittenLanguage "Continuing firmly in spite of difficulty.")
+(termFormat EnglishWrittenLanguage Persistent "persistent")
+(relatedInternalConcept Persistent Unsuccessful)
+
+(=>
+  (attribute ?A Persistent)
+  (instance ?A AutonomousAgent))
+
+(=>
+  (and
+    (attribute ?A Persistent)
+    (instance ?TRY ?CLASS)
+    (subclass ?CLASS IntentionalProcess)
+    (agent ?TRY ?A)
+    (holdsDuring
+      (ImmediateFutureFn
+        (WhenFn ?TRY))
+      (attribute ?A Unsuccessful)))
+  (exists (?AGAIN)
+    (and
+      (instance ?AGAIN ?CLASS)
+      (agent ?AGAIN ?A)
+      (earlier
+        (WhenFn ?TRY)
+        (WhenFn ?AGAIN)))))
 
 (instance Cooperative TraitAttribute)
 (documentation Cooperative EnglishWrittenLanguage "Willing to help or do what is asked.")
+(termFormat EnglishWrittenLanguage Cooperative "cooperative")
+(relatedInternalConcept Cooperative Helping)
+
+(=>
+  (attribute ?A Cooperative)
+  (instance ?A AutonomousAgent))
+
+(=>
+  (and
+    (attribute ?A Cooperative)
+    (instance ?REQ Requesting)
+    (destination ?REQ ?A)
+    (refers ?REQ ?TASK))
+  (not
+    (exists (?REFUSE)
+      (and
+        (instance ?REFUSE Refusing)
+        (agent ?REFUSE ?A)
+        (patient ?REFUSE ?TASK)))))
 
 (instance Healed BiologicalAttribute)
 (documentation Healed EnglishWrittenLanguage "Of a body part: recovered from an injury.")
+(termFormat EnglishWrittenLanguage Healed "healed")
+(relatedInternalConcept Healed RecoveringFromIllness)
+
+(=>
+  (attribute ?X Healed)
+  (exists (?INJ)
+    (and
+      (instance ?INJ Injuring)
+      (patient ?INJ ?X))))
 
 (instance Unnecessary SubjectiveAssessmentAttribute)
 (documentation Unnecessary EnglishWrittenLanguage "No longer needed.")
+(termFormat EnglishWrittenLanguage Unnecessary "unnecessary")
+(relatedInternalConcept Unnecessary needs)
+
+(=>
+  (attribute ?X Unnecessary)
+  (not
+    (exists (?AGENT)
+      (needs ?AGENT ?X))))
 
 (instance Majority RelationalAttribute)
 (documentation Majority EnglishWrittenLanguage "Of a group: more numerous than the others
 present.")
+(termFormat EnglishWrittenLanguage Majority "majority")
+(contraryAttribute Majority Minority)
+
+(=>
+  (and
+    (attribute ?G1 Majority)
+    (attribute ?G2 Minority)
+    (memberCount ?G1 ?N1)
+    (memberCount ?G2 ?N2))
+  (greaterThan ?N1 ?N2))
 
 (instance Minority RelationalAttribute)
 (documentation Minority EnglishWrittenLanguage "Of a group: less numerous than another group
 present.")
+(termFormat EnglishWrittenLanguage Minority "minority")
+
+(=>
+  (and
+    (attribute ?G1 Minority)
+    (attribute ?G2 Majority)
+    (memberCount ?G1 ?N1)
+    (memberCount ?G2 ?N2))
+  (lessThan ?N1 ?N2))
 
 (instance Unpopular SubjectiveAssessmentAttribute)
 (documentation Unpopular EnglishWrittenLanguage "Not liked by many people.")
+(termFormat EnglishWrittenLanguage Unpopular "unpopular")
+
+(=>
+  (attribute ?X Unpopular)
+  (exists (?GROUP)
+    (and
+      (instance ?GROUP GroupOfPeople)
+      (forall (?MEMBER)
+        (=>
+          (member ?MEMBER ?GROUP)
+          (dislikes ?MEMBER ?X))))))
 
 (instance TooFew RelationalAttribute)
 (documentation TooFew EnglishWrittenLanguage "Fewer than needed for the purpose.")
+(termFormat EnglishWrittenLanguage TooFew "too few")
+(contraryAttribute TooFew TooMany)
+
+(=>
+  (property ?X TooFew)
+  (not
+    (property ?X TooMany)))
 
 (instance TooMany RelationalAttribute)
 (documentation TooMany EnglishWrittenLanguage "More than can be served for the purpose.")
+(termFormat EnglishWrittenLanguage TooMany "too many")
+
+(=>
+  (property ?X TooMany)
+  (not
+    (property ?X TooFew)))
 
 (instance Wide ShapeAttribute)
 (documentation Wide EnglishWrittenLanguage "Large from side to side.")
+(termFormat EnglishWrittenLanguage Wide "wide")
+(contraryAttribute Wide Narrow)
+
+(=>
+  (and
+    (attribute ?A Wide)
+    (attribute ?B Narrow)
+    (width ?A ?WA)
+    (width ?B ?WB))
+  (greaterThan ?WA ?WB))
 
 (instance Narrow ShapeAttribute)
 (documentation Narrow EnglishWrittenLanguage "Small from side to side.")
+(termFormat EnglishWrittenLanguage Narrow "narrow")
+
+(=>
+  (and
+    (attribute ?A Narrow)
+    (attribute ?B Wide)
+    (width ?A ?WA)
+    (width ?B ?WB))
+  (lessThan ?WA ?WB))
 
 ;; --------------------------------------------------- batch 5: WSC 201-285
 
@@ -1379,54 +2316,179 @@ present.")
 (domain looksOn 3 Attribute)
 (documentation looksOn EnglishWrittenLanguage "(looksOn ?GARMENT ?PERSON ?ATTR) means that
 ?GARMENT, when worn by ?PERSON, looks to have the &%Attribute ?ATTR.")
+(termFormat EnglishWrittenLanguage looksOn "looks on")
+(format EnglishWrittenLanguage looksOn "%1 does %n look %3 on %2")
+(relatedInternalConcept looksOn perceivedAs)
+
+(=>
+  (looksOn ?GARMENT ?PERSON ?ATTR)
+  (modalAttribute
+    (exists (?SEE)
+      (and
+        (instance ?SEE Seeing)
+        (patient ?SEE ?PERSON)
+        (perceivedAs ?SEE ?PERSON ?ATTR)
+        (holdsDuring
+          (WhenFn ?SEE)
+          (wears ?PERSON ?GARMENT))))
+    Possibility))
 
 (instance gladTo BinaryPredicate)
 (domain gladTo 1 CognitiveAgent)
 (domain gladTo 2 Process)
 (documentation gladTo EnglishWrittenLanguage "(gladTo ?AGENT ?PROC) means that ?AGENT is
 happy to take part in ?PROC.")
+(termFormat EnglishWrittenLanguage gladTo "glad to")
+(format EnglishWrittenLanguage gladTo "%1 is %n glad to take part in %2")
+(relatedInternalConcept gladTo Happiness)
+
+(=>
+  (gladTo ?AGENT ?PROC)
+  (not
+    (againstWillOf ?PROC ?AGENT)))
 
 (instance takesPlaceOf BinaryPredicate)
 (domain takesPlaceOf 1 Human)
 (domain takesPlaceOf 2 Human)
 (documentation takesPlaceOf EnglishWrittenLanguage "(takesPlaceOf ?A ?B) means that ?A
 fills the role ?B used to fill.")
+(termFormat EnglishWrittenLanguage takesPlaceOf "takes the place of")
+(format EnglishWrittenLanguage takesPlaceOf "%1 does %n take the place of %2")
+(relatedInternalConcept takesPlaceOf occupiesPosition)
+
+(=>
+  (takesPlaceOf ?A ?B)
+  (not
+    (equal ?A ?B)))
 
 (instance gotNoAnswerTo BinaryPredicate)
 (domain gotNoAnswerTo 1 AutonomousAgent)
 (domain gotNoAnswerTo 2 Process)
 (documentation gotNoAnswerTo EnglishWrittenLanguage "(gotNoAnswerTo ?AGENT ?PROC) means
 that ?AGENT received no response to the call or knock ?PROC.")
+(termFormat EnglishWrittenLanguage gotNoAnswerTo "got no answer to")
+(format EnglishWrittenLanguage gotNoAnswerTo "%1 did %n get an answer to %2")
+(relatedInternalConcept gotNoAnswerTo didNotAnswer)
+
+(=>
+  (gotNoAnswerTo ?AGENT ?PROC)
+  (agent ?PROC ?AGENT))
+
+(=>
+  (and
+    (gotNoAnswerTo ?AGENT ?PROC)
+    (destination ?PROC ?OTHER))
+  (didNotAnswer ?OTHER ?PROC))
 
 (instance didNotAnswer BinaryPredicate)
 (domain didNotAnswer 1 AutonomousAgent)
 (domain didNotAnswer 2 Process)
 (documentation didNotAnswer EnglishWrittenLanguage "(didNotAnswer ?AGENT ?PROC) means that
 ?AGENT did not respond to the call or knock ?PROC.")
+(termFormat EnglishWrittenLanguage didNotAnswer "did not answer")
+(format EnglishWrittenLanguage didNotAnswer "%1 did %n answer %2")
+
+(=>
+  (didNotAnswer ?AGENT ?PROC)
+  (not
+    (exists (?REPLY)
+      (and
+        (instance ?REPLY Communication)
+        (agent ?REPLY ?AGENT)
+        (refers ?REPLY ?PROC)
+        (earlier
+          (WhenFn ?PROC)
+          (WhenFn ?REPLY))))))
 
 (instance heldAgainst BinaryPredicate)
 (domain heldAgainst 1 Process)
 (domain heldAgainst 2 Object)
 (documentation heldAgainst EnglishWrittenLanguage "(heldAgainst ?HOLD ?OBJ) means that in
 ?HOLD the &%patient is held pressed against ?OBJ.")
+(termFormat EnglishWrittenLanguage heldAgainst "held against")
+(format EnglishWrittenLanguage heldAgainst "in %1 the patient is %n held against %2")
+(relatedInternalConcept heldAgainst meetsSpatially)
+
+(=>
+  (and
+    (heldAgainst ?HOLD ?OBJ)
+    (patient ?HOLD ?HELD))
+  (holdsDuring
+    (WhenFn ?HOLD)
+    (meetsSpatially ?HELD ?OBJ)))
 
 (instance againstWillOf BinaryPredicate)
 (domain againstWillOf 1 Process)
 (domain againstWillOf 2 CognitiveAgent)
 (documentation againstWillOf EnglishWrittenLanguage "(againstWillOf ?PROC ?AGENT) means that
 ?PROC happens although ?AGENT does not want it to.")
+(termFormat EnglishWrittenLanguage againstWillOf "against the will of")
+(format EnglishWrittenLanguage againstWillOf "%1 is %n against the will of %2")
+(relatedInternalConcept againstWillOf Threatening)
+
+(=>
+  (againstWillOf ?PROC ?AGENT)
+  (not
+    (gladTo ?AGENT ?PROC)))
+
+(=>
+  (againstWillOf ?PROC ?AGENT)
+  (holdsDuring
+    (WhenFn ?PROC)
+    (not
+      (desires ?AGENT
+        (exists (?P)
+          (equal ?P ?PROC))))))
 
 (instance romanticPartner BinaryPredicate)
 (domain romanticPartner 1 Human)
 (domain romanticPartner 2 Human)
 (documentation romanticPartner EnglishWrittenLanguage "(romanticPartner ?A ?B) means that
 ?A is the boyfriend, girlfriend or lover of ?B.")
+(instance romanticPartner SymmetricRelation)
+(instance romanticPartner IrreflexiveRelation)
+(termFormat EnglishWrittenLanguage romanticPartner "romantic partner")
+(format EnglishWrittenLanguage romanticPartner "%1 is %n a romantic partner of %2")
+(relatedInternalConcept romanticPartner spouse)
+(relatedInternalConcept romanticPartner RomanticLove)
+
+(=>
+  (romanticPartner ?A ?B)
+  (not
+    (equal ?A ?B)))
 
 (instance interrupts BinaryPredicate)
 (domain interrupts 1 Process)
 (domain interrupts 2 Process)
 (documentation interrupts EnglishWrittenLanguage "(interrupts ?P1 ?P2) means that ?P1 brings
 the ongoing ?P2 to an end.")
+(termFormat EnglishWrittenLanguage interrupts "interrupts")
+(format EnglishWrittenLanguage interrupts "%1 does %n interrupt %2")
+(relatedInternalConcept interrupts hinders)
+
+(=>
+  (interrupts ?P1 ?P2)
+  (and
+    (before
+      (BeginFn
+        (WhenFn ?P2))
+      (BeginFn
+        (WhenFn ?P1)))
+    (beforeOrEqual
+      (EndFn
+        (WhenFn ?P2))
+      (EndFn
+        (WhenFn ?P1)))
+    (beforeOrEqual
+      (BeginFn
+        (WhenFn ?P1))
+      (EndFn
+        (WhenFn ?P2)))))
+
+(=>
+  (interrupts ?P1 ?P2)
+  (not
+    (equal ?P1 ?P2)))
 
 (instance introducesWorkTo TernaryPredicate)
 (domain introducesWorkTo 1 Text)
@@ -1435,172 +2497,724 @@ the ongoing ?P2 to an end.")
 (documentation introducesWorkTo EnglishWrittenLanguage "(introducesWorkTo ?BOOK ?X ?Y) means
 that ?BOOK brought the work of one of ?X and ?Y to the other (the sentence 'the
 book introduced ?X to ?Y' does not say which).")
+(termFormat EnglishWrittenLanguage introducesWorkTo "introduces the work of")
+(format EnglishWrittenLanguage introducesWorkTo "%1 does %n introduce %2 and %3 to each other's work")
+(relatedInternalConcept introducesWorkTo influenceOnWritingOf)
+
+(=>
+  (introducesWorkTo ?BOOK ?X ?Y)
+  (not
+    (equal ?X ?Y)))
+
+(=>
+  (introducesWorkTo ?BOOK ?X ?Y)
+  (or
+    (and
+      (authors ?X ?BOOK)
+      (exists (?READ)
+        (and
+          (instance ?READ Reading)
+          (agent ?READ ?Y)
+          (patient ?READ ?BOOK))))
+    (and
+      (authors ?Y ?BOOK)
+      (exists (?READ)
+        (and
+          (instance ?READ Reading)
+          (agent ?READ ?X)
+          (patient ?READ ?BOOK))))))
 
 (instance influenceOnWritingOf BinaryPredicate)
 (domain influenceOnWritingOf 1 Text)
 (domain influenceOnWritingOf 2 Human)
 (documentation influenceOnWritingOf EnglishWrittenLanguage "(influenceOnWritingOf ?TEXT ?X)
 means that reading ?TEXT shaped ?X's own writing.")
+(termFormat EnglishWrittenLanguage influenceOnWritingOf "influence on the writing of")
+(format EnglishWrittenLanguage influenceOnWritingOf "%1 is %n an influence on the writing of %2")
+(relatedInternalConcept influenceOnWritingOf influences)
+
+(=>
+  (influenceOnWritingOf ?TEXT ?X)
+  (exists (?READ ?WRITE)
+    (and
+      (instance ?READ Reading)
+      (agent ?READ ?X)
+      (patient ?READ ?TEXT)
+      (instance ?WRITE Writing)
+      (agent ?WRITE ?X)
+      (earlier
+        (WhenFn ?READ)
+        (WhenFn ?WRITE)))))
 
 (instance selectionOfWritingOf BinaryPredicate)
 (domain selectionOfWritingOf 1 Text)
 (domain selectionOfWritingOf 2 Human)
 (documentation selectionOfWritingOf EnglishWrittenLanguage "(selectionOfWritingOf ?TEXT ?X)
 means that ?TEXT is an anthology of ?X's writing.")
+(termFormat EnglishWrittenLanguage selectionOfWritingOf "selection of the writing of")
+(format EnglishWrittenLanguage selectionOfWritingOf "%1 is %n a selection of the writing of %2")
+(relatedInternalConcept selectionOfWritingOf authors)
+
+(=>
+  (selectionOfWritingOf ?TEXT ?X)
+  (authors ?X ?TEXT))
 
 (subclass Childhood Process)
 (documentation Childhood EnglishWrittenLanguage "The period of one's life as a child, which
 the child &%experiences.")
+(termFormat EnglishWrittenLanguage Childhood "childhood")
+(relatedInternalConcept Childhood HumanChild)
+
+(=>
+  (and
+    (instance ?CH Childhood)
+    (experiencer ?CH ?PERSON))
+  (holdsDuring
+    (WhenFn ?CH)
+    (instance ?PERSON HumanChild)))
 
 (subclass SelfCalming IntentionalPsychologicalProcess)
 (documentation SelfCalming EnglishWrittenLanguage "Calming one's own anger, e.g. by counting
 to ten; the &%patient is the one calmed.")
+(termFormat EnglishWrittenLanguage SelfCalming "calming oneself")
+(relatedInternalConcept SelfCalming Anger)
+
+(=>
+  (and
+    (instance ?CALM SelfCalming)
+    (agent ?CALM ?AGENT))
+  (patient ?CALM ?AGENT))
+
+(=>
+  (and
+    (instance ?CALM SelfCalming)
+    (agent ?CALM ?AGENT))
+  (holdsDuring
+    (BeginFn
+      (WhenFn ?CALM))
+    (attribute ?AGENT Anger)))
 
 (subclass CallingDibs Stating)
 (documentation CallingDibs EnglishWrittenLanguage "Claiming something by calling 'Dibs!';
 the first to call gets it.")
+(termFormat EnglishWrittenLanguage CallingDibs "calling dibs")
+(relatedInternalConcept CallingDibs possesses)
+
+(=>
+  (and
+    (instance ?DIBS CallingDibs)
+    (agent ?DIBS ?AGENT))
+  (exists (?OBJ)
+    (and
+      (refers ?DIBS ?OBJ)
+      (hasPurposeForAgent ?DIBS ?AGENT
+        (holdsDuring
+          (FutureFn
+            (WhenFn ?DIBS))
+          (possesses ?AGENT ?OBJ))))))
 
 (subclass ChessPiece Artifact)
 (documentation ChessPiece EnglishWrittenLanguage "One of the pieces of a &%Chess set, owned
 by the player who plays it.")
+(termFormat EnglishWrittenLanguage ChessPiece "chess piece")
+(relatedInternalConcept ChessPiece Chess)
+
+(=>
+  (instance ?PIECE ChessPiece)
+  (hasPurpose ?PIECE
+    (exists (?GAME)
+      (and
+        (instance ?GAME Chess)
+        (instrument ?GAME ?PIECE)))))
 
 (subclass ChessMove IntentionalProcess)
 (documentation ChessMove EnglishWrittenLanguage "Moving a &%ChessPiece, the &%patient, in a
 game of &%Chess.")
+(termFormat EnglishWrittenLanguage ChessMove "chess move")
+(relatedInternalConcept ChessMove Chess)
+
+(=>
+  (and
+    (instance ?MOVE ChessMove)
+    (patient ?MOVE ?PIECE))
+  (instance ?PIECE ChessPiece))
+
+(=>
+  (instance ?MOVE ChessMove)
+  (exists (?GAME)
+    (and
+      (instance ?GAME Chess)
+      (subProcess ?MOVE ?GAME))))
 
 (subclass ChessCapture IntentionalProcess)
 (documentation ChessCapture EnglishWrittenLanguage "Taking an opponent's &%ChessPiece, the
 &%patient, in a game of &%Chess.")
+(termFormat EnglishWrittenLanguage ChessCapture "chess capture")
+(relatedInternalConcept ChessCapture ChessMove)
+
+(=>
+  (and
+    (instance ?CAP ChessCapture)
+    (patient ?CAP ?PIECE))
+  (instance ?PIECE ChessPiece))
+
+(=>
+  (and
+    (instance ?CAP ChessCapture)
+    (agent ?CAP ?PLAYER)
+    (patient ?CAP ?PIECE))
+  (not
+    (possesses ?PLAYER ?PIECE)))
+
+(=>
+  (instance ?CAP ChessCapture)
+  (exists (?GAME)
+    (and
+      (instance ?GAME Chess)
+      (subProcess ?CAP ?GAME))))
 
 (subclass LandingGear Device)
 (documentation LandingGear EnglishWrittenLanguage "The wheels and struts under an aircraft
 that support it on the ground.")
+(termFormat EnglishWrittenLanguage LandingGear "landing gear")
+(relatedInternalConcept LandingGear Aircraft)
+
+(=>
+  (instance ?GEAR LandingGear)
+  (exists (?PLANE)
+    (and
+      (instance ?PLANE Aircraft)
+      (part ?GEAR ?PLANE))))
 
 (subclass Patting Touching)
 (documentation Patting EnglishWrittenLanguage "Touching lightly and repeatedly with the flat
 of the hand.")
+(termFormat EnglishWrittenLanguage Patting "patting")
+(relatedInternalConcept Patting Comforting)
+
+(=>
+  (and
+    (instance ?PAT Patting)
+    (agent ?PAT ?AGENT))
+  (exists (?HAND)
+    (and
+      (instance ?HAND Hand)
+      (part ?HAND ?AGENT)
+      (instrument ?PAT ?HAND))))
 
 (subclass Accepting IntentionalProcess)
 (documentation Accepting EnglishWrittenLanguage "Agreeing to take something, the &%patient,
 that is offered.")
+(termFormat EnglishWrittenLanguage Accepting "accepting")
+(relatedInternalConcept Accepting Refusing)
+
+(=>
+  (and
+    (instance ?ACC Accepting)
+    (agent ?ACC ?AGENT)
+    (patient ?ACC ?THING))
+  (exists (?OFFER)
+    (and
+      (instance ?OFFER Offering)
+      (destination ?OFFER ?AGENT)
+      (patient ?OFFER ?THING)
+      (earlier
+        (WhenFn ?OFFER)
+        (WhenFn ?ACC)))))
 
 (subclass KeepingSilent IntentionalProcess)
 (documentation KeepingSilent EnglishWrittenLanguage "Deliberately not speaking for a time.")
+(termFormat EnglishWrittenLanguage KeepingSilent "keeping silent")
+(relatedInternalConcept KeepingSilent NotSpeaking)
+
+(=>
+  (and
+    (instance ?SILENCE KeepingSilent)
+    (agent ?SILENCE ?AGENT))
+  (not
+    (exists (?SPEAK)
+      (and
+        (instance ?SPEAK Speaking)
+        (agent ?SPEAK ?AGENT)
+        (during
+          (WhenFn ?SPEAK)
+          (WhenFn ?SILENCE))))))
 
 (subclass Concentrating IntentionalPsychologicalProcess)
 (documentation Concentrating EnglishWrittenLanguage "Directing one's attention on a task.")
+(termFormat EnglishWrittenLanguage Concentrating "concentrating")
+(relatedInternalConcept Concentrating Reasoning)
+
+(=>
+  (and
+    (instance ?CONC Concentrating)
+    (agent ?CONC ?AGENT))
+  (exists (?TASK)
+    (and
+      (instance ?TASK IntentionalProcess)
+      (agent ?TASK ?AGENT)
+      (refers ?CONC ?TASK)
+      (overlapsTemporally
+        (WhenFn ?TASK)
+        (WhenFn ?CONC)))))
 
 (subclass Disliking PsychologicalProcess)
 (documentation Disliking EnglishWrittenLanguage "Feeling aversion toward the &%patient; the
 &%experiencer is the one who feels it.")
+(termFormat EnglishWrittenLanguage Disliking "disliking")
+(relatedInternalConcept Disliking dislikes)
+
+(=>
+  (and
+    (instance ?DIS Disliking)
+    (experiencer ?DIS ?AGENT)
+    (patient ?DIS ?OBJ)
+    (instance ?OBJ Object))
+  (holdsDuring
+    (WhenFn ?DIS)
+    (dislikes ?AGENT ?OBJ)))
 
 (subclass HavingSex SocialInteraction)
 (documentation HavingSex EnglishWrittenLanguage "Sexual intercourse between the &%agent and
 the &%patient, or among the members of the &%agent.")
+(termFormat EnglishWrittenLanguage HavingSex "having sex")
+(relatedInternalConcept HavingSex SexualReproduction)
+
+(=>
+  (and
+    (instance ?SEX HavingSex)
+    (agent ?SEX ?A)
+    (patient ?SEX ?B)
+    (instance ?B Human))
+  (not
+    (equal ?A ?B)))
 
 (subclass Suspecting PsychologicalProcess)
 (documentation Suspecting EnglishWrittenLanguage "Believing without proof that someone did
 something wrong, which the suspicion &%refers to.")
+(termFormat EnglishWrittenLanguage Suspecting "suspecting")
+(relatedInternalConcept Suspecting SearchingForEvidence)
+
+(=>
+  (and
+    (instance ?SUS Suspecting)
+    (experiencer ?SUS ?AGENT)
+    (refers ?SUS ?CRIME))
+  (holdsDuring
+    (WhenFn ?SUS)
+    (and
+      (believes ?AGENT
+        (exists (?DOER)
+          (agent ?CRIME ?DOER)))
+      (not
+        (knows ?AGENT
+          (exists (?DOER)
+            (agent ?CRIME ?DOER)))))))
 
 (subclass Fleeing Translocation)
 (documentation Fleeing EnglishWrittenLanguage "Running away from something or someone, the
 &%origin.")
+(termFormat EnglishWrittenLanguage Fleeing "fleeing")
+(relatedInternalConcept Fleeing Escaping)
+(relatedInternalConcept Fleeing inDangerFrom)
+
+(=>
+  (and
+    (instance ?FLEE Fleeing)
+    (agent ?FLEE ?AGENT)
+    (origin ?FLEE ?FROM))
+  (holdsDuring
+    (BeginFn
+      (WhenFn ?FLEE))
+    (inDangerFrom ?AGENT ?FROM)))
 
 (subclass TelephonePole StationaryArtifact)
 (documentation TelephonePole EnglishWrittenLanguage "A tall wooden pole that carries
 telephone or power lines.")
+(termFormat EnglishWrittenLanguage TelephonePole "telephone pole")
+(relatedInternalConcept TelephonePole Telephone)
+
+(=>
+  (instance ?POLE TelephonePole)
+  (material Wood ?POLE))
+
+(=>
+  (instance ?POLE TelephonePole)
+  (exists (?CABLE)
+    (and
+      (instance ?CABLE Wire)
+      (meetsSpatially ?CABLE ?POLE))))
 
 (instance Dowdy SubjectiveAssessmentAttribute)
 (documentation Dowdy EnglishWrittenLanguage "Unfashionable and unattractive.")
+(termFormat EnglishWrittenLanguage Dowdy "dowdy")
+(contraryAttribute Dowdy Flattering)
+(relatedInternalConcept Dowdy looksOn)
+
+(=>
+  (looksOn ?GARMENT ?PERSON Dowdy)
+  (not
+    (looksOn ?GARMENT ?PERSON Flattering)))
 
 (instance Flattering SubjectiveAssessmentAttribute)
 (documentation Flattering EnglishWrittenLanguage "Making the wearer look attractive.")
+(termFormat EnglishWrittenLanguage Flattering "flattering")
+
+(=>
+  (looksOn ?GARMENT ?PERSON Flattering)
+  (not
+    (looksOn ?GARMENT ?PERSON Dowdy)))
 
 (instance FirstChoice RelationalAttribute)
 (documentation FirstChoice EnglishWrittenLanguage "Having got the option one preferred.")
+(termFormat EnglishWrittenLanguage FirstChoice "first choice")
+(contraryAttribute FirstChoice SecondChoice)
+
+(=>
+  (attribute ?A FirstChoice)
+  (instance ?A CognitiveAgent))
 
 (instance SecondChoice RelationalAttribute)
 (documentation SecondChoice EnglishWrittenLanguage "Having had to take what was left.")
+(termFormat EnglishWrittenLanguage SecondChoice "second choice")
+
+(=>
+  (attribute ?A SecondChoice)
+  (instance ?A CognitiveAgent))
+
+(=>
+  (attribute ?A SecondChoice)
+  (exists (?OTHER)
+    (and
+      (attribute ?OTHER FirstChoice)
+      (not
+        (equal ?OTHER ?A)))))
 
 (instance Prompt TimeAttribute)
 (documentation Prompt EnglishWrittenLanguage "Of a &%Process: done quickly, before others.")
+(termFormat EnglishWrittenLanguage Prompt "prompt")
+(contraryAttribute Prompt Delayed)
+
+(=>
+  (manner ?PROC Prompt)
+  (not
+    (manner ?PROC Delayed)))
 
 (instance DrivingAlone RelationalAttribute)
 (documentation DrivingAlone EnglishWrittenLanguage "Driving with no passenger.")
+(termFormat EnglishWrittenLanguage DrivingAlone "driving alone")
+(relatedInternalConcept DrivingAlone Driving)
+
+(=>
+  (attribute ?A DrivingAlone)
+  (exists (?DRIVE)
+    (and
+      (instance ?DRIVE Driving)
+      (agent ?DRIVE ?A))))
 
 (instance OnFoot RelationalAttribute)
 (documentation OnFoot EnglishWrittenLanguage "Having to walk to get somewhere.")
+(termFormat EnglishWrittenLanguage OnFoot "on foot")
+(relatedInternalConcept OnFoot Walking)
+
+(=>
+  (attribute ?A OnFoot)
+  (exists (?WALK)
+    (and
+      (instance ?WALK Walking)
+      (agent ?WALK ?A))))
 
 (instance Satiated BiologicalAttribute)
 (documentation Satiated EnglishWrittenLanguage "Having eaten enough; not &%Hungry.")
+(termFormat EnglishWrittenLanguage Satiated "satiated")
+(contraryAttribute Satiated Hungry)
+
+(=>
+  (attribute ?A Satiated)
+  (instance ?A Animal))
+
+(=>
+  (attribute ?A Satiated)
+  (exists (?EAT)
+    (and
+      (instance ?EAT Eating)
+      (agent ?EAT ?A))))
 
 (instance TurnOver RelationalAttribute)
 (documentation TurnOver EnglishWrittenLanguage "Of a turn in a game: finished.")
+(termFormat EnglishWrittenLanguage TurnOver "turn over")
+(contraryAttribute TurnOver TurnNext)
+
+(=>
+  (property ?TURN TurnOver)
+  (instance ?TURN Process))
 
 (instance TurnNext RelationalAttribute)
 (documentation TurnNext EnglishWrittenLanguage "Of a turn in a game: the next to be taken.")
+(termFormat EnglishWrittenLanguage TurnNext "turn next")
+
+(=>
+  (property ?TURN TurnNext)
+  (instance ?TURN Process))
 
 (instance Sympathetic SubjectiveAssessmentAttribute)
 (documentation Sympathetic EnglishWrittenLanguage "Showing pity for someone's trouble.")
+(termFormat EnglishWrittenLanguage Sympathetic "sympathetic")
+(contraryAttribute Sympathetic Stern)
+(relatedInternalConcept Sympathetic Compassion)
+
+(=>
+  (and
+    (manner ?EXPR Sympathetic)
+    (agent ?EXPR ?A))
+  (holdsDuring
+    (WhenFn ?EXPR)
+    (attribute ?A Compassion)))
 
 (instance Stern SubjectiveAssessmentAttribute)
 (documentation Stern EnglishWrittenLanguage "Showing disapproval.")
+(termFormat EnglishWrittenLanguage Stern "stern")
+(relatedInternalConcept Stern ExpressingDisapproval)
+
+(=>
+  (manner ?EXPR Stern)
+  (not
+    (manner ?EXPR Sympathetic)))
 
 (instance Aching BiologicalAttribute)
 (documentation Aching EnglishWrittenLanguage "Of a body part: hurting from effort.")
+(termFormat EnglishWrittenLanguage Aching "aching")
+(relatedInternalConcept Aching Pain)
+
+(=>
+  (attribute ?PART Aching)
+  (instance ?PART BodyPart))
+
+(=>
+  (attribute ?PART Aching)
+  (exists (?PAIN)
+    (and
+      (instance ?PAIN Pain)
+      (located ?PAIN ?PART))))
 
 (instance Dangling PhysicalAttribute)
 (documentation Dangling EnglishWrittenLanguage "Hanging loosely, unsupported from below.")
+(termFormat EnglishWrittenLanguage Dangling "dangling")
+(relatedInternalConcept Dangling Hanging)
+
+(=>
+  (attribute ?X Dangling)
+  (exists (?SUPPORT)
+    (and
+      (connected ?X ?SUPPORT)
+      (orientation ?X ?SUPPORT Below))))
 
 (instance Compassionate TraitAttribute)
 (documentation Compassionate EnglishWrittenLanguage "Feeling pity for the suffering of
 others.")
+(termFormat EnglishWrittenLanguage Compassionate "compassionate")
+(contraryAttribute Compassionate Cruel)
+(relatedInternalConcept Compassionate Compassion)
+
+(=>
+  (attribute ?A Compassionate)
+  (instance ?A Human))
+
+(=>
+  (and
+    (attribute ?A Compassionate)
+    (instance ?SEE Seeing)
+    (experiencer ?SEE ?A)
+    (patient ?SEE ?PAIN)
+    (instance ?PAIN Pain))
+  (holdsDuring
+    (WhenFn ?SEE)
+    (attribute ?A Compassion)))
 
 (instance Cruel TraitAttribute)
 (documentation Cruel EnglishWrittenLanguage "Willing to cause suffering.")
+(termFormat EnglishWrittenLanguage Cruel "cruel")
+
+(=>
+  (attribute ?A Cruel)
+  (instance ?A Human))
+
+(=>
+  (attribute ?A Cruel)
+  (exists (?HARM ?VICTIM)
+    (and
+      (instance ?HARM Damaging)
+      (agent ?HARM ?A)
+      (patient ?HARM ?VICTIM)
+      (instance ?VICTIM Animal))))
 
 (instance EagerToSee PsychologicalAttribute)
 (documentation EagerToSee EnglishWrittenLanguage "Very much wanting to see something.")
+(termFormat EnglishWrittenLanguage EagerToSee "eager to see")
+(contraryAttribute EagerToSee Uninterested)
+
+(=>
+  (attribute ?A EagerToSee)
+  (desires ?A
+    (exists (?SEE)
+      (and
+        (instance ?SEE Seeing)
+        (experiencer ?SEE ?A)))))
 
 (instance Uninterested PsychologicalAttribute)
 (documentation Uninterested EnglishWrittenLanguage "Not wanting to see or do something.")
+(termFormat EnglishWrittenLanguage Uninterested "uninterested")
+(relatedInternalConcept Uninterested Boredom)
+
+(=>
+  (attribute ?A Uninterested)
+  (instance ?A CognitiveAgent))
+
+(=>
+  (attribute ?A Uninterested)
+  (not
+    (desires ?A
+      (exists (?SEE)
+        (and
+          (instance ?SEE Seeing)
+          (experiencer ?SEE ?A))))))
 
 (instance LessPopular SubjectiveAssessmentAttribute)
 (documentation LessPopular EnglishWrittenLanguage "Liked by fewer people than another.")
+(termFormat EnglishWrittenLanguage LessPopular "less popular")
+(contraryAttribute LessPopular MorePopular)
+(relatedInternalConcept LessPopular Unpopular)
+
+(=>
+  (property ?X LessPopular)
+  (not
+    (property ?X MorePopular)))
 
 (instance MorePopular SubjectiveAssessmentAttribute)
 (documentation MorePopular EnglishWrittenLanguage "Liked by more people than another.")
+(termFormat EnglishWrittenLanguage MorePopular "more popular")
+(relatedInternalConcept MorePopular Popular)
+
+(=>
+  (property ?X MorePopular)
+  (not
+    (property ?X LessPopular)))
 
 (instance AwareReceiverOpen PsychologicalAttribute)
 (documentation AwareReceiverOpen EnglishWrittenLanguage "Of a player: seeing that a teammate
 is unguarded.")
+(termFormat EnglishWrittenLanguage AwareReceiverOpen "aware the receiver is open")
+(relatedInternalConcept AwareReceiverOpen Unguarded)
+
+(=>
+  (attribute ?A AwareReceiverOpen)
+  (exists (?MATE)
+    (believes ?A
+      (attribute ?MATE Unguarded))))
 
 (instance Unguarded RelationalAttribute)
 (documentation Unguarded EnglishWrittenLanguage "Of a player: free of defenders, able to
 receive a pass.")
+(termFormat EnglishWrittenLanguage Unguarded "unguarded")
+
+(=>
+  (attribute ?PLAYER Unguarded)
+  (instance ?PLAYER Human))
+
+(=>
+  (attribute ?PLAYER Unguarded)
+  (not
+    (exists (?DEFENDER)
+      (and
+        (instance ?DEFENDER Human)
+        (orientation ?DEFENDER ?PLAYER Near)))))
 
 (instance Lucky RelationalAttribute)
 (documentation Lucky EnglishWrittenLanguage "Often favored by chance.")
+(termFormat EnglishWrittenLanguage Lucky "lucky")
+(relatedInternalConcept Lucky GoodLuck)
+
+(=>
+  (attribute ?A Lucky)
+  (exists (?LUCK)
+    (and
+      (instance ?LUCK GoodLuck)
+      (experiencer ?LUCK ?A))))
 
 (instance Conspicuous SubjectiveAssessmentAttribute)
 (documentation Conspicuous EnglishWrittenLanguage "Easy to notice, e.g. because of
 distinctive clothing.")
+(termFormat EnglishWrittenLanguage Conspicuous "conspicuous")
+(relatedInternalConcept Conspicuous Seeing)
+
+(=>
+  (attribute ?X Conspicuous)
+  (exists (?SEE)
+    (and
+      (instance ?SEE Seeing)
+      (patient ?SEE ?X))))
 
 (instance ItInTag ContestAttribute)
 (documentation ItInTag EnglishWrittenLanguage "In the game of tag: the player who must chase
 and touch the others.")
+(termFormat EnglishWrittenLanguage ItInTag "it in tag")
+(relatedInternalConcept ItInTag Pursuing)
+
+(=>
+  (attribute ?PLAYER ItInTag)
+  (instance ?PLAYER Human))
+
+(=>
+  (attribute ?PLAYER ItInTag)
+  (exists (?CHASE)
+    (and
+      (instance ?CHASE Pursuing)
+      (agent ?CHASE ?PLAYER))))
 
 (instance Stupid TraitAttribute)
 (documentation Stupid EnglishWrittenLanguage "Lacking intelligence.")
+(termFormat EnglishWrittenLanguage Stupid "stupid")
+(relatedInternalConcept Stupid AnalyticalAbility)
+
+(=>
+  (attribute ?A Stupid)
+  (instance ?A CognitiveAgent))
+
+(=>
+  (and
+    (attribute ?A Stupid)
+    (instance ?B Human)
+    (not
+      (attribute ?B Stupid)))
+  (greaterThanByQuality ?B ?A AnalyticalAbility))
 
 (instance Advanced SubjectiveAssessmentAttribute)
 (documentation Advanced EnglishWrittenLanguage "Highly developed; sophisticated.")
+(termFormat EnglishWrittenLanguage Advanced "advanced")
+(relatedInternalConcept Advanced Proficient)
+
+(=>
+  (attribute ?X Advanced)
+  (instance ?X Physical))
 
 (instance EasyToForget SubjectiveAssessmentAttribute)
 (documentation EasyToForget EnglishWrittenLanguage "Easily forgotten.")
+(termFormat EnglishWrittenLanguage EasyToForget "easy to forget")
+(contraryAttribute EasyToForget EasyToRemember)
+
+(=>
+  (property ?X EasyToForget)
+  (not
+    (property ?X EasyToRemember)))
 
 (instance EasyToRemember SubjectiveAssessmentAttribute)
 (documentation EasyToRemember EnglishWrittenLanguage "Easily remembered.")
+(termFormat EnglishWrittenLanguage EasyToRemember "easy to remember")
+
+(=>
+  (property ?X EasyToRemember)
+  (not
+    (property ?X EasyToForget)))
 
 ;; ------------------------------------------------------------ WinoGrande
 ;;
@@ -1611,6 +3225,15 @@ and touch the others.")
 (documentation ComparativeQuality EnglishWrittenLanguage "An &%Attribute that one entity
 can have more or less of than another, as compared with &%greaterThanByQuality:
 a degree, an amount of use, or a strength of preference.")
+(termFormat EnglishWrittenLanguage ComparativeQuality "comparative quality")
+(relatedInternalConcept ComparativeQuality greaterThanByQuality)
+
+(=>
+  (and
+    (instance ?Q ComparativeQuality)
+    (greaterThanByQuality ?A ?B ?Q))
+  (not
+    (greaterThanByQuality ?B ?A ?Q)))
 
 (instance qualityCorrelation BinaryPredicate)
 (instance qualityCorrelation SymmetricRelation)
@@ -1619,6 +3242,16 @@ a degree, an amount of use, or a strength of preference.")
 (documentation qualityCorrelation EnglishWrittenLanguage "(qualityCorrelation ?Q1 ?Q2)
 means that, of two entities, the one with more of ?Q1 normally has more of ?Q2:
 having more of the one is a reason for having more of the other.")
+(termFormat EnglishWrittenLanguage qualityCorrelation "quality correlation")
+(format EnglishWrittenLanguage qualityCorrelation "%1 is %n correlated with %2")
+(disjointRelation qualityCorrelation qualityAnticorrelation)
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B ?Q1)
+    (qualityCorrelation ?Q1 ?Q2))
+  (not
+    (greaterThanByQuality ?B ?A ?Q2)))
 
 (instance qualityAnticorrelation BinaryPredicate)
 (instance qualityAnticorrelation SymmetricRelation)
@@ -1627,269 +3260,967 @@ having more of the one is a reason for having more of the other.")
 (documentation qualityAnticorrelation EnglishWrittenLanguage "(qualityAnticorrelation
 ?Q1 ?Q2) means that, of two entities, the one with more of ?Q1 normally has
 less of ?Q2.")
+(termFormat EnglishWrittenLanguage qualityAnticorrelation "quality anticorrelation")
+(format EnglishWrittenLanguage qualityAnticorrelation "%1 is %n anticorrelated with %2")
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B ?Q1)
+    (qualityAnticorrelation ?Q1 ?Q2))
+  (not
+    (greaterThanByQuality ?A ?B ?Q2)))
 
 (instance UrinaryUrgency ComparativeQuality)
 (documentation UrinaryUrgency EnglishWrittenLanguage "How urgently one needs to urinate.")
+(termFormat EnglishWrittenLanguage UrinaryUrgency "urinary urgency")
+(relatedInternalConcept UrinaryUrgency Urination)
+
+(=>
+  (greaterThanByQuality ?A ?B UrinaryUrgency)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
 
 (instance BladderCapacity ComparativeQuality)
 (documentation BladderCapacity EnglishWrittenLanguage "How much urine one's &%Bladder holds.")
+(termFormat EnglishWrittenLanguage BladderCapacity "bladder capacity")
+(relatedInternalConcept BladderCapacity Bladder)
+
+(=>
+  (greaterThanByQuality ?A ?B BladderCapacity)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
 
 (instance LikingForVodka ComparativeQuality)
 (documentation LikingForVodka EnglishWrittenLanguage "How much one likes to drink &%Vodka.")
+(termFormat EnglishWrittenLanguage LikingForVodka "liking for vodka")
+(relatedInternalConcept LikingForVodka Vodka)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForVodka)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance LikingForWhiskey ComparativeQuality)
 (documentation LikingForWhiskey EnglishWrittenLanguage "How much one likes to drink &%Whiskey.")
+(termFormat EnglishWrittenLanguage LikingForWhiskey "liking for whiskey")
+(relatedInternalConcept LikingForWhiskey Whiskey)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForWhiskey)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance LikingForClearLiquor ComparativeQuality)
 (documentation LikingForClearLiquor EnglishWrittenLanguage "How much one likes clear
 (colorless) distilled alcoholic beverages, such as &%Vodka.")
+(termFormat EnglishWrittenLanguage LikingForClearLiquor "liking for clear liquor")
+(relatedInternalConcept LikingForClearLiquor DistilledAlcoholicBeverage)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForClearLiquor)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance LikingForDarkLiquor ComparativeQuality)
 (documentation LikingForDarkLiquor EnglishWrittenLanguage "How much one likes dark
 (brown) distilled alcoholic beverages, such as &%Whiskey.")
+(termFormat EnglishWrittenLanguage LikingForDarkLiquor "liking for dark liquor")
+(relatedInternalConcept LikingForDarkLiquor DistilledAlcoholicBeverage)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForDarkLiquor)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance SkinHealth ComparativeQuality)
 (documentation SkinHealth EnglishWrittenLanguage "How healthy one's &%Skin is.")
+(termFormat EnglishWrittenLanguage SkinHealth "skin health")
+(relatedInternalConcept SkinHealth Skin)
+
+(=>
+  (greaterThanByQuality ?A ?B SkinHealth)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
 
 (instance MoisturizerUse ComparativeQuality)
 (documentation MoisturizerUse EnglishWrittenLanguage "How much skin moisturizer one uses.")
+(termFormat EnglishWrittenLanguage MoisturizerUse "moisturizer use")
+(relatedInternalConcept MoisturizerUse Skin)
+
+(=>
+  (greaterThanByQuality ?A ?B MoisturizerUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance SupportForSelfPublishing ComparativeQuality)
 (documentation SupportForSelfPublishing EnglishWrittenLanguage "How much one favors an
 artist's publishing their own work, without a publisher.")
+(termFormat EnglishWrittenLanguage SupportForSelfPublishing "support for self-publishing")
+(relatedInternalConcept SupportForSelfPublishing Publication)
+
+(=>
+  (greaterThanByQuality ?A ?B SupportForSelfPublishing)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance SupportForHandsOnPublishing ComparativeQuality)
 (documentation SupportForHandsOnPublishing EnglishWrittenLanguage "How much one favors
 an artist's taking part directly in publishing their work.")
+(termFormat EnglishWrittenLanguage SupportForHandsOnPublishing "support for hands-on publishing")
+(relatedInternalConcept SupportForHandsOnPublishing Publication)
+
+(=>
+  (greaterThanByQuality ?A ?B SupportForHandsOnPublishing)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance RelianceOnGuideDog ComparativeQuality)
 (documentation RelianceOnGuideDog EnglishWrittenLanguage "How much one relies on a
 guide dog (a seeing-eye dog) to get about.")
+(termFormat EnglishWrittenLanguage RelianceOnGuideDog "reliance on a guide dog")
+(relatedInternalConcept RelianceOnGuideDog Canine)
+
+(=>
+  (greaterThanByQuality ?A ?B RelianceOnGuideDog)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance VisualImpairment ComparativeQuality)
 (documentation VisualImpairment EnglishWrittenLanguage "How impaired one's sight is; a
 &%Blind person has the most.")
+(termFormat EnglishWrittenLanguage VisualImpairment "visual impairment")
+(relatedInternalConcept VisualImpairment Blind)
+
+(=>
+  (greaterThanByQuality ?A ?B VisualImpairment)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
+
+(=>
+  (and
+    (attribute ?A Blind)
+    (instance ?B Animal)
+    (not
+      (attribute ?B Blind)))
+  (greaterThanByQuality ?A ?B VisualImpairment))
 
 (instance Cleanliness ComparativeQuality)
 (documentation Cleanliness EnglishWrittenLanguage "How &%Clean something is.")
+(termFormat EnglishWrittenLanguage Cleanliness "cleanliness")
+(relatedInternalConcept Cleanliness Clean)
+
+(=>
+  (greaterThanByQuality ?A ?B Cleanliness)
+  (and
+    (instance ?A Physical)
+    (instance ?B Physical)))
+
+(=>
+  (and
+    (attribute ?A Clean)
+    (attribute ?B Dirty))
+  (greaterThanByQuality ?A ?B Cleanliness))
 
 (instance TimeSpentIn ComparativeQuality)
 (documentation TimeSpentIn EnglishWrittenLanguage "How much time people spend in a place.")
+(termFormat EnglishWrittenLanguage TimeSpentIn "time spent in")
+(relatedInternalConcept TimeSpentIn located)
+
+(=>
+  (greaterThanByQuality ?A ?B TimeSpentIn)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
 
 (instance ChoiceWhenHungry ComparativeQuality)
 (documentation ChoiceWhenHungry EnglishWrittenLanguage "How strongly a hungry person
 chooses a food over others.")
+(termFormat EnglishWrittenLanguage ChoiceWhenHungry "choice when hungry")
+(relatedInternalConcept ChoiceWhenHungry Hungry)
+
+(=>
+  (greaterThanByQuality ?A ?B ChoiceWhenHungry)
+  (and
+    (instance ?A Food)
+    (instance ?B Food)))
 
 (instance Satiety ComparativeQuality)
 (documentation Satiety EnglishWrittenLanguage "How filling a food is.")
+(termFormat EnglishWrittenLanguage Satiety "satiety")
+(relatedInternalConcept Satiety Hungry)
+
+(=>
+  (greaterThanByQuality ?A ?B Satiety)
+  (and
+    (instance ?A Food)
+    (instance ?B Food)))
 
 (instance EarlinessOfTreatment ComparativeQuality)
 (documentation EarlinessOfTreatment EnglishWrittenLanguage "How early in a procedure a
 body part is treated (pierced, cut, injected).")
+(termFormat EnglishWrittenLanguage EarlinessOfTreatment "earliness of treatment")
+(relatedInternalConcept EarlinessOfTreatment Surgery)
+
+(=>
+  (greaterThanByQuality ?A ?B EarlinessOfTreatment)
+  (and
+    (instance ?A BodyPart)
+    (instance ?B BodyPart)))
 
 (instance Numbness ComparativeQuality)
 (documentation Numbness EnglishWrittenLanguage "How numb a body part is.")
+(termFormat EnglishWrittenLanguage Numbness "numbness")
+(relatedInternalConcept Numbness Pain)
+
+(=>
+  (greaterThanByQuality ?A ?B Numbness)
+  (and
+    (instance ?A BodyPart)
+    (instance ?B BodyPart)))
 
 (instance Sensitivity ComparativeQuality)
 (documentation Sensitivity EnglishWrittenLanguage "How sensitive to pain a body part is.")
+(termFormat EnglishWrittenLanguage Sensitivity "sensitivity")
+(relatedInternalConcept Sensitivity Pain)
+
+(=>
+  (greaterThanByQuality ?A ?B Sensitivity)
+  (and
+    (instance ?A BodyPart)
+    (instance ?B BodyPart)))
 
 (instance FrequencyOfEatingOut ComparativeQuality)
 (documentation FrequencyOfEatingOut EnglishWrittenLanguage "How often one eats at a &%Restaurant.")
+(termFormat EnglishWrittenLanguage FrequencyOfEatingOut "frequency of eating out")
+(relatedInternalConcept FrequencyOfEatingOut Restaurant)
+
+(=>
+  (greaterThanByQuality ?A ?B FrequencyOfEatingOut)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance CookingSkill ComparativeQuality)
 (documentation CookingSkill EnglishWrittenLanguage "How well one cooks.")
+(termFormat EnglishWrittenLanguage CookingSkill "cooking skill")
+(relatedInternalConcept CookingSkill Cooking)
+
+(=>
+  (greaterThanByQuality ?A ?B CookingSkill)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (and
+    (hasSkill Cooking ?A)
+    (instance ?B CognitiveAgent)
+    (not
+      (hasSkill Cooking ?B)))
+  (greaterThanByQuality ?A ?B CookingSkill))
 
 (instance Shyness ComparativeQuality)
 (documentation Shyness EnglishWrittenLanguage "How shy one is.")
+(termFormat EnglishWrittenLanguage Shyness "shyness")
+(relatedInternalConcept Shyness Embarrassment)
+
+(=>
+  (greaterThanByQuality ?A ?B Shyness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance Quietness ComparativeQuality)
 (documentation Quietness EnglishWrittenLanguage "How quiet one is being.")
+(termFormat EnglishWrittenLanguage Quietness "quietness")
+(relatedInternalConcept Quietness KeepingSilent)
+
+(=>
+  (greaterThanByQuality ?A ?B Quietness)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
 
 (instance EmbarrassingBehavior ComparativeQuality)
 (documentation EmbarrassingBehavior EnglishWrittenLanguage "How embarrassing one's
 behavior is to those one is with.")
+(termFormat EnglishWrittenLanguage EmbarrassingBehavior "embarrassing behavior")
+(relatedInternalConcept EmbarrassingBehavior Embarrassment)
+
+(=>
+  (greaterThanByQuality ?A ?B EmbarrassingBehavior)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance VirusAdhesion ComparativeQuality)
 (documentation VirusAdhesion EnglishWrittenLanguage "How well a &%Virus sticks to a surface.")
+(termFormat EnglishWrittenLanguage VirusAdhesion "virus adhesion")
+(relatedInternalConcept VirusAdhesion Virus)
+
+(=>
+  (greaterThanByQuality ?A ?B VirusAdhesion)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
 
 (instance AntiviralDeterrence ComparativeQuality)
 (documentation AntiviralDeterrence EnglishWrittenLanguage "How much a surface carries
 substances that deter viruses.")
+(termFormat EnglishWrittenLanguage AntiviralDeterrence "antiviral deterrence")
+(relatedInternalConcept AntiviralDeterrence Virus)
+
+(=>
+  (greaterThanByQuality ?A ?B AntiviralDeterrence)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
 
 (instance Heartbreak ComparativeQuality)
 (documentation Heartbreak EnglishWrittenLanguage "How badly someone has hurt one in love.")
+(termFormat EnglishWrittenLanguage Heartbreak "heartbreak")
+(relatedInternalConcept Heartbreak Love)
+
+(=>
+  (greaterThanByQuality ?A ?B Heartbreak)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B Heartbreak)
+  (exists (?C)
+    (and
+      (instance ?C Human)
+      (romanticPartner ?C ?A))))
 
 (instance RomanticLove ComparativeQuality)
 (documentation RomanticLove EnglishWrittenLanguage "How much one is (or was) in love
 with someone.")
+(termFormat EnglishWrittenLanguage RomanticLove "romantic love")
+(relatedInternalConcept RomanticLove Love)
+
+(=>
+  (greaterThanByQuality ?A ?B RomanticLove)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (subclass PeanutProtein Protein)
 (documentation PeanutProtein EnglishWrittenLanguage "The &%Protein of &%Groundnuts
 (peanuts), to which some people are &%allergic.")
+(termFormat EnglishWrittenLanguage PeanutProtein "peanut protein")
+(relatedInternalConcept PeanutProtein Groundnut)
+
+(=>
+  (instance ?PROT PeanutProtein)
+  (exists (?NUT)
+    (and
+      (instance ?NUT Groundnut)
+      (part ?PROT ?NUT))))
 
 (instance ApprovalOfSmallTree ComparativeQuality)
 (documentation ApprovalOfSmallTree EnglishWrittenLanguage "How much one approves of a
 small (Christmas) tree.")
+(termFormat EnglishWrittenLanguage ApprovalOfSmallTree "approval of a small tree")
+(relatedInternalConcept ApprovalOfSmallTree Tree)
+
+(=>
+  (greaterThanByQuality ?A ?B ApprovalOfSmallTree)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance PreferredTreeSize ComparativeQuality)
 (documentation PreferredTreeSize EnglishWrittenLanguage "How large a (Christmas) tree
 one wants.")
+(termFormat EnglishWrittenLanguage PreferredTreeSize "preferred tree size")
+(relatedInternalConcept PreferredTreeSize Tree)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferredTreeSize)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance Repainting ComparativeQuality)
 (documentation Repainting EnglishWrittenLanguage "How much something is being painted again.")
+(termFormat EnglishWrittenLanguage Repainting "repainting")
+(relatedInternalConcept Repainting Painting)
+
+(=>
+  (greaterThanByQuality ?A ?B Repainting)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
 
 (instance Oldness ComparativeQuality)
 (documentation Oldness EnglishWrittenLanguage "How old something is.")
+(termFormat EnglishWrittenLanguage Oldness "oldness")
+(relatedInternalConcept Oldness age)
+
+(=>
+  (greaterThanByQuality ?A ?B Oldness)
+  (and
+    (instance ?A Physical)
+    (instance ?B Physical)))
+
+(=>
+  (and
+    (age ?A ?AGEA)
+    (age ?B ?AGEB)
+    (greaterThan ?AGEA ?AGEB))
+  (greaterThanByQuality ?A ?B Oldness))
 
 (instance PsychologicalTrauma ComparativeQuality)
 (documentation PsychologicalTrauma EnglishWrittenLanguage "How much one suffers from
 psychological trauma.")
+(termFormat EnglishWrittenLanguage PsychologicalTrauma "psychological trauma")
+(relatedInternalConcept PsychologicalTrauma PostTraumaticStressDisorder)
+
+(=>
+  (greaterThanByQuality ?A ?B PsychologicalTrauma)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance ChildhoodAbuse ComparativeQuality)
 (documentation ChildhoodAbuse EnglishWrittenLanguage "How much abuse one suffered as a child.")
+(termFormat EnglishWrittenLanguage ChildhoodAbuse "childhood abuse")
+(relatedInternalConcept ChildhoodAbuse Childhood)
+
+(=>
+  (greaterThanByQuality ?A ?B ChildhoodAbuse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance Aloofness ComparativeQuality)
 (documentation Aloofness EnglishWrittenLanguage "How little one responds to others'
 approaches, e.g. by not returning a greeting.")
+(termFormat EnglishWrittenLanguage Aloofness "aloofness")
+(relatedInternalConcept Aloofness Greeting)
+
+(=>
+  (greaterThanByQuality ?A ?B Aloofness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance Humility ComparativeQuality)
 (documentation Humility EnglishWrittenLanguage "How humble one is.")
+(termFormat EnglishWrittenLanguage Humility "humility")
+(relatedInternalConcept Humility Pride)
+
+(=>
+  (greaterThanByQuality ?A ?B Humility)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B Humility)
+  (not
+    (greaterThanByQuality ?A ?B Arrogance)))
 
 (instance Arrogance ComparativeQuality)
 (documentation Arrogance EnglishWrittenLanguage "How arrogant one is.")
+(termFormat EnglishWrittenLanguage Arrogance "arrogance")
+(relatedInternalConcept Arrogance Pride)
+
+(=>
+  (greaterThanByQuality ?A ?B Arrogance)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B Arrogance)
+  (not
+    (greaterThanByQuality ?A ?B Humility)))
 
 (instance Canceled RelationalAttribute)
 (documentation Canceled EnglishWrittenLanguage "The &%manner of a &%Process that was
 planned but called off.")
+(termFormat EnglishWrittenLanguage Canceled "canceled")
+(relatedInternalConcept Canceled CancellingAnOrder)
+
+(=>
+  (manner ?PROC Canceled)
+  (exists (?PLAN)
+    (and
+      (instance ?PLAN Planning)
+      (refers ?PLAN ?PROC))))
 
 (instance EagernessToClean ComparativeQuality)
 (documentation EagernessToClean EnglishWrittenLanguage "How eager one is to do a cleaning.")
+(termFormat EnglishWrittenLanguage EagernessToClean "eagerness to clean")
+(relatedInternalConcept EagernessToClean Cleaning)
+
+(=>
+  (greaterThanByQuality ?A ?B EagernessToClean)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance ExpectationOfHelp ComparativeQuality)
 (documentation ExpectationOfHelp EnglishWrittenLanguage "How much one expects others to
 help with a task.")
+(termFormat EnglishWrittenLanguage ExpectationOfHelp "expectation of help")
+(relatedInternalConcept ExpectationOfHelp Helping)
+
+(=>
+  (greaterThanByQuality ?A ?B ExpectationOfHelp)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance AvoidanceOfChores ComparativeQuality)
 (documentation AvoidanceOfChores EnglishWrittenLanguage "How much one avoids household chores.")
+(termFormat EnglishWrittenLanguage AvoidanceOfChores "avoidance of chores")
+(relatedInternalConcept AvoidanceOfChores Cleaning)
+
+(=>
+  (greaterThanByQuality ?A ?B AvoidanceOfChores)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance EaseAtChess ComparativeQuality)
 (documentation EaseAtChess EnglishWrittenLanguage "How easy one finds &%Chess.")
+(termFormat EnglishWrittenLanguage EaseAtChess "ease at chess")
+(relatedInternalConcept EaseAtChess Chess)
+
+(=>
+  (greaterThanByQuality ?A ?B EaseAtChess)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance AnalyticalAbility ComparativeQuality)
 (documentation AnalyticalAbility EnglishWrittenLanguage "How analytical one's mind is.")
+(termFormat EnglishWrittenLanguage AnalyticalAbility "analytical ability")
+(relatedInternalConcept AnalyticalAbility Reasoning)
+
+(=>
+  (greaterThanByQuality ?A ?B AnalyticalAbility)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance PriorUse ComparativeQuality)
 (documentation PriorUse EnglishWrittenLanguage "How much an artifact has been used before.")
+(termFormat EnglishWrittenLanguage PriorUse "prior use")
+(relatedInternalConcept PriorUse uses)
+
+(=>
+  (greaterThanByQuality ?A ?B PriorUse)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))
 
 (instance Affordability ComparativeQuality)
 (documentation Affordability EnglishWrittenLanguage "How affordable something is.")
+(termFormat EnglishWrittenLanguage Affordability "affordability")
+(relatedInternalConcept Affordability price)
+
+(=>
+  (greaterThanByQuality ?A ?B Affordability)
+  (and
+    (instance ?A Physical)
+    (instance ?B Physical)))
+
+(=>
+  (greaterThanByQuality ?A ?B Affordability)
+  (not
+    (greaterThanByQuality ?A ?B Price)))
 
 (instance AccountabilityInCourt ComparativeQuality)
 (documentation AccountabilityInCourt EnglishWrittenLanguage "How much one must account
 for oneself before a court.")
+(termFormat EnglishWrittenLanguage AccountabilityInCourt "accountability in court")
+(relatedInternalConcept AccountabilityInCourt LegalAction)
+
+(=>
+  (greaterThanByQuality ?A ?B AccountabilityInCourt)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance DutyToAppearInCourt ComparativeQuality)
 (documentation DutyToAppearInCourt EnglishWrittenLanguage "How much one is obliged to
 appear before a court as a party.")
+(termFormat EnglishWrittenLanguage DutyToAppearInCourt "duty to appear in court")
+(relatedInternalConcept DutyToAppearInCourt LegalAction)
+
+(=>
+  (greaterThanByQuality ?A ?B DutyToAppearInCourt)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance JudicialAuthority ComparativeQuality)
 (documentation JudicialAuthority EnglishWrittenLanguage "How much authority one has to
 judge a case.")
+(termFormat EnglishWrittenLanguage JudicialAuthority "judicial authority")
+(relatedInternalConcept JudicialAuthority Judging)
+
+(=>
+  (greaterThanByQuality ?A ?B JudicialAuthority)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
 
 (instance BestMan SocialRole)
 (documentation BestMan EnglishWrittenLanguage "The role of the bridegroom's chief
 attendant at a &%Wedding.")
+(termFormat EnglishWrittenLanguage BestMan "best man")
+(relatedInternalConcept BestMan Wedding)
+
+(=>
+  (attribute ?PERSON BestMan)
+  (instance ?PERSON Man))
+
+(=>
+  (attribute ?PERSON BestMan)
+  (exists (?WED)
+    (and
+      (instance ?WED Wedding)
+      (involvedInEvent ?WED ?PERSON))))
 
 (instance Engaged SocialRole)
 (documentation Engaged EnglishWrittenLanguage "The role of someone who has agreed to marry.")
+(termFormat EnglishWrittenLanguage Engaged "engaged")
+(relatedInternalConcept Engaged Wedding)
+
+(=>
+  (attribute ?PERSON Engaged)
+  (exists (?OTHER ?PROMISE ?WED)
+    (and
+      (instance ?PROMISE Promise)
+      (agent ?PROMISE ?PERSON)
+      (destination ?PROMISE ?OTHER)
+      (refers ?PROMISE ?WED)
+      (instance ?WED Wedding))))
 
 (instance ChoiceToImpress ComparativeQuality)
 (documentation ChoiceToImpress EnglishWrittenLanguage "How strongly one chooses
 something to impress others with.")
+(termFormat EnglishWrittenLanguage ChoiceToImpress "choice to impress")
+(relatedInternalConcept ChoiceToImpress Impressive)
+
+(=>
+  (greaterThanByQuality ?A ?B ChoiceToImpress)
+  (and
+    (instance ?A Physical)
+    (instance ?B Physical)))
 
 (instance Price ComparativeQuality)
 (documentation Price EnglishWrittenLanguage "How expensive something is.")
+(termFormat EnglishWrittenLanguage Price "price")
+(relatedInternalConcept Price price)
+
+(=>
+  (greaterThanByQuality ?A ?B Price)
+  (and
+    (instance ?A Physical)
+    (instance ?B Physical)))
+
+(=>
+  (and
+    (price ?A ?PA ?AGENT1)
+    (price ?B ?PB ?AGENT2)
+    (greaterThan ?PA ?PB))
+  (greaterThanByQuality ?A ?B Price))
+
+(=>
+  (and
+    (attribute ?A Expensive)
+    (attribute ?B Cheap))
+  (greaterThanByQuality ?A ?B Price))
 
 (instance PhoneSpeed ComparativeQuality)
 (documentation PhoneSpeed EnglishWrittenLanguage "How fast one's phone runs.")
+(termFormat EnglishWrittenLanguage PhoneSpeed "phone speed")
+(relatedInternalConcept PhoneSpeed Telephone)
+
+(=>
+  (greaterThanByQuality ?A ?B PhoneSpeed)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance AppsRunning ComparativeQuality)
 (documentation AppsRunning EnglishWrittenLanguage "How many applications are running
 on one's phone.")
+(termFormat EnglishWrittenLanguage AppsRunning "apps running")
+(relatedInternalConcept AppsRunning ComputerProgram)
+
+(=>
+  (greaterThanByQuality ?A ?B AppsRunning)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance Cheap SubjectiveAssessmentAttribute)
 (documentation Cheap EnglishWrittenLanguage "Low in price, and so possibly of poor quality.")
+(termFormat EnglishWrittenLanguage Cheap "cheap")
+(contraryAttribute Cheap Expensive)
+(relatedInternalConcept Cheap price)
+
+(=>
+  (attribute ?X Cheap)
+  (not
+    (attribute ?X Expensive)))
 
 (instance Expensive SubjectiveAssessmentAttribute)
 (documentation Expensive EnglishWrittenLanguage "High in price.")
+(termFormat EnglishWrittenLanguage Expensive "expensive")
+(relatedInternalConcept Expensive price)
+
+(=>
+  (attribute ?X Expensive)
+  (exists (?P ?SELLER)
+    (price ?X ?P ?SELLER)))
 
 (instance SuccessInJobApplication ComparativeQuality)
 (documentation SuccessInJobApplication EnglishWrittenLanguage "How far one has got in
 applying for a job.")
+(termFormat EnglishWrittenLanguage SuccessInJobApplication "success in a job application")
+(relatedInternalConcept SuccessInJobApplication Hiring)
+
+(=>
+  (greaterThanByQuality ?A ?B SuccessInJobApplication)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance BackgroundCheckSuccess ComparativeQuality)
 (documentation BackgroundCheckSuccess EnglishWrittenLanguage "How well one did in a
 background check.")
+(termFormat EnglishWrittenLanguage BackgroundCheckSuccess "background check success")
+(relatedInternalConcept BackgroundCheckSuccess Investigating)
+
+(=>
+  (greaterThanByQuality ?A ?B BackgroundCheckSuccess)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance BodyArmorUse ComparativeQuality)
 (documentation BodyArmorUse EnglishWrittenLanguage "How much one wears body armor.")
+(termFormat EnglishWrittenLanguage BodyArmorUse "body armor use")
+(relatedInternalConcept BodyArmorUse wears)
+
+(=>
+  (greaterThanByQuality ?A ?B BodyArmorUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance PoliceRole ComparativeQuality)
 (documentation PoliceRole EnglishWrittenLanguage "How much one takes part in police
 work as an officer.")
+(termFormat EnglishWrittenLanguage PoliceRole "police role")
+(relatedInternalConcept PoliceRole PoliceOfficer)
+
+(=>
+  (greaterThanByQuality ?A ?B PoliceRole)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance FocusOnPosture ComparativeQuality)
 (documentation FocusOnPosture EnglishWrittenLanguage "How much one attends to one's posture.")
+(termFormat EnglishWrittenLanguage FocusOnPosture "focus on posture")
+(relatedInternalConcept FocusOnPosture BodyPosition)
+
+(=>
+  (greaterThanByQuality ?A ?B FocusOnPosture)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance ModelingAmbition ComparativeQuality)
 (documentation ModelingAmbition EnglishWrittenLanguage "How much one wants to become a
 fashion model.")
+(termFormat EnglishWrittenLanguage ModelingAmbition "modeling ambition")
+(relatedInternalConcept ModelingAmbition Photographing)
+
+(=>
+  (greaterThanByQuality ?A ?B ModelingAmbition)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance ConcernAboutDiscovery ComparativeQuality)
 (documentation ConcernAboutDiscovery EnglishWrittenLanguage "How much one worries that
 something one did will be found out.")
+(termFormat EnglishWrittenLanguage ConcernAboutDiscovery "concern about discovery")
+(relatedInternalConcept ConcernAboutDiscovery Concealing)
+
+(=>
+  (greaterThanByQuality ?A ?B ConcernAboutDiscovery)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance UnawarenessOfBorrowing ComparativeQuality)
 (documentation UnawarenessOfBorrowing EnglishWrittenLanguage "How unaware one is that
 something was borrowed.")
+(termFormat EnglishWrittenLanguage UnawarenessOfBorrowing "unawareness of borrowing")
+(relatedInternalConcept UnawarenessOfBorrowing Borrowing)
+
+(=>
+  (greaterThanByQuality ?A ?B UnawarenessOfBorrowing)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance DrivingPleasure ComparativeQuality)
 (documentation DrivingPleasure EnglishWrittenLanguage "How pleasant a vehicle is to drive.")
+(termFormat EnglishWrittenLanguage DrivingPleasure "driving pleasure")
+(relatedInternalConcept DrivingPleasure Driving)
+
+(=>
+  (greaterThanByQuality ?A ?B DrivingPleasure)
+  (and
+    (instance ?A Vehicle)
+    (instance ?B Vehicle)))
 
 (instance Awkward ShapeAttribute)
 (documentation Awkward EnglishWrittenLanguage "Of a shape that is hard to fit into or
 with other things.")
+(termFormat EnglishWrittenLanguage Awkward "awkward")
+(relatedInternalConcept Awkward completelyFills)
+
+(=>
+  (attribute ?X Awkward)
+  (instance ?X Object))
 
 (instance Complete SubjectiveAssessmentAttribute)
 (documentation Complete EnglishWrittenLanguage "Finished, with nothing missing and no
 room left for more.")
+(termFormat EnglishWrittenLanguage Complete "complete")
+(relatedInternalConcept Complete ContainerFull)
+
+(=>
+  (attribute ?X Complete)
+  (instance ?X Object))
+
+(=>
+  (and
+    (attribute ?X Complete)
+    (instance ?PUT Putting)
+    (destination ?PUT ?X)
+    (agent ?PUT ?A))
+  (holdsDuring
+    (ImmediateFutureFn
+      (WhenFn ?PUT))
+    (attribute ?A Unsuccessful)))
 
 (instance ComputerSpeed ComparativeQuality)
 (documentation ComputerSpeed EnglishWrittenLanguage "How fast one's computer runs.")
+(termFormat EnglishWrittenLanguage ComputerSpeed "computer speed")
+(relatedInternalConcept ComputerSpeed Computer)
+
+(=>
+  (greaterThanByQuality ?A ?B ComputerSpeed)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance FilesDownloaded ComparativeQuality)
 (documentation FilesDownloaded EnglishWrittenLanguage "How many files one has
 downloaded to one's computer.")
+(termFormat EnglishWrittenLanguage FilesDownloaded "files downloaded")
+(relatedInternalConcept FilesDownloaded DataTransfer)
+
+(=>
+  (greaterThanByQuality ?A ?B FilesDownloaded)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance PreferenceForSignature ComparativeQuality)
 (documentation PreferenceForSignature EnglishWrittenLanguage "How much one prefers a
 writing device for signing one's name.")
+(termFormat EnglishWrittenLanguage PreferenceForSignature "preference for a signature")
+(relatedInternalConcept PreferenceForSignature Writing)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferenceForSignature)
+  (and
+    (instance ?A WritingDevice)
+    (instance ?B WritingDevice)))
 
 (instance DarknessOfMark ComparativeQuality)
 (documentation DarknessOfMark EnglishWrittenLanguage "How dark the marks a writing
 device makes are.")
+(termFormat EnglishWrittenLanguage DarknessOfMark "darkness of mark")
+(relatedInternalConcept DarknessOfMark Writing)
+
+(=>
+  (greaterThanByQuality ?A ?B DarknessOfMark)
+  (and
+    (instance ?A WritingDevice)
+    (instance ?B WritingDevice)))
 
 (instance DustingFrequency ComparativeQuality)
 (documentation DustingFrequency EnglishWrittenLanguage "How often something is dusted.")
+(termFormat EnglishWrittenLanguage DustingFrequency "dusting frequency")
+(relatedInternalConcept DustingFrequency Cleaning)
+
+(=>
+  (greaterThanByQuality ?A ?B DustingFrequency)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
 
 (instance DifficultyOfReach ComparativeQuality)
 (documentation DifficultyOfReach EnglishWrittenLanguage "How hard something is to reach.")
+(termFormat EnglishWrittenLanguage DifficultyOfReach "difficulty of reach")
+(relatedInternalConcept DifficultyOfReach Grabbing)
+
+(=>
+  (greaterThanByQuality ?A ?B DifficultyOfReach)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
 
 (instance EaseAtBasketball ComparativeQuality)
 (documentation EaseAtBasketball EnglishWrittenLanguage "How easy one finds &%Basketball.")
+(termFormat EnglishWrittenLanguage EaseAtBasketball "ease at basketball")
+(relatedInternalConcept EaseAtBasketball Basketball)
+
+(=>
+  (greaterThanByQuality ?A ?B EaseAtBasketball)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
 
 (instance BodyControl ComparativeQuality)
 (documentation BodyControl EnglishWrittenLanguage "How well one controls one's body movements.")
+(termFormat EnglishWrittenLanguage BodyControl "body control")
+(relatedInternalConcept BodyControl BodyMotion)
+
+(=>
+  (greaterThanByQuality ?A ?B BodyControl)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
 
 (instance unexpectedlyGreaterByQuality TernaryPredicate)
 (domain unexpectedlyGreaterByQuality 1 Entity)
@@ -1900,14 +4231,46 @@ device makes are.")
 ?E2, contrary to what the sentence it follows leads one to expect: the meaning
 of a comparison introduced by 'but'.  It does not entail &%greaterThanByQuality,
 because the correlations of rule WB160 are only what one normally expects.")
+(termFormat EnglishWrittenLanguage unexpectedlyGreaterByQuality "unexpectedly greater by quality")
+(format EnglishWrittenLanguage unexpectedlyGreaterByQuality "%1 does %n unexpectedly have more %3 than %2")
+(relatedInternalConcept unexpectedlyGreaterByQuality greaterThanByQuality)
+
+(=>
+  (unexpectedlyGreaterByQuality ?E1 ?E2 ?Q)
+  (not
+    (equal ?E1 ?E2)))
 
 (instance QualityAsEmployer ComparativeQuality)
 (documentation QualityAsEmployer EnglishWrittenLanguage "How good an employer one is.")
+(termFormat EnglishWrittenLanguage QualityAsEmployer "quality as an employer")
+(relatedInternalConcept QualityAsEmployer employs)
+
+(=>
+  (greaterThanByQuality ?A ?B QualityAsEmployer)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
 
 (instance WorryAboutRetention ComparativeQuality)
 (documentation WorryAboutRetention EnglishWrittenLanguage "How much an employer worries
 about keeping employees.")
+(termFormat EnglishWrittenLanguage WorryAboutRetention "worry about retention")
+(relatedInternalConcept WorryAboutRetention employs)
+
+(=>
+  (greaterThanByQuality ?A ?B WorryAboutRetention)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
 
 (instance AttractivenessToBuy ComparativeQuality)
 (documentation AttractivenessToBuy EnglishWrittenLanguage "How attractive something is
 for a trader to buy rather than sell.")
+(termFormat EnglishWrittenLanguage AttractivenessToBuy "attractiveness to buy")
+(relatedInternalConcept AttractivenessToBuy Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B AttractivenessToBuy)
+  (and
+    (instance ?A Physical)
+    (instance ?B Physical)))

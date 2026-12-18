@@ -12,6 +12,7 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file MilitaryPersons.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
@@ -26,7 +27,7 @@
 (agent Go1 We1)
 (destination Go1 Lake1)
 ;; 'so it was a dangerous place to swim'.
-(reasonAttribute Go1 It1 Unsafe)
+(reasonAttribute Go1 It1 Dangerous)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
   (equal It1 Lake1)

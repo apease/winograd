@@ -2784,64 +2784,6 @@ It was a summer afternoon, and the dog was sitting in the middle of the lawn. Af
 
 Uses WB65.
 
-## WSC089 cat_too_impatient
-
-The cat was lying by the mouse hole waiting for the mouse, but it was too impatient.
-
-**Pronoun:** "it" -- (A) The cat, (B) The mouse.  **Answer:** (A) The cat
-
-```
-(instance Cat1 DomesticCat)
-(instance Mouse1 Mouse)
-;; 'lying by the mouse hole waiting for the mouse': the cat hunts it.
-(instance Hunt1 Hunting)
-(agent Hunt1 Cat1)
-(patient Hunt1 Mouse1)
-;; 'but it was too ...': the hunt fails.
-(manner Hunt1 ProcessFailure)
-;; 'but it was too impatient'.
-(reasonAttribute Hunt1 It1 Impatient)
-;; The pronoun refers to one of the two candidates, which are distinct.
-(or
-  (equal It1 Cat1)
-  (equal It1 Mouse1))
-(not
-  (equal Cat1 Mouse1))
-
-(query (equal It1 Cat1))
-```
-
-Uses WB66.
-
-## WSC090 mouse_too_cautious
-
-The cat was lying by the mouse hole waiting for the mouse, but it was too cautious.
-
-**Pronoun:** "it" -- (A) The cat, (B) The mouse.  **Answer:** (B) The mouse
-
-```
-(instance Cat1 DomesticCat)
-(instance Mouse1 Mouse)
-;; 'lying by the mouse hole waiting for the mouse': the cat hunts it.
-(instance Hunt1 Hunting)
-(agent Hunt1 Cat1)
-(patient Hunt1 Mouse1)
-;; 'but it was too ...': the hunt fails.
-(manner Hunt1 ProcessFailure)
-;; 'but it was too cautious'.
-(reasonAttribute Hunt1 It1 Cautious)
-;; The pronoun refers to one of the two candidates, which are distinct.
-(or
-  (equal It1 Cat1)
-  (equal It1 Mouse1))
-(not
-  (equal Cat1 Mouse1))
-
-(query (equal It1 Mouse1))
-```
-
-Uses WB66.
-
 ## WSC091 anne_charming_woman
 
 Anne gave birth to a daughter last month. She is a very charming woman.
@@ -4550,7 +4492,7 @@ We went to the lake, because a shark had been seen at the ocean beach, so it was
 (agent Go1 We1)
 (destination Go1 Lake1)
 ;; 'so it was a dangerous place to swim'.
-(reasonAttribute Go1 It1 Unsafe)
+(reasonAttribute Go1 It1 Dangerous)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
   (equal It1 Lake1)
@@ -5005,68 +4947,6 @@ The foxes are getting in at night and attacking the chickens. I shall have to gu
 ```
 
 Uses WB97.
-
-## WSC157 foxes_bold
-
-The foxes are getting in at night and attacking the chickens. They have gotten very bold.
-
-**Pronoun:** "They" -- (A) The foxes, (B) The chickens.  **Answer:** (A) The foxes
-
-```
-(instance Speaker1 Human)
-(instance Foxes1 Group)
-(instance FoxA Fox)
-(member FoxA Foxes1)
-(instance Chickens1 Group)
-(instance ChickenA Chicken)
-(member ChickenA Chickens1)
-(instance Attack1 Attack)
-(agent Attack1 Foxes1)
-(patient Attack1 Chickens1)
-;; 'They have gotten very bold': boldness explains the attacks.
-(reasonAttribute Attack1 They1 Bold)
-;; The pronoun refers to one of the two candidates, which are distinct.
-(or
-  (equal They1 Foxes1)
-  (equal They1 Chickens1))
-(not
-  (equal Foxes1 Chickens1))
-
-(query (equal They1 Foxes1))
-```
-
-Uses WB98.
-
-## WSC158 chickens_nervous
-
-The foxes are getting in at night and attacking the chickens. They have gotten very nervous.
-
-**Pronoun:** "They" -- (A) The foxes, (B) The chickens.  **Answer:** (B) The chickens
-
-```
-(instance Speaker1 Human)
-(instance Foxes1 Group)
-(instance FoxA Fox)
-(member FoxA Foxes1)
-(instance Chickens1 Group)
-(instance ChickenA Chicken)
-(member ChickenA Chickens1)
-(instance Attack1 Attack)
-(agent Attack1 Foxes1)
-(patient Attack1 Chickens1)
-;; 'They have gotten very nervous': the attacks made them anxious.
-(resultAttribute Attack1 They1 Anxiety)
-;; The pronoun refers to one of the two candidates, which are distinct.
-(or
-  (equal They1 Foxes1)
-  (equal They1 Chickens1))
-(not
-  (equal Foxes1 Chickens1))
-
-(query (equal They1 Chickens1))
-```
-
-Uses WB98.
 
 ## WSC159 opened_eyes
 
@@ -9056,3 +8936,13 @@ The user changed his password from "GrWQWu8JyC" to "willow-towered Canopy Hunter
 ```
 
 Uses WB159.
+
+## Excluded
+
+These problems are not tested: their answers ascribe emotions or character
+traits to animals, which is anthropomorphization.
+
+- WSC089: The cat was lying by the mouse hole waiting for the mouse, but it was too impatient. (ascribes impatience to a cat)
+- WSC090: The cat was lying by the mouse hole waiting for the mouse, but it was too cautious. (ascribes caution to a mouse)
+- WSC157: The foxes are getting in at night and attacking the chickens. They have gotten very bold. (ascribes boldness to foxes)
+- WSC158: The foxes are getting in at night and attacking the chickens. They have gotten very nervous. (ascribes nervousness to chickens)

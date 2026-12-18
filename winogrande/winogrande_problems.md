@@ -3091,6 +3091,7 @@ Tanya was an adult while Samantha was young and still had room to grow , so _ ga
 (instance Clothes2 Clothing)
 ;; 'so she gave her her old clothes'.
 (possesses She1 Clothes2)
+(wears She1 Clothes2)
 (instance Give4 Giving)
 (agent Give4 She1)
 (destination Give4 Other1)
@@ -3131,6 +3132,7 @@ Tanya was an adult while Samantha was young and still had room to grow , so _ to
 (instance Clothes2 Clothing)
 ;; 'so she took her old clothes'.
 (possesses Other1 Clothes2)
+(wears Other1 Clothes2)
 (instance Take1 Getting)
 (agent Take1 She1)
 (origin Take1 Other1)

@@ -1320,7 +1320,7 @@
   (and
     (instance ?M Translocation)
     (destination ?M ?D)
-    (reasonAttribute ?M ?X Unsafe))
+    (reasonAttribute ?M ?X Dangerous))
   (not
     (equal ?X ?D)))
 
@@ -2615,20 +2615,8 @@
 ;; ------------------------------------------------------------ WinoGrande
 
 ;; WB160: of two entities, the one with more of a quality does not have less of
-;; a correlated quality, nor more of an anticorrelated one.
-(=>
-  (and
-    (greaterThanByQuality ?A ?B ?Q1)
-    (qualityCorrelation ?Q1 ?Q2))
-  (not
-    (greaterThanByQuality ?B ?A ?Q2)))
-
-(=>
-  (and
-    (greaterThanByQuality ?A ?B ?Q1)
-    (qualityAnticorrelation ?Q1 ?Q2))
-  (not
-    (greaterThanByQuality ?A ?B ?Q2)))
+;; a correlated quality, nor more of an anticorrelated one.  These rules define
+;; qualityCorrelation and qualityAnticorrelation in winograd_terms.kif.
 
 ;; WB161: a larger bladder makes one less urgently need to urinate.
 (qualityAnticorrelation BladderCapacity UrinaryUrgency)
@@ -2992,8 +2980,8 @@
 ;; WB202: what is harder to reach is dusted less often.
 (qualityAnticorrelation DifficultyOfReach DustingFrequency)
 
-;; WB203: one hands one's old clothes down to someone younger, and takes them
-;; from someone older.
+;; WB203: one hands the clothes one has worn down to someone younger, and takes
+;; worn clothes from someone older.
 (=>
   (and
     (instance ?G Giving)
@@ -3002,6 +2990,7 @@
     (patient ?G ?C)
     (instance ?C Clothing)
     (possesses ?A ?C)
+    (wears ?A ?C)
     (instance ?D Human))
   (greaterThanByQuality ?A ?D Oldness))
 
@@ -3013,6 +3002,7 @@
     (patient ?G ?C)
     (instance ?C Clothing)
     (possesses ?O ?C)
+    (wears ?O ?C)
     (instance ?O Human))
   (greaterThanByQuality ?O ?A Oldness))
 

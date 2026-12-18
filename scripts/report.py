@@ -23,7 +23,8 @@ import argparse, collections, csv, glob, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from winograd_data import PROBLEMS  # noqa: E402
+from winograd_data import EXCLUDED, PROBLEMS  # noqa: E402
+PROBLEMS = [p for p in PROBLEMS if p["n"] not in EXCLUDED]
 import json
 WSC = {w['id']: w for w in json.load(open(os.path.join(ROOT, 'data', 'wsc285.json')))}
 

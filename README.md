@@ -6,6 +6,9 @@ Davis and Morgenstern), formalized in [SUMO](https://github.com/ontologyportal/s
 theorem provers Sigma-rs drives: its embedded Vampire, the E prover, and its
 native prover SUPr.  All 285 sentences are formalized (142 schemas: twin
 pairs, plus a triple and two pairs of pairs at the end of the collection).
+281 are tested: WSC089, WSC090, WSC157 and WSC158 are excluded (the `EXCLUDED`
+table of `scripts/winograd_data.py`) because their answers ascribe emotions or
+character traits to animals, which is anthropomorphization.
 
 Each test states the sentence's main clause and the pronoun's clause, with a
 constant (`It1`, `He1`, `She1`, `They1`, `Them1`) for the pronoun that is

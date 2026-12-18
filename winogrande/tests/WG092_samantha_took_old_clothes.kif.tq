@@ -24,6 +24,7 @@
 (instance Clothes2 Clothing)
 ;; 'so she took her old clothes'.
 (possesses Other1 Clothes2)
+(wears Other1 Clothes2)
 (instance Take1 Getting)
 (agent Take1 She1)
 (origin Take1 Other1)
@@ -45,6 +46,7 @@
 ;; Types implied by relation domains (Sigma-rs reads domains only as
 ;; preconditions, so they are stated).
 (instance Other1 AutonomousAgent)
+(instance Other1 Animal)
 (instance She1 AutonomousAgent)
 
 (query

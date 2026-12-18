@@ -56,7 +56,7 @@ trap 'rm -rf "$work"' EXIT
 DB=${DB:-$work/winograd.lmdb}
 
 
-LOADED="Merge.kif Mid-level-ontology.kif emotion.kif QoSontology.kif Objects.kif Food.kif Sports.kif Law.kif MilitaryProcesses.kif Transportation.kif HouseholdAppliances.kif FinancialOntology.kif Weather.kif ComputingBrands.kif Economy.kif"
+LOADED="Merge.kif Mid-level-ontology.kif emotion.kif QoSontology.kif Objects.kif Food.kif Sports.kif Law.kif MilitaryProcesses.kif Transportation.kif HouseholdAppliances.kif FinancialOntology.kif Weather.kif ComputingBrands.kif Economy.kif MilitaryPersons.kif Dining.kif"
 LOCAL="winograd_terms.kif background.kif"
 resolve() {
   case "$1" in
