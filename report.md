@@ -680,8 +680,9 @@ Controls proved by some prover (inconsistent tests): **0**.
 ## WinoGrande sample
 
 A second collection tests how far the WSC285 rules carry.
-`scripts/sample_winogrande.py` draws 50 twin pairs (100 sentences) at random
-(seed 20261213) from the 284 complete pairs of the WinoGrande 1.1 dev set
+`scripts/sample_winogrande.py` draws twin pairs at random in blocks of 50
+(block k seeded with 20261213 + k, from the pairs not yet drawn, so a larger
+sample keeps the earlier pairs) from the 284 complete pairs of the WinoGrande 1.1 dev set
 (allenai/winogrande, CC-BY; `data/winogrande_dev.jsonl`) into
 `data/winogrande_sample.json`.  The formalizations are in
 `scripts/winogrande_data.py`; `scripts/generate.py --collection wg` writes
@@ -855,7 +856,7 @@ for E's known timeout on WSC033), no control proved.
   WSC285's WB03/WB04), and failing to see something small, or on something
   large (WB207).
 
-**The sample in summary.**  All 100 sentences are formalized.
+**The first 50 pairs in summary.**  All 100 sentences are formalized.
 
 | | Vampire | E | SUPr |
 |---|---:|---:|---:|
@@ -892,11 +893,60 @@ answered by a later clause of the same sentence), WG084 ("the painting was too
 complete") and WG098 ("I did not see the sign on the billboard because the
 billboard was too huge").  They are formalized as their answers read.
 
+**Batch 6 (WG101-WG120, pairs 51-60).**  The first of a second block of 50
+pairs (WG101-WG200), drawn as above with seed 20261214.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB209-WB217 | 20/20 | 20/20 |
+
+SUPr proves 2/20 (WG104, WG107).  No control is proved, and every Vampire and
+E proof uses its conjecture.  All 381 earlier tests were rerun with the new
+background, along with the 88 earlier controls that use a predicate, attribute
+or class of the new rules and terms.  Every test still proves but for the known
+timeouts (WSC027/028 on both provers; WG036, WSC034 and, under the six-way
+parallel load, WG070 and WG078 on E: WG078 proves alone in 40 s).  No control
+is proved.
+
+* None of the 158 WSC285 rules applies to any sentence of this batch.
+* WB160 carries 14 of the 20, with correlation facts WB209, WB211, WB213,
+  WB214, WB216 and WB217.  WB209 (what is firmer takes longer to melt,
+  `Firmness` and `MeltResistance`) serves two pairs: chocolate that melts
+  after caramel because it is firm (WG101/102), and wood that does not melt in
+  a flame because it is hard (WG119/120).
+* The others need specific rules: one eats to gain an attribute because it is
+  too little, not because it is too much (WB210, "they had to eat a lot to
+  gain the strength they had lost ... the work was too much / the strength
+  too little"); the seller of a thing is its owner and the buyer is not
+  (WB212); and a putting that succeeds because something is small succeeds
+  because of the thing put, or because something is large, because of the
+  place (WB215, the success counterpart of WSC285's WB03/WB04, with WB05).
+* **SUMO finding: `ImmediateFamilyFn` makes everything an organism.**  The
+  first run proved the WG105/106 controls (a judge and a couple in debt).
+  Merge.kif:17821 says that the immediate family of ?PERSON has a member who
+  is a parent or a child of ?PERSON, with no `(instance ?PERSON Human)`
+  condition.  `(equal (ImmediateFamilyFn ?X) (ImmediateFamilyFn ?X))` holds
+  for every ?X, so the axiom makes every entity a `parent` argument, hence an
+  `Organism`, which contradicts SUMO's `(disjoint Object Process)` as soon as
+  the problem has a process.  SInE brings the axiom in when a problem
+  mentions `FamilyGroup`.  The tests now state the family as a
+  `GroupOfPeople`.  SUMO should guard both `ImmediateFamilyFn` axioms with
+  `(instance ?PERSON Human)` (the function's domain).
+* A first WG119/120 put the bag and the wood `located` in the fire.  Since
+  `located` takes an `Object` and `Fire` is a `Process`, that also gave a
+  contradiction; they are now the fire's patients.
+* New terms: `Caramel`, `Milkshake`, `Jacket`, `PhysicalStrength`,
+  `TooMuch`, `TooLittle` and 15 comparative qualities, each with axioms
+  covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,
   239, 240); a longer limit or E's `--auto-schedule` may close the gap.
 * WinoGrande: WB160's correlations are what one normally expects, but are
-  stated as strict; WB204's "but" sentences show they are defeasible.  A
-  second sample would show how many of the 37 correlation facts recur.
+  stated as strict; WB204's "but" sentences show they are defeasible.  In
+  the first ten pairs of the second block, none of the 37 earlier correlation
+  facts recurred, but one new one (WB209) served two pairs.
+* Formalize pairs 61-100 (WG121-WG200) of the second block.

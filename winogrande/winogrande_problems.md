@@ -3428,3 +3428,763 @@ The commodities trader decided to buy wool and sell cotton because the _ was pri
 ```
 
 Uses WB160, WB208.
+
+## WG101 chocolate_very_firm
+
+It took a minute longer to melt the chocolate in the microwave than the caramel, because the _ was very firm.
+
+**Pronoun:** "_" -- (A) chocolate, (B) caramel.  **Answer:** (A) chocolate
+
+```
+(instance Chocolate1 Chocolate)
+(instance Caramel1 Caramel)
+(instance Microwave1 Microwave)
+(instance Melt1 Melting)
+(patient Melt1 Chocolate1)
+(instrument Melt1 Microwave1)
+(instance Melt2 Melting)
+(patient Melt2 Caramel1)
+(instrument Melt2 Microwave1)
+;; 'It took a minute longer to melt the chocolate in the microwave than the
+;; caramel'.
+(greaterThanByQuality Chocolate1 Caramel1 MeltResistance)
+;; 'because the chocolate was very firm'.
+(greaterThanByQuality It1 Other1 Firmness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Chocolate1)
+  (equal It1 Caramel1))
+(not
+  (equal Chocolate1 Caramel1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Chocolate1)
+    (equal Other1 Caramel1))
+  (and
+    (equal It1 Caramel1)
+    (equal Other1 Chocolate1)))
+
+(query (equal It1 Chocolate1))
+```
+
+Uses WB160, WB209.
+
+## WG102 caramel_very_soft
+
+It took a minute longer to melt the chocolate in the microwave than the caramel, because the _ was very soft.
+
+**Pronoun:** "_" -- (A) chocolate, (B) caramel.  **Answer:** (B) caramel
+
+```
+(instance Chocolate1 Chocolate)
+(instance Caramel1 Caramel)
+(instance Microwave1 Microwave)
+(instance Melt1 Melting)
+(patient Melt1 Chocolate1)
+(instrument Melt1 Microwave1)
+(instance Melt2 Melting)
+(patient Melt2 Caramel1)
+(instrument Melt2 Microwave1)
+;; 'It took a minute longer to melt the chocolate in the microwave than the
+;; caramel'.
+(greaterThanByQuality Chocolate1 Caramel1 MeltResistance)
+;; 'because the caramel was very soft'.
+(greaterThanByQuality Other1 It1 Firmness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Chocolate1)
+  (equal It1 Caramel1))
+(not
+  (equal Chocolate1 Caramel1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Chocolate1)
+    (equal Other1 Caramel1))
+  (and
+    (equal It1 Caramel1)
+    (equal Other1 Chocolate1)))
+
+(query (equal It1 Caramel1))
+```
+
+Uses WB160, WB209.
+
+## WG103 work_too_much
+
+They had to eat a lot to gain the strength they had lost and be able to work, the _ was too much.
+
+**Pronoun:** "_" -- (A) work, (B) strength.  **Answer:** (A) work
+
+```
+;; 'They' are taken as one person, Worker1.
+(instance Worker1 Human)
+(instance Work1 IntentionalProcess)
+(agent Work1 Worker1)
+;; 'They had to eat a lot to gain the strength they had lost and be able to
+;; work'.
+(instance Eat1 Eating)
+(agent Eat1 Worker1)
+(resultAttribute Eat1 Worker1 PhysicalStrength)
+(earlier
+  (WhenFn Work1)
+  (WhenFn Eat1))
+;; 'the work was too much'.
+(reasonAttribute Eat1 It1 TooMuch)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Work1)
+  (equal It1 PhysicalStrength))
+(not
+  (equal Work1 PhysicalStrength))
+
+(query (equal It1 Work1))
+```
+
+Uses WB210.
+
+## WG104 strength_too_little
+
+They had to eat a lot to gain the strength they had lost and be able to work, the _ was too little.
+
+**Pronoun:** "_" -- (A) work, (B) strength.  **Answer:** (B) strength
+
+```
+;; 'They' are taken as one person, Worker1.
+(instance Worker1 Human)
+(instance Work1 IntentionalProcess)
+(agent Work1 Worker1)
+;; 'They had to eat a lot to gain the strength they had lost and be able to
+;; work'.
+(instance Eat1 Eating)
+(agent Eat1 Worker1)
+(resultAttribute Eat1 Worker1 PhysicalStrength)
+(earlier
+  (WhenFn Work1)
+  (WhenFn Eat1))
+;; 'the strength was too little'.
+(reasonAttribute Eat1 It1 TooLittle)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Work1)
+  (equal It1 PhysicalStrength))
+(not
+  (equal Work1 PhysicalStrength))
+
+(query (equal It1 PhysicalStrength))
+```
+
+Uses WB210.
+
+## WG105 benjamin_withering_look
+
+When Benjamin put the family into debt, Adam filed for divorce; then the judge gave _ a withering look.
+
+**Pronoun:** "_" -- (A) Benjamin, (B) Adam.  **Answer:** (A) Benjamin
+
+```
+(instance Benjamin Man)
+(instance Adam Man)
+(instance Family1 GroupOfPeople)
+(member Benjamin Family1)
+(member Adam Family1)
+;; 'When Benjamin put the family into debt, Adam filed for divorce'.
+(instance Debt1 Damaging)
+(agent Debt1 Benjamin)
+(patient Debt1 Family1)
+(instance Divorce1 Divorcing)
+(agent Divorce1 Adam)
+(causes Debt1 Divorce1)
+(greaterThanByQuality Benjamin Adam Culpability)
+(instance Judge1 Human)
+(instance Court1 JudicialOrganization)
+(occupiesPosition Judge1 JudgeAtLaw Court1)
+(instance Look1 FacialExpression)
+(agent Look1 Judge1)
+;; 'then the judge gave him a withering look'.
+(destination Look1 He1)
+(manner Look1 Stern)
+(greaterThanByQuality He1 Other1 JudicialDisapproval)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Benjamin)
+  (equal He1 Adam))
+(not
+  (equal Benjamin Adam))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Benjamin)
+    (equal Other1 Adam))
+  (and
+    (equal He1 Adam)
+    (equal Other1 Benjamin)))
+
+(query (equal He1 Benjamin))
+```
+
+Uses WB160, WB211.
+
+## WG106 adam_sympathetic_look
+
+When Benjamin put the family into debt, Adam filed for divorce; then the judge gave _ a sympathetic look.
+
+**Pronoun:** "_" -- (A) Benjamin, (B) Adam.  **Answer:** (B) Adam
+
+```
+(instance Benjamin Man)
+(instance Adam Man)
+(instance Family1 GroupOfPeople)
+(member Benjamin Family1)
+(member Adam Family1)
+;; 'When Benjamin put the family into debt, Adam filed for divorce'.
+(instance Debt1 Damaging)
+(agent Debt1 Benjamin)
+(patient Debt1 Family1)
+(instance Divorce1 Divorcing)
+(agent Divorce1 Adam)
+(causes Debt1 Divorce1)
+(greaterThanByQuality Benjamin Adam Culpability)
+(instance Judge1 Human)
+(instance Court1 JudicialOrganization)
+(occupiesPosition Judge1 JudgeAtLaw Court1)
+(instance Look1 FacialExpression)
+(agent Look1 Judge1)
+;; 'then the judge gave him a sympathetic look'.
+(destination Look1 He1)
+(manner Look1 Sympathetic)
+(greaterThanByQuality Other1 He1 JudicialDisapproval)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Benjamin)
+  (equal He1 Adam))
+(not
+  (equal Benjamin Adam))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Benjamin)
+    (equal Other1 Adam))
+  (and
+    (equal He1 Adam)
+    (equal Other1 Benjamin)))
+
+(query (equal He1 Adam))
+```
+
+Uses WB160, WB211.
+
+## WG107 justin_sells_rv
+
+Justin bought a new RV but Lawrence liked his old one, so _ decided to sell it.
+
+**Pronoun:** "_" -- (A) Justin, (B) Lawrence.  **Answer:** (A) Justin
+
+```
+(instance Justin Man)
+(instance Lawrence Man)
+(instance NewRV1 RecreationalVehicle)
+(instance OldRV1 RecreationalVehicle)
+;; 'Justin bought a new RV but Lawrence liked his old one'.
+(instance Buy1 Buying)
+(agent Buy1 Justin)
+(patient Buy1 NewRV1)
+(possesses Justin OldRV1)
+(wants Lawrence OldRV1)
+;; 'so he decided to sell it'.
+(instance Sell1 Selling)
+(agent Sell1 He1)
+(patient Sell1 OldRV1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Justin)
+  (equal He1 Lawrence))
+(not
+  (equal Justin Lawrence))
+
+(query (equal He1 Justin))
+```
+
+Uses WB212.
+
+## WG108 lawrence_buys_rv
+
+Justin bought a new RV but Lawrence liked his old one, so _ decided to buy it.
+
+**Pronoun:** "_" -- (A) Justin, (B) Lawrence.  **Answer:** (B) Lawrence
+
+```
+(instance Justin Man)
+(instance Lawrence Man)
+(instance NewRV1 RecreationalVehicle)
+(instance OldRV1 RecreationalVehicle)
+;; 'Justin bought a new RV but Lawrence liked his old one'.
+(instance Buy1 Buying)
+(agent Buy1 Justin)
+(patient Buy1 NewRV1)
+(possesses Justin OldRV1)
+(wants Lawrence OldRV1)
+;; 'so he decided to buy it'.
+(instance Buy2 Buying)
+(agent Buy2 He1)
+(patient Buy2 OldRV1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Justin)
+  (equal He1 Lawrence))
+(not
+  (equal Justin Lawrence))
+
+(query (equal He1 Lawrence))
+```
+
+Uses WB212.
+
+## WG109 betty_unhealthy_diet
+
+Betty drank chocolate shakes while Elena drank carrot juice, and _ had a very unhealthy diet.
+
+**Pronoun:** "_" -- (A) Betty, (B) Elena.  **Answer:** (A) Betty
+
+```
+(instance Betty Woman)
+(instance Elena Woman)
+(instance Shake1 Milkshake)
+(ingredient Chocolate1 Shake1)
+(instance Chocolate1 Chocolate)
+(instance Juice1 Juice)
+(instance Carrot1 Carrot)
+(ingredient Carrot1 Juice1)
+;; 'Betty drank chocolate shakes while Elena drank carrot juice'.
+(instance Drink1 Drinking)
+(agent Drink1 Betty)
+(patient Drink1 Shake1)
+(instance Drink2 Drinking)
+(agent Drink2 Elena)
+(patient Drink2 Juice1)
+(greaterThanByQuality Betty Elena SugarIntake)
+;; 'and she had a very unhealthy diet'.
+(greaterThanByQuality Other1 She1 DietHealthiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Betty)
+  (equal She1 Elena))
+(not
+  (equal Betty Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Betty)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Betty)))
+
+(query (equal She1 Betty))
+```
+
+Uses WB160, WB213.
+
+## WG110 elena_healthy_diet
+
+Betty drank chocolate shakes while Elena drank carrot juice, and _ had a very healthy diet.
+
+**Pronoun:** "_" -- (A) Betty, (B) Elena.  **Answer:** (B) Elena
+
+```
+(instance Betty Woman)
+(instance Elena Woman)
+(instance Shake1 Milkshake)
+(ingredient Chocolate1 Shake1)
+(instance Chocolate1 Chocolate)
+(instance Juice1 Juice)
+(instance Carrot1 Carrot)
+(ingredient Carrot1 Juice1)
+;; 'Betty drank chocolate shakes while Elena drank carrot juice'.
+(instance Drink1 Drinking)
+(agent Drink1 Betty)
+(patient Drink1 Shake1)
+(instance Drink2 Drinking)
+(agent Drink2 Elena)
+(patient Drink2 Juice1)
+(greaterThanByQuality Betty Elena SugarIntake)
+;; 'and she had a very healthy diet'.
+(greaterThanByQuality She1 Other1 DietHealthiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Betty)
+  (equal She1 Elena))
+(not
+  (equal Betty Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Betty)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Betty)))
+
+(query (equal She1 Elena))
+```
+
+Uses WB160, WB213.
+
+## WG111 steven_was_short
+
+Steven was worried about the height requirements for the rollercoaster more than Dennis was since _ was short.
+
+**Pronoun:** "_" -- (A) Steven, (B) Dennis.  **Answer:** (A) Steven
+
+```
+(instance Steven Man)
+(instance Dennis Man)
+;; 'Steven was worried about the height requirements for the rollercoaster
+;; more than Dennis was'.
+(greaterThanByQuality Steven Dennis WorryAboutHeightRequirement)
+;; 'since he was short' (shorter than Other1).
+(greaterThanByQuality Other1 He1 Tallness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steven)
+  (equal He1 Dennis))
+(not
+  (equal Steven Dennis))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Steven)
+    (equal Other1 Dennis))
+  (and
+    (equal He1 Dennis)
+    (equal Other1 Steven)))
+
+(query (equal He1 Steven))
+```
+
+Uses WB160, WB214.
+
+## WG112 dennis_was_tall
+
+Steven was worried about the height requirements for the rollercoaster more than Dennis was since _ was tall.
+
+**Pronoun:** "_" -- (A) Steven, (B) Dennis.  **Answer:** (B) Dennis
+
+```
+(instance Steven Man)
+(instance Dennis Man)
+;; 'Steven was worried about the height requirements for the rollercoaster
+;; more than Dennis was'.
+(greaterThanByQuality Steven Dennis WorryAboutHeightRequirement)
+;; 'since he was tall'.
+(greaterThanByQuality He1 Other1 Tallness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steven)
+  (equal He1 Dennis))
+(not
+  (equal Steven Dennis))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Steven)
+    (equal Other1 Dennis))
+  (and
+    (equal He1 Dennis)
+    (equal Other1 Steven)))
+
+(query (equal He1 Dennis))
+```
+
+Uses WB160, WB214.
+
+## WG113 book_is_small
+
+James was able to hide the book inside his jacket because the _ is small.
+
+**Pronoun:** "_" -- (A) book, (B) jacket.  **Answer:** (A) book
+
+```
+(instance James Man)
+(instance Book1 Book)
+(instance Jacket1 Jacket)
+(possesses James Jacket1)
+;; 'James was able to hide the book inside his jacket'.
+(instance Hide1 Concealing)
+(agent Hide1 James)
+(patient Hide1 Book1)
+(destination Hide1 Jacket1)
+(manner Hide1 ProcessSuccess)
+;; 'because the book is small'.
+(reasonAttribute Hide1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Book1)
+  (equal It1 Jacket1))
+(not
+  (equal Book1 Jacket1))
+
+(query (equal It1 Book1))
+```
+
+Uses WB05, WB215.
+
+## WG114 jacket_is_big
+
+James was able to hide the book inside his jacket because the _ is big.
+
+**Pronoun:** "_" -- (A) book, (B) jacket.  **Answer:** (B) jacket
+
+```
+(instance James Man)
+(instance Book1 Book)
+(instance Jacket1 Jacket)
+(possesses James Jacket1)
+;; 'James was able to hide the book inside his jacket'.
+(instance Hide1 Concealing)
+(agent Hide1 James)
+(patient Hide1 Book1)
+(destination Hide1 Jacket1)
+(manner Hide1 ProcessSuccess)
+;; 'because the jacket is big'.
+(reasonAttribute Hide1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Book1)
+  (equal It1 Jacket1))
+(not
+  (equal Book1 Jacket1))
+
+(query (equal It1 Jacket1))
+```
+
+Uses WB05, WB215.
+
+## WG115 door_material_cheaper
+
+The wooden doors at my friends work are worse than the wooden desks at my work, because the _ material is cheaper.
+
+**Pronoun:** "_" -- (A) doors, (B) desks.  **Answer:** (A) doors
+
+```
+(instance Doors1 Door)
+(instance Desks1 Desk)
+(instance DoorWood1 Wood)
+(part DoorWood1 Doors1)
+(instance DeskWood1 Wood)
+(part DeskWood1 Desks1)
+;; 'The wooden doors at my friend's work are worse than the wooden desks at
+;; my work'.
+(greaterThanByQuality Desks1 Doors1 ProductQuality)
+;; 'because the doors' material is cheaper'.
+(greaterThanByQuality Other1 They1 MaterialCost)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Doors1)
+  (equal They1 Desks1))
+(not
+  (equal Doors1 Desks1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Doors1)
+    (equal Other1 Desks1))
+  (and
+    (equal They1 Desks1)
+    (equal Other1 Doors1)))
+
+(query (equal They1 Doors1))
+```
+
+Uses WB160, WB216.
+
+## WG116 desk_material_stronger
+
+The wooden doors at my friends work are worse than the wooden desks at my work, because the _ material is stronger.
+
+**Pronoun:** "_" -- (A) doors, (B) desks.  **Answer:** (B) desks
+
+```
+(instance Doors1 Door)
+(instance Desks1 Desk)
+(instance DoorWood1 Wood)
+(part DoorWood1 Doors1)
+(instance DeskWood1 Wood)
+(part DeskWood1 Desks1)
+;; 'The wooden doors at my friend's work are worse than the wooden desks at
+;; my work'.
+(greaterThanByQuality Desks1 Doors1 ProductQuality)
+;; 'because the desks' material is stronger'.
+(greaterThanByQuality They1 Other1 MaterialStrength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Doors1)
+  (equal They1 Desks1))
+(not
+  (equal Doors1 Desks1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Doors1)
+    (equal Other1 Desks1))
+  (and
+    (equal They1 Desks1)
+    (equal Other1 Doors1)))
+
+(query (equal They1 Desks1))
+```
+
+Uses WB160, WB216.
+
+## WG117 kyle_to_yellowstone
+
+Kyle loved to camp in the wilderness but Justin preferred a nice hotel. _ booked a trip to Yellowstone Park.
+
+**Pronoun:** "_" -- (A) Kyle, (B) Justin.  **Answer:** (A) Kyle
+
+```
+(instance Kyle Man)
+(instance Justin Man)
+;; 'Kyle loved to camp in the wilderness but Justin preferred a nice hotel'.
+(greaterThanByQuality Kyle Justin LikingForCamping)
+(greaterThanByQuality Justin Kyle LikingForHotels)
+;; 'He booked a trip to Yellowstone Park'.
+(instance Yellowstone1 PublicPark)
+(instance Reserve1 Reserving)
+(agent Reserve1 He1)
+(destination Reserve1 Yellowstone1)
+(greaterThanByQuality He1 Other1 InterestInWildernessTrip)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kyle)
+  (equal He1 Justin))
+(not
+  (equal Kyle Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Kyle)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Kyle)))
+
+(query (equal He1 Kyle))
+```
+
+Uses WB160, WB217.
+
+## WG118 justin_to_new_york
+
+Kyle loved to camp in the wilderness but Justin preferred a nice hotel. _ booked a trip to New York City.
+
+**Pronoun:** "_" -- (A) Kyle, (B) Justin.  **Answer:** (B) Justin
+
+```
+(instance Kyle Man)
+(instance Justin Man)
+;; 'Kyle loved to camp in the wilderness but Justin preferred a nice hotel'.
+(greaterThanByQuality Kyle Justin LikingForCamping)
+(greaterThanByQuality Justin Kyle LikingForHotels)
+;; 'He booked a trip to New York City'.
+(instance NewYork1 City)
+(instance Reserve1 Reserving)
+(agent Reserve1 He1)
+(destination Reserve1 NewYork1)
+(greaterThanByQuality He1 Other1 InterestInCityTrip)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kyle)
+  (equal He1 Justin))
+(not
+  (equal Kyle Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Kyle)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Kyle)))
+
+(query (equal He1 Justin))
+```
+
+Uses WB160, WB217.
+
+## WG119 wood_is_hard
+
+Only the bag got melted and not the wood when they were inside the flame. The _ is hard.
+
+**Pronoun:** "_" -- (A) wood, (B) bag.  **Answer:** (A) wood
+
+```
+(instance Bag1 Bag)
+(instance Wood1 Wood)
+(instance Fire1 Fire)
+(patient Fire1 Bag1)
+(patient Fire1 Wood1)
+;; 'Only the bag got melted and not the wood when they were inside the flame'.
+(instance Melt1 Melting)
+(patient Melt1 Bag1)
+(greaterThanByQuality Wood1 Bag1 MeltResistance)
+;; 'The wood is hard' (firmer than Other1).
+(greaterThanByQuality It1 Other1 Firmness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wood1)
+  (equal It1 Bag1))
+(not
+  (equal Wood1 Bag1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Wood1)
+    (equal Other1 Bag1))
+  (and
+    (equal It1 Bag1)
+    (equal Other1 Wood1)))
+
+(query (equal It1 Wood1))
+```
+
+Uses WB160, WB209.
+
+## WG120 bag_is_soft
+
+Only the bag got melted and not the wood when they were inside the flame. The _ is soft.
+
+**Pronoun:** "_" -- (A) wood, (B) bag.  **Answer:** (B) bag
+
+```
+(instance Bag1 Bag)
+(instance Wood1 Wood)
+(instance Fire1 Fire)
+(patient Fire1 Bag1)
+(patient Fire1 Wood1)
+;; 'Only the bag got melted and not the wood when they were inside the flame'.
+(instance Melt1 Melting)
+(patient Melt1 Bag1)
+(greaterThanByQuality Wood1 Bag1 MeltResistance)
+;; 'The bag is soft'.
+(greaterThanByQuality Other1 It1 Firmness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wood1)
+  (equal It1 Bag1))
+(not
+  (equal Wood1 Bag1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Wood1)
+    (equal Other1 Bag1))
+  (and
+    (equal It1 Bag1)
+    (equal Other1 Wood1)))
+
+(query (equal It1 Bag1))
+```
+
+Uses WB160, WB209.

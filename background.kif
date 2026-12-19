@@ -3060,3 +3060,80 @@
 
 ;; WB208: a trader buys what is priced lower.
 (qualityAnticorrelation Price AttractivenessToBuy)
+
+;; WB209: what is firmer takes longer to melt.
+(qualityCorrelation Firmness MeltResistance)
+
+;; WB210: one eats to gain an attribute because that attribute is too little,
+;; and not because it is too much.
+(=>
+  (and
+    (instance ?E Eating)
+    (agent ?E ?A)
+    (resultAttribute ?E ?A ?S)
+    (reasonAttribute ?E ?X TooLittle))
+  (equal ?X ?S))
+
+(=>
+  (and
+    (instance ?E Eating)
+    (agent ?E ?A)
+    (resultAttribute ?E ?A ?S)
+    (reasonAttribute ?E ?X TooMuch))
+  (not
+    (equal ?X ?S)))
+
+;; WB211: a judge disapproves more of the one more to blame.
+(qualityCorrelation Culpability JudicialDisapproval)
+
+;; WB212: the seller of a thing is its owner, and the buyer is not.
+(=>
+  (and
+    (instance ?S Selling)
+    (agent ?S ?A)
+    (patient ?S ?X)
+    (possesses ?O ?X))
+  (equal ?A ?O))
+
+(=>
+  (and
+    (instance ?B Buying)
+    (agent ?B ?A)
+    (patient ?B ?X)
+    (possesses ?O ?X))
+  (not
+    (equal ?A ?O)))
+
+;; WB213: more sugar makes for a less healthy diet.
+(qualityAnticorrelation SugarIntake DietHealthiness)
+
+;; WB214: the shorter one worries more about a height requirement.
+(qualityAnticorrelation Tallness WorryAboutHeightRequirement)
+
+;; WB215: a putting that succeeds because something is small succeeds because
+;; of the thing put; because something is large, because of the place it is
+;; put.
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessSuccess)
+    (reasonAttribute ?P ?X Small))
+  (patient ?P ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessSuccess)
+    (reasonAttribute ?P ?X Large))
+  (destination ?P ?X))
+
+;; WB216: an artifact made of cheaper or weaker material is worse.
+(qualityCorrelation MaterialCost ProductQuality)
+
+(qualityCorrelation MaterialStrength ProductQuality)
+
+;; WB217: one who likes camping is drawn to the wilderness, one who likes
+;; hotels to the city.
+(qualityCorrelation LikingForCamping InterestInWildernessTrip)
+
+(qualityCorrelation LikingForHotels InterestInCityTrip)

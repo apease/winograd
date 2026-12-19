@@ -6863,3 +6863,542 @@ for a trader to buy rather than sell.")
           (instance ?SELL Selling)
           (agent ?SELL ?T)
           (patient ?SELL ?A))))))
+
+;; ---------------------------------------- WinoGrande batch 6: WG101-WG120
+
+(subclass Caramel PreparedFood)
+(documentation Caramel EnglishWrittenLanguage "A sweet &%PreparedFood made by
+heating &%Sugar.")
+(termFormat EnglishWrittenLanguage Caramel "caramel")
+
+(=>
+  (instance ?C Caramel)
+  (exists (?S)
+    (and
+      (instance ?S Sugar)
+      (ingredient ?S ?C))))
+
+(=>
+  (instance ?C Caramel)
+  (exists (?S ?HEAT)
+    (and
+      (instance ?S Sugar)
+      (ingredient ?S ?C)
+      (instance ?HEAT Heating)
+      (patient ?HEAT ?S)
+      (result ?HEAT ?C))))
+
+(=>
+  (instance ?C Caramel)
+  (attribute ?C Sweetness))
+
+(subclass Milkshake Beverage)
+(documentation Milkshake EnglishWrittenLanguage "A sweet &%Beverage made with
+&%Milk and &%Sugar.")
+(termFormat EnglishWrittenLanguage Milkshake "milkshake")
+
+(=>
+  (instance ?S Milkshake)
+  (exists (?M)
+    (and
+      (instance ?M Milk)
+      (ingredient ?M ?S))))
+
+(=>
+  (instance ?S Milkshake)
+  (exists (?SUGAR)
+    (and
+      (instance ?SUGAR Sugar)
+      (ingredient ?SUGAR ?S))))
+
+(=>
+  (instance ?S Milkshake)
+  (attribute ?S Sweetness))
+
+(subclass Jacket OutdoorClothing)
+(documentation Jacket EnglishWrittenLanguage "A short &%OutdoorClothing for the
+upper body, with sleeves, that is worn over other &%Clothing and has room inside
+it.")
+(termFormat EnglishWrittenLanguage Jacket "jacket")
+(relatedInternalConcept Jacket Coat)
+
+(=>
+  (instance ?J Jacket)
+  (exists (?S)
+    (and
+      (instance ?S Sleeve)
+      (part ?S ?J))))
+
+(=>
+  (and
+    (instance ?J Jacket)
+    (wears ?H ?J))
+  (exists (?C)
+    (and
+      (instance ?C Clothing)
+      (not
+        (equal ?C ?J))
+      (wears ?H ?C)
+      (located ?C ?J))))
+
+(=>
+  (and
+    (instance ?J Jacket)
+    (wears ?H ?J))
+  (exists (?T)
+    (and
+      (instance ?T Torso)
+      (part ?T ?H)
+      (located ?T ?J))))
+
+(instance PhysicalStrength BiologicalAttribute)
+(documentation PhysicalStrength EnglishWrittenLanguage "The capacity of an
+&%Organism's body to exert force and do work.  The contrary of &%Weak.")
+(termFormat EnglishWrittenLanguage PhysicalStrength "physical strength")
+(contraryAttribute PhysicalStrength Weak)
+(relatedInternalConcept PhysicalStrength FeelingStrong)
+
+(=>
+  (attribute ?A PhysicalStrength)
+  (instance ?A Organism))
+
+(=>
+  (attribute ?A PhysicalStrength)
+  (not
+    (attribute ?A Weak)))
+
+(=>
+  (and
+    (attribute ?A PhysicalStrength)
+    (instance ?LIFT Lifting)
+    (agent ?LIFT ?A)
+    (patient ?LIFT ?OBJ)
+    (attribute ?OBJ Heavy))
+  (modalAttribute
+    (manner ?LIFT ProcessSuccess) Possibility))
+
+(instance TooMuch RelationalAttribute)
+(documentation TooMuch EnglishWrittenLanguage "Of an amount of something or of a
+process: more than the one it serves or burdens can take, so that a remedy is
+needed.  The contrary of &%TooLittle.")
+(termFormat EnglishWrittenLanguage TooMuch "too much")
+(contraryAttribute TooMuch TooLittle)
+(relatedInternalConcept TooMuch TooMany)
+
+(=>
+  (property ?X TooMuch)
+  (not
+    (property ?X TooLittle)))
+
+(=>
+  (and
+    (property ?X TooMuch)
+    (instance ?X Process))
+  (exists (?A ?REMEDY)
+    (and
+      (or
+        (agent ?X ?A)
+        (patient ?X ?A))
+      (instance ?REMEDY IntentionalProcess)
+      (agent ?REMEDY ?A)
+      (earlier
+        (WhenFn ?X)
+        (WhenFn ?REMEDY))
+      (causes ?X ?REMEDY))))
+
+(instance TooLittle RelationalAttribute)
+(documentation TooLittle EnglishWrittenLanguage "Of an amount of something, or
+of an &%Attribute such as strength: less than is needed, so that one acts to
+gain more of it.  The contrary of &%TooMuch.")
+(termFormat EnglishWrittenLanguage TooLittle "too little")
+(relatedInternalConcept TooLittle TooFew)
+
+(=>
+  (property ?X TooLittle)
+  (not
+    (property ?X TooMuch)))
+
+(=>
+  (and
+    (reasonAttribute ?P ?X TooLittle)
+    (instance ?X Attribute)
+    (agent ?P ?A))
+  (resultAttribute ?P ?A ?X))
+
+(instance MeltResistance ComparativeQuality)
+(documentation MeltResistance EnglishWrittenLanguage "How long it takes, or how
+much heat, to melt something: more of it means it melts later or not at all.")
+(termFormat EnglishWrittenLanguage MeltResistance "melt resistance")
+(relatedInternalConcept MeltResistance Melting)
+
+(=>
+  (greaterThanByQuality ?A ?B MeltResistance)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B MeltResistance)
+    (instance ?MB Melting)
+    (patient ?MB ?B)
+    (instance ?MA Melting)
+    (patient ?MA ?A))
+  (not
+    (earlier
+      (WhenFn ?MA)
+      (WhenFn ?MB))))
+
+(=>
+  (and
+    (instance ?A Object)
+    (instance ?B Object)
+    (meltingPoint ?A ?TA)
+    (meltingPoint ?B ?TB)
+    (greaterThan ?TA ?TB))
+  (greaterThanByQuality ?A ?B MeltResistance))
+
+(instance Firmness ComparativeQuality)
+(documentation Firmness EnglishWrittenLanguage "How firm something is: how
+little it gives when pressed, the contrary of soft.")
+(termFormat EnglishWrittenLanguage Firmness "firmness")
+(relatedInternalConcept Firmness Hard)
+
+(=>
+  (greaterThanByQuality ?A ?B Firmness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (attribute ?A Hard)
+    (attribute ?B Pliable))
+  (greaterThanByQuality ?A ?B Firmness))
+
+(=>
+  (and
+    (attribute ?A Rigid)
+    (attribute ?B Pliable))
+  (greaterThanByQuality ?A ?B Firmness))
+
+(instance Culpability ComparativeQuality)
+(documentation Culpability EnglishWrittenLanguage "How much blame someone bears
+for harm done to others.")
+(termFormat EnglishWrittenLanguage Culpability "culpability")
+(relatedInternalConcept Culpability Damaging)
+
+(=>
+  (greaterThanByQuality ?A ?B Culpability)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B Culpability)
+  (exists (?H ?V)
+    (and
+      (instance ?H Damaging)
+      (agent ?H ?A)
+      (patient ?H ?V)
+      (not
+        (equal ?V ?A)))))
+
+(instance JudicialDisapproval ComparativeQuality)
+(documentation JudicialDisapproval EnglishWrittenLanguage "How much disapproval
+a judge shows someone.")
+(termFormat EnglishWrittenLanguage JudicialDisapproval "judicial disapproval")
+(relatedInternalConcept JudicialDisapproval JudgeAtLaw)
+
+(=>
+  (greaterThanByQuality ?A ?B JudicialDisapproval)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B JudicialDisapproval)
+  (exists (?J ?ORG ?E)
+    (and
+      (occupiesPosition ?J JudgeAtLaw ?ORG)
+      (agent ?E ?J)
+      (destination ?E ?A)
+      (manner ?E Stern))))
+
+(=>
+  (and
+    (instance ?A Human)
+    (instance ?B Human)
+    (occupiesPosition ?J JudgeAtLaw ?ORG)
+    (agent ?EA ?J)
+    (destination ?EA ?A)
+    (manner ?EA Stern)
+    (agent ?EB ?J)
+    (destination ?EB ?B)
+    (manner ?EB Sympathetic))
+  (greaterThanByQuality ?A ?B JudicialDisapproval))
+
+(instance SugarIntake ComparativeQuality)
+(documentation SugarIntake EnglishWrittenLanguage "How much &%Sugar one eats or
+drinks.")
+(termFormat EnglishWrittenLanguage SugarIntake "sugar intake")
+(relatedInternalConcept SugarIntake Sugar)
+
+(=>
+  (greaterThanByQuality ?A ?B SugarIntake)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
+
+(=>
+  (greaterThanByQuality ?A ?B SugarIntake)
+  (exists (?ING ?F ?S)
+    (and
+      (instance ?ING Ingesting)
+      (agent ?ING ?A)
+      (patient ?ING ?F)
+      (instance ?S Sugar)
+      (ingredient ?S ?F))))
+
+(instance DietHealthiness ComparativeQuality)
+(documentation DietHealthiness EnglishWrittenLanguage "How healthy the food one
+usually eats and drinks is: a healthier diet keeps one &%Healthy.")
+(termFormat EnglishWrittenLanguage DietHealthiness "diet healthiness")
+(relatedInternalConcept DietHealthiness Diet)
+
+(=>
+  (greaterThanByQuality ?A ?B DietHealthiness)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
+
+(=>
+  (greaterThanByQuality ?A ?B DietHealthiness)
+  (modalAttribute
+    (attribute ?A Healthy) Likely))
+
+(instance Tallness ComparativeQuality)
+(documentation Tallness EnglishWrittenLanguage "How tall someone or something
+is.")
+(termFormat EnglishWrittenLanguage Tallness "tallness")
+(relatedInternalConcept Tallness height)
+
+(=>
+  (greaterThanByQuality ?A ?B Tallness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (height ?A ?HA)
+    (height ?B ?HB)
+    (greaterThan ?HA ?HB))
+  (greaterThanByQuality ?A ?B Tallness))
+
+(=>
+  (and
+    (attribute ?A Tall)
+    (attribute ?B Short))
+  (greaterThanByQuality ?A ?B Tallness))
+
+(instance WorryAboutHeightRequirement ComparativeQuality)
+(documentation WorryAboutHeightRequirement EnglishWrittenLanguage "How much one
+worries that one is too &%Short to meet the minimum height required to take part
+in something.")
+(termFormat EnglishWrittenLanguage WorryAboutHeightRequirement "worry about height requirement")
+(relatedInternalConcept WorryAboutHeightRequirement Short)
+
+(=>
+  (greaterThanByQuality ?A ?B WorryAboutHeightRequirement)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B WorryAboutHeightRequirement)
+  (and
+    (believes ?A
+      (modalAttribute
+        (attribute ?A Short) Possibility))
+    (not
+      (desires ?A
+        (attribute ?A Short)))))
+
+(instance ProductQuality ComparativeQuality)
+(documentation ProductQuality EnglishWrittenLanguage "How good an &%Artifact is
+for its purpose.")
+(termFormat EnglishWrittenLanguage ProductQuality "product quality")
+(relatedInternalConcept ProductQuality HighQuality)
+
+(=>
+  (greaterThanByQuality ?A ?B ProductQuality)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))
+
+(=>
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)
+    (attribute ?A HighQuality)
+    (not
+      (attribute ?B HighQuality)))
+  (greaterThanByQuality ?A ?B ProductQuality))
+
+(instance MaterialCost ComparativeQuality)
+(documentation MaterialCost EnglishWrittenLanguage "How expensive the material
+an &%Artifact is made of is.")
+(termFormat EnglishWrittenLanguage MaterialCost "material cost")
+(relatedInternalConcept MaterialCost Price)
+
+(=>
+  (greaterThanByQuality ?A ?B MaterialCost)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))
+
+(=>
+  (greaterThanByQuality ?A ?B MaterialCost)
+  (exists (?MA ?MB)
+    (and
+      (part ?MA ?A)
+      (part ?MB ?B)
+      (greaterThanByQuality ?MA ?MB Price))))
+
+(instance MaterialStrength ComparativeQuality)
+(documentation MaterialStrength EnglishWrittenLanguage "How well the material an
+&%Artifact is made of resists breaking.")
+(termFormat EnglishWrittenLanguage MaterialStrength "material strength")
+(relatedInternalConcept MaterialStrength Fragile)
+
+(=>
+  (greaterThanByQuality ?A ?B MaterialStrength)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))
+
+(=>
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)
+    (part ?MB ?B)
+    (attribute ?MB Fragile)
+    (part ?MA ?A)
+    (not
+      (attribute ?MA Fragile)))
+  (greaterThanByQuality ?A ?B MaterialStrength))
+
+(instance LikingForCamping ComparativeQuality)
+(documentation LikingForCamping EnglishWrittenLanguage "How much one likes to
+stay in a &%Camp or &%Tent in the wild.")
+(termFormat EnglishWrittenLanguage LikingForCamping "liking for camping")
+(relatedInternalConcept LikingForCamping Camp)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForCamping)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForCamping)
+  (prefers ?A
+    (exists (?C)
+      (and
+        (instance ?C Camp)
+        (inhabits ?A ?C)))
+    (exists (?H)
+      (and
+        (instance ?H Hotel)
+        (inhabits ?A ?H)))))
+
+(instance LikingForHotels ComparativeQuality)
+(documentation LikingForHotels EnglishWrittenLanguage "How much one likes to
+stay in a &%Hotel.")
+(termFormat EnglishWrittenLanguage LikingForHotels "liking for hotels")
+(relatedInternalConcept LikingForHotels Hotel)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForHotels)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForHotels)
+  (prefers ?A
+    (exists (?H)
+      (and
+        (instance ?H Hotel)
+        (inhabits ?A ?H)))
+    (exists (?C)
+      (and
+        (instance ?C Camp)
+        (inhabits ?A ?C)))))
+
+(instance InterestInWildernessTrip ComparativeQuality)
+(documentation InterestInWildernessTrip EnglishWrittenLanguage "How much one
+wants to travel to a &%Park or other wild place.")
+(termFormat EnglishWrittenLanguage InterestInWildernessTrip "interest in wilderness trip")
+(relatedInternalConcept InterestInWildernessTrip Park)
+
+(=>
+  (greaterThanByQuality ?A ?B InterestInWildernessTrip)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B InterestInWildernessTrip)
+  (exists (?P)
+    (and
+      (instance ?P Park)
+      (wants ?A ?P))))
+
+(=>
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)
+    (instance ?R Reserving)
+    (agent ?R ?A)
+    (destination ?R ?P)
+    (instance ?P Park)
+    (instance ?RB Reserving)
+    (agent ?RB ?B)
+    (destination ?RB ?C)
+    (instance ?C City))
+  (greaterThanByQuality ?A ?B InterestInWildernessTrip))
+
+(instance InterestInCityTrip ComparativeQuality)
+(documentation InterestInCityTrip EnglishWrittenLanguage "How much one wants to
+travel to a &%City.")
+(termFormat EnglishWrittenLanguage InterestInCityTrip "interest in city trip")
+(relatedInternalConcept InterestInCityTrip City)
+
+(=>
+  (greaterThanByQuality ?A ?B InterestInCityTrip)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B InterestInCityTrip)
+  (exists (?C)
+    (and
+      (instance ?C City)
+      (wants ?A ?C))))
+
+(=>
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)
+    (instance ?R Reserving)
+    (agent ?R ?A)
+    (destination ?R ?C)
+    (instance ?C City)
+    (instance ?RB Reserving)
+    (agent ?RB ?B)
+    (destination ?RB ?P)
+    (instance ?P Park))
+  (greaterThanByQuality ?A ?B InterestInCityTrip))
