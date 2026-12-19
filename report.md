@@ -931,8 +931,10 @@ is proved.
   `Organism`, which contradicts SUMO's `(disjoint Object Process)` as soon as
   the problem has a process.  SInE brings the axiom in when a problem
   mentions `FamilyGroup`.  The tests now state the family as a
-  `GroupOfPeople`.  SUMO should guard both `ImmediateFamilyFn` axioms with
-  `(instance ?PERSON Human)` (the function's domain).
+  `GroupOfPeople`.  SUMO commit 0a942901 now guards both `ImmediateFamilyFn`
+  axioms with `(instance ?PERSON Human)` (the function's domain).  With the
+  fix and `FamilyGroup` restored, Vampire no longer proves the WG105/106
+  controls (they time out) and still proves the tests.
 * A first WG119/120 put the bag and the wood `located` in the fire.  Since
   `located` takes an `Object` and `Fire` is a `Process`, that also gave a
   contradiction; they are now the fire's patients.
