@@ -5756,6 +5756,35 @@ with someone.")
 (exists (?PERSON)
   (allergic ?PERSON PeanutProtein))
 
+(instance SubstanceFn UnaryFunction)
+(domainSubclass SubstanceFn 1 CorpuscularObject)
+(rangeSubclass SubstanceFn Substance)
+(documentation SubstanceFn EnglishWrittenLanguage "(&%SubstanceFn ?CLASS) is the
+class of &%Substances made by breaking down instances of the &%CorpuscularObject
+class ?CLASS until they lose their shape, as pureed peanuts, creamed spinach,
+mushy peas or scrambled eggs.  It lets such an object be part of a &%Mixture
+such as a &%PreparedFood, whose parts must be &%Substances.")
+(termFormat EnglishWrittenLanguage SubstanceFn "substance of")
+
+(=>
+  (instance ?X (SubstanceFn ?C))
+  (exists (?O ?P)
+    (and
+      (instance ?O ?C)
+      (instance ?P Process)
+      (resource ?P ?O)
+      (result ?P ?X))))
+
+(=>
+  (and
+    (instance ?X (SubstanceFn ?C))
+    (instance ?O ?C)
+    (resource ?P ?O)
+    (result ?P ?X)
+    (part ?S ?O)
+    (instance ?S Substance))
+  (part ?S ?X))
+
 (instance ApprovalOfSmallTree ComparativeQuality)
 (documentation ApprovalOfSmallTree EnglishWrittenLanguage "How much one approves of a
 small (Christmas) tree.")
@@ -9359,3 +9388,292 @@ another do research.")
       (destination ?H ?C)
       (not
         (equal ?A ?C)))))
+
+;; ---------------------------------------- WinoGrande batch 12: WG221-WG240
+
+(subclass Pen WritingDevice)
+(documentation Pen EnglishWrittenLanguage "A &%WritingDevice that writes with
+ink, which cannot be erased as the marks of a &%Pencil can.")
+(termFormat EnglishWrittenLanguage Pen "pen")
+
+(=>
+  (instance ?P Pen)
+  (capability Writing instrument ?P))
+
+(=>
+  (instance ?P Pen)
+  (exists (?I)
+    (and
+      (part ?I ?P)
+      (attribute ?I Liquid))))
+
+(instance FuelAmount ComparativeQuality)
+(documentation FuelAmount EnglishWrittenLanguage "How much fuel a vehicle has in
+it.")
+(termFormat EnglishWrittenLanguage FuelAmount "fuel amount")
+(relatedInternalConcept FuelAmount Fuel)
+
+(=>
+  (greaterThanByQuality ?A ?B FuelAmount)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B FuelAmount)
+  (exists (?F)
+    (and
+      (instance ?F Fuel)
+      (located ?F ?A))))
+
+(instance AmountOnHand ComparativeQuality)
+(documentation AmountOnHand EnglishWrittenLanguage "How much of a supply one has
+on hand.")
+(termFormat EnglishWrittenLanguage AmountOnHand "amount on hand")
+(relatedInternalConcept AmountOnHand possesses)
+
+(=>
+  (greaterThanByQuality ?A ?B AmountOnHand)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B AmountOnHand)
+  (exists (?P)
+    (possesses ?P ?A)))
+
+(instance NeedToConserve ComparativeQuality)
+(documentation NeedToConserve EnglishWrittenLanguage "How much one needs to use
+a supply sparingly, so as not to run out of it.")
+(termFormat EnglishWrittenLanguage NeedToConserve "need to conserve")
+(relatedInternalConcept NeedToConserve Ingesting)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedToConserve)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B NeedToConserve)
+  (exists (?P)
+    (and
+      (possesses ?P ?A)
+      (modalAttribute
+        (exists (?U)
+          (and
+            (instance ?U Ingesting)
+            (agent ?U ?P)
+            (patient ?U ?A))) Possibility))))
+
+(instance Freshness ComparativeQuality)
+(documentation Freshness EnglishWrittenLanguage "How recently a food was picked
+or made: more of it for one that is fresh than for one that is older.")
+(termFormat EnglishWrittenLanguage Freshness "freshness")
+(relatedInternalConcept Freshness Food)
+
+(=>
+  (greaterThanByQuality ?A ?B Freshness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B Freshness)
+    (instance ?A Food)
+    (instance ?B Food))
+  (exists (?MA ?MB)
+    (and
+      (instance ?MA Making)
+      (result ?MA ?A)
+      (instance ?MB Making)
+      (result ?MB ?B)
+      (earlier
+        (WhenFn ?MB)
+        (WhenFn ?MA)))))
+
+(instance Flavorfulness ComparativeQuality)
+(documentation Flavorfulness EnglishWrittenLanguage "How much flavor a food has:
+more of it for one that is flavorful than for one that is bland.")
+(termFormat EnglishWrittenLanguage Flavorfulness "flavorfulness")
+(relatedInternalConcept Flavorfulness Tasting)
+
+(=>
+  (greaterThanByQuality ?A ?B Flavorfulness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B Flavorfulness)
+  (exists (?T)
+    (and
+      (instance ?T Tasting)
+      (patient ?T ?A))))
+
+(instance ErasabilityOfWriting ComparativeQuality)
+(documentation ErasabilityOfWriting EnglishWrittenLanguage "How readily what one
+wrote can be erased.")
+(termFormat EnglishWrittenLanguage ErasabilityOfWriting "erasability of writing")
+(relatedInternalConcept ErasabilityOfWriting Writing)
+
+(=>
+  (greaterThanByQuality ?A ?B ErasabilityOfWriting)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ErasabilityOfWriting)
+  (exists (?W)
+    (and
+      (instance ?W Writing)
+      (agent ?W ?A))))
+
+(instance WishToErase ComparativeQuality)
+(documentation WishToErase EnglishWrittenLanguage "How much one wants to erase
+later what one writes.")
+(termFormat EnglishWrittenLanguage WishToErase "wish to erase")
+(relatedInternalConcept WishToErase Writing)
+
+(=>
+  (greaterThanByQuality ?A ?B WishToErase)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B WishToErase)
+  (exists (?W ?T)
+    (and
+      (instance ?W Writing)
+      (agent ?W ?A)
+      (result ?W ?T)
+      (desires ?A
+        (exists (?R)
+          (and
+            (instance ?R Removing)
+            (patient ?R ?T)))))))
+
+(instance MemoryReliability ComparativeQuality)
+(documentation MemoryReliability EnglishWrittenLanguage "How well one remembers
+things: more of it for one with a sharp memory than for one with a faulty one.")
+(termFormat EnglishWrittenLanguage MemoryReliability "memory reliability")
+(relatedInternalConcept MemoryReliability Remembering)
+
+(=>
+  (greaterThanByQuality ?A ?B MemoryReliability)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B MemoryReliability)
+  (capability Remembering agent ?A))
+
+(instance RecordKeeping ComparativeQuality)
+(documentation RecordKeeping EnglishWrittenLanguage "How much one keeps written
+records of something.")
+(termFormat EnglishWrittenLanguage RecordKeeping "record keeping")
+(relatedInternalConcept RecordKeeping Writing)
+
+(=>
+  (greaterThanByQuality ?A ?B RecordKeeping)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B RecordKeeping)
+  (exists (?W ?T)
+    (and
+      (instance ?W Writing)
+      (agent ?W ?A)
+      (result ?W ?T)
+      (instance ?T Text)
+      (possesses ?A ?T))))
+
+(instance MakeupHelpGiven ComparativeQuality)
+(documentation MakeupHelpGiven EnglishWrittenLanguage "How much one helps
+another put on makeup.")
+(termFormat EnglishWrittenLanguage MakeupHelpGiven "makeup help given")
+(relatedInternalConcept MakeupHelpGiven Helping)
+
+(=>
+  (greaterThanByQuality ?A ?B MakeupHelpGiven)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B MakeupHelpGiven)
+  (exists (?H ?C)
+    (and
+      (instance ?H Helping)
+      (agent ?H ?A)
+      (destination ?H ?C)
+      (not
+        (equal ?A ?C)))))
+
+(instance MakeupTutorialWatching ComparativeQuality)
+(documentation MakeupTutorialWatching EnglishWrittenLanguage "How many videos
+teaching how to put on makeup one watches.")
+(termFormat EnglishWrittenLanguage MakeupTutorialWatching "makeup tutorial watching")
+(relatedInternalConcept MakeupTutorialWatching Looking)
+
+(=>
+  (greaterThanByQuality ?A ?B MakeupTutorialWatching)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B MakeupTutorialWatching)
+  (exists (?L ?V)
+    (and
+      (instance ?L Looking)
+      (agent ?L ?A)
+      (patient ?L ?V)
+      (instance ?V MotionPicture))))
+
+(instance GamePlayingTime ComparativeQuality)
+(documentation GamePlayingTime EnglishWrittenLanguage "How much time one spent
+playing games.")
+(termFormat EnglishWrittenLanguage GamePlayingTime "game playing time")
+(relatedInternalConcept GamePlayingTime Game)
+
+(=>
+  (greaterThanByQuality ?A ?B GamePlayingTime)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B GamePlayingTime)
+  (exists (?G)
+    (and
+      (instance ?G Game)
+      (agent ?G ?A))))
+
+(instance HomeworkGrade ComparativeQuality)
+(documentation HomeworkGrade EnglishWrittenLanguage "How good a grade one got on
+one's homework: more of it for one who got an A than for one who got an F.")
+(termFormat EnglishWrittenLanguage HomeworkGrade "homework grade")
+(relatedInternalConcept HomeworkGrade Judging)
+
+(=>
+  (greaterThanByQuality ?A ?B HomeworkGrade)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B HomeworkGrade)
+  (exists (?T ?J)
+    (and
+      (instance ?T Text)
+      (authors ?A ?T)
+      (instance ?J Judging)
+      (patient ?J ?T))))

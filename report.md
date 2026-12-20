@@ -756,6 +756,20 @@ conjecture.
   tests now state the allergy as one to `PeanutProtein` (a new subclass of
   `Protein`) that groundnuts contain.  SUMO could either keep the
   substance reading and add the proteins, or widen the domain to `Object`.
+* **Second SUMO finding (from the batch-12 tq-batch run):** Vampire proved
+  WG035's facts inconsistent without the conjecture.  A `CookedDish` is a
+  `PreparedFood`, hence a `Mixture`, and every part of a `Mixture` is a
+  `Substance` (Merge.kif), so `(part Peanut1 Dish1)` with `(instance Peanut1
+  Groundnut)` contradicts SUMO: no whole piece of food can be part of a
+  dish.  `ingredient` does not help, since its first argument is a
+  `Substance` too.  A new function `SubstanceFn` (after SUMO's `JuiceOfFn`)
+  maps a `CorpuscularObject` class to the class of substances made by
+  breaking its instances down (pureed peanuts, creamed spinach, mushy peas,
+  scrambled eggs), with an axiom that such a substance keeps the substance
+  parts of what it was made from.  The tests now say `(instance Peanut1
+  (SubstanceFn Groundnut))`.  Vampire proves WG035/036 in 27 s (3-4 s
+  before) and the controls time out; E times out on both tests even at
+  300 s.
 
 **Batch 3 (WG041-WG060, pairs 21-30).**
 
@@ -1143,6 +1157,46 @@ and 9 s.
   documentation.  SUMO's `FeelingCold`, `FitnessExercise`, `VehicleTire`,
   `Earphone` and `hasExpertise` give them their content.
 
+**Batch 12 (WG221-WG240, pairs 111-120).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG229/230) | 2/20 |
+| with WB264-WB273 | 20/20 | 20/20 |
+
+SUPr proves 2/20 (WG236, WG237).  No control is proved, and every Vampire and E
+proof uses its conjecture.  All 501 earlier tests were rerun with the new
+background, along with the 59 earlier controls that use a predicate, attribute
+or class of the new rules and terms.  None of them is proved.  Vampire still proves every
+test but for WSC027/028 and, newly, WSC186 ("Sam broke both his ankles and
+he's walking with crutches. But a month or so from now they should be
+unnecessary"), which times out even alone.  Its problem gained three axioms
+about `Writing`, which the new qualities pull into SInE's selection, and none
+of them is in the proof found before (1.7 s); E times out on it as well.  On
+E, beyond the known timeouts, WG016, WG080, WG091, WSC239 and WSC240 timed out
+under the six-way load and prove alone in 13-43 s; WSC034 times out alone too.
+
+* WB160 carries 13 of the 20, with correlation facts WB264, WB265, WB267,
+  WB268, WB269, WB271 and WB273; WB264 reuses batch 8's `UsePreference`.  WG236
+  ("Mary was helping Patricia's daughter put on makeup but _ watches a lot of
+  makeup tutorials") is a "but" sentence for WB204.
+* WG229/230 ("I couldn't get my new boots on because the _ were too small /
+  large") reuse the trophy-and-suitcase rules WB03-WB05, which is why the
+  baseline proves them.
+* The specific rules: an herb from one's garden is fresher than one bought at
+  a store (WB266); what is written in pencil can be erased and what is
+  written in pen cannot (WB268); one seasons a food with a spice that has
+  more flavor than it (WB270); and one's own reasoning that leads to a giving
+  is the giver's, while a stating that leads to one was addressed to the
+  giver (WB272, "Cynthia gave a rabbit as a companion to Carrie because _
+  thought / explained they were lonely").
+* The first run proved the WG233/234 controls: SUMO makes `instrument` a
+  subrelation of `patient`, so WB270 made the pepper more flavorful than
+  itself.  WB270 now applies to a patient that is not the instrument, and the
+  facts say that the steak is not the instrument.
+* New terms: `Pen` (SUMO has `Pencil` but no pen) and 13 comparative
+  qualities, each with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
@@ -1153,4 +1207,5 @@ and 9 s.
   the first ten pairs of the second block, none of the 37 earlier correlation
   facts recurred, but one new one (WB209) served two pairs.
 * A third block of 50 pairs (WG201-WG300) tests how far the WB160-WB253 rules
-  carry; in its first ten pairs only `Niceness` recurred.
+  carry; in its first twenty pairs only `Niceness` and `UsePreference`
+  recurred, and WB03-WB05 served one pair.

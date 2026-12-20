@@ -29,7 +29,10 @@
 (instance Dish1 CookedDish)
 (instance Chicken1 ChickenMeat)
 (part Chicken1 Dish1)
-(instance Peanut1 Groundnut)
+;; The peanuts are given as a substance: a CookedDish is a Mixture, whose
+;; parts are Substances, and a groundnut is a CorpuscularObject.
+(instance Peanut1
+  (SubstanceFn Groundnut))
 (part Peanut1 Dish1)
 ;; 'an ambulance was called'.
 (instance Ambulance1 Ambulance)
@@ -48,6 +51,7 @@
   (equal Aaron Dennis))
 ;; Types implied by relation domains (Sigma-rs reads domains only as
 ;; preconditions, so they are stated).
+(instance Peanut1 Object)
 (instance He1 AutonomousAgent)
 
 (query

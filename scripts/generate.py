@@ -142,6 +142,8 @@ def sumo_symbols(node, out):
         return
     if head == "instance" and len(node) == 3 and isinstance(node[2], str):
         out.add(node[2])
+    if head == "instance" and len(node) == 3 and isinstance(node[2], list):
+        out.update(a for a in node[2][1:] if isinstance(a, str))
     if head in ("attribute", "manner", "property") and isinstance(node[2], str):
         out.add(node[2])
     if head == "orientation" and isinstance(node[3], str):
@@ -172,7 +174,7 @@ def check_and_type(p, kb):
             errors.append(f"{COLL['prefix']}{p['n']:03d}: {s} is not a SUMO term (nor in winograd_terms.kif)")
     known = {}
     for f in forms:
-        if isinstance(f, list) and f[0] == "instance" and f[2] in kb.terms:
+        if isinstance(f, list) and f[0] == "instance" and isinstance(f[2], str) and f[2] in kb.terms:
             known.setdefault(f[1], set()).update(kb.supers(f[2]) | {f[2]})
     for f in forms:
         if not (isinstance(f, list) and f and f[0] not in LOGICAL and f[0] != "instance"):

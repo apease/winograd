@@ -3441,3 +3441,81 @@
 
 ;; WB263: one with access to the internet can help more with research.
 (qualityCorrelation InternetAccess ResearchHelpGiven)
+
+;; WB264: one prefers to drive the vehicle with more fuel in it.
+(qualityCorrelation FuelAmount UsePreference)
+
+;; WB265: one conserves what one has less of.
+(qualityAnticorrelation AmountOnHand NeedToConserve)
+
+;; WB266: an herb grown in one's garden is fresher than one bought at a store.
+(=>
+  (and
+    (located ?A ?G)
+    (instance ?G Garden)
+    (instance ?B Buying)
+    (patient ?B ?C)
+    (origin ?B ?S)
+    (instance ?S RetailStore))
+  (greaterThanByQuality ?A ?C Freshness))
+
+;; WB267: fresher food tastes of more.
+(qualityCorrelation Freshness Flavorfulness)
+
+;; WB268: what is written in pencil can be erased, and what is written in pen
+;; cannot; one who wants to erase it later writes in pencil.
+(=>
+  (and
+    (instance ?W1 Writing)
+    (agent ?W1 ?A)
+    (instrument ?W1 ?P)
+    (instance ?P Pencil)
+    (instance ?W2 Writing)
+    (agent ?W2 ?B)
+    (instrument ?W2 ?Q)
+    (instance ?Q Pen))
+  (greaterThanByQuality ?A ?B ErasabilityOfWriting))
+
+(qualityCorrelation WishToErase ErasabilityOfWriting)
+
+;; WB269: one with a less reliable memory keeps written records.
+(qualityAnticorrelation MemoryReliability RecordKeeping)
+
+;; WB270: one seasons a food with a spice that has more flavor than the food.
+;; (SUMO makes instrument a subrelation of patient, so the food is the patient
+;; that is not the instrument.)
+(=>
+  (and
+    (instance ?C Cooking)
+    (patient ?C ?F)
+    (not
+      (instrument ?C ?F))
+    (instrument ?C ?S)
+    (instance ?S Spice))
+  (greaterThanByQuality ?S ?F Flavorfulness))
+
+;; WB271: one who watches more makeup tutorials helps more with makeup.
+(qualityCorrelation MakeupHelpGiven MakeupTutorialWatching)
+
+;; WB272: one's own reasoning that leads to a giving is the giver's; a stating
+;; that leads to a giving was addressed to the giver.
+(=>
+  (and
+    (instance ?T Reasoning)
+    (agent ?T ?X)
+    (causes ?T ?G)
+    (instance ?G Giving)
+    (agent ?G ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?S Stating)
+    (causes ?S ?G)
+    (instance ?G Giving)
+    (agent ?G ?A))
+  (destination ?S ?A))
+
+;; WB273: one who played games the night before gets a lower grade on the
+;; homework.
+(qualityAnticorrelation GamePlayingTime HomeworkGrade)
