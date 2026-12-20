@@ -6298,3 +6298,725 @@ The pine trees were still green in December, but the oak trees were not, because
 ```
 
 Uses WB160, WB243.
+
+## WG181 emily_said_offensive
+
+Emily said that Victoria's hijab was silly and old fashioned. _ said some very offensive things.
+
+**Pronoun:** "_" -- (A) Emily, (B) Victoria.  **Answer:** (A) Emily
+
+```
+(instance Emily Woman)
+(instance Victoria Woman)
+;; SUMO's Hijab is in ArabicCulture.kif, which is not loaded; it is a Veil.
+(instance Hijab1 Veil)
+(wears Victoria Hijab1)
+;; 'Emily said that Victoria's hijab was silly and old fashioned'.
+(instance Say1 Stating)
+(agent Say1 Emily)
+(destination Say1 Victoria)
+(refers Say1 Hijab1)
+;; 'She said some very offensive things'.
+(agent Say1 She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emily)
+  (equal She1 Victoria))
+(not
+  (equal Emily Victoria))
+
+(query (equal She1 Emily))
+```
+
+Uses WB244.
+
+## WG182 victoria_heard_offensive
+
+Emily said that Victoria's hijab was silly and old fashioned. _ heard some very offensive things.
+
+**Pronoun:** "_" -- (A) Emily, (B) Victoria.  **Answer:** (B) Victoria
+
+```
+(instance Emily Woman)
+(instance Victoria Woman)
+;; SUMO's Hijab is in ArabicCulture.kif, which is not loaded; it is a Veil.
+(instance Hijab1 Veil)
+(wears Victoria Hijab1)
+;; 'Emily said that Victoria's hijab was silly and old fashioned'.
+(instance Say1 Stating)
+(agent Say1 Emily)
+(destination Say1 Victoria)
+(refers Say1 Hijab1)
+;; 'She heard some very offensive things'.
+(destination Say1 She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emily)
+  (equal She1 Victoria))
+(not
+  (equal Emily Victoria))
+
+(query (equal She1 Victoria))
+```
+
+Uses WB244.
+
+## WG183 cows_liked_yams
+
+The farmer had more corn to harvest than yams because his cows liked eating the _ .
+
+**Pronoun:** "_" -- (A) yams, (B) corn.  **Answer:** (A) yams
+
+```
+(instance Farmer1 Human)
+(instance Corn1 MaizeGrain)
+(instance Yams1 YamTuber)
+(instance Cows1 Group)
+(instance CowA Cow)
+(member CowA Cows1)
+(possesses Farmer1 CowA)
+;; 'The farmer had more corn to harvest than yams'.
+(greaterThanByQuality Corn1 Yams1 AmountLeftToHarvest)
+;; 'because his cows liked eating the yams'.
+(greaterThanByQuality They1 Other1 EatenByLivestock)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Yams1)
+  (equal They1 Corn1))
+(not
+  (equal Yams1 Corn1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Yams1)
+    (equal Other1 Corn1))
+  (and
+    (equal They1 Corn1)
+    (equal Other1 Yams1)))
+
+(query (equal They1 Yams1))
+```
+
+Uses WB160, WB245.
+
+## WG184 cows_hated_corn
+
+The farmer had more corn to harvest than yams because his cows hated eating the _ .
+
+**Pronoun:** "_" -- (A) yams, (B) corn.  **Answer:** (B) corn
+
+```
+(instance Farmer1 Human)
+(instance Corn1 MaizeGrain)
+(instance Yams1 YamTuber)
+(instance Cows1 Group)
+(instance CowA Cow)
+(member CowA Cows1)
+(possesses Farmer1 CowA)
+;; 'The farmer had more corn to harvest than yams'.
+(greaterThanByQuality Corn1 Yams1 AmountLeftToHarvest)
+;; 'because his cows hated eating the corn'.
+(greaterThanByQuality Other1 They1 EatenByLivestock)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Yams1)
+  (equal They1 Corn1))
+(not
+  (equal Yams1 Corn1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Yams1)
+    (equal Other1 Corn1))
+  (and
+    (equal They1 Corn1)
+    (equal Other1 Yams1)))
+
+(query (equal They1 Corn1))
+```
+
+Uses WB160, WB245.
+
+## WG185 hose_is_leaky
+
+The gas was not smelling out of the tank but out of the hose because the _ is leaky.
+
+**Pronoun:** "_" -- (A) hose, (B) tank.  **Answer:** (A) hose
+
+```
+(instance Tank1 FluidContainer)
+(instance Hose1 Tube)
+(connected Hose1 Tank1)
+(instance Gas1 Gasoline)
+(contains Tank1 Gas1)
+;; 'The gas was not smelling out of the tank but out of the hose'.
+(greaterThanByQuality Hose1 Tank1 GasSmellGivenOff)
+;; 'because the hose is leaky'.
+(greaterThanByQuality It1 Other1 Leakiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Hose1)
+  (equal It1 Tank1))
+(not
+  (equal Hose1 Tank1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Hose1)
+    (equal Other1 Tank1))
+  (and
+    (equal It1 Tank1)
+    (equal Other1 Hose1)))
+
+(query (equal It1 Hose1))
+```
+
+Uses WB160, WB246.
+
+## WG186 tank_is_sealed
+
+The gas was not smelling out of the tank but out of the hose because the _ is sealed.
+
+**Pronoun:** "_" -- (A) hose, (B) tank.  **Answer:** (B) tank
+
+```
+(instance Tank1 FluidContainer)
+(instance Hose1 Tube)
+(connected Hose1 Tank1)
+(instance Gas1 Gasoline)
+(contains Tank1 Gas1)
+;; 'The gas was not smelling out of the tank but out of the hose'.
+(greaterThanByQuality Hose1 Tank1 GasSmellGivenOff)
+;; 'because the tank is sealed'.
+(greaterThanByQuality Other1 It1 Leakiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Hose1)
+  (equal It1 Tank1))
+(not
+  (equal Hose1 Tank1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Hose1)
+    (equal Other1 Tank1))
+  (and
+    (equal It1 Tank1)
+    (equal Other1 Hose1)))
+
+(query (equal It1 Tank1))
+```
+
+Uses WB160, WB246.
+
+## WG187 good_weather_to_smoke
+
+I couldn't decide if I should pressure cook or smoke the pig feet.  After looking outside, I decided the weather was good enough to _ them.
+
+**Pronoun:** "_" -- (A) smoke, (B) pressure cook.  **Answer:** (A) smoke
+
+```
+(instance Speaker1 Human)
+(instance PigFeet1 Meat)
+;; 'I couldn't decide if I should pressure cook or smoke the pig feet'.
+(instance Smoke1 SmokingFood)
+(agent Smoke1 Speaker1)
+(patient Smoke1 PigFeet1)
+(instance Cook1 PressureCooking)
+(agent Cook1 Speaker1)
+(patient Cook1 PigFeet1)
+;; 'After looking outside, I decided the weather was good enough to
+;; smoke them'.
+(greaterThanByQuality It1 Other1 NeedForGoodWeather)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Smoke1)
+  (equal It1 Cook1))
+(not
+  (equal Smoke1 Cook1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Smoke1)
+    (equal Other1 Cook1))
+  (and
+    (equal It1 Cook1)
+    (equal Other1 Smoke1)))
+
+(query (equal It1 Smoke1))
+```
+
+Uses WB247.
+
+## WG188 poor_weather_to_pressure_cook
+
+I couldn't decide if I should pressure cook or smoke the pig feet.  After looking outside, I decided the weather was poor enough to _ them.
+
+**Pronoun:** "_" -- (A) smoke, (B) pressure cook.  **Answer:** (B) pressure cook
+
+```
+(instance Speaker1 Human)
+(instance PigFeet1 Meat)
+;; 'I couldn't decide if I should pressure cook or smoke the pig feet'.
+(instance Smoke1 SmokingFood)
+(agent Smoke1 Speaker1)
+(patient Smoke1 PigFeet1)
+(instance Cook1 PressureCooking)
+(agent Cook1 Speaker1)
+(patient Cook1 PigFeet1)
+;; 'the weather was poor enough to pressure cook them'.
+(greaterThanByQuality Other1 It1 NeedForGoodWeather)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Smoke1)
+  (equal It1 Cook1))
+(not
+  (equal Smoke1 Cook1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Smoke1)
+    (equal Other1 Cook1))
+  (and
+    (equal It1 Cook1)
+    (equal Other1 Smoke1)))
+
+(query (equal It1 Cook1))
+```
+
+Uses WB247.
+
+## WG189 robert_victim
+
+Robert has no regret for punching Justin in the nose because _ was the victim of injustice.
+
+**Pronoun:** "_" -- (A) Robert, (B) Justin.  **Answer:** (A) Robert
+
+```
+(instance Robert Man)
+(instance Justin Man)
+(instance Nose1 Nose)
+(part Nose1 Justin)
+;; 'Robert has no regret for punching Justin in the nose'.
+(instance Punch1 Punching)
+(agent Punch1 Robert)
+(patient Punch1 Nose1)
+(greaterThanByQuality Robert Justin Unrepentance)
+;; 'because he was the victim of injustice'.
+(greaterThanByQuality He1 Other1 SufferedInjustice)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Robert)
+  (equal He1 Justin))
+(not
+  (equal Robert Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Robert)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Robert)))
+
+(query (equal He1 Robert))
+```
+
+Uses WB160, WB248.
+
+## WG190 justin_victim_even_though
+
+Robert has no regret for punching Justin in the nose even though _ was the victim of injustice.
+
+**Pronoun:** "_" -- (A) Robert, (B) Justin.  **Answer:** (B) Justin
+
+```
+(instance Robert Man)
+(instance Justin Man)
+(instance Nose1 Nose)
+(part Nose1 Justin)
+;; 'Robert has no regret for punching Justin in the nose'.
+(instance Punch1 Punching)
+(agent Punch1 Robert)
+(patient Punch1 Nose1)
+(greaterThanByQuality Robert Justin Unrepentance)
+;; 'even though he was the victim of injustice': unexpectedly, the one
+;; with less regret does not have the more injustice suffered.
+(unexpectedlyGreaterByQuality He1 Other1 SufferedInjustice)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Robert)
+  (equal He1 Justin))
+(not
+  (equal Robert Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Robert)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Robert)))
+
+(query (equal He1 Justin))
+```
+
+Uses WB204, WB248.
+
+## WG191 rachel_coach
+
+Throughout the practice Rachel pushed the limits of Megan to get ready for the game because _ was the coach.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Megan.  **Answer:** (A) Rachel
+
+```
+(instance Rachel Woman)
+(instance Megan Woman)
+(instance Game1 Game)
+;; 'Throughout the practice Rachel pushed the limits of Megan to get ready
+;; for the game'.
+(instance Push1 EducationalProcess)
+(agent Push1 Rachel)
+(patient Push1 Megan)
+(earlier
+  (WhenFn Push1)
+  (WhenFn Game1))
+;; 'because she was the coach'.
+(attribute She1 Coach)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Megan))
+(not
+  (equal Rachel Megan))
+
+(query (equal She1 Rachel))
+```
+
+Uses WB249.
+
+## WG192 megan_athlete
+
+Throughout the practice Rachel pushed the limits of Megan to get ready for the game because _ was the athlete.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Megan.  **Answer:** (B) Megan
+
+```
+(instance Rachel Woman)
+(instance Megan Woman)
+(instance Game1 Game)
+;; 'Throughout the practice Rachel pushed the limits of Megan to get ready
+;; for the game'.
+(instance Push1 EducationalProcess)
+(agent Push1 Rachel)
+(patient Push1 Megan)
+(earlier
+  (WhenFn Push1)
+  (WhenFn Game1))
+;; 'because she was the athlete'.
+(attribute She1 TeamPlayer)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Megan))
+(not
+  (equal Rachel Megan))
+
+(query (equal She1 Megan))
+```
+
+Uses WB249.
+
+## WG193 laura_carrot_stick
+
+The gerbil came over to Laura but not Monica because _ was holding a carrot stick.
+
+**Pronoun:** "_" -- (A) Laura, (B) Monica.  **Answer:** (A) Laura
+
+```
+(instance Gerbil1 Gerbil)
+(instance Laura Woman)
+(instance Monica Woman)
+;; 'The gerbil came over to Laura but not Monica'.
+(greaterThanByQuality Laura Monica ApproachByAnimal)
+;; 'because she was holding a carrot stick'.
+(instance Carrot1 Carrot)
+(grasps She1 Carrot1)
+(greaterThanByQuality She1 Other1 FoodHeldOut)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Laura)
+  (equal She1 Monica))
+(not
+  (equal Laura Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Laura)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Laura)))
+
+(query (equal She1 Laura))
+```
+
+Uses WB160, WB250.
+
+## WG194 monica_hockey_stick
+
+The gerbil came over to Laura but not Monica because _ was holding a hockey stick.
+
+**Pronoun:** "_" -- (A) Laura, (B) Monica.  **Answer:** (B) Monica
+
+```
+(instance Gerbil1 Gerbil)
+(instance Laura Woman)
+(instance Monica Woman)
+;; 'The gerbil came over to Laura but not Monica'.
+(greaterThanByQuality Laura Monica ApproachByAnimal)
+;; 'because she was holding a hockey stick'.
+(instance Stick1 HockeyStick)
+(grasps She1 Stick1)
+(greaterThanByQuality She1 Other1 ThreatHeldOut)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Laura)
+  (equal She1 Monica))
+(not
+  (equal Laura Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Laura)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Laura)))
+
+(query (equal She1 Monica))
+```
+
+Uses WB160, WB250.
+
+## WG195 victoria_needed_money
+
+Victoria was eager to make the big sale to Sarah , as _ needed the money that day.
+
+**Pronoun:** "_" -- (A) Victoria, (B) Sarah.  **Answer:** (A) Victoria
+
+```
+(instance Victoria Woman)
+(instance Sarah Woman)
+;; 'Victoria was eager to make the big sale to Sarah'.
+(instance Sell1 Selling)
+(agent Sell1 Victoria)
+(destination Sell1 Sarah)
+(greaterThanByQuality Victoria Sarah EagernessToSell)
+;; 'as she needed the money that day'.
+(greaterThanByQuality She1 Other1 NeedForMoney)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Victoria)
+  (equal She1 Sarah))
+(not
+  (equal Victoria Sarah))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Sarah))
+  (and
+    (equal She1 Sarah)
+    (equal Other1 Victoria)))
+
+(query (equal She1 Victoria))
+```
+
+Uses WB160, WB251.
+
+## WG196 sarah_had_money
+
+Victoria was eager to make the big sale to Sarah , as _ had the money that day.
+
+**Pronoun:** "_" -- (A) Victoria, (B) Sarah.  **Answer:** (B) Sarah
+
+```
+(instance Victoria Woman)
+(instance Sarah Woman)
+;; 'Victoria was eager to make the big sale to Sarah'.
+(instance Sell1 Selling)
+(agent Sell1 Victoria)
+(destination Sell1 Sarah)
+(greaterThanByQuality Victoria Sarah EagernessToSell)
+;; 'as she had the money that day'.
+(greaterThanByQuality She1 Other1 AvailableMoney)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Victoria)
+  (equal She1 Sarah))
+(not
+  (equal Victoria Sarah))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Sarah))
+  (and
+    (equal She1 Sarah)
+    (equal Other1 Victoria)))
+
+(query (equal She1 Sarah))
+```
+
+Uses WB160, WB251.
+
+## WG197 home_sophisticated
+
+The home that my parents had when I was in school was a lot nicer than my house now because the _ was sophisticated.
+
+**Pronoun:** "_" -- (A) home, (B) house.  **Answer:** (A) home
+
+```
+(instance Speaker1 Human)
+(instance Home1 House)
+(instance House1 House)
+(possesses Speaker1 House1)
+;; 'The home that my parents had when I was in school was a lot nicer than my
+;; house now'.
+(greaterThanByQuality Home1 House1 Niceness)
+;; 'because the home was sophisticated'.
+(greaterThanByQuality It1 Other1 Sophistication)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Home1)
+  (equal It1 House1))
+(not
+  (equal Home1 House1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Home1)
+    (equal Other1 House1))
+  (and
+    (equal It1 House1)
+    (equal Other1 Home1)))
+
+(query (equal It1 Home1))
+```
+
+Uses WB160, WB252.
+
+## WG198 house_trashy
+
+The home that my parents had when I was in school was a lot nicer than my house now because the _ is trashy.
+
+**Pronoun:** "_" -- (A) home, (B) house.  **Answer:** (B) house
+
+```
+(instance Speaker1 Human)
+(instance Home1 House)
+(instance House1 House)
+(possesses Speaker1 House1)
+;; 'The home that my parents had when I was in school was a lot nicer than my
+;; house now'.
+(greaterThanByQuality Home1 House1 Niceness)
+;; 'because the house is trashy'.
+(greaterThanByQuality Other1 It1 Sophistication)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Home1)
+  (equal It1 House1))
+(not
+  (equal Home1 House1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Home1)
+    (equal Other1 House1))
+  (and
+    (equal It1 House1)
+    (equal Other1 Home1)))
+
+(query (equal It1 House1))
+```
+
+Uses WB160, WB252.
+
+## WG199 boots_disgusting
+
+The assertive commander told the privates to change their boots but not their shirts because the _ were disgusting.
+
+**Pronoun:** "_" -- (A) boots, (B) shirts.  **Answer:** (A) boots
+
+```
+(instance Commander1 Human)
+(instance Privates1 GroupOfPeople)
+(instance Boots1 Boot)
+(instance Shirts1 Shirt)
+;; 'The assertive commander told the privates to change their boots but not
+;; their shirts'.
+(instance Order1 Ordering)
+(agent Order1 Commander1)
+(destination Order1 Privates1)
+(greaterThanByQuality Boots1 Shirts1 NeedForChange)
+;; 'because the boots were disgusting' (less clean than Other1).
+(greaterThanByQuality Other1 They1 Cleanliness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Boots1)
+  (equal They1 Shirts1))
+(not
+  (equal Boots1 Shirts1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Boots1)
+    (equal Other1 Shirts1))
+  (and
+    (equal They1 Shirts1)
+    (equal Other1 Boots1)))
+
+(query (equal They1 Boots1))
+```
+
+Uses WB160, WB253.
+
+## WG200 shirts_fine
+
+The assertive commander told the privates to change their boots but not their shirts because the _ were fine.
+
+**Pronoun:** "_" -- (A) boots, (B) shirts.  **Answer:** (B) shirts
+
+```
+(instance Commander1 Human)
+(instance Privates1 GroupOfPeople)
+(instance Boots1 Boot)
+(instance Shirts1 Shirt)
+;; 'The assertive commander told the privates to change their boots but not
+;; their shirts'.
+(instance Order1 Ordering)
+(agent Order1 Commander1)
+(destination Order1 Privates1)
+(greaterThanByQuality Boots1 Shirts1 NeedForChange)
+;; 'because the shirts were fine'.
+(greaterThanByQuality They1 Other1 Cleanliness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Boots1)
+  (equal They1 Shirts1))
+(not
+  (equal Boots1 Shirts1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Boots1)
+    (equal Other1 Shirts1))
+  (and
+    (equal They1 Shirts1)
+    (equal Other1 Boots1)))
+
+(query (equal They1 Shirts1))
+```
+
+Uses WB160, WB253.

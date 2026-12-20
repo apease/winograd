@@ -1069,6 +1069,44 @@ six-way load; alone it proves in 41 s, against 2 s with the batch 7 files.
 * New terms: `Bikini` and 17 comparative qualities, each with axioms covering
   its documentation.
 
+**Batch 10 (WG181-WG200, pairs 91-100).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB244-WB253 | 20/20 | 20/20 |
+
+SUPr proves 1/20 (WG190).  No control is proved, and every Vampire and E proof
+uses its conjecture.  All 461 earlier tests were rerun with the new
+background, along with the 56 earlier controls that use a predicate, attribute
+or class of the new rules and terms.  None of them is proved.  Every test still
+proves on Vampire but for WSC027/028.  On E, beyond the known timeouts and
+WG080 (batch 9), WG138 and WSC033 timed out under the six-way load.  Alone,
+WG138 proves in 11 s as before, but WSC033 times out: it proved in 14 s with
+the batch 7 files.  It is one of E's unreliable tests (see Next steps).
+
+* WB160 carries 13 of the 20, with correlation facts WB245, WB246, WB248 and
+  WB250-WB253; WB253 reuses the `Cleanliness` of WB169.  WG190 ("Robert has
+  no regret for punching Justin in the nose even though _ was the victim of
+  injustice") is a "but" sentence for WB204: the concession says that the
+  one with less regret is, unexpectedly, not the one who suffered more
+  injustice.
+* The specific rules: the speaker is not the hearer (WB244, "Emily said that
+  Victoria's hijab was silly ... _ said / heard some very offensive things");
+  smoking food, which is done outdoors, needs good weather more than pressure
+  cooking it (WB247); and in training the coach is the trainer and the
+  athlete the trainee (WB249).
+* The first run proved the WG187/188 controls.  The new term `SmokingFood`
+  said that its instrument is a `Combustion`, but an instrument is an
+  `Object` and `Combustion` a `Process`; the instrument is now the `Smoke`.
+* SUMO's `Hijab` (ArabicCulture.kif), `GasTank` and `Hose` (Cars.kif) are in
+  files that are not loaded; they are stated as a `Veil`, a `FluidContainer`
+  and a `Tube`.  "Megan was the athlete" needs an instance of SUMO's
+  `Athlete` roles that is not a profession, the new `TeamPlayer`.
+* New terms: `Gerbil`, `HockeyStick`, `Boot`, `SmokingFood`,
+  `PressureCooking`, `TeamPlayer` and 16 comparative qualities, each with
+  axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
@@ -1078,4 +1116,5 @@ six-way load; alone it proves in 41 s, against 2 s with the batch 7 files.
   stated as strict; WB204's "but" sentences show they are defeasible.  In
   the first ten pairs of the second block, none of the 37 earlier correlation
   facts recurred, but one new one (WB209) served two pairs.
-* Formalize pairs 91-100 (WG181-WG200) of the second block.
+* The 100-pair sample is fully formalized; a third block of 50 pairs would test
+  how far the WB160-WB253 rules carry.

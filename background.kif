@@ -3322,3 +3322,70 @@
 
 ;; WB243: trees that lose their leaves in fall are less green in winter.
 (qualityAnticorrelation AutumnLeafLoss WinterGreenness)
+
+;; WB244: one does not say things to oneself: the speaker is not the hearer.
+(=>
+  (and
+    (instance ?S Stating)
+    (agent ?S ?A)
+    (destination ?S ?D))
+  (not
+    (equal ?A ?D)))
+
+;; WB245: what the cows eat is left less to harvest.
+(qualityAnticorrelation EatenByLivestock AmountLeftToHarvest)
+
+;; WB246: a leakier container gives off more of the smell of the gas in it.
+(qualityCorrelation Leakiness GasSmellGivenOff)
+
+;; WB247: smoking food, which is done outdoors, needs good weather more than
+;; pressure cooking it.
+(=>
+  (and
+    (instance ?S SmokingFood)
+    (instance ?P PressureCooking))
+  (greaterThanByQuality ?S ?P NeedForGoodWeather))
+
+;; WB248: one who suffered injustice regrets less striking back.
+(qualityCorrelation Unrepentance SufferedInjustice)
+
+;; WB249: in training, the coach is the trainer and the athlete the trainee.
+(=>
+  (and
+    (instance ?T EducationalProcess)
+    (agent ?T ?A)
+    (patient ?T ?P)
+    (attribute ?X Coach)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?P)))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?T EducationalProcess)
+    (agent ?T ?A)
+    (patient ?T ?P)
+    (attribute ?X ?R)
+    (instance ?R Athlete)
+    (or
+      (equal ?X ?A)
+      (equal ?X ?P)))
+  (equal ?X ?P))
+
+;; WB250: an animal comes to one holding food, and not to one holding something
+;; threatening.
+(qualityCorrelation FoodHeldOut ApproachByAnimal)
+
+(qualityAnticorrelation ThreatHeldOut ApproachByAnimal)
+
+;; WB251: one who needs money is eager to sell; one who has money is the buyer.
+(qualityCorrelation NeedForMoney EagernessToSell)
+
+(qualityAnticorrelation AvailableMoney EagernessToSell)
+
+;; WB252: a more sophisticated home is nicer.
+(qualityCorrelation Sophistication Niceness)
+
+;; WB253: one changes what is less clean.
+(qualityAnticorrelation Cleanliness NeedForChange)

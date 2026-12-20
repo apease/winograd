@@ -8530,3 +8530,442 @@ leaves in fall.")
     (and
       (instance ?L PlantLeaf)
       (part ?L ?A))))
+
+;; ---------------------------------------- WinoGrande batch 10: WG181-WG200
+
+(subclass Gerbil Rodent)
+(documentation Gerbil EnglishWrittenLanguage "A small &%Rodent of dry lands with
+long hind legs and a long tail, often kept as a pet.")
+(termFormat EnglishWrittenLanguage Gerbil "gerbil")
+
+(=>
+  (instance ?G Gerbil)
+  (exists (?T)
+    (and
+      (instance ?T Tail)
+      (part ?T ?G))))
+
+(=>
+  (instance ?G Gerbil)
+  (capability Eating agent ?G))
+
+(subclass HockeyStick Device)
+(documentation HockeyStick EnglishWrittenLanguage "A long stick with a flat
+curved end, used as the &%instrument of hitting the puck or ball in hockey.")
+(termFormat EnglishWrittenLanguage HockeyStick "hockey stick")
+
+(=>
+  (instance ?S HockeyStick)
+  (capability Impelling instrument ?S))
+
+(=>
+  (instance ?S HockeyStick)
+  (attribute ?S LongAndThin))
+
+(subclass Boot Shoe)
+(documentation Boot EnglishWrittenLanguage "A &%Shoe that covers the foot and
+the ankle, and often part of the leg.")
+(termFormat EnglishWrittenLanguage Boot "boot")
+
+(=>
+  (and
+    (instance ?B Boot)
+    (wears ?H ?B))
+  (exists (?F ?A)
+    (and
+      (instance ?F Foot)
+      (part ?F ?H)
+      (located ?F ?B)
+      (instance ?A Ankle)
+      (part ?A ?H)
+      (located ?A ?B))))
+
+(subclass SmokingFood Cooking)
+(documentation SmokingFood EnglishWrittenLanguage "&%Cooking food slowly in the
+smoke of a fire of wood, done outdoors.")
+(termFormat EnglishWrittenLanguage SmokingFood "smoking food")
+(relatedInternalConcept SmokingFood Smoke)
+
+(=>
+  (instance ?S SmokingFood)
+  (exists (?SMOKE)
+    (and
+      (instance ?SMOKE Smoke)
+      (instrument ?S ?SMOKE))))
+
+(=>
+  (instance ?S SmokingFood)
+  (exists (?L)
+    (and
+      (eventLocated ?S ?L)
+      (instance ?L LandArea))))
+
+(subclass PressureCooking Cooking)
+(documentation PressureCooking EnglishWrittenLanguage "&%Cooking food in a
+sealed pot, in steam under pressure, done indoors.")
+(termFormat EnglishWrittenLanguage PressureCooking "pressure cooking")
+
+(=>
+  (instance ?P PressureCooking)
+  (exists (?POT)
+    (and
+      (instance ?POT PotOrPan)
+      (instrument ?P ?POT))))
+
+(=>
+  (instance ?P PressureCooking)
+  (exists (?B)
+    (and
+      (eventLocated ?P ?B)
+      (instance ?B Building))))
+
+(instance AmountLeftToHarvest ComparativeQuality)
+(documentation AmountLeftToHarvest EnglishWrittenLanguage "How much of a crop is
+left to be harvested.")
+(termFormat EnglishWrittenLanguage AmountLeftToHarvest "amount left to harvest")
+(relatedInternalConcept AmountLeftToHarvest Harvesting)
+
+(=>
+  (greaterThanByQuality ?A ?B AmountLeftToHarvest)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B AmountLeftToHarvest)
+  (modalAttribute
+    (exists (?H)
+      (and
+        (instance ?H Harvesting)
+        (patient ?H ?A))) Possibility))
+
+(instance EatenByLivestock ComparativeQuality)
+(documentation EatenByLivestock EnglishWrittenLanguage "How much of a crop the
+farm animals eat.")
+(termFormat EnglishWrittenLanguage EatenByLivestock "eaten by livestock")
+(relatedInternalConcept EatenByLivestock Eating)
+
+(=>
+  (greaterThanByQuality ?A ?B EatenByLivestock)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B EatenByLivestock)
+  (exists (?E ?C)
+    (and
+      (instance ?E Eating)
+      (agent ?E ?C)
+      (instance ?C Mammal)
+      (patient ?E ?A))))
+
+(instance Leakiness ComparativeQuality)
+(documentation Leakiness EnglishWrittenLanguage "How readily a container lets
+out what is in it: more of it for one that is leaky than for one that is
+sealed.")
+(termFormat EnglishWrittenLanguage Leakiness "leakiness")
+(relatedInternalConcept Leakiness Container)
+
+(=>
+  (greaterThanByQuality ?A ?B Leakiness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B Leakiness)
+  (exists (?M ?X)
+    (and
+      (instance ?M Motion)
+      (patient ?M ?X)
+      (origin ?M ?A))))
+
+(instance GasSmellGivenOff ComparativeQuality)
+(documentation GasSmellGivenOff EnglishWrittenLanguage "How much of the smell of
+the gas or fuel in it something gives off.")
+(termFormat EnglishWrittenLanguage GasSmellGivenOff "gas smell given off")
+(relatedInternalConcept GasSmellGivenOff Smelling)
+
+(=>
+  (greaterThanByQuality ?A ?B GasSmellGivenOff)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B GasSmellGivenOff)
+  (exists (?S ?P ?G ?M)
+    (and
+      (instance ?S Smelling)
+      (agent ?S ?P)
+      (instance ?G Gas)
+      (patient ?S ?G)
+      (instance ?M Motion)
+      (patient ?M ?G)
+      (origin ?M ?A))))
+
+(instance NeedForGoodWeather ComparativeQuality)
+(documentation NeedForGoodWeather EnglishWrittenLanguage "How much a process
+done outdoors needs good weather.")
+(termFormat EnglishWrittenLanguage NeedForGoodWeather "need for good weather")
+(relatedInternalConcept NeedForGoodWeather WeatherProcess)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForGoodWeather)
+  (and
+    (instance ?A Process)
+    (instance ?B Process)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B NeedForGoodWeather)
+    (instance ?A Process))
+  (exists (?L)
+    (and
+      (eventLocated ?A ?L)
+      (instance ?L LandArea))))
+
+(instance Unrepentance ComparativeQuality)
+(documentation Unrepentance EnglishWrittenLanguage "How little one regrets
+something one did.")
+(termFormat EnglishWrittenLanguage Unrepentance "unrepentance")
+(relatedInternalConcept Unrepentance Regretting)
+
+(=>
+  (greaterThanByQuality ?A ?B Unrepentance)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B Unrepentance)
+  (exists (?P)
+    (and
+      (instance ?P IntentionalProcess)
+      (agent ?P ?A)
+      (not
+        (exists (?R)
+          (and
+            (instance ?R Regretting)
+            (agent ?R ?A)
+            (refers ?R ?P)))))))
+
+(instance SufferedInjustice ComparativeQuality)
+(documentation SufferedInjustice EnglishWrittenLanguage "How much one has been
+the victim of injustice.")
+(termFormat EnglishWrittenLanguage SufferedInjustice "suffered injustice")
+(relatedInternalConcept SufferedInjustice Damaging)
+
+(=>
+  (greaterThanByQuality ?A ?B SufferedInjustice)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B SufferedInjustice)
+  (exists (?D)
+    (and
+      (instance ?D Damaging)
+      (patient ?D ?A))))
+
+(instance FoodHeldOut ComparativeQuality)
+(documentation FoodHeldOut EnglishWrittenLanguage "How much one holds food out
+where an animal can reach it.")
+(termFormat EnglishWrittenLanguage FoodHeldOut "food held out")
+(relatedInternalConcept FoodHeldOut Food)
+
+(=>
+  (greaterThanByQuality ?A ?B FoodHeldOut)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B FoodHeldOut)
+  (exists (?F)
+    (and
+      (instance ?F Food)
+      (grasps ?A ?F))))
+
+(instance ThreatHeldOut ComparativeQuality)
+(documentation ThreatHeldOut EnglishWrittenLanguage "How threatening the thing
+one holds looks, as a stick that could strike.")
+(termFormat EnglishWrittenLanguage ThreatHeldOut "threat held out")
+(relatedInternalConcept ThreatHeldOut Impelling)
+
+(=>
+  (greaterThanByQuality ?A ?B ThreatHeldOut)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ThreatHeldOut)
+  (exists (?S)
+    (and
+      (instance ?S Artifact)
+      (grasps ?A ?S))))
+
+(instance ApproachByAnimal ComparativeQuality)
+(documentation ApproachByAnimal EnglishWrittenLanguage "How readily an &%Animal
+comes up to someone.")
+(termFormat EnglishWrittenLanguage ApproachByAnimal "approach by animal")
+(relatedInternalConcept ApproachByAnimal Animal)
+
+(=>
+  (greaterThanByQuality ?A ?B ApproachByAnimal)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ApproachByAnimal)
+  (exists (?M ?X)
+    (and
+      (instance ?M Translocation)
+      (agent ?M ?X)
+      (instance ?X Animal)
+      (destination ?M ?A))))
+
+(instance NeedForMoney ComparativeQuality)
+(documentation NeedForMoney EnglishWrittenLanguage "How much one needs money at
+a time.")
+(termFormat EnglishWrittenLanguage NeedForMoney "need for money")
+(relatedInternalConcept NeedForMoney Currency)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForMoney)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForMoney)
+  (exists (?C)
+    (and
+      (instance ?C Currency)
+      (wants ?A ?C))))
+
+(instance AvailableMoney ComparativeQuality)
+(documentation AvailableMoney EnglishWrittenLanguage "How much money one has at
+hand at a time.")
+(termFormat EnglishWrittenLanguage AvailableMoney "available money")
+(relatedInternalConcept AvailableMoney Currency)
+
+(=>
+  (greaterThanByQuality ?A ?B AvailableMoney)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B AvailableMoney)
+  (exists (?C)
+    (and
+      (instance ?C Currency)
+      (possesses ?A ?C))))
+
+(instance EagernessToSell ComparativeQuality)
+(documentation EagernessToSell EnglishWrittenLanguage "How eager one is to sell
+something.")
+(termFormat EnglishWrittenLanguage EagernessToSell "eagerness to sell")
+(relatedInternalConcept EagernessToSell Selling)
+
+(=>
+  (greaterThanByQuality ?A ?B EagernessToSell)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B EagernessToSell)
+  (exists (?S)
+    (and
+      (instance ?S Selling)
+      (agent ?S ?A))))
+
+(instance Sophistication ComparativeQuality)
+(documentation Sophistication EnglishWrittenLanguage "How refined and well
+furnished a place is: more of it for one that is sophisticated than for one that
+is trashy.")
+(termFormat EnglishWrittenLanguage Sophistication "sophistication")
+(relatedInternalConcept Sophistication HighQuality)
+
+(=>
+  (greaterThanByQuality ?A ?B Sophistication)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (instance ?A Object)
+    (instance ?B Object)
+    (attribute ?A HighQuality)
+    (not
+      (attribute ?B HighQuality)))
+  (greaterThanByQuality ?A ?B Sophistication))
+
+(instance Niceness ComparativeQuality)
+(documentation Niceness EnglishWrittenLanguage "How nice a place is to live
+in.")
+(termFormat EnglishWrittenLanguage Niceness "niceness")
+(relatedInternalConcept Niceness House)
+
+(=>
+  (greaterThanByQuality ?A ?B Niceness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B Niceness)
+  (exists (?P)
+    (and
+      (instance ?P Human)
+      (prefers ?P
+        (exists (?X)
+          (inhabits ?P ?A))
+        (exists (?Y)
+          (inhabits ?P ?B))))))
+
+(instance NeedForChange ComparativeQuality)
+(documentation NeedForChange EnglishWrittenLanguage "How much a thing one wears
+needs to be changed for a fresh one.")
+(termFormat EnglishWrittenLanguage NeedForChange "need for change")
+(relatedInternalConcept NeedForChange Clean)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForChange)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B NeedForChange)
+    (instance ?A Clothing))
+  (exists (?C)
+    (and
+      (instance ?C Clothing)
+      (not
+        (equal ?C ?A))
+      (modalAttribute
+        (exists (?P)
+          (and
+            (instance ?P Putting)
+            (patient ?P ?C))) Possibility))))
+
+(instance TeamPlayer Athlete)
+(documentation TeamPlayer EnglishWrittenLanguage "The &%Athlete role of one who
+plays on a &%SportsTeam and trains to play in its games.")
+(termFormat EnglishWrittenLanguage TeamPlayer "team player")
+
+(=>
+  (attribute ?P TeamPlayer)
+  (exists (?T)
+    (and
+      (instance ?T SportsTeam)
+      (member ?P ?T))))
