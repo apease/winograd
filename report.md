@@ -934,13 +934,65 @@ is proved.
   `GroupOfPeople`.  SUMO commit 0a942901 now guards both `ImmediateFamilyFn`
   axioms with `(instance ?PERSON Human)` (the function's domain).  With the
   fix and `FamilyGroup` restored, Vampire no longer proves the WG105/106
-  controls (they time out) and still proves the tests.
+  controls (they time out) and still proves the tests.  Commit 09a2f872 then
+  made a member of the immediate family exactly a parent, sibling, spouse or
+  child of ?PERSON, and gave the function the range `GroupOfPeople`.
 * A first WG119/120 put the bag and the wood `located` in the fire.  Since
   `located` takes an `Object` and `Fire` is a `Process`, that also gave a
   contradiction; they are now the fire's patients.
 * New terms: `Caramel`, `Milkshake`, `Jacket`, `PhysicalStrength`,
   `TooMuch`, `TooLittle` and 15 comparative qualities, each with axioms
   covering its documentation.
+
+**Batch 7 (WG121-WG140, pairs 61-70).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 5/20 | 5/20 |
+| with WB218-WB225 | 20/20 | 20/20 |
+
+SUPr proves 2/20 (WG121, WG137).  No control is proved, and every Vampire and
+E proof uses its conjecture.  All 401 earlier tests were rerun with the new
+background, along with the 90 earlier controls that use a predicate, attribute
+or class of the new rules and terms.  None of them is proved.  Every test still
+proves but for the known timeouts (WSC027/028 on both provers; WG036, WSC034
+and WG070 on E) and two more on E under the six-way load: WSC017, which proves
+alone in 9 s, and WSC133.  WSC133 proves on E in 9 s with the batch 6 files
+and times out with the batch 7 terms, but no single term or axiom explains it:
+adding `Toga` or `Underwear` alone makes it time out, and so does `Toga` with
+all its axioms removed, while `Toga` without one of its axioms does not.  It is
+already one of E's unreliable tests (see Next steps); Vampire proves it.
+
+* The baseline proves WG129/130 and WG135/136 (below), and WG122: without
+  WB218, the new term `Tight` already says that a tight garment one wears does
+  not fall off.
+* WB160 carries 10 of the 20, with correlation facts WB219-WB222 and WB225.
+* WG129/130 (an emerald too colossal for a ring, a ring too minuscule for an
+  emerald) need no new rule: they are WSC285's trophy and suitcase (WB03,
+  WB04, WB05).  WG135/136 (a room already colorful, or already plain) need
+  only the new terms `Colorful` and `Unadorned`, which are contrary.
+* The others need specific rules: a garment falls off because it is loose,
+  and not because it is tight (WB218); a putting that succeeds because
+  something is thin succeeds because of the thing put, or because something
+  is wide, because of the place (WB223, beside WB215 for small and large);
+  and after someone laughs at another, one comforts the one laughed at and
+  scolds the one who laughed (WB224, beside WSC285's WB140 for looks).
+* The first run proved four controls, from two facts.  "His toga fell off at
+  the party" was first `(eventLocated Fall1 Party1)`, which makes the party an
+  `Object`, but `SocialParty` is a `Process`; the fall is now a `subProcess`
+  of the party.  "Neil cut trees down into lumber" was first a `Felling` with
+  the lumber as its `result`.  SUMO's `Felling` is a `Harvesting`, hence a
+  `Killing`, whose patients are organisms, and a `result` is a `patient`, so
+  the lumber became an organism, which a `Substance` cannot be.  The lumber
+  is now the result of a separate `Cutting` of the felled tree.
+* Odd sentences: WG122 ("people saw his underwear because the underwear was
+  too tight"), WG131/132 (the blank stands for a coach, "the ones with _") and
+  WG133/134 ("the sheet recovered can easily be hiding between the space in
+  the door").  They are formalized as their answers read.
+* New terms: `Toga`, `Underwear`, `Loose`, `Tight`, `Stencil`, `Emerald`,
+  `FingerRing`, `Thin`, `Colorful`, `Unadorned` and 10 comparative
+  qualities, each with axioms covering its documentation.  "Scolded" is
+  SUMO's `ExpressingDisapproval`.
 
 ## Next steps
 
@@ -951,4 +1003,4 @@ is proved.
   stated as strict; WB204's "but" sentences show they are defeasible.  In
   the first ten pairs of the second block, none of the 37 earlier correlation
   facts recurred, but one new one (WB209) served two pairs.
-* Formalize pairs 61-100 (WG121-WG200) of the second block.
+* Formalize pairs 71-100 (WG141-WG200) of the second block.

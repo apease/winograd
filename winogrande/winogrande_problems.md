@@ -4188,3 +4188,713 @@ Only the bag got melted and not the wood when they were inside the flame. The _ 
 ```
 
 Uses WB160, WB209.
+
+## WG121 toga_too_loose
+
+Kelly was embarrassed when his toga fell off at the party and people saw his underwear because the _ was too loose.
+
+**Pronoun:** "_" -- (A) toga, (B) underwear.  **Answer:** (A) toga
+
+```
+(instance Kelly Man)
+(instance Toga1 Toga)
+(instance Underwear1 Underwear)
+(wears Kelly Toga1)
+(wears Kelly Underwear1)
+(instance Party1 SocialParty)
+;; 'Kelly was embarrassed when his toga fell off at the party and people saw
+;; his underwear'.
+(instance Fall1 Falling)
+(patient Fall1 Toga1)
+(subProcess Fall1 Party1)
+(instance People1 GroupOfPeople)
+(instance See1 Seeing)
+(agent See1 People1)
+(patient See1 Underwear1)
+(causes Fall1 See1)
+(resultAttribute See1 Kelly Embarrassment)
+;; 'because the toga was too loose'.
+(reasonAttribute Fall1 It1 Loose)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Toga1)
+  (equal It1 Underwear1))
+(not
+  (equal Toga1 Underwear1))
+
+(query (equal It1 Toga1))
+```
+
+Uses WB218.
+
+## WG122 underwear_too_tight
+
+Kelly was embarrassed when his toga fell off at the party and people saw his underwear because the _ was too tight.
+
+**Pronoun:** "_" -- (A) toga, (B) underwear.  **Answer:** (B) underwear
+
+```
+(instance Kelly Man)
+(instance Toga1 Toga)
+(instance Underwear1 Underwear)
+(wears Kelly Toga1)
+(wears Kelly Underwear1)
+(instance Party1 SocialParty)
+;; 'Kelly was embarrassed when his toga fell off at the party and people saw
+;; his underwear'.
+(instance Fall1 Falling)
+(patient Fall1 Toga1)
+(subProcess Fall1 Party1)
+(instance People1 GroupOfPeople)
+(instance See1 Seeing)
+(agent See1 People1)
+(patient See1 Underwear1)
+(causes Fall1 See1)
+(resultAttribute See1 Kelly Embarrassment)
+;; 'because the underwear was too tight'.
+(reasonAttribute Fall1 It1 Tight)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Toga1)
+  (equal It1 Underwear1))
+(not
+  (equal Toga1 Underwear1))
+
+(query (equal It1 Underwear1))
+```
+
+Uses WB218.
+
+## WG123 neil_in_countryside
+
+Neil cut trees down into lumber every year unlike Logan because _ lives out in the countryside.
+
+**Pronoun:** "_" -- (A) Neil, (B) Logan.  **Answer:** (A) Neil
+
+```
+(instance Neil Man)
+(instance Logan Man)
+;; 'Neil cut trees down into lumber every year unlike Logan'.
+(instance Tree1 BotanicalTree)
+(instance Lumber1 Lumber)
+(instance Fell1 Felling)
+(agent Fell1 Neil)
+(patient Fell1 Tree1)
+;; The lumber is the result of cutting the felled tree: SUMO's Felling is a
+;; Killing, whose patients are organisms, and a result is a patient.
+(instance Cut1 Cutting)
+(agent Cut1 Neil)
+(patient Cut1 Tree1)
+(result Cut1 Lumber1)
+(earlier
+  (WhenFn Fell1)
+  (WhenFn Cut1))
+(greaterThanByQuality Neil Logan TreeFelling)
+;; 'because he lives out in the countryside' (more rurally than Other1).
+(greaterThanByQuality He1 Other1 RuralResidence)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Neil)
+  (equal He1 Logan))
+(not
+  (equal Neil Logan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Neil)
+    (equal Other1 Logan))
+  (and
+    (equal He1 Logan)
+    (equal Other1 Neil)))
+
+(query (equal He1 Neil))
+```
+
+Uses WB160, WB219.
+
+## WG124 logan_in_city
+
+Neil cut trees down into lumber every year unlike Logan because _ lives in the city.
+
+**Pronoun:** "_" -- (A) Neil, (B) Logan.  **Answer:** (B) Logan
+
+```
+(instance Neil Man)
+(instance Logan Man)
+;; 'Neil cut trees down into lumber every year unlike Logan'.
+(instance Tree1 BotanicalTree)
+(instance Lumber1 Lumber)
+(instance Fell1 Felling)
+(agent Fell1 Neil)
+(patient Fell1 Tree1)
+;; The lumber is the result of cutting the felled tree: SUMO's Felling is a
+;; Killing, whose patients are organisms, and a result is a patient.
+(instance Cut1 Cutting)
+(agent Cut1 Neil)
+(patient Cut1 Tree1)
+(result Cut1 Lumber1)
+(earlier
+  (WhenFn Fell1)
+  (WhenFn Cut1))
+(greaterThanByQuality Neil Logan TreeFelling)
+;; 'because he lives in the city'.
+(greaterThanByQuality Other1 He1 RuralResidence)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Neil)
+  (equal He1 Logan))
+(not
+  (equal Neil Logan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Neil)
+    (equal Other1 Logan))
+  (and
+    (equal He1 Logan)
+    (equal Other1 Neil)))
+
+(query (equal He1 Logan))
+```
+
+Uses WB160, WB219.
+
+## WG125 justin_neat_presentation
+
+Justin used a stencil on their presentation lettering but Derrick did not. _ had a very neat looking presentation.
+
+**Pronoun:** "_" -- (A) Justin, (B) Derrick.  **Answer:** (A) Justin
+
+```
+(instance Justin Man)
+(instance Derrick Man)
+(instance Stencil1 Stencil)
+;; 'Justin used a stencil on their presentation lettering but Derrick did
+;; not'.
+(instance Letter1 Writing)
+(agent Letter1 Justin)
+(instrument Letter1 Stencil1)
+(greaterThanByQuality Justin Derrick StencilUse)
+;; 'He had a very neat looking presentation'.
+(greaterThanByQuality He1 Other1 PresentationNeatness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Justin)
+  (equal He1 Derrick))
+(not
+  (equal Justin Derrick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Justin)
+    (equal Other1 Derrick))
+  (and
+    (equal He1 Derrick)
+    (equal Other1 Justin)))
+
+(query (equal He1 Justin))
+```
+
+Uses WB160, WB220.
+
+## WG126 derrick_sloppy_presentation
+
+Justin used a stencil on their presentation lettering but Derrick did not. _ had a very sloppy looking presentation.
+
+**Pronoun:** "_" -- (A) Justin, (B) Derrick.  **Answer:** (B) Derrick
+
+```
+(instance Justin Man)
+(instance Derrick Man)
+(instance Stencil1 Stencil)
+;; 'Justin used a stencil on their presentation lettering but Derrick did
+;; not'.
+(instance Letter1 Writing)
+(agent Letter1 Justin)
+(instrument Letter1 Stencil1)
+(greaterThanByQuality Justin Derrick StencilUse)
+;; 'He had a very sloppy looking presentation'.
+(greaterThanByQuality Other1 He1 PresentationNeatness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Justin)
+  (equal He1 Derrick))
+(not
+  (equal Justin Derrick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Justin)
+    (equal Other1 Derrick))
+  (and
+    (equal He1 Derrick)
+    (equal Other1 Justin)))
+
+(query (equal He1 Derrick))
+```
+
+Uses WB160, WB220.
+
+## WG127 michael_employed
+
+The bank permitted Michael to open a checking account, but not Matthew, because _ was employed.
+
+**Pronoun:** "_" -- (A) Michael, (B) Matthew.  **Answer:** (A) Michael
+
+```
+(instance Bank1 BankFinancialOrganization)
+(instance Michael Man)
+(instance Matthew Man)
+;; 'The bank permitted Michael to open a checking account, but not
+;; Matthew'.
+(instance Open1 OpeningAnAccount)
+(agent Open1 Michael)
+(eventLocated Open1 Bank1)
+(greaterThanByQuality Michael Matthew AccountApproval)
+;; 'because he was employed' (more than Other1).
+(greaterThanByQuality He1 Other1 Employment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Matthew))
+(not
+  (equal Michael Matthew))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Matthew))
+  (and
+    (equal He1 Matthew)
+    (equal Other1 Michael)))
+
+(query (equal He1 Michael))
+```
+
+Uses WB160, WB221.
+
+## WG128 matthew_unemployed
+
+The bank permitted Michael to open a checking account, but not Matthew, because _ was unemployed.
+
+**Pronoun:** "_" -- (A) Michael, (B) Matthew.  **Answer:** (B) Matthew
+
+```
+(instance Bank1 BankFinancialOrganization)
+(instance Michael Man)
+(instance Matthew Man)
+;; 'The bank permitted Michael to open a checking account, but not
+;; Matthew'.
+(instance Open1 OpeningAnAccount)
+(agent Open1 Michael)
+(eventLocated Open1 Bank1)
+(greaterThanByQuality Michael Matthew AccountApproval)
+;; 'because he was unemployed'.
+(greaterThanByQuality Other1 He1 Employment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Matthew))
+(not
+  (equal Michael Matthew))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Matthew))
+  (and
+    (equal He1 Matthew)
+    (equal Other1 Michael)))
+
+(query (equal He1 Matthew))
+```
+
+Uses WB160, WB221.
+
+## WG129 emerald_colossal
+
+Jasmine wanted to put the emerald on the ring and it would not fit. The _ was colossal.
+
+**Pronoun:** "_" -- (A) emerald, (B) ring.  **Answer:** (A) emerald
+
+```
+(instance Jasmine Woman)
+(instance Emerald1 Emerald)
+(instance Ring1 FingerRing)
+;; 'Jasmine wanted to put the emerald on the ring and it would not fit'.
+(instance Put1 Putting)
+(agent Put1 Jasmine)
+(patient Put1 Emerald1)
+(destination Put1 Ring1)
+(manner Put1 ProcessFailure)
+;; 'The emerald was colossal'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Emerald1)
+  (equal It1 Ring1))
+(not
+  (equal Emerald1 Ring1))
+
+(query (equal It1 Emerald1))
+```
+
+Uses WB03, WB05.
+
+## WG130 ring_minuscule
+
+Jasmine wanted to put the emerald on the ring but it would not fit. The _ was minuscule.
+
+**Pronoun:** "_" -- (A) emerald, (B) ring.  **Answer:** (B) ring
+
+```
+(instance Jasmine Woman)
+(instance Emerald1 Emerald)
+(instance Ring1 FingerRing)
+;; 'Jasmine wanted to put the emerald on the ring and it would not fit'.
+(instance Put1 Putting)
+(agent Put1 Jasmine)
+(patient Put1 Emerald1)
+(destination Put1 Ring1)
+(manner Put1 ProcessFailure)
+;; 'The ring was minuscule'.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Emerald1)
+  (equal It1 Ring1))
+(not
+  (equal Emerald1 Ring1))
+
+(query (equal It1 Ring1))
+```
+
+Uses WB04, WB05.
+
+## WG131 christine_fewer_laps
+
+The athletes on the team of Christine were less tired than those on the team of Monica because the ones with _ did less laps.
+
+**Pronoun:** "_" -- (A) Christine, (B) Monica.  **Answer:** (A) Christine
+
+```
+(instance Christine Woman)
+(instance Monica Woman)
+(instance Team1 SportsTeam)
+(member Christine Team1)
+(instance Team2 SportsTeam)
+(member Monica Team2)
+;; 'The athletes on the team of Christine were less tired than those on
+;; the team of Monica'.
+(greaterThanByQuality Monica Christine TeamFatigue)
+;; 'because the ones with her did less laps'.
+(greaterThanByQuality Other1 She1 TeamLapCount)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Christine)
+  (equal She1 Monica))
+(not
+  (equal Christine Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Christine)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Christine)))
+
+(query (equal She1 Christine))
+```
+
+Uses WB160, WB222.
+
+## WG132 monica_fewer_laps
+
+The athletes on the team of Christine were more tired than those on the team of Monica because the ones with _ did less laps.
+
+**Pronoun:** "_" -- (A) Christine, (B) Monica.  **Answer:** (B) Monica
+
+```
+(instance Christine Woman)
+(instance Monica Woman)
+(instance Team1 SportsTeam)
+(member Christine Team1)
+(instance Team2 SportsTeam)
+(member Monica Team2)
+;; 'The athletes on the team of Christine were more tired than those on
+;; the team of Monica'.
+(greaterThanByQuality Christine Monica TeamFatigue)
+;; 'because the ones with her did less laps'.
+(greaterThanByQuality Other1 She1 TeamLapCount)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Christine)
+  (equal She1 Monica))
+(not
+  (equal Christine Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Christine)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Christine)))
+
+(query (equal She1 Monica))
+```
+
+Uses WB160, WB222.
+
+## WG133 sheet_is_thin
+
+The sheet recovered can easily be hiding between the space in the door. The _ is thin.
+
+**Pronoun:** "_" -- (A) sheet, (B) space.  **Answer:** (A) sheet
+
+```
+(instance Sheet1 Paper)
+(instance Door1 Door)
+(instance Space1 HoleRegion)
+(hole Space1 Door1)
+;; 'The sheet recovered can easily be hiding between the space in the door'.
+(instance Hide1 Concealing)
+(patient Hide1 Sheet1)
+(destination Hide1 Space1)
+(manner Hide1 ProcessSuccess)
+;; 'The sheet is thin'.
+(reasonAttribute Hide1 It1 Thin)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sheet1)
+  (equal It1 Space1))
+(not
+  (equal Sheet1 Space1))
+
+(query (equal It1 Sheet1))
+```
+
+Uses WB05, WB223.
+
+## WG134 space_is_wide
+
+The sheet recovered can easily be hiding between the space in the door. The _ is wide.
+
+**Pronoun:** "_" -- (A) sheet, (B) space.  **Answer:** (B) space
+
+```
+(instance Sheet1 Paper)
+(instance Door1 Door)
+(instance Space1 HoleRegion)
+(hole Space1 Door1)
+;; 'The sheet recovered can easily be hiding between the space in the door'.
+(instance Hide1 Concealing)
+(patient Hide1 Sheet1)
+(destination Hide1 Space1)
+(manner Hide1 ProcessSuccess)
+;; 'The space is wide'.
+(reasonAttribute Hide1 It1 Wide)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Sheet1)
+  (equal It1 Space1))
+(not
+  (equal Sheet1 Space1))
+
+(query (equal It1 Space1))
+```
+
+Uses WB05, WB223.
+
+## WG135 bedroom_already_colorful
+
+Matt wanted to change either the plain bathroom or the colorful bedroom, but the _ was already colorful.
+
+**Pronoun:** "_" -- (A) bedroom, (B) bathroom.  **Answer:** (A) bedroom
+
+```
+(instance Matt Man)
+(instance Bathroom1 Bathroom)
+(instance Bedroom1 Bedroom)
+;; 'Matt wanted to change either the plain bathroom or the colorful
+;; bedroom'.
+(attribute Bathroom1 Unadorned)
+(attribute Bedroom1 Colorful)
+;; 'but the bedroom was already colorful'.
+(attribute It1 Colorful)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bedroom1)
+  (equal It1 Bathroom1))
+(not
+  (equal Bedroom1 Bathroom1))
+
+(query (equal It1 Bedroom1))
+```
+
+## WG136 bathroom_already_plain
+
+Matt wanted to change either the plain bathroom or the colorful bedroom, but the _ was already plain.
+
+**Pronoun:** "_" -- (A) bedroom, (B) bathroom.  **Answer:** (B) bathroom
+
+```
+(instance Matt Man)
+(instance Bathroom1 Bathroom)
+(instance Bedroom1 Bedroom)
+;; 'Matt wanted to change either the plain bathroom or the colorful
+;; bedroom'.
+(attribute Bathroom1 Unadorned)
+(attribute Bedroom1 Colorful)
+;; 'but the bathroom was already plain'.
+(attribute It1 Unadorned)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bedroom1)
+  (equal It1 Bathroom1))
+(not
+  (equal Bedroom1 Bathroom1))
+
+(query (equal It1 Bathroom1))
+```
+
+## WG137 leslie_comforted
+
+When Leslie told Aaron he only wanted to eat food that was healthy, he was laughed at. The teacher comforted _ immediately.
+
+**Pronoun:** "_" -- (A) Leslie, (B) Aaron.  **Answer:** (A) Leslie
+
+```
+(instance Leslie Man)
+(instance Aaron Man)
+;; 'When Leslie told Aaron he only wanted to eat food that was healthy, he
+;; was laughed at': Aaron laughed at Leslie.
+(instance Tell1 Stating)
+(agent Tell1 Leslie)
+(destination Tell1 Aaron)
+(instance Laugh1 Laughing)
+(agent Laugh1 Aaron)
+(refers Laugh1 Leslie)
+(causes Tell1 Laugh1)
+(instance Teacher1 Human)
+(attribute Teacher1 Teacher)
+;; 'The teacher comforted him immediately'.
+(instance Comfort1 Comforting)
+(agent Comfort1 Teacher1)
+(patient Comfort1 He1)
+(causes Laugh1 Comfort1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Leslie)
+  (equal He1 Aaron))
+(not
+  (equal Leslie Aaron))
+
+(query (equal He1 Leslie))
+```
+
+Uses WB224.
+
+## WG138 aaron_scolded
+
+When Leslie told Aaron he only wanted to eat food that was healthy, he was laughed at. The teacher scolded _ immediately.
+
+**Pronoun:** "_" -- (A) Leslie, (B) Aaron.  **Answer:** (B) Aaron
+
+```
+(instance Leslie Man)
+(instance Aaron Man)
+;; 'When Leslie told Aaron he only wanted to eat food that was healthy, he
+;; was laughed at': Aaron laughed at Leslie.
+(instance Tell1 Stating)
+(agent Tell1 Leslie)
+(destination Tell1 Aaron)
+(instance Laugh1 Laughing)
+(agent Laugh1 Aaron)
+(refers Laugh1 Leslie)
+(causes Tell1 Laugh1)
+(instance Teacher1 Human)
+(attribute Teacher1 Teacher)
+;; 'The teacher scolded him immediately'.
+(instance Scold1 ExpressingDisapproval)
+(agent Scold1 Teacher1)
+(destination Scold1 He1)
+(causes Laugh1 Scold1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Leslie)
+  (equal He1 Aaron))
+(not
+  (equal Leslie Aaron))
+
+(query (equal He1 Aaron))
+```
+
+Uses WB224.
+
+## WG139 lindsey_forgets_chapstick
+
+Lindsey has dark lips unlike Elena due to _ forgetting to put on chapsticks at night.
+
+**Pronoun:** "_" -- (A) Lindsey, (B) Elena.  **Answer:** (A) Lindsey
+
+```
+(instance Lindsey Woman)
+(instance Elena Woman)
+;; 'Lindsey has dark lips unlike Elena'.
+(greaterThanByQuality Lindsey Elena LipDarkness)
+;; 'due to her forgetting to put on chapsticks at night'.
+(greaterThanByQuality Other1 She1 LipBalmUse)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Lindsey)
+  (equal She1 Elena))
+(not
+  (equal Lindsey Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Lindsey)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Lindsey)))
+
+(query (equal She1 Lindsey))
+```
+
+Uses WB160, WB225.
+
+## WG140 elena_remembers_chapstick
+
+Lindsey has dark lips unlike Elena due to _ remembering to put on chapsticks at night.
+
+**Pronoun:** "_" -- (A) Lindsey, (B) Elena.  **Answer:** (B) Elena
+
+```
+(instance Lindsey Woman)
+(instance Elena Woman)
+;; 'Lindsey has dark lips unlike Elena'.
+(greaterThanByQuality Lindsey Elena LipDarkness)
+;; 'due to her remembering to put on chapsticks at night'.
+(greaterThanByQuality She1 Other1 LipBalmUse)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Lindsey)
+  (equal She1 Elena))
+(not
+  (equal Lindsey Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Lindsey)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Lindsey)))
+
+(query (equal She1 Elena))
+```
+
+Uses WB160, WB225.

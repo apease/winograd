@@ -3137,3 +3137,83 @@
 (qualityCorrelation LikingForCamping InterestInWildernessTrip)
 
 (qualityCorrelation LikingForHotels InterestInCityTrip)
+
+;; WB218: a garment falls off because it is loose, and not because it is
+;; tight.
+(=>
+  (and
+    (instance ?F Falling)
+    (patient ?F ?C)
+    (instance ?C Clothing)
+    (reasonAttribute ?F ?X Loose))
+  (equal ?X ?C))
+
+(=>
+  (and
+    (instance ?F Falling)
+    (patient ?F ?C)
+    (instance ?C Clothing)
+    (reasonAttribute ?F ?X Tight))
+  (not
+    (equal ?X ?C)))
+
+;; WB219: one who lives in the countryside fells more trees than one who lives
+;; in the city.
+(qualityCorrelation RuralResidence TreeFelling)
+
+;; WB220: lettering with a stencil makes for a neater presentation.
+(qualityCorrelation StencilUse PresentationNeatness)
+
+;; WB221: a bank lets the employed open accounts more readily.
+(qualityCorrelation Employment AccountApproval)
+
+;; WB222: a team that runs more laps is more tired.
+(qualityCorrelation TeamLapCount TeamFatigue)
+
+;; WB223: a putting that succeeds because something is thin succeeds because
+;; of the thing put; because something is wide, because of the place it is
+;; put.
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessSuccess)
+    (reasonAttribute ?P ?X Thin))
+  (patient ?P ?X))
+
+(=>
+  (and
+    (instance ?P Putting)
+    (manner ?P ProcessSuccess)
+    (reasonAttribute ?P ?X Wide))
+  (destination ?P ?X))
+
+;; WB224: after someone laughs at another, one comforts the one laughed at and
+;; scolds the one who laughed.
+(=>
+  (and
+    (instance ?G Laughing)
+    (agent ?G ?L)
+    (refers ?G ?V)
+    (causes ?G ?K)
+    (instance ?K Comforting)
+    (patient ?K ?X)
+    (or
+      (equal ?X ?L)
+      (equal ?X ?V)))
+  (equal ?X ?V))
+
+(=>
+  (and
+    (instance ?G Laughing)
+    (agent ?G ?L)
+    (refers ?G ?V)
+    (causes ?G ?K)
+    (instance ?K ExpressingDisapproval)
+    (destination ?K ?X)
+    (or
+      (equal ?X ?L)
+      (equal ?X ?V)))
+  (equal ?X ?L))
+
+;; WB225: using lip balm keeps one's lips from darkening.
+(qualityAnticorrelation LipBalmUse LipDarkness)

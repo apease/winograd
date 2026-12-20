@@ -7402,3 +7402,441 @@ travel to a &%City.")
     (destination ?RB ?P)
     (instance ?P Park))
   (greaterThanByQuality ?A ?B InterestInCityTrip))
+
+;; ---------------------------------------- WinoGrande batch 7: WG121-WG140
+
+(subclass Toga Clothing)
+(documentation Toga EnglishWrittenLanguage "A loose &%Clothing of ancient Rome:
+a long piece of &%Fabric wrapped around the body and draped over one shoulder.")
+(termFormat EnglishWrittenLanguage Toga "toga")
+(relatedInternalConcept Toga Cloak)
+
+(=>
+  (instance ?T Toga)
+  (exists (?F)
+    (and
+      (instance ?F Fabric)
+      (part ?F ?T))))
+
+(=>
+  (instance ?T Toga)
+  (attribute ?T Loose))
+
+(=>
+  (and
+    (instance ?T Toga)
+    (wears ?H ?T))
+  (exists (?S)
+    (and
+      (instance ?S Shoulder)
+      (part ?S ?H)
+      (meetsSpatially ?T ?S))))
+
+(subclass Underwear Clothing)
+(documentation Underwear EnglishWrittenLanguage "&%Clothing worn next to the
+skin, under other &%Clothing.")
+(termFormat EnglishWrittenLanguage Underwear "underwear")
+
+(=>
+  (and
+    (instance ?U Underwear)
+    (wears ?H ?U))
+  (exists (?S)
+    (and
+      (instance ?S Skin)
+      (part ?S ?H)
+      (meetsSpatially ?U ?S))))
+
+(=>
+  (and
+    (instance ?U Underwear)
+    (wears ?H ?U)
+    (wears ?H ?C)
+    (instance ?C Clothing)
+    (not
+      (instance ?C Underwear)))
+  (located ?U ?C))
+
+(instance Loose ShapeAttribute)
+(documentation Loose EnglishWrittenLanguage "Of a &%WearableItem: larger than
+the part of the body it is worn on, so that it does not hold to that part and
+can slip or fall off.  The contrary of &%Tight.")
+(termFormat EnglishWrittenLanguage Loose "loose")
+(contraryAttribute Loose Tight)
+
+(=>
+  (attribute ?X Loose)
+  (not
+    (attribute ?X Tight)))
+
+(=>
+  (and
+    (attribute ?C Loose)
+    (instance ?C WearableItem))
+  (modalAttribute
+    (exists (?F)
+      (and
+        (instance ?F Falling)
+        (patient ?F ?C))) Possibility))
+
+(instance Tight ShapeAttribute)
+(documentation Tight EnglishWrittenLanguage "Of a &%WearableItem: fitting
+closely to the part of the body it is worn on, so that it holds to that part and
+does not fall off.  The contrary of &%Loose.")
+(termFormat EnglishWrittenLanguage Tight "tight")
+
+(=>
+  (attribute ?X Tight)
+  (not
+    (attribute ?X Loose)))
+
+(=>
+  (and
+    (attribute ?C Tight)
+    (wears ?H ?C))
+  (exists (?P)
+    (and
+      (instance ?P BodyPart)
+      (part ?P ?H)
+      (meetsSpatially ?C ?P))))
+
+(=>
+  (and
+    (attribute ?C Tight)
+    (instance ?C WearableItem)
+    (wears ?H ?C))
+  (not
+    (exists (?F)
+      (and
+        (instance ?F Falling)
+        (patient ?F ?C)))))
+
+(subclass Stencil Device)
+(documentation Stencil EnglishWrittenLanguage "A thin sheet with letters or
+patterns cut out of it, used as the &%instrument of &%Writing or painting: ink
+or paint applied through its holes makes their shapes on the surface below.")
+(termFormat EnglishWrittenLanguage Stencil "stencil")
+
+(=>
+  (instance ?S Stencil)
+  (exists (?H)
+    (hole ?H ?S)))
+
+(=>
+  (instance ?S Stencil)
+  (attribute ?S Thin))
+
+(=>
+  (instance ?S Stencil)
+  (capability Writing instrument ?S))
+
+(subclass Emerald PreciousGemstone)
+(documentation Emerald EnglishWrittenLanguage "A green &%PreciousGemstone, often
+set in &%Jewelry.")
+(termFormat EnglishWrittenLanguage Emerald "emerald")
+
+(=>
+  (instance ?E Emerald)
+  (attribute ?E Green))
+
+(subclass FingerRing Jewelry)
+(documentation FingerRing EnglishWrittenLanguage "A band of metal worn as
+&%Jewelry around a &%Finger, often with a gemstone set on it.")
+(termFormat EnglishWrittenLanguage FingerRing "ring")
+
+(=>
+  (instance ?R FingerRing)
+  (attribute ?R RingTorus))
+
+(=>
+  (instance ?R FingerRing)
+  (exists (?M)
+    (and
+      (instance ?M Metal)
+      (part ?M ?R))))
+
+(=>
+  (and
+    (instance ?R FingerRing)
+    (wears ?H ?R))
+  (exists (?F)
+    (and
+      (instance ?F Finger)
+      (part ?F ?H)
+      (located ?F ?R))))
+
+(instance Thin ShapeAttribute)
+(documentation Thin EnglishWrittenLanguage "Small in diameter or cross-section,
+as a sheet of paper is.  The contrary of &%Thick.")
+(termFormat EnglishWrittenLanguage Thin "thin")
+(contraryAttribute Thin Thick)
+
+(=>
+  (attribute ?X Thin)
+  (not
+    (attribute ?X Thick)))
+
+(=>
+  (and
+    (attribute ?A Thin)
+    (attribute ?B Thick)
+    (diameter ?A ?DA)
+    (diameter ?B ?DB))
+  (lessThan ?DA ?DB))
+
+(instance Colorful ColorAttribute)
+(documentation Colorful EnglishWrittenLanguage "Having many bright colors.  The
+contrary of &%Unadorned.")
+(termFormat EnglishWrittenLanguage Colorful "colorful")
+(contraryAttribute Colorful Unadorned)
+
+(=>
+  (attribute ?X Colorful)
+  (not
+    (attribute ?X Unadorned)))
+
+(=>
+  (attribute ?X Colorful)
+  (exists (?P1 ?P2 ?C1 ?C2)
+    (and
+      (part ?P1 ?X)
+      (part ?P2 ?X)
+      (instance ?C1 PrimaryColor)
+      (instance ?C2 PrimaryColor)
+      (not
+        (equal ?C1 ?C2))
+      (attribute ?P1 ?C1)
+      (attribute ?P2 ?C2))))
+
+(instance Unadorned InternalAttribute)
+(documentation Unadorned EnglishWrittenLanguage "Plain: having no decoration,
+and not &%Colorful.")
+(termFormat EnglishWrittenLanguage Unadorned "plain")
+
+(=>
+  (attribute ?X Unadorned)
+  (not
+    (attribute ?X Colorful)))
+
+(=>
+  (attribute ?X Unadorned)
+  (not
+    (exists (?A)
+      (and
+        (instance ?A ArtWork)
+        (part ?A ?X)))))
+
+(instance TreeFelling ComparativeQuality)
+(documentation TreeFelling EnglishWrittenLanguage "How often one cuts trees
+down, as for &%Lumber.")
+(termFormat EnglishWrittenLanguage TreeFelling "tree felling")
+(relatedInternalConcept TreeFelling Felling)
+
+(=>
+  (greaterThanByQuality ?A ?B TreeFelling)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B TreeFelling)
+  (exists (?F ?T)
+    (and
+      (instance ?F Felling)
+      (agent ?F ?A)
+      (instance ?T BotanicalTree)
+      (patient ?F ?T))))
+
+(instance RuralResidence ComparativeQuality)
+(documentation RuralResidence EnglishWrittenLanguage "How &%Rural the place one
+lives in is: more of it for one who lives in the countryside than for one who
+lives in a &%City.")
+(termFormat EnglishWrittenLanguage RuralResidence "rural residence")
+(relatedInternalConcept RuralResidence Rural)
+
+(=>
+  (greaterThanByQuality ?A ?B RuralResidence)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (and
+    (instance ?A Human)
+    (instance ?B Human)
+    (inhabits ?A ?RA)
+    (attribute ?RA Rural)
+    (inhabits ?B ?C)
+    (instance ?C City))
+  (greaterThanByQuality ?A ?B RuralResidence))
+
+(instance StencilUse ComparativeQuality)
+(documentation StencilUse EnglishWrittenLanguage "How much one uses a &%Stencil
+in &%Writing or drawing.")
+(termFormat EnglishWrittenLanguage StencilUse "stencil use")
+(relatedInternalConcept StencilUse Stencil)
+
+(=>
+  (greaterThanByQuality ?A ?B StencilUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B StencilUse)
+  (exists (?W ?S)
+    (and
+      (instance ?W Writing)
+      (agent ?W ?A)
+      (instance ?S Stencil)
+      (instrument ?W ?S))))
+
+(instance PresentationNeatness ComparativeQuality)
+(documentation PresentationNeatness EnglishWrittenLanguage "How neat the
+lettering and layout of the &%Text someone presents look: more of it is neat,
+less of it sloppy.")
+(termFormat EnglishWrittenLanguage PresentationNeatness "presentation neatness")
+(relatedInternalConcept PresentationNeatness Writing)
+
+(=>
+  (greaterThanByQuality ?A ?B PresentationNeatness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B PresentationNeatness)
+  (exists (?T)
+    (and
+      (instance ?T Text)
+      (authors ?A ?T))))
+
+(instance Employment ComparativeQuality)
+(documentation Employment EnglishWrittenLanguage "How much one is employed: more
+of it for one with an employer than for one who is &%Unemployed.")
+(termFormat EnglishWrittenLanguage Employment "employment")
+(relatedInternalConcept Employment Unemployed)
+
+(=>
+  (greaterThanByQuality ?A ?B Employment)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)
+    (employs ?O ?A)
+    (attribute ?B Unemployed))
+  (greaterThanByQuality ?A ?B Employment))
+
+(=>
+  (greaterThanByQuality ?A ?B Employment)
+  (not
+    (attribute ?A Unemployed)))
+
+(instance AccountApproval ComparativeQuality)
+(documentation AccountApproval EnglishWrittenLanguage "How readily a bank lets
+someone open a &%FinancialAccount: more of it for one the bank lets open an
+account than for one it does not.")
+(termFormat EnglishWrittenLanguage AccountApproval "account approval")
+(relatedInternalConcept AccountApproval OpeningAnAccount)
+
+(=>
+  (greaterThanByQuality ?A ?B AccountApproval)
+  (and
+    (instance ?A CognitiveAgent)
+    (instance ?B CognitiveAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B AccountApproval)
+  (exists (?O ?BANK)
+    (and
+      (instance ?O OpeningAnAccount)
+      (agent ?O ?A)
+      (instance ?BANK FinancialOrganization)
+      (eventLocated ?O ?BANK))))
+
+(instance TeamLapCount ComparativeQuality)
+(documentation TeamLapCount EnglishWrittenLanguage "How many laps the athletes
+of the &%SportsTeam one belongs to run.")
+(termFormat EnglishWrittenLanguage TeamLapCount "team lap count")
+(relatedInternalConcept TeamLapCount Running)
+
+(=>
+  (greaterThanByQuality ?A ?B TeamLapCount)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B TeamLapCount)
+  (exists (?T ?M ?R)
+    (and
+      (instance ?T SportsTeam)
+      (member ?A ?T)
+      (member ?M ?T)
+      (instance ?R Running)
+      (agent ?R ?M))))
+
+(instance TeamFatigue ComparativeQuality)
+(documentation TeamFatigue EnglishWrittenLanguage "How &%Tired the athletes of
+the &%SportsTeam one belongs to are.")
+(termFormat EnglishWrittenLanguage TeamFatigue "team fatigue")
+(relatedInternalConcept TeamFatigue Tired)
+
+(=>
+  (greaterThanByQuality ?A ?B TeamFatigue)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B TeamFatigue)
+  (exists (?T ?M)
+    (and
+      (instance ?T SportsTeam)
+      (member ?A ?T)
+      (member ?M ?T)
+      (attribute ?M Tired))))
+
+(instance LipBalmUse ComparativeQuality)
+(documentation LipBalmUse EnglishWrittenLanguage "How regularly one puts lip
+balm on one's lips.")
+(termFormat EnglishWrittenLanguage LipBalmUse "lip balm use")
+(relatedInternalConcept LipBalmUse Covering)
+
+(=>
+  (greaterThanByQuality ?A ?B LipBalmUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LipBalmUse)
+  (exists (?L ?C)
+    (and
+      (instance ?L Lip)
+      (part ?L ?A)
+      (instance ?C Covering)
+      (agent ?C ?A)
+      (destination ?C ?L))))
+
+(instance LipDarkness ComparativeQuality)
+(documentation LipDarkness EnglishWrittenLanguage "How dark one's lips are.")
+(termFormat EnglishWrittenLanguage LipDarkness "lip darkness")
+(relatedInternalConcept LipDarkness Lip)
+
+(=>
+  (greaterThanByQuality ?A ?B LipDarkness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LipDarkness)
+  (exists (?L)
+    (and
+      (instance ?L Lip)
+      (part ?L ?A))))
