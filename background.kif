@@ -3389,3 +3389,55 @@
 
 ;; WB253: one changes what is less clean.
 (qualityAnticorrelation Cleanliness NeedForChange)
+
+;; WB254: one who feels cold more readily likes the room warmer.
+(qualityCorrelation ColdSensitivity PreferredWarmth)
+
+;; WB255: a trainer gives the harder exercise to the fitter person.
+(qualityCorrelation PhysicalFitness ExerciseDifficulty)
+
+;; WB256: when the money from selling one group of things buys a group of more
+;; things, each of the first cost more than each of the second.
+(=>
+  (and
+    (instance ?S Selling)
+    (patient ?S ?A)
+    (transactionAmount ?S ?M)
+    (instance ?B Buying)
+    (patient ?B ?C)
+    (transactionAmount ?B ?M)
+    (greaterThanByQuality ?C ?A NumberOfItems))
+  (greaterThanByQuality ?A ?C UnitPrice))
+
+;; WB257: a room costs more to stay in at a nicer place.
+(qualityCorrelation Niceness CostOfStay)
+
+;; WB258: one who knows less about a subject needs an expert more.
+(qualityAnticorrelation SubjectKnowledge NeedForExpert)
+
+;; WB259: a tire is hollow and gathers dirt and water inside, which a piece of
+;; wood does not; wood rots, and a rubber tire does not.
+(=>
+  (and
+    (instance ?T VehicleTire)
+    (instance ?W Wood))
+  (greaterThanByQuality ?T ?W DirtCollectedInside))
+
+(=>
+  (and
+    (instance ?T VehicleTire)
+    (instance ?W Wood))
+  (greaterThanByQuality ?W ?T Rottability))
+
+;; WB260: one who brushes one's teeth more regularly needs the dentist less.
+(qualityAnticorrelation ToothBrushingRegularity DentistVisitNeed)
+
+;; WB261: of two sounding things, one hears the closer one more.
+(qualityCorrelation ProximityToListener HeardByListener)
+
+;; WB262: one who leaves work later in the day has less of the afternoon to
+;; enjoy.
+(qualityAnticorrelation LatenessOfLeavingWork AfternoonEnjoyment)
+
+;; WB263: one with access to the internet can help more with research.
+(qualityCorrelation InternetAccess ResearchHelpGiven)

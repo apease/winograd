@@ -2398,5 +2398,1205 @@
   ],
   "correct": "B",
   "answer": "shirts"
+ },
+ {
+  "id": 201,
+  "qID": "3JHB4BPSFK7C1SWD0OOUQO0O324Q9R-1",
+  "sentence": "Joel always liked to turn the heater up higher than Joseph did for the reason that _ was always cold.",
+  "pronoun": "_",
+  "candidates": [
+   "Joel",
+   "Joseph"
+  ],
+  "correct": "A",
+  "answer": "Joel"
+ },
+ {
+  "id": 202,
+  "qID": "3JHB4BPSFK7C1SWD0OOUQO0O324Q9R-2",
+  "sentence": "Joel always liked to turn the heater up higher than Joseph did for the reason that _ was never cold.",
+  "pronoun": "_",
+  "candidates": [
+   "Joel",
+   "Joseph"
+  ],
+  "correct": "B",
+  "answer": "Joseph"
+ },
+ {
+  "id": 203,
+  "qID": "38Z7YZ2SB305CTPG4IU73HZRHA5QIJ-1",
+  "sentence": "The personal trainer gave Laura but not Victoria the more difficult exercise because _ was in shape.",
+  "pronoun": "_",
+  "candidates": [
+   "Laura",
+   "Victoria"
+  ],
+  "correct": "A",
+  "answer": "Laura"
+ },
+ {
+  "id": 204,
+  "qID": "38Z7YZ2SB305CTPG4IU73HZRHA5QIJ-2",
+  "sentence": "The personal trainer gave Laura but not Victoria the more difficult exercise because _ was out of shape.",
+  "pronoun": "_",
+  "candidates": [
+   "Laura",
+   "Victoria"
+  ],
+  "correct": "B",
+  "answer": "Victoria"
+ },
+ {
+  "id": 205,
+  "qID": "3QI9WAYOGSPGQE8ZEJMNTCCWLKF6SK-1",
+  "sentence": "John sold the three chairs and used the money to buy twelve shoes. The _ were more expensive.",
+  "pronoun": "_",
+  "candidates": [
+   "chairs",
+   "shoes"
+  ],
+  "correct": "A",
+  "answer": "chairs"
+ },
+ {
+  "id": 206,
+  "qID": "3QI9WAYOGSPGQE8ZEJMNTCCWLKF6SK-2",
+  "sentence": "John sold the three chairs and used the money to buy twelve shoes. The _ were cheaper.",
+  "pronoun": "_",
+  "candidates": [
+   "chairs",
+   "shoes"
+  ],
+  "correct": "B",
+  "answer": "shoes"
+ },
+ {
+  "id": 207,
+  "qID": "3EHVO81VN7ZWTJTMXJY7U2ED30G1HX-1",
+  "sentence": "The room at the hotel cost more to stay in than the room at the inn because the _ was nicer.",
+  "pronoun": "_",
+  "candidates": [
+   "hotel",
+   "inn"
+  ],
+  "correct": "A",
+  "answer": "hotel"
+ },
+ {
+  "id": 208,
+  "qID": "3EHVO81VN7ZWTJTMXJY7U2ED30G1HX-2",
+  "sentence": "The room at the hotel cost more to stay in than the room at the inn because the _ was nastier.",
+  "pronoun": "_",
+  "candidates": [
+   "hotel",
+   "inn"
+  ],
+  "correct": "B",
+  "answer": "inn"
+ },
+ {
+  "id": 209,
+  "qID": "3RWB1RTQDL16H0BVFHFRIL3B2N28PC-1",
+  "sentence": "Sarah had to call in an expert unlike Erin because _ had no knowledge on the subject.",
+  "pronoun": "_",
+  "candidates": [
+   "Sarah",
+   "Erin"
+  ],
+  "correct": "A",
+  "answer": "Sarah"
+ },
+ {
+  "id": 210,
+  "qID": "3RWB1RTQDL16H0BVFHFRIL3B2N28PC-2",
+  "sentence": "Sarah had to call in an expert unlike Erin because _ had vast knowledge on the subject.",
+  "pronoun": "_",
+  "candidates": [
+   "Sarah",
+   "Erin"
+  ],
+  "correct": "B",
+  "answer": "Erin"
+ },
+ {
+  "id": 211,
+  "qID": "3SSN80MU8E2VLAFNAXMB23Y61YAXK5-1",
+  "sentence": "If I want to build a swing should I build it out of wood or use a tire? It seems like the _ would get dirty and gross inside.",
+  "pronoun": "_",
+  "candidates": [
+   "tire",
+   "wood"
+  ],
+  "correct": "A",
+  "answer": "tire"
+ },
+ {
+  "id": 212,
+  "qID": "3SSN80MU8E2VLAFNAXMB23Y61YAXK5-2",
+  "sentence": "If I want to build a swing should I build it out of wood or use a tire? It seems like the _ would get rotten eventually.",
+  "pronoun": "_",
+  "candidates": [
+   "tire",
+   "wood"
+  ],
+  "correct": "B",
+  "answer": "wood"
+ },
+ {
+  "id": 213,
+  "qID": "3XBXDSS888HRBRYYBZMCP5NCVCVXL0-1",
+  "sentence": "Jeffrey brushed their teeth quite regularly but Brian did not. _ rarely had to go to a dentist.",
+  "pronoun": "_",
+  "candidates": [
+   "Jeffrey",
+   "Brian"
+  ],
+  "correct": "A",
+  "answer": "Jeffrey"
+ },
+ {
+  "id": 214,
+  "qID": "3XBXDSS888HRBRYYBZMCP5NCVCVXL0-2",
+  "sentence": "Jeffrey brushed their teeth quite regularly but Brian did not. _ had to go to a dentist often.",
+  "pronoun": "_",
+  "candidates": [
+   "Jeffrey",
+   "Brian"
+  ],
+  "correct": "B",
+  "answer": "Brian"
+ },
+ {
+  "id": 215,
+  "qID": "3H6W48L9F63H717DDKVXW16XKSSWPY-1",
+  "sentence": "John could not hear his alarm clock when he was sleeping with a headphone on his head because the _ is closer.",
+  "pronoun": "_",
+  "candidates": [
+   "headphone",
+   "clock"
+  ],
+  "correct": "A",
+  "answer": "headphone"
+ },
+ {
+  "id": 216,
+  "qID": "3H6W48L9F63H717DDKVXW16XKSSWPY-2",
+  "sentence": "John could not hear his alarm clock when he was sleeping with a headphone on his head because the _ is farther.",
+  "pronoun": "_",
+  "candidates": [
+   "headphone",
+   "clock"
+  ],
+  "correct": "B",
+  "answer": "clock"
+ },
+ {
+  "id": 217,
+  "qID": "3TFJJUELSJ3C1W02UVKKOUR1H4VC2Z-1",
+  "sentence": "Dennis did not enjoy their afternoon but Hunter did because _ left work after the sunset.",
+  "pronoun": "_",
+  "candidates": [
+   "Dennis",
+   "Hunter"
+  ],
+  "correct": "A",
+  "answer": "Dennis"
+ },
+ {
+  "id": 218,
+  "qID": "3TFJJUELSJ3C1W02UVKKOUR1H4VC2Z-2",
+  "sentence": "Dennis did not enjoy their afternoon but Hunter did because _ left work after the sunrise.",
+  "pronoun": "_",
+  "candidates": [
+   "Dennis",
+   "Hunter"
+  ],
+  "correct": "B",
+  "answer": "Hunter"
+ },
+ {
+  "id": 219,
+  "qID": "3ZVPAMTJWN1RS3YLR9J4NVWGYL5RGN-1",
+  "sentence": "Steven helped Derrick do research on the paper because _ had access to the internet.",
+  "pronoun": "_",
+  "candidates": [
+   "Steven",
+   "Derrick"
+  ],
+  "correct": "A",
+  "answer": "Steven"
+ },
+ {
+  "id": 220,
+  "qID": "3ZVPAMTJWN1RS3YLR9J4NVWGYL5RGN-2",
+  "sentence": "Steven helped Derrick do research on the paper because _ did not have access to the internet.",
+  "pronoun": "_",
+  "candidates": [
+   "Steven",
+   "Derrick"
+  ],
+  "correct": "B",
+  "answer": "Derrick"
+ },
+ {
+  "id": 221,
+  "qID": "39KV3A5D1ALZUEM4XTRFZQCREHVS75-1",
+  "sentence": "I chose to drive the car over the truck because the _ had a large amount of gas.",
+  "pronoun": "_",
+  "candidates": [
+   "car",
+   "truck"
+  ],
+  "correct": "A",
+  "answer": "car"
+ },
+ {
+  "id": 222,
+  "qID": "39KV3A5D1ALZUEM4XTRFZQCREHVS75-2",
+  "sentence": "I chose to drive the car over the truck because the _ had a small amount of gas.",
+  "pronoun": "_",
+  "candidates": [
+   "car",
+   "truck"
+  ],
+  "correct": "B",
+  "answer": "truck"
+ },
+ {
+  "id": 223,
+  "qID": "3D4BBDG7ZJA1MEWLYVYP74WUODH3CG-1",
+  "sentence": "The hiking group had more food than water, so they tried to conserve the _ .",
+  "pronoun": "_",
+  "candidates": [
+   "water",
+   "food"
+  ],
+  "correct": "A",
+  "answer": "water"
+ },
+ {
+  "id": 224,
+  "qID": "3D4BBDG7ZJA1MEWLYVYP74WUODH3CG-2",
+  "sentence": "The hiking group had less food than water, so they tried to conserve the _ .",
+  "pronoun": "_",
+  "candidates": [
+   "water",
+   "food"
+  ],
+  "correct": "B",
+  "answer": "food"
+ },
+ {
+  "id": 225,
+  "qID": "3511RHPADVC7EVCM20GK0N1OZC7RLY-1",
+  "sentence": "You can grow cilantro in a garden or buy it at the store, but the _ variety will taste better because it will be fresh.",
+  "pronoun": "_",
+  "candidates": [
+   "garden",
+   "store"
+  ],
+  "correct": "A",
+  "answer": "garden"
+ },
+ {
+  "id": 226,
+  "qID": "3511RHPADVC7EVCM20GK0N1OZC7RLY-2",
+  "sentence": "You can grow cilantro in a garden or buy it at the store, but the _ variety will taste bland because it will be older.",
+  "pronoun": "_",
+  "candidates": [
+   "garden",
+   "store"
+  ],
+  "correct": "B",
+  "answer": "store"
+ },
+ {
+  "id": 227,
+  "qID": "3UEBBGULPH2SOKTE4HKR2J7WXCRFUO-1",
+  "sentence": "Megan wrote on the paper with a pencil unlike Jennifer who wrote with a pen, because _ wanted to erase it later.",
+  "pronoun": "_",
+  "candidates": [
+   "Megan",
+   "Jennifer"
+  ],
+  "correct": "A",
+  "answer": "Megan"
+ },
+ {
+  "id": 228,
+  "qID": "3UEBBGULPH2SOKTE4HKR2J7WXCRFUO-2",
+  "sentence": "Megan wrote on the paper with a pencil unlike Jennifer who wrote with a pen, because _ wanted to keep it for later.",
+  "pronoun": "_",
+  "candidates": [
+   "Megan",
+   "Jennifer"
+  ],
+  "correct": "B",
+  "answer": "Jennifer"
+ },
+ {
+  "id": 229,
+  "qID": "3EFNPKWBMU2HSM15MF55C3UTG54033-1",
+  "sentence": "I was wearing wool socks when I went to try on my new boots but I couldn't get them on because the _ were too small.",
+  "pronoun": "_",
+  "candidates": [
+   "boots",
+   "socks"
+  ],
+  "correct": "A",
+  "answer": "boots"
+ },
+ {
+  "id": 230,
+  "qID": "3EFNPKWBMU2HSM15MF55C3UTG54033-2",
+  "sentence": "I was wearing wool socks when I went to try on my new boots but I couldn't get them on because the _ were too large.",
+  "pronoun": "_",
+  "candidates": [
+   "boots",
+   "socks"
+  ],
+  "correct": "B",
+  "answer": "socks"
+ },
+ {
+  "id": 231,
+  "qID": "37NXA7GVSVKE1RSAVIXUTIEZ8B2LVW-1",
+  "sentence": "Carrie kept written records of their expenses but not Laura because _ had a faulty memory.",
+  "pronoun": "_",
+  "candidates": [
+   "Carrie",
+   "Laura"
+  ],
+  "correct": "A",
+  "answer": "Carrie"
+ },
+ {
+  "id": 232,
+  "qID": "37NXA7GVSVKE1RSAVIXUTIEZ8B2LVW-2",
+  "sentence": "Carrie kept written records of their expenses but not Laura because _ had a sharp memory.",
+  "pronoun": "_",
+  "candidates": [
+   "Carrie",
+   "Laura"
+  ],
+  "correct": "B",
+  "answer": "Laura"
+ },
+ {
+  "id": 233,
+  "qID": "3U18MJKL1W08QIPVGEI4GIU0TBVNC1-1",
+  "sentence": "The rib-eye steak needed some artisan pepper to season it because the _ was bland.",
+  "pronoun": "_",
+  "candidates": [
+   "steak",
+   "pepper"
+  ],
+  "correct": "A",
+  "answer": "steak"
+ },
+ {
+  "id": 234,
+  "qID": "3U18MJKL1W08QIPVGEI4GIU0TBVNC1-2",
+  "sentence": "The rib-eye steak needed some artisan pepper to season it because the _ was flavorful.",
+  "pronoun": "_",
+  "candidates": [
+   "steak",
+   "pepper"
+  ],
+  "correct": "B",
+  "answer": "pepper"
+ },
+ {
+  "id": 235,
+  "qID": "3EPG8DX9LM4NUISTHJ8O61TL127P5A-1",
+  "sentence": "Mary was helping Patricia's daughter put on makeup because _ watches a lot of makeup tutorials.",
+  "pronoun": "_",
+  "candidates": [
+   "Mary",
+   "Patricia"
+  ],
+  "correct": "A",
+  "answer": "Mary"
+ },
+ {
+  "id": 236,
+  "qID": "3EPG8DX9LM4NUISTHJ8O61TL127P5A-2",
+  "sentence": "Mary was helping Patricia's daughter put on makeup but  _ watches a lot of makeup tutorials.",
+  "pronoun": "_",
+  "candidates": [
+   "Mary",
+   "Patricia"
+  ],
+  "correct": "B",
+  "answer": "Patricia"
+ },
+ {
+  "id": 237,
+  "qID": "33K3E8REWWTWWKEFHAD8K016BE7X8T-1",
+  "sentence": "Cynthia gave a rabbit as a companion to Carrie because _ thought they were lonely.",
+  "pronoun": "_",
+  "candidates": [
+   "Cynthia",
+   "Carrie"
+  ],
+  "correct": "A",
+  "answer": "Cynthia"
+ },
+ {
+  "id": 238,
+  "qID": "33K3E8REWWTWWKEFHAD8K016BE7X8T-2",
+  "sentence": "Cynthia gave a rabbit as a companion to Carrie because _ explained they were lonely.",
+  "pronoun": "_",
+  "candidates": [
+   "Cynthia",
+   "Carrie"
+  ],
+  "correct": "B",
+  "answer": "Carrie"
+ },
+ {
+  "id": 239,
+  "qID": "3E22YV8GG3KRK7YZLJ4A0IT7TW3PNF-1",
+  "sentence": "The teacher asked for the homework. Elena played games the night before and Tanya did not, so _ got an F.",
+  "pronoun": "_",
+  "candidates": [
+   "Elena",
+   "Tanya"
+  ],
+  "correct": "A",
+  "answer": "Elena"
+ },
+ {
+  "id": 240,
+  "qID": "3E22YV8GG3KRK7YZLJ4A0IT7TW3PNF-2",
+  "sentence": "The teacher asked for the homework. Elena played games the night before and Tanya did not, so _ got an A.",
+  "pronoun": "_",
+  "candidates": [
+   "Elena",
+   "Tanya"
+  ],
+  "correct": "B",
+  "answer": "Tanya"
+ },
+ {
+  "id": 241,
+  "qID": "3UL5XDRDNEX2OQTCV26DKFYVCS7859-1",
+  "sentence": "Craig gifted Eric a new picnic table, because _ borrowed some money a while ago.",
+  "pronoun": "_",
+  "candidates": [
+   "Craig",
+   "Eric"
+  ],
+  "correct": "A",
+  "answer": "Craig"
+ },
+ {
+  "id": 242,
+  "qID": "3UL5XDRDNEX2OQTCV26DKFYVCS7859-2",
+  "sentence": "Craig gifted Eric a new picnic table, because _ lent him some money a while ago.",
+  "pronoun": "_",
+  "candidates": [
+   "Craig",
+   "Eric"
+  ],
+  "correct": "B",
+  "answer": "Eric"
+ },
+ {
+  "id": 243,
+  "qID": "37VUR2VJ6ANQIMJZRT86RDTO19Y1C3-1",
+  "sentence": "The Windows software attempted to install the upgrades onto the computer, but the _ exceeded data capacity.",
+  "pronoun": "_",
+  "candidates": [
+   "software",
+   "computer"
+  ],
+  "correct": "A",
+  "answer": "software"
+ },
+ {
+  "id": 244,
+  "qID": "37VUR2VJ6ANQIMJZRT86RDTO19Y1C3-2",
+  "sentence": "The Windows software attempted to install the upgrades onto the computer, but the _ was outdated.",
+  "pronoun": "_",
+  "candidates": [
+   "software",
+   "computer"
+  ],
+  "correct": "B",
+  "answer": "computer"
+ },
+ {
+  "id": 245,
+  "qID": "3SX4X51T82N2FOS9XFMQPC4HJBCAOK-1",
+  "sentence": "The food that Hunter ate was spoiled but not that of Brett because _ left his food outside.",
+  "pronoun": "_",
+  "candidates": [
+   "Hunter",
+   "Brett"
+  ],
+  "correct": "A",
+  "answer": "Hunter"
+ },
+ {
+  "id": 246,
+  "qID": "3SX4X51T82N2FOS9XFMQPC4HJBCAOK-2",
+  "sentence": "The food that Hunter ate was spoiled but not that of Brett because _ left his food in the fridge.",
+  "pronoun": "_",
+  "candidates": [
+   "Hunter",
+   "Brett"
+  ],
+  "correct": "B",
+  "answer": "Brett"
+ },
+ {
+  "id": 247,
+  "qID": "3VI0PC2ZA0YEB1028PE49KFFK3OOXJ-1",
+  "sentence": "My face was more familiar than it was at the bar than the gym because I went to the _ several times a week.",
+  "pronoun": "_",
+  "candidates": [
+   "bar",
+   "gym"
+  ],
+  "correct": "A",
+  "answer": "bar"
+ },
+ {
+  "id": 248,
+  "qID": "3VI0PC2ZA0YEB1028PE49KFFK3OOXJ-2",
+  "sentence": "My face was more familiar than it was at the bar than the gym because I went to the _ very rarely.",
+  "pronoun": "_",
+  "candidates": [
+   "bar",
+   "gym"
+  ],
+  "correct": "B",
+  "answer": "gym"
+ },
+ {
+  "id": 249,
+  "qID": "3MD8CKRQZ11GDUNTJDG7C6C4JIFJRY-1",
+  "sentence": "Megan picked up some olive oil for Felicia because _ hated to cook but loved to eat.",
+  "pronoun": "_",
+  "candidates": [
+   "Megan",
+   "Felicia"
+  ],
+  "correct": "A",
+  "answer": "Megan"
+ },
+ {
+  "id": 250,
+  "qID": "3MD8CKRQZ11GDUNTJDG7C6C4JIFJRY-2",
+  "sentence": "Megan picked up some olive oil for Felicia because _ loved to cook but hated to eat.",
+  "pronoun": "_",
+  "candidates": [
+   "Megan",
+   "Felicia"
+  ],
+  "correct": "B",
+  "answer": "Felicia"
+ },
+ {
+  "id": 251,
+  "qID": "3Q7TKIAPOVOS7ASO4XX0NW8S88IDLH-1",
+  "sentence": "The apartment Brett rented was owned by Jason, so _ sent the rent for the apartment each month.",
+  "pronoun": "_",
+  "candidates": [
+   "Brett",
+   "Jason"
+  ],
+  "correct": "A",
+  "answer": "Brett"
+ },
+ {
+  "id": 252,
+  "qID": "3Q7TKIAPOVOS7ASO4XX0NW8S88IDLH-2",
+  "sentence": "The apartment Brett rented was owned by Jason, so _ received the rent for the apartment each month.",
+  "pronoun": "_",
+  "candidates": [
+   "Brett",
+   "Jason"
+  ],
+  "correct": "B",
+  "answer": "Jason"
+ },
+ {
+  "id": 253,
+  "qID": "3UQVX1UPFUVS745MIFR0TTP19PS20D-1",
+  "sentence": "Jen made charcoal to use as a mask and as toothpaste, but using the _ made her skin very black.",
+  "pronoun": "_",
+  "candidates": [
+   "mask",
+   "toothpaste"
+  ],
+  "correct": "A",
+  "answer": "mask"
+ },
+ {
+  "id": 254,
+  "qID": "3UQVX1UPFUVS745MIFR0TTP19PS20D-2",
+  "sentence": "Jen made charcoal to use as a mask and as toothpaste, but using the _ made her teeth very white.",
+  "pronoun": "_",
+  "candidates": [
+   "mask",
+   "toothpaste"
+  ],
+  "correct": "B",
+  "answer": "toothpaste"
+ },
+ {
+  "id": 255,
+  "qID": "3A520CCNWNY198GDJ37US2MUQD6EAI-1",
+  "sentence": "The arrow stuck to the bark but not the stone because the _ was flimsy.",
+  "pronoun": "_",
+  "candidates": [
+   "bark",
+   "stone"
+  ],
+  "correct": "A",
+  "answer": "bark"
+ },
+ {
+  "id": 256,
+  "qID": "3A520CCNWNY198GDJ37US2MUQD6EAI-2",
+  "sentence": "The arrow stuck to the bark but not the stone because the _ was hard.",
+  "pronoun": "_",
+  "candidates": [
+   "bark",
+   "stone"
+  ],
+  "correct": "B",
+  "answer": "stone"
+ },
+ {
+  "id": 257,
+  "qID": "3O2Y2UIUCS8ELOO2A3GPWWYZXVBFKX-1",
+  "sentence": "Craig had problems with dry skin but not Hunter because _ used an irritating skin lotion.",
+  "pronoun": "_",
+  "candidates": [
+   "Craig",
+   "Hunter"
+  ],
+  "correct": "A",
+  "answer": "Craig"
+ },
+ {
+  "id": 258,
+  "qID": "3O2Y2UIUCS8ELOO2A3GPWWYZXVBFKX-2",
+  "sentence": "Craig had problems with dry skin but not Hunter since _ used a soothing skin lotion.",
+  "pronoun": "_",
+  "candidates": [
+   "Craig",
+   "Hunter"
+  ],
+  "correct": "B",
+  "answer": "Hunter"
+ },
+ {
+  "id": 259,
+  "qID": "3ZQA3IO31BPRRBG2HYHXMDN5QMB1OS-1",
+  "sentence": "The installation process was simpler for the cable over the internet because the man had already installed the _ previously.",
+  "pronoun": "_",
+  "candidates": [
+   "cable",
+   "internet"
+  ],
+  "correct": "A",
+  "answer": "cable"
+ },
+ {
+  "id": 260,
+  "qID": "3ZQA3IO31BPRRBG2HYHXMDN5QMB1OS-2",
+  "sentence": "The installation process was simpler for the cable over the internet because the man had never installed the _ previously.",
+  "pronoun": "_",
+  "candidates": [
+   "cable",
+   "internet"
+  ],
+  "correct": "B",
+  "answer": "internet"
+ },
+ {
+  "id": 261,
+  "qID": "3XDSWAMB246TTF2NW6ALKCP5YK2QC7-1",
+  "sentence": "My employer offers a bonus of either a phone or a television, but unfortunately the _ is just way too large to be useful.",
+  "pronoun": "_",
+  "candidates": [
+   "phone",
+   "television"
+  ],
+  "correct": "A",
+  "answer": "phone"
+ },
+ {
+  "id": 262,
+  "qID": "3XDSWAMB246TTF2NW6ALKCP5YK2QC7-2",
+  "sentence": "My employer offers a bonus of either a phone or a television, but unfortunately the _ is just way too small to be useful.",
+  "pronoun": "_",
+  "candidates": [
+   "phone",
+   "television"
+  ],
+  "correct": "B",
+  "answer": "television"
+ },
+ {
+  "id": 263,
+  "qID": "3YKP7CX6G4T0DS52M75K912SB4N7BM-1",
+  "sentence": "Rachel told Patricia to pick up some baby powder at the store because _ had sweaty feet.",
+  "pronoun": "_",
+  "candidates": [
+   "Rachel",
+   "Patricia"
+  ],
+  "correct": "A",
+  "answer": "Rachel"
+ },
+ {
+  "id": 264,
+  "qID": "3YKP7CX6G4T0DS52M75K912SB4N7BM-2",
+  "sentence": "Rachel told Patricia to pick up some baby powder at the store but _ had sweaty feet too.",
+  "pronoun": "_",
+  "candidates": [
+   "Rachel",
+   "Patricia"
+  ],
+  "correct": "B",
+  "answer": "Patricia"
+ },
+ {
+  "id": 265,
+  "qID": "3ZXNP4Z39RJXWCS7TMIEV6AOTQXL7O-1",
+  "sentence": "Since Craig wears clear contacts and William wears colored ones, it is safe to assume that _ loves the color of their eyes.",
+  "pronoun": "_",
+  "candidates": [
+   "Craig",
+   "William"
+  ],
+  "correct": "A",
+  "answer": "Craig"
+ },
+ {
+  "id": 266,
+  "qID": "3ZXNP4Z39RJXWCS7TMIEV6AOTQXL7O-2",
+  "sentence": "Since Craig wears clear contacts and William wears colored ones, it is safe to assume that _ dislikes the color of their eyes.",
+  "pronoun": "_",
+  "candidates": [
+   "Craig",
+   "William"
+  ],
+  "correct": "B",
+  "answer": "William"
+ },
+ {
+  "id": 267,
+  "qID": "34ZTTGSNJXM5GYEWY0CM35YCHZGHQB-1",
+  "sentence": "Adam decided to shave Denniss beard before the reuinion, because _ thought it was too long.",
+  "pronoun": "_",
+  "candidates": [
+   "Adam",
+   "Dennis"
+  ],
+  "correct": "A",
+  "answer": "Adam"
+ },
+ {
+  "id": 268,
+  "qID": "34ZTTGSNJXM5GYEWY0CM35YCHZGHQB-2",
+  "sentence": "Adam decided to shave Denniss beard before the reuinion, but _ thought it was too short.",
+  "pronoun": "_",
+  "candidates": [
+   "Adam",
+   "Dennis"
+  ],
+  "correct": "B",
+  "answer": "Dennis"
+ },
+ {
+  "id": 269,
+  "qID": "3V7ICJJAZCU3U5NJK97D6PIHJB24BJ-1",
+  "sentence": "Donald was able to catch the Frisbee thrown by Eric, then _ threw the Frisbee back.",
+  "pronoun": "_",
+  "candidates": [
+   "Donald",
+   "Eric"
+  ],
+  "correct": "A",
+  "answer": "Donald"
+ },
+ {
+  "id": 270,
+  "qID": "3V7ICJJAZCU3U5NJK97D6PIHJB24BJ-2",
+  "sentence": "Donald was able to catch the Frisbee thrown by Eric, then _ was thrown the Frisbee back.",
+  "pronoun": "_",
+  "candidates": [
+   "Donald",
+   "Eric"
+  ],
+  "correct": "B",
+  "answer": "Eric"
+ },
+ {
+  "id": 271,
+  "qID": "3BJKPTD2QCAVX8KRB9IBMEB5TU9RTR-1",
+  "sentence": "Aaron drank plenty of water before the hike, but Christopher forgot to, so _ ended up staying hydrated.",
+  "pronoun": "_",
+  "candidates": [
+   "Aaron",
+   "Christopher"
+  ],
+  "correct": "A",
+  "answer": "Aaron"
+ },
+ {
+  "id": 272,
+  "qID": "3BJKPTD2QCAVX8KRB9IBMEB5TU9RTR-2",
+  "sentence": "Aaron drank plenty of water before the hike, but Christopher forgot to, so _ ended up getting dehydrated.",
+  "pronoun": "_",
+  "candidates": [
+   "Aaron",
+   "Christopher"
+  ],
+  "correct": "B",
+  "answer": "Christopher"
+ },
+ {
+  "id": 273,
+  "qID": "3EFNPKWBMU2HSM15MF55C3UTF58309-1",
+  "sentence": "I always wonder how people prefer reading in a library instead of at the house because the amount of people at the _ would make it hard to concentrate.",
+  "pronoun": "_",
+  "candidates": [
+   "library",
+   "house"
+  ],
+  "correct": "A",
+  "answer": "library"
+ },
+ {
+  "id": 274,
+  "qID": "3EFNPKWBMU2HSM15MF55C3UTF58309-2",
+  "sentence": "I always wonder how people prefer reading in a library instead of at the house because the lack of people at the _ would make it easier to concentrate.",
+  "pronoun": "_",
+  "candidates": [
+   "library",
+   "house"
+  ],
+  "correct": "B",
+  "answer": "house"
+ },
+ {
+  "id": 275,
+  "qID": "3P458N04Q3V04UBXLRG727CBIMJX2M-1",
+  "sentence": "The lips on Cynthia were much bigger than Monica because _ got hit with a softball in the mouth.",
+  "pronoun": "_",
+  "candidates": [
+   "Cynthia",
+   "Monica"
+  ],
+  "correct": "A",
+  "answer": "Cynthia"
+ },
+ {
+  "id": 276,
+  "qID": "3P458N04Q3V04UBXLRG727CBIMJX2M-2",
+  "sentence": "The lips on Cynthia were much smaller than Monica because _ got hit with a softball in the mouth.",
+  "pronoun": "_",
+  "candidates": [
+   "Cynthia",
+   "Monica"
+  ],
+  "correct": "B",
+  "answer": "Monica"
+ },
+ {
+  "id": 277,
+  "qID": "3L21G7IH47U3LPK4NLQVO4L7ZJ1Y1W-1",
+  "sentence": "Logan reads a lot, while Donald almost never picks up a book because _ is a student.",
+  "pronoun": "_",
+  "candidates": [
+   "Logan",
+   "Donald"
+  ],
+  "correct": "A",
+  "answer": "Logan"
+ },
+ {
+  "id": 278,
+  "qID": "3L21G7IH47U3LPK4NLQVO4L7ZJ1Y1W-2",
+  "sentence": "Logan reads a lot, while Donald almost never picks up a book because _ is a plumber.",
+  "pronoun": "_",
+  "candidates": [
+   "Logan",
+   "Donald"
+  ],
+  "correct": "B",
+  "answer": "Donald"
+ },
+ {
+  "id": 279,
+  "qID": "39WICJI5ATQZ0I8O6B6XQ4963SE3Z5-1",
+  "sentence": "Lawrence liked watching foreign movies with subtitles unlike Jason because _ appreciated the original language of the film.",
+  "pronoun": "_",
+  "candidates": [
+   "Lawrence",
+   "Jason"
+  ],
+  "correct": "A",
+  "answer": "Lawrence"
+ },
+ {
+  "id": 280,
+  "qID": "39WICJI5ATQZ0I8O6B6XQ4963SE3Z5-2",
+  "sentence": "Lawrence liked watching foreign movies with subtitles unlike Jason because _ criticized the original language of the film.",
+  "pronoun": "_",
+  "candidates": [
+   "Lawrence",
+   "Jason"
+  ],
+  "correct": "B",
+  "answer": "Jason"
+ },
+ {
+  "id": 281,
+  "qID": "3O2Y2UIUCS8ELOO2A3GPWWYYV6XKF6-1",
+  "sentence": "The shirts were straighter than the pants because the _ were hanging on the hanger.",
+  "pronoun": "_",
+  "candidates": [
+   "shirt",
+   "pants"
+  ],
+  "correct": "A",
+  "answer": "shirt"
+ },
+ {
+  "id": 282,
+  "qID": "3O2Y2UIUCS8ELOO2A3GPWWYYV6XKF6-2",
+  "sentence": "The shirts were straighter than the pants although the _ were hanging on the hanger.",
+  "pronoun": "_",
+  "candidates": [
+   "shirt",
+   "pants"
+  ],
+  "correct": "B",
+  "answer": "pants"
+ },
+ {
+  "id": 283,
+  "qID": "3JU8CV4BRNQ92SYBMY4NF7TCJ6SOPD-1",
+  "sentence": "Michael had less money than Samuel did because _ liked to shop and spend money too much.",
+  "pronoun": "_",
+  "candidates": [
+   "Michael",
+   "Samuel"
+  ],
+  "correct": "A",
+  "answer": "Michael"
+ },
+ {
+  "id": 284,
+  "qID": "3JU8CV4BRNQ92SYBMY4NF7TCJ6SOPD-2",
+  "sentence": "Michael had more money than Samuel did because _ like to shop and spend money too much.",
+  "pronoun": "_",
+  "candidates": [
+   "Michael",
+   "Samuel"
+  ],
+  "correct": "B",
+  "answer": "Samuel"
+ },
+ {
+  "id": 285,
+  "qID": "379OL9DBSSCLAUNZRY5O3A3QXQ19YI-1",
+  "sentence": "Rachel but not Christine was tracked down by police because _ did not make it to the hideout.",
+  "pronoun": "_",
+  "candidates": [
+   "Rachel",
+   "Christine"
+  ],
+  "correct": "A",
+  "answer": "Rachel"
+ },
+ {
+  "id": 286,
+  "qID": "379OL9DBSSCLAUNZRY5O3A3QXQ19YI-2",
+  "sentence": "Rachel but not Christine was tracked down by police because _ made it to the hideout.",
+  "pronoun": "_",
+  "candidates": [
+   "Rachel",
+   "Christine"
+  ],
+  "correct": "B",
+  "answer": "Christine"
+ },
+ {
+  "id": 287,
+  "qID": "3MVY4USGB81WJY30GKVCQF21UCUSIM-1",
+  "sentence": "I picked up some leaves to put in the books and dry, but they didn't fit because the _ were too massive.",
+  "pronoun": "_",
+  "candidates": [
+   "leaves",
+   "books"
+  ],
+  "correct": "A",
+  "answer": "leaves"
+ },
+ {
+  "id": 288,
+  "qID": "3MVY4USGB81WJY30GKVCQF21UCUSIM-2",
+  "sentence": "I picked up some leaves to put in the books and dry, but they didn't fit because the _ were too small.",
+  "pronoun": "_",
+  "candidates": [
+   "leaves",
+   "books"
+  ],
+  "correct": "B",
+  "answer": "books"
+ },
+ {
+  "id": 289,
+  "qID": "3DGDV62G7QNVVL96Z06Q8UQ9IXS2P9-1",
+  "sentence": "The dog ran into the bedroom during the rainstorm while we stayed in the kitchen because the rain was louder in the _ .",
+  "pronoun": "_",
+  "candidates": [
+   "kitchen",
+   "bedroom"
+  ],
+  "correct": "A",
+  "answer": "kitchen"
+ },
+ {
+  "id": 290,
+  "qID": "3DGDV62G7QNVVL96Z06Q8UQ9IXS2P9-2",
+  "sentence": "The dog ran into the bedroom during the rainstorm while we stayed in the kitchen because the rain was softer in the _ .",
+  "pronoun": "_",
+  "candidates": [
+   "kitchen",
+   "bedroom"
+  ],
+  "correct": "B",
+  "answer": "bedroom"
+ },
+ {
+  "id": 291,
+  "qID": "3XQ4XW3ODBQS8DPYRHAK3ZVJ39CS28-1",
+  "sentence": "Mary thought poodles were a cool dog but Rachel thought Great Danes were cooler. _ bought a small dog bed for their pet.",
+  "pronoun": "_",
+  "candidates": [
+   "Mary",
+   "Rachel"
+  ],
+  "correct": "A",
+  "answer": "Mary"
+ },
+ {
+  "id": 292,
+  "qID": "3XQ4XW3ODBQS8DPYRHAK3ZVJ39CS28-2",
+  "sentence": "Mary thought poodles were a cool dog but Rachel thought Great Danes were cooler. _ bought a gigantic dog bed for their pet.",
+  "pronoun": "_",
+  "candidates": [
+   "Mary",
+   "Rachel"
+  ],
+  "correct": "B",
+  "answer": "Rachel"
+ },
+ {
+  "id": 293,
+  "qID": "3CO05SML7XJ9BOM7X561U1X8KAKR0C-1",
+  "sentence": "The store had 80 platters but only 2 bowls left in stock because the _ were in low demand.",
+  "pronoun": "_",
+  "candidates": [
+   "platters",
+   "bowls"
+  ],
+  "correct": "A",
+  "answer": "platters"
+ },
+ {
+  "id": 294,
+  "qID": "3CO05SML7XJ9BOM7X561U1X8KAKR0C-2",
+  "sentence": "The store had 80 platters but only 2 bowls left in stock because the _ were in high demand.",
+  "pronoun": "_",
+  "candidates": [
+   "platters",
+   "bowls"
+  ],
+  "correct": "B",
+  "answer": "bowls"
+ },
+ {
+  "id": 295,
+  "qID": "3UDTAB6HH8D37OQL3O6F3GXEEP6901-1",
+  "sentence": "Megan liked to read a book good more than Samantha because _ liked the peace and quiet.",
+  "pronoun": "_",
+  "candidates": [
+   "Megan",
+   "Samantha"
+  ],
+  "correct": "A",
+  "answer": "Megan"
+ },
+ {
+  "id": 296,
+  "qID": "3UDTAB6HH8D37OQL3O6F3GXEEP6901-2",
+  "sentence": "Megan liked to read a book good more than Samantha because _ hated the peace and quiet.",
+  "pronoun": "_",
+  "candidates": [
+   "Megan",
+   "Samantha"
+  ],
+  "correct": "B",
+  "answer": "Samantha"
+ },
+ {
+  "id": 297,
+  "qID": "3BA7SXOG1JOCZOS38B7GVIFIA2SR87-1",
+  "sentence": "Ian needed to adjust the mirror and Craig did not because _ was shorter than the owner of the car.",
+  "pronoun": "_",
+  "candidates": [
+   "Ian",
+   "Craig"
+  ],
+  "correct": "A",
+  "answer": "Ian"
+ },
+ {
+  "id": 298,
+  "qID": "3BA7SXOG1JOCZOS38B7GVIFIA2SR87-2",
+  "sentence": "Ian needed to adjust the mirror and Craig did not because _ was the same height as the owner of the car.",
+  "pronoun": "_",
+  "candidates": [
+   "Ian",
+   "Craig"
+  ],
+  "correct": "B",
+  "answer": "Craig"
+ },
+ {
+  "id": 299,
+  "qID": "3GMLHYZ0LGBYOBA997CFR4EC3NUYUH-1",
+  "sentence": "William liked to be outside more than Kyle so _ spent time arguing for getting a pool.",
+  "pronoun": "_",
+  "candidates": [
+   "William",
+   "Kyle"
+  ],
+  "correct": "A",
+  "answer": "William"
+ },
+ {
+  "id": 300,
+  "qID": "3GMLHYZ0LGBYOBA997CFR4EC3NUYUH-2",
+  "sentence": "William liked to be outside more than Kyle so _ spent time arguing against getting a pool.",
+  "pronoun": "_",
+  "candidates": [
+   "William",
+   "Kyle"
+  ],
+  "correct": "B",
+  "answer": "Kyle"
  }
 ]

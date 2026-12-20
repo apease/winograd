@@ -1107,6 +1107,42 @@ the batch 7 files.  It is one of E's unreliable tests (see Next steps).
   `PressureCooking`, `TeamPlayer` and 16 comparative qualities, each with
   axioms covering its documentation.
 
+**Batch 11 (WG201-WG220, pairs 101-110).**  The first of a third block of 50
+pairs (WG201-WG300), drawn as above with seed 20261215; the first 100 pairs
+are unchanged.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB254-WB263 | 20/20 | 20/20 |
+
+SUPr proves 0/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.  All 481 earlier tests were rerun with the new background,
+along with the 45 earlier controls that use a predicate, attribute or class of
+the new rules and terms.  None of them is proved.  Every test still proves on
+Vampire but for WSC027/028.  On E, beyond the known timeouts, WG143, WSC002
+and WSC017 timed out under the six-way load; alone they prove in 11 s, 16 s
+and 9 s.
+
+* WB160 carries 16 of the 20, with correlation facts WB254, WB255, WB257,
+  WB258 and WB260-WB263; WB257 reuses batch 10's `Niceness` ("the room at
+  the hotel cost more ... because the _ was nicer").
+* The specific rules: when the money from selling one group of things buys a
+  group of more things, each of the first cost more (WB256, "John sold the
+  three chairs and used the money to buy twelve shoes"); and a tire gathers
+  dirt inside, which wood does not, while wood rots and a tire does not
+  (WB259).
+* The first run proved the WG205/206 controls on E.  The chairs and shoes
+  were each a `Group`, but SUMO makes every member of a `Group` an
+  `AutonomousAgent`; they are now a `Collection`.
+* "Left work after the sunset / sunrise" (WG217/218) is stated as how late in
+  the day one leaves work, so leaving after sunrise is the earlier.  SUMO's
+  `HotelBuilding` (Hotel.kif) is in a file that is not loaded; the hotel and
+  the inn are each a `ResidentialBuilding`.
+* New terms: 19 comparative qualities, each with axioms covering its
+  documentation.  SUMO's `FeelingCold`, `FitnessExercise`, `VehicleTire`,
+  `Earphone` and `hasExpertise` give them their content.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
@@ -1116,5 +1152,5 @@ the batch 7 files.  It is one of E's unreliable tests (see Next steps).
   stated as strict; WB204's "but" sentences show they are defeasible.  In
   the first ten pairs of the second block, none of the 37 earlier correlation
   facts recurred, but one new one (WB209) served two pairs.
-* The 100-pair sample is fully formalized; a third block of 50 pairs would test
-  how far the WB160-WB253 rules carry.
+* A third block of 50 pairs (WG201-WG300) tests how far the WB160-WB253 rules
+  carry; in its first ten pairs only `Niceness` recurred.

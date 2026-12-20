@@ -8969,3 +8969,393 @@ plays on a &%SportsTeam and trains to play in its games.")
     (and
       (instance ?T SportsTeam)
       (member ?P ?T))))
+
+;; ---------------------------------------- WinoGrande batch 11: WG201-WG220
+
+(instance PreferredWarmth ComparativeQuality)
+(documentation PreferredWarmth EnglishWrittenLanguage "How warm one likes the
+room one is in to be.")
+(termFormat EnglishWrittenLanguage PreferredWarmth "preferred warmth")
+(relatedInternalConcept PreferredWarmth Heating)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferredWarmth)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B PreferredWarmth)
+  (exists (?H ?D)
+    (and
+      (instance ?H Heating)
+      (agent ?H ?A)
+      (instance ?D HeatingDevice)
+      (instrument ?H ?D))))
+
+(instance ColdSensitivity ComparativeQuality)
+(documentation ColdSensitivity EnglishWrittenLanguage "How readily one feels
+cold.")
+(termFormat EnglishWrittenLanguage ColdSensitivity "cold sensitivity")
+(relatedInternalConcept ColdSensitivity FeelingCold)
+
+(=>
+  (greaterThanByQuality ?A ?B ColdSensitivity)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ColdSensitivity)
+  (exists (?T)
+    (holdsDuring ?T
+      (attribute ?A FeelingCold))))
+
+(instance PhysicalFitness ComparativeQuality)
+(documentation PhysicalFitness EnglishWrittenLanguage "How fit one is in body:
+more of it for one who is in shape than for one who is out of shape.")
+(termFormat EnglishWrittenLanguage PhysicalFitness "physical fitness")
+(relatedInternalConcept PhysicalFitness FitnessExercise)
+
+(=>
+  (greaterThanByQuality ?A ?B PhysicalFitness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B PhysicalFitness)
+  (capability FitnessExercise agent ?A))
+
+(instance ExerciseDifficulty ComparativeQuality)
+(documentation ExerciseDifficulty EnglishWrittenLanguage "How difficult the
+exercise one is given to do is.")
+(termFormat EnglishWrittenLanguage ExerciseDifficulty "exercise difficulty")
+(relatedInternalConcept ExerciseDifficulty FitnessExercise)
+
+(=>
+  (greaterThanByQuality ?A ?B ExerciseDifficulty)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ExerciseDifficulty)
+  (exists (?E)
+    (and
+      (instance ?E FitnessExercise)
+      (agent ?E ?A))))
+
+(instance NumberOfItems ComparativeQuality)
+(documentation NumberOfItems EnglishWrittenLanguage "How many members a group of
+things has.")
+(termFormat EnglishWrittenLanguage NumberOfItems "number of items")
+(relatedInternalConcept NumberOfItems memberCount)
+
+(=>
+  (greaterThanByQuality ?A ?B NumberOfItems)
+  (and
+    (instance ?A Collection)
+    (instance ?B Collection)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B NumberOfItems)
+    (memberCount ?A ?NA)
+    (memberCount ?B ?NB))
+  (greaterThan ?NA ?NB))
+
+(instance UnitPrice ComparativeQuality)
+(documentation UnitPrice EnglishWrittenLanguage "How expensive each member of a
+group of things is.")
+(termFormat EnglishWrittenLanguage UnitPrice "unit price")
+(relatedInternalConcept UnitPrice price)
+
+(=>
+  (greaterThanByQuality ?A ?B UnitPrice)
+  (and
+    (instance ?A Collection)
+    (instance ?B Collection)))
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B UnitPrice)
+    (member ?X ?A)
+    (member ?Y ?B)
+    (price ?X ?PX ?S1)
+    (price ?Y ?PY ?S2))
+  (greaterThan ?PX ?PY))
+
+(instance CostOfStay ComparativeQuality)
+(documentation CostOfStay EnglishWrittenLanguage "How much it costs to stay in a
+room of a place of lodging.")
+(termFormat EnglishWrittenLanguage CostOfStay "cost of stay")
+(relatedInternalConcept CostOfStay Renting)
+
+(=>
+  (greaterThanByQuality ?A ?B CostOfStay)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B CostOfStay)
+  (exists (?R)
+    (and
+      (instance ?R Room)
+      (part ?R ?A))))
+
+(instance SubjectKnowledge ComparativeQuality)
+(documentation SubjectKnowledge EnglishWrittenLanguage "How much one knows about
+the subject at hand.")
+(termFormat EnglishWrittenLanguage SubjectKnowledge "subject knowledge")
+(relatedInternalConcept SubjectKnowledge hasExpertise)
+
+(=>
+  (greaterThanByQuality ?A ?B SubjectKnowledge)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B SubjectKnowledge)
+  (exists (?F)
+    (and
+      (subclass ?F FieldOfStudy)
+      (hasExpertise ?A ?F))))
+
+(instance NeedForExpert ComparativeQuality)
+(documentation NeedForExpert EnglishWrittenLanguage "How much one needs to call
+in an expert to deal with a matter.")
+(termFormat EnglishWrittenLanguage NeedForExpert "need for expert")
+(relatedInternalConcept NeedForExpert Requesting)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForExpert)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForExpert)
+  (exists (?R ?E)
+    (and
+      (instance ?R Requesting)
+      (agent ?R ?A)
+      (destination ?R ?E)
+      (instance ?E Human)
+      (not
+        (equal ?E ?A)))))
+
+(instance DirtCollectedInside ComparativeQuality)
+(documentation DirtCollectedInside EnglishWrittenLanguage "How much dirt and
+water a thing gathers in a hollow inside it.")
+(termFormat EnglishWrittenLanguage DirtCollectedInside "dirt collected inside")
+(relatedInternalConcept DirtCollectedInside Dirty)
+
+(=>
+  (greaterThanByQuality ?A ?B DirtCollectedInside)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B DirtCollectedInside)
+  (modalAttribute
+    (attribute ?A Dirty) Possibility))
+
+(instance Rottability ComparativeQuality)
+(documentation Rottability EnglishWrittenLanguage "How readily a thing rots when
+left outdoors.")
+(termFormat EnglishWrittenLanguage Rottability "rottability")
+(relatedInternalConcept Rottability Wood)
+
+(=>
+  (greaterThanByQuality ?A ?B Rottability)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B Rottability)
+  (exists (?W)
+    (and
+      (instance ?W Wood)
+      (part ?W ?A))))
+
+(instance ToothBrushingRegularity ComparativeQuality)
+(documentation ToothBrushingRegularity EnglishWrittenLanguage "How regularly one
+brushes one's teeth.")
+(termFormat EnglishWrittenLanguage ToothBrushingRegularity "tooth brushing regularity")
+(relatedInternalConcept ToothBrushingRegularity Toothbrush)
+
+(=>
+  (greaterThanByQuality ?A ?B ToothBrushingRegularity)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ToothBrushingRegularity)
+  (exists (?C ?T ?BR)
+    (and
+      (instance ?C Cleaning)
+      (agent ?C ?A)
+      (instance ?T Tooth)
+      (part ?T ?A)
+      (patient ?C ?T)
+      (instance ?BR Toothbrush)
+      (instrument ?C ?BR))))
+
+(instance DentistVisitNeed ComparativeQuality)
+(documentation DentistVisitNeed EnglishWrittenLanguage "How often one has to go
+to a dentist.")
+(termFormat EnglishWrittenLanguage DentistVisitNeed "dentist visit need")
+(relatedInternalConcept DentistVisitNeed Dentist)
+
+(=>
+  (greaterThanByQuality ?A ?B DentistVisitNeed)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B DentistVisitNeed)
+  (exists (?D ?T)
+    (and
+      (instance ?D Human)
+      (attribute ?D Dentist)
+      (instance ?T TherapeuticProcess)
+      (agent ?T ?D)
+      (patient ?T ?A))))
+
+(instance ProximityToListener ComparativeQuality)
+(documentation ProximityToListener EnglishWrittenLanguage "How close a thing is
+to the one who listens.")
+(termFormat EnglishWrittenLanguage ProximityToListener "proximity to listener")
+(relatedInternalConcept ProximityToListener distance)
+
+(=>
+  (greaterThanByQuality ?A ?B ProximityToListener)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B ProximityToListener)
+  (exists (?H ?DA ?DB)
+    (and
+      (instance ?H Human)
+      (distance ?A ?H ?DA)
+      (distance ?B ?H ?DB)
+      (greaterThan ?DB ?DA))))
+
+(instance HeardByListener ComparativeQuality)
+(documentation HeardByListener EnglishWrittenLanguage "How much the one who
+listens hears the sound a thing makes.")
+(termFormat EnglishWrittenLanguage HeardByListener "heard by listener")
+(relatedInternalConcept HeardByListener Hearing)
+
+(=>
+  (greaterThanByQuality ?A ?B HeardByListener)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B HeardByListener)
+  (exists (?S ?R ?H)
+    (and
+      (instance ?S RadiatingSound)
+      (agent ?S ?A)
+      (instance ?R Hearing)
+      (agent ?R ?H)
+      (patient ?R ?S))))
+
+(instance LatenessOfLeavingWork ComparativeQuality)
+(documentation LatenessOfLeavingWork EnglishWrittenLanguage "How late in the day
+one leaves work: more of it for one who leaves after sunset than for one who
+leaves after sunrise.")
+(termFormat EnglishWrittenLanguage LatenessOfLeavingWork "lateness of leaving work")
+(relatedInternalConcept LatenessOfLeavingWork Leaving)
+
+(=>
+  (greaterThanByQuality ?A ?B LatenessOfLeavingWork)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LatenessOfLeavingWork)
+  (exists (?W ?L)
+    (and
+      (instance ?W Working)
+      (agent ?W ?A)
+      (instance ?L Leaving)
+      (agent ?L ?A)
+      (meetsTemporally
+        (WhenFn ?W)
+        (WhenFn ?L)))))
+
+(instance AfternoonEnjoyment ComparativeQuality)
+(documentation AfternoonEnjoyment EnglishWrittenLanguage "How much one enjoys
+one's afternoon.")
+(termFormat EnglishWrittenLanguage AfternoonEnjoyment "afternoon enjoyment")
+(relatedInternalConcept AfternoonEnjoyment Afternoon)
+
+(=>
+  (greaterThanByQuality ?A ?B AfternoonEnjoyment)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B AfternoonEnjoyment)
+  (exists (?F)
+    (and
+      (instance ?F Afternoon)
+      (holdsDuring ?F
+        (attribute ?A Happiness)))))
+
+(instance InternetAccess ComparativeQuality)
+(documentation InternetAccess EnglishWrittenLanguage "How much access one has to
+the internet.")
+(termFormat EnglishWrittenLanguage InternetAccess "internet access")
+(relatedInternalConcept InternetAccess Internet)
+
+(=>
+  (greaterThanByQuality ?A ?B InternetAccess)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B InternetAccess)
+  (modalAttribute
+    (exists (?U)
+      (and
+        (instance ?U Investigating)
+        (agent ?U ?A)
+        (instrument ?U Internet))) Possibility))
+
+(instance ResearchHelpGiven ComparativeQuality)
+(documentation ResearchHelpGiven EnglishWrittenLanguage "How much one helps
+another do research.")
+(termFormat EnglishWrittenLanguage ResearchHelpGiven "research help given")
+(relatedInternalConcept ResearchHelpGiven Investigating)
+
+(=>
+  (greaterThanByQuality ?A ?B ResearchHelpGiven)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ResearchHelpGiven)
+  (exists (?H ?C)
+    (and
+      (instance ?H Helping)
+      (agent ?H ?A)
+      (destination ?H ?C)
+      (not
+        (equal ?A ?C)))))

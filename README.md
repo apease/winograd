@@ -29,10 +29,10 @@ general rules; terms SUMO lacks are in `winograd_terms.kif`.
 | `controls/WSCnnn_slug_control.kif.tq` | the same facts asking for the wrong candidate; must not be proved (generated) |
 | `probe/consistency_probe.kif.tq` | full-KB probe for a contradiction between the background and SUMO |
 | `winograd_terms.kif` | the new terms, each placed under the closest SUMO term |
-| `background.kif` | the commonsense rules WB01-WB253 (WB160 on are for WinoGrande) |
+| `background.kif` | the commonsense rules WB01-WB263 (WB160 on are for WinoGrande) |
 | `winograd_problems.md` | the sentences with their formalizations (generated) |
 | `data/winogrande_dev.jsonl` | the WinoGrande 1.1 dev set (allenai/winogrande, CC-BY) |
-| `data/winogrande_sample.json` | 100 twin pairs drawn from it by `scripts/sample_winogrande.py`, in blocks of 50; all 100 (WG001-WG200) are formalized |
+| `data/winogrande_sample.json` | 150 twin pairs drawn from it by `scripts/sample_winogrande.py`, in blocks of 50; WG001-WG220 are formalized |
 | `scripts/winogrande_data.py` | their formalizations (`generate.py --collection wg`) |
 | `winogrande/` | the WinoGrande tests, controls and problem list (generated) |
 | `report.md` | method, results per prover, and findings |
