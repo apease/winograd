@@ -3278,3 +3278,47 @@
     (patient ?P ?X)
     (not
       (instrument ?P ?X))))
+
+;; WB234: one with a flatter stomach likes more to wear a bikini.
+(qualityCorrelation StomachFlatness LikingForBikini)
+
+;; WB235: one who cares about animal rights likes leather less.
+(qualityAnticorrelation AnimalRightsConcern LikingForLeather)
+
+;; WB236: one goes first to the place with less of what one wants.
+(qualityAnticorrelation SupplyOfWanted VisitUrgency)
+
+;; WB237: one gives a thing to another to clean because the other knows how to
+;; clean it and one does not.
+(=>
+  (and
+    (instance ?G Giving)
+    (agent ?G ?A)
+    (destination ?G ?R)
+    (patient ?G ?X)
+    (instance ?C Cleaning)
+    (agent ?C ?R)
+    (patient ?C ?X)
+    (causes ?G ?C))
+  (and
+    (hasSkill Cleaning ?R)
+    (not
+      (hasSkill Cleaning ?A))))
+
+;; WB238: a more sustainable diet keeps weight off longer.
+(qualityCorrelation DietSustainability LongTermWeightControl)
+
+;; WB239: a stronger mind fears less.
+(qualityAnticorrelation MentalStrength Fearfulness)
+
+;; WB240: a more abrasive surface does more harm to rubber.
+(qualityCorrelation Abrasiveness HarmToRubber)
+
+;; WB241: to carry things one prefers the container that holds more.
+(qualityCorrelation CarryingCapacity UsePreference)
+
+;; WB242: one who puts more weight on looks is shallower.
+(qualityCorrelation EmphasisOnLooks Shallowness)
+
+;; WB243: trees that lose their leaves in fall are less green in winter.
+(qualityAnticorrelation AutumnLeafLoss WinterGreenness)

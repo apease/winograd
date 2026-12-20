@@ -483,6 +483,65 @@ CURLS = ["(instance Sandra Woman)", "(instance Hair1 Hair)", "(part Hair1 Sandra
          "(instrument Try1 Conditioner1)", "(patient Try1 Hair1)",
          "(manner Try1 ProcessFailure)"]
 
+BIKINI = ["(instance Cynthia Woman)", "(instance Laura Woman)", "(instance Beach1 ShoreArea)",
+          ";; 'Whilst on the beach Cynthia loved to wear a bikini but Laura did not'.",
+          "(greaterThanByQuality Cynthia Laura LikingForBikini)"]
+
+LEATHER = ["(instance William Man)", "(instance Randy Man)",
+           ";; 'William was a huge animal rights activist but Randy couldn't care less'.",
+           "(greaterThanByQuality William Randy AnimalRightsConcern)"]
+
+ERRANDS = ["(instance Joe Man)", "(instance Bakery1 Bakery)",
+           "(instance Bank1 BankFinancialOrganization)",
+           ";; 'Joe immediately went to the bakery before the bank'.",
+           "(greaterThanByQuality Bakery1 Bank1 VisitUrgency)"]
+
+BELT = ["(instance Felicia Woman)", "(instance Betty Woman)", "(instance Belt1 Belt)",
+        "(instance Leather1 Leather)", "(part Leather1 Belt1)",
+        ";; 'Felicia was given a leather belt from Betty to clean it'.",
+        "(instance Give1 Giving)", "(agent Give1 Betty)", "(destination Give1 Felicia)",
+        "(patient Give1 Belt1)",
+        "(instance Clean1 Cleaning)", "(agent Clean1 Felicia)", "(patient Clean1 Belt1)",
+        "(causes Give1 Clean1)"]
+
+WEIGHT = ["(instance Maria Woman)", "(instance Felicia Woman)",
+          ";; 'Maria was able to keep their weight off long term, unlike Felicia'.",
+          "(greaterThanByQuality Maria Felicia LongTermWeightControl)"]
+
+FEAR = ["(instance Laura Woman)", "(instance Erin Woman)",
+        ";; 'Laura never feared anything like Erin': Erin is the more fearful.",
+        "(greaterThanByQuality Erin Laura Fearfulness)"]
+
+RUBBER = ["(instance Rubber1 Rubber)", "(instance Rock1 Rock)", "(instance Concrete1 Concrete)",
+          ";; 'The rubber resisted the rock but snapped on the concrete'.",
+          "(instance Snap1 Breaking)", "(patient Snap1 Rubber1)",
+          "(greaterThanByQuality Concrete1 Rock1 HarmToRubber)"]
+
+BOOKBAG = ["(instance Joe Man)", "(instance Books1 Book)",
+           "(instance Suitcase1 Suitcase)", "(instance Backpack1 Backpack)",
+           ";; 'Joe brought his books to school in a suitcase instead of a backpack'.",
+           "(instance Carry1 Carrying)", "(agent Carry1 Joe)", "(patient Carry1 Books1)",
+           "(instrument Carry1 Suitcase1)",
+           "(greaterThanByQuality Suitcase1 Backpack1 UsePreference)"]
+
+BEAUTY = ["(instance Angela Woman)", "(instance Emily Woman)",
+          ";; 'Beautiful to Angela means something physical, while it's mental to",
+          ";; Emily'.",
+          "(greaterThanByQuality Angela Emily EmphasisOnLooks)"]
+
+TREES = [";; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,",
+         ";; which is not loaded; the trees are stated as BotanicalTrees.",
+         "(instance Pines1 Group)", "(instance Oaks1 Group)",
+         "(instance PineA BotanicalTree)", "(member PineA Pines1)",
+         "(instance OakA BotanicalTree)", "(member OakA Oaks1)",
+         ";; 'The pine trees were still green in December, but the oak trees were",
+         ";; not'.",
+         "(greaterThanByQuality Pines1 Oaks1 WinterGreenness)"]
+
+CRASH_DIET = ("WinoGrande's labels for WG169 and WG170 appear swapped: a crash diet does "
+              "not keep weight off long term, so the one who followed it is Felicia, who "
+              "did not keep it off.")
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
 
@@ -1086,4 +1145,81 @@ PROBLEMS = [
     P(160, "hair_too_straight", "It1", ["Conditioner1", "Hair1"],
       CURLS + [";; 'because the hair was too straight'.",
                "(reasonAttribute Try1 It1 Straight)"], ["WB233"]),
+    P(161, "cynthia_flat_stomach", "She1", ["Cynthia", "Laura"],
+      BIKINI + [";; 'because she had a flat stomach'.",
+                "(greaterThanByQuality She1 Other1 StomachFlatness)"], ["WB160", "WB234"],
+      other=True),
+    P(162, "laura_fat_stomach", "She1", ["Cynthia", "Laura"],
+      BIKINI + [";; 'because she had a fat stomach'.",
+                "(greaterThanByQuality Other1 She1 StomachFlatness)"], ["WB160", "WB234"],
+      other=True),
+    P(163, "william_hated_leather", "He1", ["William", "Randy"],
+      LEATHER + [";; 'so he hated leather'.",
+                 "(greaterThanByQuality Other1 He1 LikingForLeather)"], ["WB160", "WB235"],
+      other=True),
+    P(164, "randy_loved_leather", "He1", ["William", "Randy"],
+      LEATHER + [";; 'so he loved leather'.",
+                 "(greaterThanByQuality He1 Other1 LikingForLeather)"], ["WB160", "WB235"],
+      other=True),
+    P(165, "bakery_limited_supply", "It1", ["Bakery1", "Bank1"],
+      ERRANDS + [";; 'because the bakery had a limited supply of what he wanted'.",
+                 "(greaterThanByQuality Other1 It1 SupplyOfWanted)"], ["WB160", "WB236"],
+      other=True),
+    P(166, "bank_substantial_supply", "It1", ["Bakery1", "Bank1"],
+      ERRANDS + [";; 'because the bank had a substantial supply of what he wanted'.",
+                 "(greaterThanByQuality It1 Other1 SupplyOfWanted)"], ["WB160", "WB236"],
+      other=True),
+    P(167, "felicia_knows_how", "She1", ["Felicia", "Betty"],
+      BELT + [";; 'because she knows how to do it'.", "(hasSkill Cleaning She1)"], ["WB237"]),
+    P(168, "betty_does_not_know", "She1", ["Felicia", "Betty"],
+      BELT + [";; 'because she doesn't know how to clean it'.",
+              "(not (hasSkill Cleaning She1))"], ["WB237"]),
+    P(169, "crash_diet", "She1", ["Maria", "Felicia"],
+      WEIGHT + [";; 'because she followed a crash diet' (a less sustainable one).",
+                "(greaterThanByQuality Other1 She1 DietSustainability)"], ["WB160", "WB238"],
+      other=True, relabel=CRASH_DIET),
+    P(170, "healthy_diet", "She1", ["Maria", "Felicia"],
+      WEIGHT + [";; 'because she followed a healthy diet'.",
+                "(greaterThanByQuality She1 Other1 DietSustainability)"], ["WB160", "WB238"],
+      other=True, relabel=CRASH_DIET),
+    P(171, "laura_strong_mind", "She1", ["Laura", "Erin"],
+      FEAR + [";; 'because she had a very strong and very powerful mind'.",
+              "(greaterThanByQuality She1 Other1 MentalStrength)"], ["WB160", "WB239"],
+      other=True),
+    P(172, "erin_weak_mind", "She1", ["Laura", "Erin"],
+      FEAR + [";; 'because she didn't have a very strong and very powerful mind'.",
+              "(greaterThanByQuality Other1 She1 MentalStrength)"], ["WB160", "WB239"],
+      other=True),
+    P(173, "rock_was_smooth", "It1", ["Rock1", "Concrete1"],
+      RUBBER + [";; 'as the rock was smooth' (less abrasive than Other1).",
+                "(greaterThanByQuality Other1 It1 Abrasiveness)"], ["WB160", "WB240"],
+      other=True),
+    P(174, "concrete_was_abrasive", "It1", ["Rock1", "Concrete1"],
+      RUBBER + [";; 'as the concrete was abrasive'.",
+                "(greaterThanByQuality It1 Other1 Abrasiveness)"], ["WB160", "WB240"],
+      other=True),
+    P(175, "suitcase_bigger", "It1", ["Suitcase1", "Backpack1"],
+      BOOKBAG + [";; 'because the suitcase was bigger'.",
+                 "(greaterThanByQuality It1 Other1 CarryingCapacity)"], ["WB160", "WB241"],
+      other=True),
+    P(176, "backpack_smaller", "It1", ["Suitcase1", "Backpack1"],
+      BOOKBAG + [";; 'because the backpack was smaller'.",
+                 "(greaterThanByQuality Other1 It1 CarryingCapacity)"], ["WB160", "WB241"],
+      other=True),
+    P(177, "angela_shallower", "She1", ["Angela", "Emily"],
+      BEAUTY + [";; 'so she is shallower'.",
+                "(greaterThanByQuality She1 Other1 Shallowness)"], ["WB160", "WB242"],
+      other=True),
+    P(178, "emily_deeper", "She1", ["Angela", "Emily"],
+      BEAUTY + [";; 'so she is deeper'.",
+                "(greaterThanByQuality Other1 She1 Shallowness)"], ["WB160", "WB242"],
+      other=True),
+    P(179, "oaks_lose_leaves", "They1", ["Oaks1", "Pines1"],
+      TREES + [";; 'because the oak trees lose their leaves in fall'.",
+               "(greaterThanByQuality They1 Other1 AutumnLeafLoss)"], ["WB160", "WB243"],
+      other=True),
+    P(180, "pines_keep_leaves", "They1", ["Oaks1", "Pines1"],
+      TREES + [";; 'because the pine trees keep their leaves in fall'.",
+               "(greaterThanByQuality Other1 They1 AutumnLeafLoss)"], ["WB160", "WB243"],
+      other=True),
 ]

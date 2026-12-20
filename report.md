@@ -1035,6 +1035,40 @@ files.
 * New terms: `Flyer`, `Purse`, `HairConditioner`, `Curly`, `Straight`, `Mild`
   and 12 comparative qualities, each with axioms covering its documentation.
 
+**Batch 9 (WG161-WG180, pairs 81-90).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 | 2/20 |
+| with WB234-WB243 | 20/20 | 19/20 |
+
+E times out on WG168 even alone; Vampire proves it.  SUPr proves none.  No
+control is proved, and every Vampire and E proof uses its conjecture.  All
+441 earlier tests were rerun with the new background, along with the 65
+earlier controls that use a predicate, attribute or class of the new rules and
+terms.  None of them is proved.  Every test still proves on Vampire but for
+WSC027/028.  On E, beyond the known timeouts, WG080 timed out under the
+six-way load; alone it proves in 41 s, against 2 s with the batch 7 files.
+
+* The baseline proves WG171/172 ("Laura never feared anything like Erin
+  because she had a very strong mind"): the new quality `MentalStrength`
+  already says that the stronger mind is not the more fearful.
+* WB160 carries 18 of the 20, each pair with one correlation fact
+  (WB234-WB236, WB238-WB243); WB241 reuses batch 8's `UsePreference`.
+* WG167/168 ("Felicia was given a leather belt from Betty to clean it,
+  because she knows how / doesn't know how") need a specific rule: one gives
+  a thing to another to clean because the other knows how to clean it and
+  one does not (WB237, with SUMO's `hasSkill`).
+* WinoGrande's labels for WG169/170 appear swapped ("Maria was able to keep
+  their weight off long term, unlike Felicia, because _ followed a crash
+  diet" is labeled Maria); the tests are relabeled, so the one on the crash
+  diet is Felicia.
+* SUMO's `PineTree`, `DeciduousTree` and `EvergreenTree` are in
+  Geography.kif, which is not loaded, so the trees of WG179/180 are stated
+  as `BotanicalTree`s.
+* New terms: `Bikini` and 17 comparative qualities, each with axioms covering
+  its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
@@ -1044,4 +1078,4 @@ files.
   stated as strict; WB204's "but" sentences show they are defeasible.  In
   the first ten pairs of the second block, none of the 37 earlier correlation
   facts recurred, but one new one (WB209) served two pairs.
-* Formalize pairs 81-100 (WG161-WG200) of the second block.
+* Formalize pairs 91-100 (WG181-WG200) of the second block.

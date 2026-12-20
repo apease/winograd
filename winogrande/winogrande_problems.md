@@ -5595,3 +5595,706 @@ Sandra tried out a new conditioner for her hair that makes it curly, but was ups
 ```
 
 Uses WB233.
+
+## WG161 cynthia_flat_stomach
+
+Whilst on the beach Cynthia loved to wear a bikini but Laura did not because _ had a flat stomach.
+
+**Pronoun:** "_" -- (A) Cynthia, (B) Laura.  **Answer:** (A) Cynthia
+
+```
+(instance Cynthia Woman)
+(instance Laura Woman)
+(instance Beach1 ShoreArea)
+;; 'Whilst on the beach Cynthia loved to wear a bikini but Laura did not'.
+(greaterThanByQuality Cynthia Laura LikingForBikini)
+;; 'because she had a flat stomach'.
+(greaterThanByQuality She1 Other1 StomachFlatness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Cynthia)
+  (equal She1 Laura))
+(not
+  (equal Cynthia Laura))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Laura))
+  (and
+    (equal She1 Laura)
+    (equal Other1 Cynthia)))
+
+(query (equal She1 Cynthia))
+```
+
+Uses WB160, WB234.
+
+## WG162 laura_fat_stomach
+
+Whilst on the beach Cynthia loved to wear a bikini but Laura did not because _ had a fat stomach.
+
+**Pronoun:** "_" -- (A) Cynthia, (B) Laura.  **Answer:** (B) Laura
+
+```
+(instance Cynthia Woman)
+(instance Laura Woman)
+(instance Beach1 ShoreArea)
+;; 'Whilst on the beach Cynthia loved to wear a bikini but Laura did not'.
+(greaterThanByQuality Cynthia Laura LikingForBikini)
+;; 'because she had a fat stomach'.
+(greaterThanByQuality Other1 She1 StomachFlatness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Cynthia)
+  (equal She1 Laura))
+(not
+  (equal Cynthia Laura))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Laura))
+  (and
+    (equal She1 Laura)
+    (equal Other1 Cynthia)))
+
+(query (equal She1 Laura))
+```
+
+Uses WB160, WB234.
+
+## WG163 william_hated_leather
+
+William was a huge animal rights activist but Randy couldn't care less so _ hated leather.
+
+**Pronoun:** "_" -- (A) William, (B) Randy.  **Answer:** (A) William
+
+```
+(instance William Man)
+(instance Randy Man)
+;; 'William was a huge animal rights activist but Randy couldn't care less'.
+(greaterThanByQuality William Randy AnimalRightsConcern)
+;; 'so he hated leather'.
+(greaterThanByQuality Other1 He1 LikingForLeather)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 William)
+  (equal He1 Randy))
+(not
+  (equal William Randy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 William)
+    (equal Other1 Randy))
+  (and
+    (equal He1 Randy)
+    (equal Other1 William)))
+
+(query (equal He1 William))
+```
+
+Uses WB160, WB235.
+
+## WG164 randy_loved_leather
+
+William was a huge animal rights activist but Randy couldn't care less so _ loved leather.
+
+**Pronoun:** "_" -- (A) William, (B) Randy.  **Answer:** (B) Randy
+
+```
+(instance William Man)
+(instance Randy Man)
+;; 'William was a huge animal rights activist but Randy couldn't care less'.
+(greaterThanByQuality William Randy AnimalRightsConcern)
+;; 'so he loved leather'.
+(greaterThanByQuality He1 Other1 LikingForLeather)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 William)
+  (equal He1 Randy))
+(not
+  (equal William Randy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 William)
+    (equal Other1 Randy))
+  (and
+    (equal He1 Randy)
+    (equal Other1 William)))
+
+(query (equal He1 Randy))
+```
+
+Uses WB160, WB235.
+
+## WG165 bakery_limited_supply
+
+Joe immediately went to bakery before the bank because the _ had a limited supply of what he wanted.
+
+**Pronoun:** "_" -- (A) bakery, (B) bank.  **Answer:** (A) bakery
+
+```
+(instance Joe Man)
+(instance Bakery1 Bakery)
+(instance Bank1 BankFinancialOrganization)
+;; 'Joe immediately went to the bakery before the bank'.
+(greaterThanByQuality Bakery1 Bank1 VisitUrgency)
+;; 'because the bakery had a limited supply of what he wanted'.
+(greaterThanByQuality Other1 It1 SupplyOfWanted)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bakery1)
+  (equal It1 Bank1))
+(not
+  (equal Bakery1 Bank1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bakery1)
+    (equal Other1 Bank1))
+  (and
+    (equal It1 Bank1)
+    (equal Other1 Bakery1)))
+
+(query (equal It1 Bakery1))
+```
+
+Uses WB160, WB236.
+
+## WG166 bank_substantial_supply
+
+Joe immediately went to bakery before the bank because the _ had a substantial supply of what he wanted.
+
+**Pronoun:** "_" -- (A) bakery, (B) bank.  **Answer:** (B) bank
+
+```
+(instance Joe Man)
+(instance Bakery1 Bakery)
+(instance Bank1 BankFinancialOrganization)
+;; 'Joe immediately went to the bakery before the bank'.
+(greaterThanByQuality Bakery1 Bank1 VisitUrgency)
+;; 'because the bank had a substantial supply of what he wanted'.
+(greaterThanByQuality It1 Other1 SupplyOfWanted)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bakery1)
+  (equal It1 Bank1))
+(not
+  (equal Bakery1 Bank1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bakery1)
+    (equal Other1 Bank1))
+  (and
+    (equal It1 Bank1)
+    (equal Other1 Bakery1)))
+
+(query (equal It1 Bank1))
+```
+
+Uses WB160, WB236.
+
+## WG167 felicia_knows_how
+
+Felicia was given a leather belt from Betty to clean it, because _ knows how to do it.
+
+**Pronoun:** "_" -- (A) Felicia, (B) Betty.  **Answer:** (A) Felicia
+
+```
+(instance Felicia Woman)
+(instance Betty Woman)
+(instance Belt1 Belt)
+(instance Leather1 Leather)
+(part Leather1 Belt1)
+;; 'Felicia was given a leather belt from Betty to clean it'.
+(instance Give1 Giving)
+(agent Give1 Betty)
+(destination Give1 Felicia)
+(patient Give1 Belt1)
+(instance Clean1 Cleaning)
+(agent Clean1 Felicia)
+(patient Clean1 Belt1)
+(causes Give1 Clean1)
+;; 'because she knows how to do it'.
+(hasSkill Cleaning She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Felicia)
+  (equal She1 Betty))
+(not
+  (equal Felicia Betty))
+
+(query (equal She1 Felicia))
+```
+
+Uses WB237.
+
+## WG168 betty_does_not_know
+
+Felicia was given a leather belt from Betty to clean it, because _ doesn't know how to clean it.
+
+**Pronoun:** "_" -- (A) Felicia, (B) Betty.  **Answer:** (B) Betty
+
+```
+(instance Felicia Woman)
+(instance Betty Woman)
+(instance Belt1 Belt)
+(instance Leather1 Leather)
+(part Leather1 Belt1)
+;; 'Felicia was given a leather belt from Betty to clean it'.
+(instance Give1 Giving)
+(agent Give1 Betty)
+(destination Give1 Felicia)
+(patient Give1 Belt1)
+(instance Clean1 Cleaning)
+(agent Clean1 Felicia)
+(patient Clean1 Belt1)
+(causes Give1 Clean1)
+;; 'because she doesn't know how to clean it'.
+(not
+  (hasSkill Cleaning She1))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Felicia)
+  (equal She1 Betty))
+(not
+  (equal Felicia Betty))
+
+(query (equal She1 Betty))
+```
+
+Uses WB237.
+
+## WG169 crash_diet
+
+Maria was able to keep their weight off long term, unlike Felicia, because _ followed a crash diet.
+
+**Pronoun:** "_" -- (A) Maria, (B) Felicia.  **Answer:** (A) Maria
+
+```
+(instance Maria Woman)
+(instance Felicia Woman)
+;; 'Maria was able to keep their weight off long term, unlike Felicia'.
+(greaterThanByQuality Maria Felicia LongTermWeightControl)
+;; 'because she followed a crash diet' (a less sustainable one).
+(greaterThanByQuality Other1 She1 DietSustainability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Maria)
+  (equal She1 Felicia))
+(not
+  (equal Maria Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Maria)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Maria)))
+
+(query (equal She1 Felicia))
+```
+
+Uses WB160, WB238.
+
+## WG170 healthy_diet
+
+Maria was able to keep their weight off long term, unlike Felicia, because _ followed a healthy diet.
+
+**Pronoun:** "_" -- (A) Maria, (B) Felicia.  **Answer:** (B) Felicia
+
+```
+(instance Maria Woman)
+(instance Felicia Woman)
+;; 'Maria was able to keep their weight off long term, unlike Felicia'.
+(greaterThanByQuality Maria Felicia LongTermWeightControl)
+;; 'because she followed a healthy diet'.
+(greaterThanByQuality She1 Other1 DietSustainability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Maria)
+  (equal She1 Felicia))
+(not
+  (equal Maria Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Maria)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Maria)))
+
+(query (equal She1 Maria))
+```
+
+Uses WB160, WB238.
+
+## WG171 laura_strong_mind
+
+Laura never feared anything like Erin because _ had a very strong and very powerful mind.
+
+**Pronoun:** "_" -- (A) Laura, (B) Erin.  **Answer:** (A) Laura
+
+```
+(instance Laura Woman)
+(instance Erin Woman)
+;; 'Laura never feared anything like Erin': Erin is the more fearful.
+(greaterThanByQuality Erin Laura Fearfulness)
+;; 'because she had a very strong and very powerful mind'.
+(greaterThanByQuality She1 Other1 MentalStrength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Laura)
+  (equal She1 Erin))
+(not
+  (equal Laura Erin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Laura)
+    (equal Other1 Erin))
+  (and
+    (equal She1 Erin)
+    (equal Other1 Laura)))
+
+(query (equal She1 Laura))
+```
+
+Uses WB160, WB239.
+
+## WG172 erin_weak_mind
+
+Laura never feared anything like Erin because _ didn't have a very strong and very powerful mind.
+
+**Pronoun:** "_" -- (A) Laura, (B) Erin.  **Answer:** (B) Erin
+
+```
+(instance Laura Woman)
+(instance Erin Woman)
+;; 'Laura never feared anything like Erin': Erin is the more fearful.
+(greaterThanByQuality Erin Laura Fearfulness)
+;; 'because she didn't have a very strong and very powerful mind'.
+(greaterThanByQuality Other1 She1 MentalStrength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Laura)
+  (equal She1 Erin))
+(not
+  (equal Laura Erin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Laura)
+    (equal Other1 Erin))
+  (and
+    (equal She1 Erin)
+    (equal Other1 Laura)))
+
+(query (equal She1 Erin))
+```
+
+Uses WB160, WB239.
+
+## WG173 rock_was_smooth
+
+The rubber resisted the rock but snapped on the concrete, as the _ was smooth.
+
+**Pronoun:** "_" -- (A) rock, (B) concrete.  **Answer:** (A) rock
+
+```
+(instance Rubber1 Rubber)
+(instance Rock1 Rock)
+(instance Concrete1 Concrete)
+;; 'The rubber resisted the rock but snapped on the concrete'.
+(instance Snap1 Breaking)
+(patient Snap1 Rubber1)
+(greaterThanByQuality Concrete1 Rock1 HarmToRubber)
+;; 'as the rock was smooth' (less abrasive than Other1).
+(greaterThanByQuality Other1 It1 Abrasiveness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Rock1)
+  (equal It1 Concrete1))
+(not
+  (equal Rock1 Concrete1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Rock1)
+    (equal Other1 Concrete1))
+  (and
+    (equal It1 Concrete1)
+    (equal Other1 Rock1)))
+
+(query (equal It1 Rock1))
+```
+
+Uses WB160, WB240.
+
+## WG174 concrete_was_abrasive
+
+The rubber resisted the rock but snapped on the concrete, as the _ was abrasive.
+
+**Pronoun:** "_" -- (A) rock, (B) concrete.  **Answer:** (B) concrete
+
+```
+(instance Rubber1 Rubber)
+(instance Rock1 Rock)
+(instance Concrete1 Concrete)
+;; 'The rubber resisted the rock but snapped on the concrete'.
+(instance Snap1 Breaking)
+(patient Snap1 Rubber1)
+(greaterThanByQuality Concrete1 Rock1 HarmToRubber)
+;; 'as the concrete was abrasive'.
+(greaterThanByQuality It1 Other1 Abrasiveness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Rock1)
+  (equal It1 Concrete1))
+(not
+  (equal Rock1 Concrete1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Rock1)
+    (equal Other1 Concrete1))
+  (and
+    (equal It1 Concrete1)
+    (equal Other1 Rock1)))
+
+(query (equal It1 Concrete1))
+```
+
+Uses WB160, WB240.
+
+## WG175 suitcase_bigger
+
+Joe brought his books to school in a suitcase instead of a backpack because the _ was bigger.
+
+**Pronoun:** "_" -- (A) suitcase, (B) backpack.  **Answer:** (A) suitcase
+
+```
+(instance Joe Man)
+(instance Books1 Book)
+(instance Suitcase1 Suitcase)
+(instance Backpack1 Backpack)
+;; 'Joe brought his books to school in a suitcase instead of a backpack'.
+(instance Carry1 Carrying)
+(agent Carry1 Joe)
+(patient Carry1 Books1)
+(instrument Carry1 Suitcase1)
+(greaterThanByQuality Suitcase1 Backpack1 UsePreference)
+;; 'because the suitcase was bigger'.
+(greaterThanByQuality It1 Other1 CarryingCapacity)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Suitcase1)
+  (equal It1 Backpack1))
+(not
+  (equal Suitcase1 Backpack1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Suitcase1)
+    (equal Other1 Backpack1))
+  (and
+    (equal It1 Backpack1)
+    (equal Other1 Suitcase1)))
+
+(query (equal It1 Suitcase1))
+```
+
+Uses WB160, WB241.
+
+## WG176 backpack_smaller
+
+Joe brought his books to school in a suitcase instead of a backpack because the _ was smaller.
+
+**Pronoun:** "_" -- (A) suitcase, (B) backpack.  **Answer:** (B) backpack
+
+```
+(instance Joe Man)
+(instance Books1 Book)
+(instance Suitcase1 Suitcase)
+(instance Backpack1 Backpack)
+;; 'Joe brought his books to school in a suitcase instead of a backpack'.
+(instance Carry1 Carrying)
+(agent Carry1 Joe)
+(patient Carry1 Books1)
+(instrument Carry1 Suitcase1)
+(greaterThanByQuality Suitcase1 Backpack1 UsePreference)
+;; 'because the backpack was smaller'.
+(greaterThanByQuality Other1 It1 CarryingCapacity)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Suitcase1)
+  (equal It1 Backpack1))
+(not
+  (equal Suitcase1 Backpack1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Suitcase1)
+    (equal Other1 Backpack1))
+  (and
+    (equal It1 Backpack1)
+    (equal Other1 Suitcase1)))
+
+(query (equal It1 Backpack1))
+```
+
+Uses WB160, WB241.
+
+## WG177 angela_shallower
+
+Beautiful to Angela means something physical, while it's mental to Emily, so _ is shallower.
+
+**Pronoun:** "_" -- (A) Angela, (B) Emily.  **Answer:** (A) Angela
+
+```
+(instance Angela Woman)
+(instance Emily Woman)
+;; 'Beautiful to Angela means something physical, while it's mental to
+;; Emily'.
+(greaterThanByQuality Angela Emily EmphasisOnLooks)
+;; 'so she is shallower'.
+(greaterThanByQuality She1 Other1 Shallowness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Angela)
+  (equal She1 Emily))
+(not
+  (equal Angela Emily))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Angela)
+    (equal Other1 Emily))
+  (and
+    (equal She1 Emily)
+    (equal Other1 Angela)))
+
+(query (equal She1 Angela))
+```
+
+Uses WB160, WB242.
+
+## WG178 emily_deeper
+
+Beautiful to Angela means something physical, while it's mental to Emily, so _ is deeper.
+
+**Pronoun:** "_" -- (A) Angela, (B) Emily.  **Answer:** (B) Emily
+
+```
+(instance Angela Woman)
+(instance Emily Woman)
+;; 'Beautiful to Angela means something physical, while it's mental to
+;; Emily'.
+(greaterThanByQuality Angela Emily EmphasisOnLooks)
+;; 'so she is deeper'.
+(greaterThanByQuality Other1 She1 Shallowness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Angela)
+  (equal She1 Emily))
+(not
+  (equal Angela Emily))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Angela)
+    (equal Other1 Emily))
+  (and
+    (equal She1 Emily)
+    (equal Other1 Angela)))
+
+(query (equal She1 Emily))
+```
+
+Uses WB160, WB242.
+
+## WG179 oaks_lose_leaves
+
+The pine trees were still green in December, but the oak trees were not, because the _ lose their leaves in fall.
+
+**Pronoun:** "_" -- (A) oak trees, (B) pine trees.  **Answer:** (A) oak trees
+
+```
+;; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,
+;; which is not loaded; the trees are stated as BotanicalTrees.
+(instance Pines1 Group)
+(instance Oaks1 Group)
+(instance PineA BotanicalTree)
+(member PineA Pines1)
+(instance OakA BotanicalTree)
+(member OakA Oaks1)
+;; 'The pine trees were still green in December, but the oak trees were
+;; not'.
+(greaterThanByQuality Pines1 Oaks1 WinterGreenness)
+;; 'because the oak trees lose their leaves in fall'.
+(greaterThanByQuality They1 Other1 AutumnLeafLoss)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Oaks1)
+  (equal They1 Pines1))
+(not
+  (equal Oaks1 Pines1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Oaks1)
+    (equal Other1 Pines1))
+  (and
+    (equal They1 Pines1)
+    (equal Other1 Oaks1)))
+
+(query (equal They1 Oaks1))
+```
+
+Uses WB160, WB243.
+
+## WG180 pines_keep_leaves
+
+The pine trees were still green in December, but the oak trees were not, because the _ keep their leaves in fall.
+
+**Pronoun:** "_" -- (A) oak trees, (B) pine trees.  **Answer:** (B) pine trees
+
+```
+;; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,
+;; which is not loaded; the trees are stated as BotanicalTrees.
+(instance Pines1 Group)
+(instance Oaks1 Group)
+(instance PineA BotanicalTree)
+(member PineA Pines1)
+(instance OakA BotanicalTree)
+(member OakA Oaks1)
+;; 'The pine trees were still green in December, but the oak trees were
+;; not'.
+(greaterThanByQuality Pines1 Oaks1 WinterGreenness)
+;; 'because the pine trees keep their leaves in fall'.
+(greaterThanByQuality Other1 They1 AutumnLeafLoss)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Oaks1)
+  (equal They1 Pines1))
+(not
+  (equal Oaks1 Pines1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Oaks1)
+    (equal Other1 Pines1))
+  (and
+    (equal They1 Pines1)
+    (equal Other1 Oaks1)))
+
+(query (equal They1 Pines1))
+```
+
+Uses WB160, WB243.

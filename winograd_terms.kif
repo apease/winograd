@@ -8170,3 +8170,363 @@ owns is.")
       (possesses ?A ?V)
       (instance ?D Damaging)
       (patient ?D ?V))))
+
+;; ---------------------------------------- WinoGrande batch 9: WG161-WG180
+
+(subclass Bikini Clothing)
+(documentation Bikini EnglishWrittenLanguage "A two-piece &%Clothing worn for
+&%Swimming or on a beach, which leaves the &%Stomach bare.")
+(termFormat EnglishWrittenLanguage Bikini "bikini")
+
+(=>
+  (and
+    (instance ?B Bikini)
+    (wears ?H ?B))
+  (exists (?S)
+    (and
+      (instance ?S Stomach)
+      (part ?S ?H)
+      (not
+        (located ?S ?B)))))
+
+(=>
+  (instance ?B Bikini)
+  (exists (?P1 ?P2)
+    (and
+      (part ?P1 ?B)
+      (part ?P2 ?B)
+      (not
+        (equal ?P1 ?P2))
+      (not
+        (connected ?P1 ?P2)))))
+
+(instance LikingForBikini ComparativeQuality)
+(documentation LikingForBikini EnglishWrittenLanguage "How much one likes to
+wear a &%Bikini.")
+(termFormat EnglishWrittenLanguage LikingForBikini "liking for bikini")
+(relatedInternalConcept LikingForBikini Bikini)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForBikini)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForBikini)
+  (exists (?BIKINI)
+    (and
+      (instance ?BIKINI Bikini)
+      (wants ?A ?BIKINI))))
+
+(instance StomachFlatness ComparativeQuality)
+(documentation StomachFlatness EnglishWrittenLanguage "How flat one's &%Stomach
+is: more of it for a flat stomach than for a fat one.")
+(termFormat EnglishWrittenLanguage StomachFlatness "stomach flatness")
+(relatedInternalConcept StomachFlatness Stomach)
+
+(=>
+  (greaterThanByQuality ?A ?B StomachFlatness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B StomachFlatness)
+  (exists (?S)
+    (and
+      (instance ?S Stomach)
+      (part ?S ?A))))
+
+(instance AnimalRightsConcern ComparativeQuality)
+(documentation AnimalRightsConcern EnglishWrittenLanguage "How much one cares
+that &%Animals not be harmed or killed for human use.")
+(termFormat EnglishWrittenLanguage AnimalRightsConcern "animal rights concern")
+(relatedInternalConcept AnimalRightsConcern Animal)
+
+(=>
+  (greaterThanByQuality ?A ?B AnimalRightsConcern)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B AnimalRightsConcern)
+  (not
+    (exists (?K ?X)
+      (and
+        (instance ?K Killing)
+        (agent ?K ?A)
+        (patient ?K ?X)
+        (instance ?X Animal)))))
+
+(instance LikingForLeather ComparativeQuality)
+(documentation LikingForLeather EnglishWrittenLanguage "How much one likes
+&%Leather and things made of it.")
+(termFormat EnglishWrittenLanguage LikingForLeather "liking for leather")
+(relatedInternalConcept LikingForLeather Leather)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForLeather)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForLeather)
+  (exists (?L)
+    (and
+      (instance ?L Leather)
+      (wants ?A ?L))))
+
+(instance VisitUrgency ComparativeQuality)
+(documentation VisitUrgency EnglishWrittenLanguage "How soon one goes to a
+place, of the places one must go to.")
+(termFormat EnglishWrittenLanguage VisitUrgency "visit urgency")
+(relatedInternalConcept VisitUrgency Translocation)
+
+(=>
+  (greaterThanByQuality ?A ?B VisitUrgency)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (instance ?A Object)
+    (instance ?B Object)
+    (instance ?GA Translocation)
+    (destination ?GA ?A)
+    (instance ?GB Translocation)
+    (destination ?GB ?B)
+    (agent ?GA ?P)
+    (agent ?GB ?P)
+    (earlier
+      (WhenFn ?GA)
+      (WhenFn ?GB)))
+  (greaterThanByQuality ?A ?B VisitUrgency))
+
+(instance SupplyOfWanted ComparativeQuality)
+(documentation SupplyOfWanted EnglishWrittenLanguage "How much a place has of
+what someone wants from it.")
+(termFormat EnglishWrittenLanguage SupplyOfWanted "supply of wanted")
+(relatedInternalConcept SupplyOfWanted wants)
+
+(=>
+  (greaterThanByQuality ?A ?B SupplyOfWanted)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B SupplyOfWanted)
+  (exists (?X ?P)
+    (and
+      (located ?X ?A)
+      (wants ?P ?X))))
+
+(instance LongTermWeightControl ComparativeQuality)
+(documentation LongTermWeightControl EnglishWrittenLanguage "How well one keeps
+one's weight off over a long time.")
+(termFormat EnglishWrittenLanguage LongTermWeightControl "long term weight control")
+(relatedInternalConcept LongTermWeightControl Diet)
+
+(=>
+  (greaterThanByQuality ?A ?B LongTermWeightControl)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LongTermWeightControl)
+  (exists (?W)
+    (weight ?A ?W)))
+
+(instance DietSustainability ComparativeQuality)
+(documentation DietSustainability EnglishWrittenLanguage "How well a &%Diet one
+follows can be kept up for a long time: less of it for a crash diet than for a
+healthy one.")
+(termFormat EnglishWrittenLanguage DietSustainability "diet sustainability")
+(relatedInternalConcept DietSustainability Diet)
+
+(=>
+  (greaterThanByQuality ?A ?B DietSustainability)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B DietSustainability)
+  (exists (?D ?P)
+    (and
+      (instance ?D Diet)
+      (agent ?P ?A)
+      (realization ?P ?D))))
+
+(instance Fearfulness ComparativeQuality)
+(documentation Fearfulness EnglishWrittenLanguage "How readily one feels
+&%Fear.")
+(termFormat EnglishWrittenLanguage Fearfulness "fearfulness")
+(relatedInternalConcept Fearfulness Fear)
+
+(=>
+  (greaterThanByQuality ?A ?B Fearfulness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B Fearfulness)
+  (exists (?T)
+    (holdsDuring ?T
+      (attribute ?A Fear))))
+
+(instance MentalStrength ComparativeQuality)
+(documentation MentalStrength EnglishWrittenLanguage "How strong and powerful
+one's mind is, as in facing what is frightening.")
+(termFormat EnglishWrittenLanguage MentalStrength "mental strength")
+(relatedInternalConcept MentalStrength Fear)
+
+(=>
+  (greaterThanByQuality ?A ?B MentalStrength)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B MentalStrength)
+  (not
+    (greaterThanByQuality ?A ?B Fearfulness)))
+
+(instance Abrasiveness ComparativeQuality)
+(documentation Abrasiveness EnglishWrittenLanguage "How rough a surface is, so
+that it wears down what rubs on it: the contrary of smooth.")
+(termFormat EnglishWrittenLanguage Abrasiveness "abrasiveness")
+(relatedInternalConcept Abrasiveness Rough)
+
+(=>
+  (greaterThanByQuality ?A ?B Abrasiveness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (instance ?A Object)
+    (instance ?B Object)
+    (attribute ?A Rough)
+    (attribute ?B Smooth))
+  (greaterThanByQuality ?A ?B Abrasiveness))
+
+(instance HarmToRubber ComparativeQuality)
+(documentation HarmToRubber EnglishWrittenLanguage "How much a thing that
+&%Rubber comes up against damages or breaks it.")
+(termFormat EnglishWrittenLanguage HarmToRubber "harm to rubber")
+(relatedInternalConcept HarmToRubber Rubber)
+
+(=>
+  (greaterThanByQuality ?A ?B HarmToRubber)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B HarmToRubber)
+  (exists (?R ?D)
+    (and
+      (instance ?R Rubber)
+      (instance ?D Damaging)
+      (patient ?D ?R))))
+
+(instance CarryingCapacity ComparativeQuality)
+(documentation CarryingCapacity EnglishWrittenLanguage "How much a &%Container
+can hold and carry.")
+(termFormat EnglishWrittenLanguage CarryingCapacity "carrying capacity")
+(relatedInternalConcept CarryingCapacity capacity)
+
+(=>
+  (greaterThanByQuality ?A ?B CarryingCapacity)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (instance ?A Object)
+    (instance ?B Object)
+    (capacity ?A ?CA)
+    (capacity ?B ?CB)
+    (greaterThan ?CA ?CB))
+  (greaterThanByQuality ?A ?B CarryingCapacity))
+
+(instance EmphasisOnLooks ComparativeQuality)
+(documentation EmphasisOnLooks EnglishWrittenLanguage "How much what one finds
+beautiful is a matter of the body, and how little a matter of the mind.")
+(termFormat EnglishWrittenLanguage EmphasisOnLooks "emphasis on looks")
+(relatedInternalConcept EmphasisOnLooks Shallowness)
+
+(=>
+  (greaterThanByQuality ?A ?B EmphasisOnLooks)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B EmphasisOnLooks)
+  (not
+    (greaterThanByQuality ?B ?A EmphasisOnLooks)))
+
+(instance Shallowness ComparativeQuality)
+(documentation Shallowness EnglishWrittenLanguage "How little depth one's
+judgments and feelings have: the contrary of being deep.")
+(termFormat EnglishWrittenLanguage Shallowness "shallowness")
+(relatedInternalConcept Shallowness Humility)
+
+(=>
+  (greaterThanByQuality ?A ?B Shallowness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B Shallowness)
+  (not
+    (greaterThanByQuality ?B ?A Shallowness)))
+
+(instance WinterGreenness ComparativeQuality)
+(documentation WinterGreenness EnglishWrittenLanguage "How green a plant stays
+in winter.")
+(termFormat EnglishWrittenLanguage WinterGreenness "winter greenness")
+(relatedInternalConcept WinterGreenness Green)
+
+(=>
+  (greaterThanByQuality ?A ?B WinterGreenness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B WinterGreenness)
+  (exists (?L)
+    (and
+      (instance ?L PlantLeaf)
+      (part ?L ?A))))
+
+(instance AutumnLeafLoss ComparativeQuality)
+(documentation AutumnLeafLoss EnglishWrittenLanguage "How much a plant loses its
+leaves in fall.")
+(termFormat EnglishWrittenLanguage AutumnLeafLoss "autumn leaf loss")
+(relatedInternalConcept AutumnLeafLoss PlantLeaf)
+
+(=>
+  (greaterThanByQuality ?A ?B AutumnLeafLoss)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B AutumnLeafLoss)
+  (exists (?L)
+    (and
+      (instance ?L PlantLeaf)
+      (part ?L ?A))))
