@@ -994,6 +994,47 @@ already one of E's unreliable tests (see Next steps); Vampire proves it.
   qualities, each with axioms covering its documentation.  "Scolded" is
   SUMO's `ExpressingDisapproval`.
 
+**Batch 8 (WG141-WG160, pairs 71-80).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 3/20 | 3/20 |
+| with WB226-WB233 | 20/20 | 20/20 |
+
+SUPr proves 2/20 (WG142, WG159).  No control is proved, and every Vampire and
+E proof uses its conjecture.  All 421 earlier tests were rerun with the new
+background, along with the 81 earlier controls that use a predicate, attribute
+or class of the new rules and terms.  None of them is proved.  Every test still
+proves on Vampire but for WSC027/028.  On E, beyond the known WSC027/028,
+WG036, WSC034, WG070 and (since batch 7) WSC133, five more timed out under the
+six-way load.  Run alone, WSC017 (12 s), WSC269 and WSC270 (9 s each) prove as
+fast as before, and WSC239 proves in 41 s, against 11 s with the batch 7
+files.
+
+* The baseline proves WG147/148 (a jeweled pin too huge for a belly piercing,
+  or a piercing too tiny for the pin), which are WSC285's trophy and suitcase
+  (WB03, WB04, WB05), and WG145: the new quality `FeatureNovelty` already says
+  that what has more new features is not the older.  WG153/154 (a passport
+  that fits in a purse because it is small, or because the purse is big)
+  reuse batch 6's WB215.
+* WB160 carries 11 of the 20, with correlation facts WB226 and WB228-WB232;
+  WB228 reuses the `Oldness` of WB181.  WG142 ("the stores used posters
+  instead of flyers, but the cost of distribution for the flyers was
+  cheaper") is a "but" sentence for WB204, with WB226.
+* The specific rules: one who offers a position at an organization works for
+  it, and one who accepts a position at an organization does not work there
+  yet (WB227); and a treatment fails because what is used is too mild, or
+  because what it is used on is too straight (WB233).
+* The first WB233 proved the WG160 control.  It said that what is too straight
+  is the treatment's patient, but SUMO's `instrument` is a subrelation of
+  `patient`, so the conditioner was a patient too and became equal to the
+  hair.  The rule now says that what is too straight is a patient and not the
+  instrument.
+* SUMO's `Poster` is in Media.kif, which is not loaded; the posters are
+  stated as the `PrintedSheet` and `DisplayArtifact` a `Poster` is.
+* New terms: `Flyer`, `Purse`, `HairConditioner`, `Curly`, `Straight`, `Mild`
+  and 12 comparative qualities, each with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
@@ -1003,4 +1044,4 @@ already one of E's unreliable tests (see Next steps); Vampire proves it.
   stated as strict; WB204's "but" sentences show they are defeasible.  In
   the first ten pairs of the second block, none of the 37 earlier correlation
   facts recurred, but one new one (WB209) served two pairs.
-* Formalize pairs 71-100 (WG141-WG200) of the second block.
+* Formalize pairs 81-100 (WG161-WG200) of the second block.

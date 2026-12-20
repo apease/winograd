@@ -7840,3 +7840,333 @@ balm on one's lips.")
     (and
       (instance ?L Lip)
       (part ?L ?A))))
+
+;; ---------------------------------------- WinoGrande batch 8: WG141-WG160
+
+(subclass Flyer PrintedSheet)
+(documentation Flyer EnglishWrittenLanguage "A small &%PrintedSheet handed out
+to many people, as to advertise something.")
+(termFormat EnglishWrittenLanguage Flyer "flyer")
+(relatedInternalConcept Flyer Advertising)
+
+(=>
+  (instance ?F Flyer)
+  (hasPurpose ?F
+    (exists (?D)
+      (and
+        (instance ?D Disseminating)
+        (patient ?D ?F)))))
+
+(=>
+  (instance ?F Flyer)
+  (capability Disseminating patient ?F))
+
+(subclass Purse Bag)
+(documentation Purse EnglishWrittenLanguage "A small &%Bag for carrying
+&%Currency and other personal things.")
+(termFormat EnglishWrittenLanguage Purse "purse")
+
+(=>
+  (instance ?P Purse)
+  (hasPurpose ?P
+    (exists (?C)
+      (and
+        (instance ?C Currency)
+        (contains ?P ?C)))))
+
+(=>
+  (instance ?P Purse)
+  (capability Carrying instrument ?P))
+
+(subclass HairConditioner Mixture)
+(documentation HairConditioner EnglishWrittenLanguage "A &%Mixture put on &%Hair
+to change how it feels or looks, as to make it soft or &%Curly.")
+(termFormat EnglishWrittenLanguage HairConditioner "hair conditioner")
+
+(=>
+  (instance ?C HairConditioner)
+  (hasPurpose ?C
+    (exists (?P ?H)
+      (and
+        (instance ?H Hair)
+        (patient ?P ?H)
+        (instrument ?P ?C)))))
+
+(=>
+  (instance ?C HairConditioner)
+  (capability IntentionalProcess instrument ?C))
+
+(instance Curly ShapeAttribute)
+(documentation Curly EnglishWrittenLanguage "Of &%Hair or the like: forming
+curls, so that it is &%Wavy.  The contrary of &%Straight.")
+(termFormat EnglishWrittenLanguage Curly "curly")
+(contraryAttribute Curly Straight)
+
+(=>
+  (attribute ?X Curly)
+  (not
+    (attribute ?X Straight)))
+
+(=>
+  (attribute ?X Curly)
+  (attribute ?X Wavy))
+
+(instance Straight ShapeAttribute)
+(documentation Straight EnglishWrittenLanguage "Of &%Hair or the like: without
+curls or waves, not &%Wavy.  The contrary of &%Curly.")
+(termFormat EnglishWrittenLanguage Straight "straight")
+
+(=>
+  (attribute ?X Straight)
+  (not
+    (attribute ?X Curly)))
+
+(=>
+  (attribute ?X Straight)
+  (not
+    (attribute ?X Wavy)))
+
+(instance Mild RelationalAttribute)
+(documentation Mild EnglishWrittenLanguage "Of a substance or treatment: weak in
+effect, so that it may fail to bring about the change it is used for.")
+(termFormat EnglishWrittenLanguage Mild "mild")
+(relatedInternalConcept Mild Weak)
+
+(=>
+  (and
+    (attribute ?I Mild)
+    (instrument ?P ?I))
+  (modalAttribute
+    (manner ?P ProcessFailure) Possibility))
+
+(instance UsePreference ComparativeQuality)
+(documentation UsePreference EnglishWrittenLanguage "How much an agent prefers
+to use something over the alternatives.")
+(termFormat EnglishWrittenLanguage UsePreference "use preference")
+(relatedInternalConcept UsePreference prefers)
+
+(=>
+  (greaterThanByQuality ?A ?B UsePreference)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B UsePreference)
+  (exists (?U)
+    (and
+      (instance ?U IntentionalProcess)
+      (instrument ?U ?A))))
+
+(instance DistributionCost ComparativeQuality)
+(documentation DistributionCost EnglishWrittenLanguage "How much it costs in all
+to get something, such as a poster or a a &%Poster or a &%Flyer%Flyer, to the people it is for.")
+(termFormat EnglishWrittenLanguage DistributionCost "distribution cost")
+(relatedInternalConcept DistributionCost Disseminating)
+
+(=>
+  (greaterThanByQuality ?A ?B DistributionCost)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (and
+    (instance ?A Object)
+    (instance ?B Object)
+    (instance ?DA Disseminating)
+    (patient ?DA ?A)
+    (instance ?DB Disseminating)
+    (patient ?DB ?B)
+    (transactionAmount ?DA ?CA)
+    (transactionAmount ?DB ?CB)
+    (greaterThan ?CA ?CB))
+  (greaterThanByQuality ?A ?B DistributionCost))
+
+(instance FeatureNovelty ComparativeQuality)
+(documentation FeatureNovelty EnglishWrittenLanguage "How many new features
+something has.")
+(termFormat EnglishWrittenLanguage FeatureNovelty "feature novelty")
+(relatedInternalConcept FeatureNovelty Oldness)
+
+(=>
+  (greaterThanByQuality ?A ?B FeatureNovelty)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))
+
+(=>
+  (greaterThanByQuality ?A ?B FeatureNovelty)
+  (not
+    (greaterThanByQuality ?A ?B Oldness)))
+
+(instance SentimentalValue ComparativeQuality)
+(documentation SentimentalValue EnglishWrittenLanguage "How much something is
+worth to its owner for the memories it carries rather than for its use.")
+(termFormat EnglishWrittenLanguage SentimentalValue "sentimental value")
+(relatedInternalConcept SentimentalValue possesses)
+
+(=>
+  (greaterThanByQuality ?A ?B SentimentalValue)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B SentimentalValue)
+  (exists (?O)
+    (possesses ?O ?A)))
+
+(instance TimeSwitchedOn ComparativeQuality)
+(documentation TimeSwitchedOn EnglishWrittenLanguage "How much of the time a
+device is switched on: more of it for one that is always &%DeviceOn than for one
+that is always &%DeviceOff.")
+(termFormat EnglishWrittenLanguage TimeSwitchedOn "time switched on")
+(relatedInternalConcept TimeSwitchedOn DeviceOn)
+
+(=>
+  (greaterThanByQuality ?A ?B TimeSwitchedOn)
+  (and
+    (instance ?A Device)
+    (instance ?B Device)))
+
+(=>
+  (and
+    (instance ?A Device)
+    (instance ?B Device)
+    (attribute ?A DeviceOn)
+    (attribute ?B DeviceOff))
+  (greaterThanByQuality ?A ?B TimeSwitchedOn))
+
+(instance BatteryDrain ComparativeQuality)
+(documentation BatteryDrain EnglishWrittenLanguage "How fast the &%Battery of a
+device runs down.")
+(termFormat EnglishWrittenLanguage BatteryDrain "battery drain")
+(relatedInternalConcept BatteryDrain Battery)
+
+(=>
+  (greaterThanByQuality ?A ?B BatteryDrain)
+  (and
+    (instance ?A Device)
+    (instance ?B Device)))
+
+(=>
+  (greaterThanByQuality ?A ?B BatteryDrain)
+  (exists (?BATTERY)
+    (and
+      (instance ?BATTERY Battery)
+      (part ?BATTERY ?A))))
+
+(instance AmountOfPossessions ComparativeQuality)
+(documentation AmountOfPossessions EnglishWrittenLanguage "How many things one
+owns.")
+(termFormat EnglishWrittenLanguage AmountOfPossessions "amount of possessions")
+(relatedInternalConcept AmountOfPossessions possesses)
+
+(=>
+  (greaterThanByQuality ?A ?B AmountOfPossessions)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B AmountOfPossessions)
+  (exists (?X)
+    (possesses ?A ?X)))
+
+(instance NeedForStorage ComparativeQuality)
+(documentation NeedForStorage EnglishWrittenLanguage "How much one needs a
+place, such as a rented shed, to store the things one owns.")
+(termFormat EnglishWrittenLanguage NeedForStorage "need for storage")
+(relatedInternalConcept NeedForStorage Renting)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForStorage)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForStorage)
+  (exists (?X)
+    (possesses ?A ?X)))
+
+(instance VenueLoudness ComparativeQuality)
+(documentation VenueLoudness EnglishWrittenLanguage "How loud a performer sounds
+at a place.")
+(termFormat EnglishWrittenLanguage VenueLoudness "venue loudness")
+(relatedInternalConcept VenueLoudness RadiatingSound)
+
+(=>
+  (greaterThanByQuality ?A ?B VenueLoudness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B VenueLoudness)
+  (exists (?S)
+    (and
+      (instance ?S RadiatingSound)
+      (eventLocated ?S ?A))))
+
+(instance VenuePreference ComparativeQuality)
+(documentation VenuePreference EnglishWrittenLanguage "How much a performer
+likes to perform at a place.")
+(termFormat EnglishWrittenLanguage VenuePreference "venue preference")
+(relatedInternalConcept VenuePreference Performance)
+
+(=>
+  (greaterThanByQuality ?A ?B VenuePreference)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B VenuePreference)
+  (exists (?H ?P)
+    (and
+      (instance ?H Human)
+      (instance ?P Performance)
+      (agent ?P ?H)
+      (eventLocated ?P ?A))))
+
+(instance VehicleSize ComparativeQuality)
+(documentation VehicleSize EnglishWrittenLanguage "How big the &%Vehicle one
+owns is.")
+(termFormat EnglishWrittenLanguage VehicleSize "vehicle size")
+(relatedInternalConcept VehicleSize Vehicle)
+
+(=>
+  (greaterThanByQuality ?A ?B VehicleSize)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B VehicleSize)
+  (exists (?V)
+    (and
+      (instance ?V Vehicle)
+      (possesses ?A ?V))))
+
+(instance VehicleDamage ComparativeQuality)
+(documentation VehicleDamage EnglishWrittenLanguage "How badly damaged the
+&%Vehicle one owns is, as in an accident.")
+(termFormat EnglishWrittenLanguage VehicleDamage "vehicle damage")
+(relatedInternalConcept VehicleDamage Damaging)
+
+(=>
+  (greaterThanByQuality ?A ?B VehicleDamage)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(=>
+  (greaterThanByQuality ?A ?B VehicleDamage)
+  (exists (?V ?D)
+    (and
+      (instance ?V Vehicle)
+      (possesses ?A ?V)
+      (instance ?D Damaging)
+      (patient ?D ?V))))

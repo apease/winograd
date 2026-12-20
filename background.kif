@@ -3217,3 +3217,64 @@
 
 ;; WB225: using lip balm keeps one's lips from darkening.
 (qualityAnticorrelation LipBalmUse LipDarkness)
+
+;; WB226: one prefers to use what costs less to distribute.
+(qualityAnticorrelation UsePreference DistributionCost)
+
+;; WB227: one who offers a position at an organization works for it; one who
+;; accepts a position at an organization does not work for it yet.
+(=>
+  (and
+    (instance ?O Offering)
+    (agent ?O ?A)
+    (refers ?O ?ORG)
+    (instance ?ORG Organization))
+  (employs ?ORG ?A))
+
+(=>
+  (and
+    (instance ?C Accepting)
+    (agent ?C ?A)
+    (refers ?C ?ORG)
+    (instance ?ORG Organization))
+  (not
+    (employs ?ORG ?A)))
+
+;; WB228: the older of two things has fewer new features and more sentimental
+;; value.
+(qualityAnticorrelation Oldness FeatureNovelty)
+
+(qualityCorrelation Oldness SentimentalValue)
+
+;; WB229: a device that is on more drains its battery faster.
+(qualityCorrelation TimeSwitchedOn BatteryDrain)
+
+;; WB230: the more one owns, the more storage one needs.
+(qualityCorrelation AmountOfPossessions NeedForStorage)
+
+;; WB231: a musician prefers the place where the music sounds louder.
+(qualityCorrelation VenueLoudness VenuePreference)
+
+;; WB232: in a collision the smaller vehicle is damaged more.
+(qualityAnticorrelation VehicleSize VehicleDamage)
+
+;; WB233: a treatment fails because what is used is too mild, or because what
+;; it is used on is too straight, and not what is used.  (SUMO's instrument is
+;; a subrelation of patient, so the thing used is a patient too.)
+(=>
+  (and
+    (instance ?P IntentionalProcess)
+    (instrument ?P ?I)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Mild))
+  (equal ?X ?I))
+
+(=>
+  (and
+    (instance ?P IntentionalProcess)
+    (manner ?P ProcessFailure)
+    (reasonAttribute ?P ?X Straight))
+  (and
+    (patient ?P ?X)
+    (not
+      (instrument ?P ?X))))

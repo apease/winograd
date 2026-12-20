@@ -4898,3 +4898,700 @@ Lindsey has dark lips unlike Elena due to _ remembering to put on chapsticks at 
 ```
 
 Uses WB160, WB225.
+
+## WG141 posters_cheaper
+
+The stores used posters instead of flyers, because the overall cost of distribution for the _ was cheaper.
+
+**Pronoun:** "_" -- (A) posters, (B) flyers.  **Answer:** (A) posters
+
+```
+(instance Stores1 Group)
+;; Posters: SUMO's Poster (Media.kif, not loaded) is a PrintedSheet and a
+;; DisplayArtifact.
+(instance Posters1 PrintedSheet)
+(instance Posters1 DisplayArtifact)
+(instance Flyers1 Flyer)
+;; 'The stores used posters instead of flyers'.
+(greaterThanByQuality Posters1 Flyers1 UsePreference)
+;; 'because the overall cost of distribution for the posters was
+;; cheaper'.
+(greaterThanByQuality Other1 They1 DistributionCost)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Posters1)
+  (equal They1 Flyers1))
+(not
+  (equal Posters1 Flyers1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Posters1)
+    (equal Other1 Flyers1))
+  (and
+    (equal They1 Flyers1)
+    (equal Other1 Posters1)))
+
+(query (equal They1 Posters1))
+```
+
+Uses WB160, WB226.
+
+## WG142 flyers_cheaper_but
+
+The stores used posters instead of flyers, but the overall cost of distribution for the _ was cheaper.
+
+**Pronoun:** "_" -- (A) posters, (B) flyers.  **Answer:** (B) flyers
+
+```
+(instance Stores1 Group)
+;; Posters: SUMO's Poster (Media.kif, not loaded) is a PrintedSheet and a
+;; DisplayArtifact.
+(instance Posters1 PrintedSheet)
+(instance Posters1 DisplayArtifact)
+(instance Flyers1 Flyer)
+;; 'The stores used posters instead of flyers'.
+(greaterThanByQuality Posters1 Flyers1 UsePreference)
+;; 'but the overall cost of distribution for the flyers was cheaper':
+;; unexpectedly, the other has the higher cost.
+(unexpectedlyGreaterByQuality Other1 They1 DistributionCost)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Posters1)
+  (equal They1 Flyers1))
+(not
+  (equal Posters1 Flyers1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Posters1)
+    (equal Other1 Flyers1))
+  (and
+    (equal They1 Flyers1)
+    (equal Other1 Posters1)))
+
+(query (equal They1 Flyers1))
+```
+
+Uses WB204, WB226.
+
+## WG143 derrick_offered_position
+
+Derrick really liked working in Human Resources and William wanted to work at the same company, and _ subsequently offered a position.
+
+**Pronoun:** "_" -- (A) Derrick, (B) William.  **Answer:** (A) Derrick
+
+```
+(instance Derrick Man)
+(instance William Man)
+(instance Company1 Corporation)
+;; 'Derrick really liked working in Human Resources and William wanted to work
+;; at the same company'.  employs holds at the time of the story.
+(employs Company1 Derrick)
+(not
+  (employs Company1 William))
+;; 'and he subsequently offered a position'.
+(instance Offer1 Offering)
+(agent Offer1 He1)
+(refers Offer1 Company1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Derrick)
+  (equal He1 William))
+(not
+  (equal Derrick William))
+
+(query (equal He1 Derrick))
+```
+
+Uses WB227.
+
+## WG144 william_accepted_position
+
+Derrick really liked working in Human Resources and William wanted to work at the same company, and _ subsequently accepted a position.
+
+**Pronoun:** "_" -- (A) Derrick, (B) William.  **Answer:** (B) William
+
+```
+(instance Derrick Man)
+(instance William Man)
+(instance Company1 Corporation)
+;; 'Derrick really liked working in Human Resources and William wanted to work
+;; at the same company'.  employs holds at the time of the story.
+(employs Company1 Derrick)
+(not
+  (employs Company1 William))
+;; 'and he subsequently accepted a position'.
+(instance Accept1 Accepting)
+(agent Accept1 He1)
+(refers Accept1 Company1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Derrick)
+  (equal He1 William))
+(not
+  (equal Derrick William))
+
+(query (equal He1 William))
+```
+
+Uses WB227.
+
+## WG145 car_new_features
+
+Bill had complicated feelings about getting a car after his motorcycle died because the _ possessed a lot of new features.
+
+**Pronoun:** "_" -- (A) car, (B) motorcycle.  **Answer:** (A) car
+
+```
+(instance Bill Man)
+(instance Car1 Automobile)
+(instance Motorcycle1 Motorcycle)
+;; 'Bill had complicated feelings about getting a car after his motorcycle
+;; died'.
+(possesses Bill Motorcycle1)
+(attribute Motorcycle1 Broken)
+(instance Get1 Getting)
+(agent Get1 Bill)
+(patient Get1 Car1)
+(greaterThanByQuality Motorcycle1 Car1 Oldness)
+;; 'because the car possessed a lot of new features'.
+(greaterThanByQuality It1 Other1 FeatureNovelty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Car1)
+  (equal It1 Motorcycle1))
+(not
+  (equal Car1 Motorcycle1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Car1)
+    (equal Other1 Motorcycle1))
+  (and
+    (equal It1 Motorcycle1)
+    (equal Other1 Car1)))
+
+(query (equal It1 Car1))
+```
+
+Uses WB160, WB228.
+
+## WG146 motorcycle_sentimental_value
+
+Bill had complicated feelings about getting a car after his motorcycle died because the _ possessed a lot of sentimental value.
+
+**Pronoun:** "_" -- (A) car, (B) motorcycle.  **Answer:** (B) motorcycle
+
+```
+(instance Bill Man)
+(instance Car1 Automobile)
+(instance Motorcycle1 Motorcycle)
+;; 'Bill had complicated feelings about getting a car after his motorcycle
+;; died'.
+(possesses Bill Motorcycle1)
+(attribute Motorcycle1 Broken)
+(instance Get1 Getting)
+(agent Get1 Bill)
+(patient Get1 Car1)
+(greaterThanByQuality Motorcycle1 Car1 Oldness)
+;; 'because the motorcycle possessed a lot of sentimental value'.
+(greaterThanByQuality It1 Other1 SentimentalValue)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Car1)
+  (equal It1 Motorcycle1))
+(not
+  (equal Car1 Motorcycle1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Car1)
+    (equal Other1 Motorcycle1))
+  (and
+    (equal It1 Motorcycle1)
+    (equal Other1 Car1)))
+
+(query (equal It1 Motorcycle1))
+```
+
+Uses WB160, WB228.
+
+## WG147 piercing_too_tiny
+
+The teenager chose a jeweled pin for her belly piercing, but the _ was too tiny.
+
+**Pronoun:** "_" -- (A) piercing, (B) pin.  **Answer:** (A) piercing
+
+```
+(instance Teen1 Woman)
+(instance Belly1 Abdomen)
+(part Belly1 Teen1)
+(instance Piercing1 HoleRegion)
+(hole Piercing1 Belly1)
+(instance Pin1 Pin)
+(instance Pin1 Jewelry)
+;; 'The teenager chose a jeweled pin for her belly piercing, but' it did not
+;; fit.
+(instance Put1 Putting)
+(agent Put1 Teen1)
+(patient Put1 Pin1)
+(destination Put1 Piercing1)
+(manner Put1 ProcessFailure)
+;; 'but the piercing was too tiny'.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Piercing1)
+  (equal It1 Pin1))
+(not
+  (equal Piercing1 Pin1))
+
+(query (equal It1 Piercing1))
+```
+
+Uses WB04, WB05.
+
+## WG148 pin_too_huge
+
+The teenager chose a jeweled pin for her belly piercing, but the _ was too huge.
+
+**Pronoun:** "_" -- (A) piercing, (B) pin.  **Answer:** (B) pin
+
+```
+(instance Teen1 Woman)
+(instance Belly1 Abdomen)
+(part Belly1 Teen1)
+(instance Piercing1 HoleRegion)
+(hole Piercing1 Belly1)
+(instance Pin1 Pin)
+(instance Pin1 Jewelry)
+;; 'The teenager chose a jeweled pin for her belly piercing, but' it did not
+;; fit.
+(instance Put1 Putting)
+(agent Put1 Teen1)
+(patient Put1 Pin1)
+(destination Put1 Piercing1)
+(manner Put1 ProcessFailure)
+;; 'but the pin was too huge'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Piercing1)
+  (equal It1 Pin1))
+(not
+  (equal Piercing1 Pin1))
+
+(query (equal It1 Pin1))
+```
+
+Uses WB03, WB05.
+
+## WG149 phone_always_on
+
+The battery of the the phone died faster than the laptop battery, because the _ was always on.
+
+**Pronoun:** "_" -- (A) phone, (B) laptop.  **Answer:** (A) phone
+
+```
+(instance Phone1 MobileCellPhone)
+(instance Laptop1 Laptop)
+;; 'The battery of the phone died faster than the laptop battery'.
+(greaterThanByQuality Phone1 Laptop1 BatteryDrain)
+;; 'because the phone was always on'.
+(greaterThanByQuality It1 Other1 TimeSwitchedOn)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Phone1)
+  (equal It1 Laptop1))
+(not
+  (equal Phone1 Laptop1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Phone1)
+    (equal Other1 Laptop1))
+  (and
+    (equal It1 Laptop1)
+    (equal Other1 Phone1)))
+
+(query (equal It1 Phone1))
+```
+
+Uses WB160, WB229.
+
+## WG150 laptop_always_off
+
+The battery of the the phone died faster than the laptop battery, because the _ was always off.
+
+**Pronoun:** "_" -- (A) phone, (B) laptop.  **Answer:** (B) laptop
+
+```
+(instance Phone1 MobileCellPhone)
+(instance Laptop1 Laptop)
+;; 'The battery of the phone died faster than the laptop battery'.
+(greaterThanByQuality Phone1 Laptop1 BatteryDrain)
+;; 'because the laptop was always off'.
+(greaterThanByQuality Other1 It1 TimeSwitchedOn)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Phone1)
+  (equal It1 Laptop1))
+(not
+  (equal Phone1 Laptop1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Phone1)
+    (equal Other1 Laptop1))
+  (and
+    (equal It1 Laptop1)
+    (equal Other1 Phone1)))
+
+(query (equal It1 Laptop1))
+```
+
+Uses WB160, WB229.
+
+## WG151 joel_rents_shed
+
+Joel had many extra possesions while Neil didn't, so _ had to rent a storage shed.
+
+**Pronoun:** "_" -- (A) Joel, (B) Neil.  **Answer:** (A) Joel
+
+```
+(instance Joel Man)
+(instance Neil Man)
+;; 'Joel had many extra possessions while Neil didn't'.
+(greaterThanByQuality Joel Neil AmountOfPossessions)
+;; 'so he had to rent a storage shed'.
+(greaterThanByQuality He1 Other1 NeedForStorage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Joel)
+  (equal He1 Neil))
+(not
+  (equal Joel Neil))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Joel)
+    (equal Other1 Neil))
+  (and
+    (equal He1 Neil)
+    (equal Other1 Joel)))
+
+(query (equal He1 Joel))
+```
+
+Uses WB160, WB230.
+
+## WG152 neil_no_shed
+
+Joel had many extra possesions while Neil didn't, so _ didn't have to rent a storage shed.
+
+**Pronoun:** "_" -- (A) Joel, (B) Neil.  **Answer:** (B) Neil
+
+```
+(instance Joel Man)
+(instance Neil Man)
+;; 'Joel had many extra possessions while Neil didn't'.
+(greaterThanByQuality Joel Neil AmountOfPossessions)
+;; 'so he didn't have to rent a storage shed'.
+(greaterThanByQuality Other1 He1 NeedForStorage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Joel)
+  (equal He1 Neil))
+(not
+  (equal Joel Neil))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Joel)
+    (equal Other1 Neil))
+  (and
+    (equal He1 Neil)
+    (equal Other1 Joel)))
+
+(query (equal He1 Neil))
+```
+
+Uses WB160, WB230.
+
+## WG153 passport_that_small
+
+James passport was kept inside the purse. He never knew the _ is that small.
+
+**Pronoun:** "_" -- (A) passport, (B) purse.  **Answer:** (A) passport
+
+```
+(instance James Man)
+(instance Passport1 Passport)
+(instance Purse1 Purse)
+(possesses James Passport1)
+;; 'James' passport was kept inside the purse'.
+(instance Put1 Putting)
+(patient Put1 Passport1)
+(destination Put1 Purse1)
+(manner Put1 ProcessSuccess)
+;; 'He never knew the passport is that small': it fits because it is
+;; small.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Passport1)
+  (equal It1 Purse1))
+(not
+  (equal Passport1 Purse1))
+
+(query (equal It1 Passport1))
+```
+
+Uses WB05, WB215.
+
+## WG154 purse_that_big
+
+James passport was kept inside the purse. He never knew the _ is that big.
+
+**Pronoun:** "_" -- (A) passport, (B) purse.  **Answer:** (B) purse
+
+```
+(instance James Man)
+(instance Passport1 Passport)
+(instance Purse1 Purse)
+(possesses James Passport1)
+;; 'James' passport was kept inside the purse'.
+(instance Put1 Putting)
+(patient Put1 Passport1)
+(destination Put1 Purse1)
+(manner Put1 ProcessSuccess)
+;; 'He never knew the purse is that big'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Passport1)
+  (equal It1 Purse1))
+(not
+  (equal Passport1 Purse1))
+
+(query (equal It1 Purse1))
+```
+
+Uses WB05, WB215.
+
+## WG155 louder_at_auditorium
+
+The musician liked playing at the auditorium more than at the park because he sounded louder at the _ .
+
+**Pronoun:** "_" -- (A) auditorium, (B) park.  **Answer:** (A) auditorium
+
+```
+(instance Musician1 Human)
+(attribute Musician1 Musician)
+(instance Auditorium1 Auditorium)
+(instance Park1 PublicPark)
+;; 'The musician liked playing at the auditorium more than at the park'.
+(greaterThanByQuality Auditorium1 Park1 VenuePreference)
+;; 'because he sounded louder at the auditorium'.
+(greaterThanByQuality It1 Other1 VenueLoudness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Auditorium1)
+  (equal It1 Park1))
+(not
+  (equal Auditorium1 Park1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Auditorium1)
+    (equal Other1 Park1))
+  (and
+    (equal It1 Park1)
+    (equal Other1 Auditorium1)))
+
+(query (equal It1 Auditorium1))
+```
+
+Uses WB160, WB231.
+
+## WG156 quieter_at_park
+
+The musician liked playing at the auditorium more than at the park because he sounded quieter at the _ .
+
+**Pronoun:** "_" -- (A) auditorium, (B) park.  **Answer:** (B) park
+
+```
+(instance Musician1 Human)
+(attribute Musician1 Musician)
+(instance Auditorium1 Auditorium)
+(instance Park1 PublicPark)
+;; 'The musician liked playing at the auditorium more than at the park'.
+(greaterThanByQuality Auditorium1 Park1 VenuePreference)
+;; 'because he sounded quieter at the park'.
+(greaterThanByQuality Other1 It1 VenueLoudness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Auditorium1)
+  (equal It1 Park1))
+(not
+  (equal Auditorium1 Park1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Auditorium1)
+    (equal Other1 Park1))
+  (and
+    (equal It1 Park1)
+    (equal Other1 Auditorium1)))
+
+(query (equal It1 Park1))
+```
+
+Uses WB160, WB231.
+
+## WG157 nelson_smaller_vehicle
+
+In the accident the vehicle of Nelson received more damage than that of Justin, since _ vehicle was smaller.
+
+**Pronoun:** "_" -- (A) Nelson, (B) Justin.  **Answer:** (A) Nelson
+
+```
+(instance Nelson Man)
+(instance Justin Man)
+(instance Car1 Automobile)
+(possesses Nelson Car1)
+(instance Car2 Automobile)
+(possesses Justin Car2)
+;; 'In the accident the vehicle of Nelson received more damage than that of
+;; Justin'.
+(instance Accident1 TrafficAccident)
+(patient Accident1 Car1)
+(patient Accident1 Car2)
+(greaterThanByQuality Nelson Justin VehicleDamage)
+;; 'since his vehicle was smaller'.
+(greaterThanByQuality Other1 He1 VehicleSize)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Nelson)
+  (equal He1 Justin))
+(not
+  (equal Nelson Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Nelson)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Nelson)))
+
+(query (equal He1 Nelson))
+```
+
+Uses WB160, WB232.
+
+## WG158 justin_bigger_vehicle
+
+In the accident the vehicle of Nelson received more damage than that of Justin, since _ vehicle was bigger.
+
+**Pronoun:** "_" -- (A) Nelson, (B) Justin.  **Answer:** (B) Justin
+
+```
+(instance Nelson Man)
+(instance Justin Man)
+(instance Car1 Automobile)
+(possesses Nelson Car1)
+(instance Car2 Automobile)
+(possesses Justin Car2)
+;; 'In the accident the vehicle of Nelson received more damage than that of
+;; Justin'.
+(instance Accident1 TrafficAccident)
+(patient Accident1 Car1)
+(patient Accident1 Car2)
+(greaterThanByQuality Nelson Justin VehicleDamage)
+;; 'since his vehicle was bigger'.
+(greaterThanByQuality He1 Other1 VehicleSize)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Nelson)
+  (equal He1 Justin))
+(not
+  (equal Nelson Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Nelson)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Nelson)))
+
+(query (equal He1 Justin))
+```
+
+Uses WB160, WB232.
+
+## WG159 conditioner_too_mild
+
+Sandra tried out a new conditioner for her hair that makes it curly, but was upset with the results because the _ was too mild.
+
+**Pronoun:** "_" -- (A) conditioner, (B) hair.  **Answer:** (A) conditioner
+
+```
+(instance Sandra Woman)
+(instance Hair1 Hair)
+(part Hair1 Sandra)
+(instance Conditioner1 HairConditioner)
+;; 'Sandra tried out a new conditioner for her hair that makes it curly, but
+;; was upset with the results'.
+(instance Try1 IntentionalProcess)
+(agent Try1 Sandra)
+(instrument Try1 Conditioner1)
+(patient Try1 Hair1)
+(manner Try1 ProcessFailure)
+;; 'because the conditioner was too mild'.
+(reasonAttribute Try1 It1 Mild)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Conditioner1)
+  (equal It1 Hair1))
+(not
+  (equal Conditioner1 Hair1))
+
+(query (equal It1 Conditioner1))
+```
+
+Uses WB233.
+
+## WG160 hair_too_straight
+
+Sandra tried out a new conditioner for her hair that makes it curly, but was upset with the results because the _ was too straight.
+
+**Pronoun:** "_" -- (A) conditioner, (B) hair.  **Answer:** (B) hair
+
+```
+(instance Sandra Woman)
+(instance Hair1 Hair)
+(part Hair1 Sandra)
+(instance Conditioner1 HairConditioner)
+;; 'Sandra tried out a new conditioner for her hair that makes it curly, but
+;; was upset with the results'.
+(instance Try1 IntentionalProcess)
+(agent Try1 Sandra)
+(instrument Try1 Conditioner1)
+(patient Try1 Hair1)
+(manner Try1 ProcessFailure)
+;; 'because the hair was too straight'.
+(reasonAttribute Try1 It1 Straight)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Conditioner1)
+  (equal It1 Hair1))
+(not
+  (equal Conditioner1 Hair1))
+
+(query (equal It1 Hair1))
+```
+
+Uses WB233.
