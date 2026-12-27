@@ -133,7 +133,7 @@ VIRUS = ["(instance Clothes1 Clothing)", "(instance Walls1 Wall)",
          ";; 'The virus stuck to the clothes better than it stuck to the walls'.",
          "(greaterThanByQuality Clothes1 Walls1 VirusAdhesion)"]
 
-HEARTBREAK = ["(instance Girl1 Girl)", "(instance Leslie Man)", "(instance Kenneth Man)",
+HEARTBREAK = ["(instance Girl1 Woman)", "(attribute Girl1 Girl)", "(instance Leslie Man)", "(instance Kenneth Man)",
               ";; 'The girl broke Leslie's heart but not Kenneth's'.",
               "(greaterThanByQuality Leslie Kenneth Heartbreak)"]
 
@@ -263,7 +263,7 @@ DUSTING = ["(instance Jan Woman)", "(instance Fan1 ElectricFan)", "(instance Dre
 
 CLOTHES = ["(instance Tanya Woman)", "(instance Samantha Woman)",
            ";; 'Tanya was an adult while Samantha was young and still had room to grow'.",
-           "(instance Tanya HumanAdult)", "(instance Samantha HumanChild)",
+           "(attribute Tanya HumanAdult)", "(attribute Samantha HumanChild)",
            "(greaterThanByQuality Tanya Samantha Oldness)",
            "(instance Clothes2 Clothing)"]
 
@@ -464,7 +464,7 @@ PASSPORT = ["(instance James Man)", "(instance Passport1 Passport)", "(instance 
             "(manner Put1 ProcessSuccess)"]
 
 VENUES = ["(instance Musician1 Human)", "(attribute Musician1 Musician)",
-          "(instance Auditorium1 Auditorium)", "(instance Park1 PublicPark)",
+          "(instance Auditorium1 Auditorium)", "(instance Park1 Park)", "(attribute Park1 PublicPark)",
           ";; 'The musician liked playing at the auditorium more than at the park'.",
           "(greaterThanByQuality Auditorium1 Park1 VenuePreference)"]
 
@@ -670,7 +670,7 @@ HIKE = ["(instance Hikers1 GroupOfPeople)", "(instance Food1 Food)",
         "(instance Water1 DrinkingWater)", "(possesses Hikers1 Food1)",
         "(possesses Hikers1 Water1)"]
 
-CILANTRO = ["(instance Garden1 Garden)", "(instance Store1 RetailStore)",
+CILANTRO = ["(instance Garden1 LandArea)", "(attribute Garden1 Garden)", "(instance Store1 RetailStore)",
             ";; 'You can grow cilantro in a garden or buy it at the store'.",
             "(instance Cilantro1 Cilantro)", "(located Cilantro1 Garden1)",
             "(instance Cilantro2 Cilantro)", "(instance Buy1 Buying)", "(patient Buy1 Cilantro2)",
@@ -714,6 +714,59 @@ HOMEWORK = ["(instance Teacher1 Human)", "(attribute Teacher1 Teacher)",
             "(instance Elena Woman)", "(instance Tanya Woman)",
             ";; 'Elena played games the night before and Tanya did not'.",
             "(greaterThanByQuality Elena Tanya GamePlayingTime)"]
+
+GIFT = ["(instance Craig Man)", "(instance Eric Man)", "(instance Table1 Table)",
+        ";; 'Craig gifted Eric a new picnic table'.",
+        "(instance Give1 Giving)", "(agent Give1 Craig)", "(destination Give1 Eric)",
+        "(patient Give1 Table1)", "(instance Money1 Currency)"]
+
+UPGRADE = ["(instance Software1 ComputerProgram)", "(instance Computer1 Computer)",
+           ";; 'The Windows software attempted to install the upgrades onto the",
+           ";; computer, but' the installation failed.",
+           "(instance Install1 SoftwareUpgrading)", "(programRunning Install1 Software1)",
+           "(patient Install1 Computer1)", "(manner Install1 ProcessFailure)"]
+
+SPOILED = ["(instance Hunter Man)", "(instance Brett Man)",
+           ";; 'The food that Hunter ate was spoiled but not that of Brett'.",
+           "(greaterThanByQuality Hunter Brett OwnFoodSpoilage)"]
+
+FACE = ["(instance Speaker1 Human)", "(instance Bar1 Tavern)", "(instance Gym1 ExerciseCenter)",
+        ";; 'My face was more familiar at the bar than the gym'.",
+        "(greaterThanByQuality Bar1 Gym1 FaceFamiliarity)"]
+
+OLIVEOIL = ["(instance Megan Woman)", "(instance Felicia Woman)", "(instance Oil1 OliveOil)",
+            ";; 'Megan picked up some olive oil for Felicia'.",
+            "(instance Get1 Getting)", "(agent Get1 Megan)", "(patient Get1 Oil1)",
+            "(destination Get1 Felicia)"]
+
+RENT = ["(instance Brett Man)", "(instance Jason Man)", "(instance Apartment1 ApartmentUnit)",
+        ";; 'The apartment Brett rented was owned by Jason'.",
+        "(possesses Jason Apartment1)",
+        "(instance Rent1 Renting)", "(agent Rent1 Brett)", "(patient Rent1 Apartment1)",
+        ";; 'the rent for the apartment each month': a payment the renting causes.",
+        "(instance Pay1 FinancialTransaction)", "(causes Rent1 Pay1)"]
+
+CHARCOAL = ["(instance Jen Woman)", "(instance Mask1 Mask)", "(instance Paste1 Toothpaste)",
+            ";; 'Jen made charcoal to use as a mask and as toothpaste'.",
+            "(instance Skin1 Skin)", "(part Skin1 Jen)", "(instance Teeth1 Tooth)",
+            "(part Teeth1 Jen)",
+            "(instance Use1 Coloring)", "(agent Use1 Jen)"]
+
+ARROW = ["(instance Arrow1 ArrowProjectile)", "(instance Bark1 TreeBark)",
+         "(instance Stone1 Rock)",
+         ";; 'The arrow stuck to the bark but not the stone'.",
+         "(greaterThanByQuality Bark1 Stone1 Penetrability)"]
+
+LOTION = ["(instance Craig Man)", "(instance Hunter Man)",
+          ";; 'Craig had problems with dry skin but not Hunter'.",
+          "(greaterThanByQuality Hunter Craig SkinHealth)"]
+
+CABLE = ["(instance Man1 Man)",
+         ";; Cable television and an internet connection, as communication systems.",
+         "(instance Cable1 CommunicationSystem)", "(instance Internet1 CommunicationSystem)",
+         ";; 'The installation process was simpler for the cable over the internet'",
+         ";; (for the man who installed them).",
+         "(greaterThanByQuality Cable1 Internet1 InstallationEase)"]
 
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
@@ -1149,7 +1202,7 @@ PROBLEMS = [
       other=True),
     P(117, "kyle_to_yellowstone", "He1", ["Kyle", "Justin"],
       TRAVEL + [";; 'He booked a trip to Yellowstone Park'.",
-                "(instance Yellowstone1 PublicPark)",
+                "(instance Yellowstone1 Park)", "(attribute Yellowstone1 PublicPark)",
                 "(instance Reserve1 Reserving)", "(agent Reserve1 He1)",
                 "(destination Reserve1 Yellowstone1)",
                 "(greaterThanByQuality He1 Other1 InterestInWildernessTrip)"], ["WB160", "WB217"],
@@ -1633,4 +1686,76 @@ PROBLEMS = [
       HOMEWORK + [";; 'so she got an A'.",
                   "(greaterThanByQuality She1 Other1 HomeworkGrade)"], ["WB160", "WB273"],
       other=True),
+    P(241, "craig_borrowed_money", "He1", ["Craig", "Eric"],
+      GIFT + [";; 'because he borrowed some money a while ago'.",
+              "(instance Borrow1 Borrowing)", "(agent Borrow1 He1)", "(patient Borrow1 Money1)",
+              "(causes Borrow1 Give1)"], ["WB274"]),
+    P(242, "eric_lent_money", "He1", ["Craig", "Eric"],
+      GIFT + [";; 'because he lent him some money a while ago'.",
+              "(instance Lend1 Lending)", "(agent Lend1 He1)", "(destination Lend1 Craig)",
+              "(patient Lend1 Money1)", "(causes Lend1 Give1)"], ["WB274"]),
+    P(243, "software_exceeded_capacity", "It1", ["Software1", "Computer1"],
+      UPGRADE + [";; 'the software exceeded data capacity': it was too large.",
+                 "(reasonAttribute Install1 It1 Large)"], ["WB275"]),
+    P(244, "computer_outdated", "It1", ["Software1", "Computer1"],
+      UPGRADE + [";; 'the computer was outdated'.",
+                 "(reasonAttribute Install1 It1 Outdated)"], ["WB275"]),
+    P(245, "hunter_left_food_outside", "He1", ["Hunter", "Brett"],
+      SPOILED + [";; 'because he left his food outside'.",
+                 "(greaterThanByQuality He1 Other1 FoodLeftOutside)"], ["WB160", "WB276"],
+      other=True),
+    P(246, "brett_food_in_fridge", "He1", ["Hunter", "Brett"],
+      SPOILED + [";; 'because he left his food in the fridge'.",
+                 "(greaterThanByQuality He1 Other1 FoodRefrigeration)"], ["WB160", "WB276"],
+      other=True),
+    P(247, "went_to_bar_often", "It1", ["Bar1", "Gym1"],
+      FACE + [";; 'because I went to the bar several times a week'.",
+              "(greaterThanByQuality It1 Other1 VisitFrequency)"], ["WB160", "WB277"],
+      other=True),
+    P(248, "went_to_gym_rarely", "It1", ["Bar1", "Gym1"],
+      FACE + [";; 'because I went to the gym very rarely'.",
+              "(greaterThanByQuality Other1 It1 VisitFrequency)"], ["WB160", "WB277"],
+      other=True),
+    P(249, "megan_hated_to_cook", "She1", ["Megan", "Felicia"],
+      OLIVEOIL + [";; 'because she hated to cook but loved to eat'.",
+                  "(greaterThanByQuality Other1 She1 LikingForCooking)"], ["WB278"],
+      other=True),
+    P(250, "felicia_loved_to_cook", "She1", ["Megan", "Felicia"],
+      OLIVEOIL + [";; 'because she loved to cook but hated to eat'.",
+                  "(greaterThanByQuality She1 Other1 LikingForCooking)"], ["WB278"],
+      other=True),
+    P(251, "brett_sent_rent", "He1", ["Brett", "Jason"],
+      RENT + [";; 'so he sent the rent'.", "(agent Pay1 He1)"], ["WB279"]),
+    P(252, "jason_received_rent", "He1", ["Brett", "Jason"],
+      RENT + [";; 'so he received the rent'.", "(destination Pay1 He1)"], ["WB279"]),
+    P(253, "mask_blackened_skin", "It1", ["Mask1", "Paste1"],
+      CHARCOAL + [";; 'but using the mask made her skin very black'.",
+                  "(instrument Use1 It1)", "(patient Use1 Skin1)", "(attribute Skin1 Black)"],
+      ["WB280"]),
+    P(254, "toothpaste_whitened_teeth", "It1", ["Mask1", "Paste1"],
+      CHARCOAL + [";; 'but using the toothpaste made her teeth very white'.",
+                  "(instrument Use1 It1)", "(patient Use1 Teeth1)", "(attribute Teeth1 White)"],
+      ["WB280"]),
+    P(255, "bark_was_flimsy", "It1", ["Bark1", "Stone1"],
+      ARROW + [";; 'because the bark was flimsy'.",
+               "(greaterThanByQuality Other1 It1 Firmness)"], ["WB160", "WB281"], other=True),
+    P(256, "stone_was_hard", "It1", ["Bark1", "Stone1"],
+      ARROW + [";; 'because the stone was hard'.",
+               "(greaterThanByQuality It1 Other1 Firmness)"], ["WB160", "WB281"], other=True),
+    P(257, "craig_irritating_lotion", "He1", ["Craig", "Hunter"],
+      LOTION + [";; 'because he used an irritating skin lotion'.",
+                "(greaterThanByQuality He1 Other1 IrritatingLotionUse)"], ["WB160", "WB282"],
+      other=True),
+    P(258, "hunter_soothing_lotion", "He1", ["Craig", "Hunter"],
+      LOTION + [";; 'since he used a soothing skin lotion'.",
+                "(greaterThanByQuality He1 Other1 SoothingLotionUse)"], ["WB160", "WB282"],
+      other=True),
+    P(259, "installed_cable_before", "It1", ["Cable1", "Internet1"],
+      CABLE + [";; 'because the man had already installed the cable previously'.",
+               "(greaterThanByQuality It1 Other1 PriorInstallationCount)"],
+      ["WB160", "WB283"], other=True),
+    P(260, "never_installed_internet", "It1", ["Cable1", "Internet1"],
+      CABLE + [";; 'because the man had never installed the internet previously'.",
+               "(greaterThanByQuality Other1 It1 PriorInstallationCount)"],
+      ["WB160", "WB283"], other=True),
 ]

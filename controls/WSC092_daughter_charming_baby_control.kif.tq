@@ -23,9 +23,9 @@
 (instance Birth1 Birth)
 (experiencer Birth1 Daughter1)
 ;; 'last month': the daughter is a baby.
-(instance Daughter1 HumanBaby)
+(attribute Daughter1 HumanBaby)
 ;; 'She is a very charming baby'.
-(instance She1 HumanBaby)
+(attribute She1 HumanBaby)
 (attribute She1 Charming)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
@@ -33,6 +33,9 @@
   (equal She1 Daughter1))
 (not
   (equal Anne Daughter1))
+;; Types implied by relation domains (Sigma-rs reads domains only as
+;; preconditions, so they are stated).
+(instance She1 Object)
 
 (query
   (equal She1 Anne))

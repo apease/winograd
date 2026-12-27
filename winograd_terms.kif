@@ -3989,7 +3989,7 @@ the child &%experiences.")
     (experiencer ?CH ?PERSON))
   (holdsDuring
     (WhenFn ?CH)
-    (instance ?PERSON HumanChild)))
+    (attribute ?PERSON HumanChild)))
 
 (subclass SelfCalming IntentionalPsychologicalProcess)
 (documentation SelfCalming EnglishWrittenLanguage "Calming one's own anger, e.g. by counting
@@ -6266,7 +6266,7 @@ attendant at a &%Wedding.")
   (attribute ?PERSON Engaged)
   (exists (?OTHER ?PROMISE ?WED)
     (and
-      (instance ?PROMISE Promise)
+      (instance ?PROMISE Committing)
       (agent ?PROMISE ?PERSON)
       (destination ?PROMISE ?OTHER)
       (refers ?PROMISE ?WED)
@@ -8728,7 +8728,7 @@ the gas or fuel in it something gives off.")
     (and
       (instance ?S Smelling)
       (agent ?S ?P)
-      (instance ?G Gas)
+      (attribute ?G Gas)
       (patient ?S ?G)
       (instance ?M Motion)
       (patient ?M ?G)
@@ -9677,3 +9677,209 @@ one's homework: more of it for one who got an A than for one who got an F.")
       (authors ?A ?T)
       (instance ?J Judging)
       (patient ?J ?T))))
+
+;; ---------------------------------------- WinoGrande batch 13: WG241-WG260
+
+(subclass Toothpaste Mixture)
+(documentation Toothpaste EnglishWrittenLanguage "A paste put on a &%Toothbrush to
+clean the teeth.")
+(termFormat EnglishWrittenLanguage Toothpaste "toothpaste")
+
+(=>
+  (instance ?P Toothpaste)
+  (hasPurpose ?P
+    (exists (?C ?T)
+      (and
+        (instance ?C Cleaning)
+        (instrument ?C ?P)
+        (patient ?C ?T)
+        (instance ?T Tooth)))))
+
+(subclass TreeBark PlantAnatomicalStructure)
+(documentation TreeBark EnglishWrittenLanguage "The outer covering of the trunk
+and branches of a &%BotanicalTree.")
+(termFormat EnglishWrittenLanguage TreeBark "bark")
+
+(=>
+  (instance ?B TreeBark)
+  (exists (?T)
+    (and
+      (instance ?T BotanicalTree)
+      (part ?B ?T))))
+
+(instance Outdated RelationalAttribute)
+(documentation Outdated EnglishWrittenLanguage "The &%Attribute of an &%Artifact
+that has been superseded by newer artifacts of its kind.")
+(termFormat EnglishWrittenLanguage Outdated "outdated")
+
+(=>
+  (attribute ?X Outdated)
+  (instance ?X Artifact))
+
+(instance OwnFoodSpoilage ComparativeQuality)
+(documentation OwnFoodSpoilage EnglishWrittenLanguage "How spoiled the food one
+has is.")
+(termFormat EnglishWrittenLanguage OwnFoodSpoilage "own food spoilage")
+(relatedInternalConcept OwnFoodSpoilage Food)
+
+(=>
+  (greaterThanByQuality ?A ?B OwnFoodSpoilage)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B OwnFoodSpoilage)
+  (exists (?F)
+    (and
+      (instance ?F Food)
+      (possesses ?A ?F))))
+
+(instance FoodLeftOutside ComparativeQuality)
+(documentation FoodLeftOutside EnglishWrittenLanguage "How much one leaves one's
+food outside, unrefrigerated.")
+(termFormat EnglishWrittenLanguage FoodLeftOutside "food left outside")
+(relatedInternalConcept FoodLeftOutside Food)
+
+(=>
+  (greaterThanByQuality ?A ?B FoodLeftOutside)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B FoodLeftOutside)
+  (exists (?F)
+    (and
+      (instance ?F Food)
+      (possesses ?A ?F)
+      (not
+        (exists (?R)
+          (and
+            (instance ?R Refrigerator)
+            (located ?F ?R)))))))
+
+(instance FoodRefrigeration ComparativeQuality)
+(documentation FoodRefrigeration EnglishWrittenLanguage "How much one keeps
+one's food in a &%Refrigerator.")
+(termFormat EnglishWrittenLanguage FoodRefrigeration "food refrigeration")
+(relatedInternalConcept FoodRefrigeration Refrigerator)
+
+(=>
+  (greaterThanByQuality ?A ?B FoodRefrigeration)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B FoodRefrigeration)
+  (exists (?F ?R)
+    (and
+      (instance ?F Food)
+      (possesses ?A ?F)
+      (instance ?R Refrigerator)
+      (located ?F ?R))))
+
+(instance FaceFamiliarity ComparativeQuality)
+(documentation FaceFamiliarity EnglishWrittenLanguage "How familiar the face of
+the person in question is to the people at a place.")
+(termFormat EnglishWrittenLanguage FaceFamiliarity "face familiarity")
+(relatedInternalConcept FaceFamiliarity Face)
+
+(=>
+  (greaterThanByQuality ?A ?B FaceFamiliarity)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance VisitFrequency ComparativeQuality)
+(documentation VisitFrequency EnglishWrittenLanguage "How often the person in
+question goes to a place.")
+(termFormat EnglishWrittenLanguage VisitFrequency "visit frequency")
+(relatedInternalConcept VisitFrequency Motion)
+
+(=>
+  (greaterThanByQuality ?A ?B VisitFrequency)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(=>
+  (greaterThanByQuality ?A ?B VisitFrequency)
+  (exists (?M)
+    (and
+      (instance ?M Motion)
+      (destination ?M ?A))))
+
+(instance LikingForCooking ComparativeQuality)
+(documentation LikingForCooking EnglishWrittenLanguage "How much one likes to
+cook.")
+(termFormat EnglishWrittenLanguage LikingForCooking "liking for cooking")
+(relatedInternalConcept LikingForCooking Cooking)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForCooking)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Penetrability ComparativeQuality)
+(documentation Penetrability EnglishWrittenLanguage "How easily a projectile
+such as an arrow enters and sticks in something.")
+(termFormat EnglishWrittenLanguage Penetrability "penetrability")
+(relatedInternalConcept Penetrability Projectile)
+
+(=>
+  (greaterThanByQuality ?A ?B Penetrability)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance IrritatingLotionUse ComparativeQuality)
+(documentation IrritatingLotionUse EnglishWrittenLanguage "How much one uses a
+skin lotion that irritates the skin.")
+(termFormat EnglishWrittenLanguage IrritatingLotionUse "irritating lotion use")
+(relatedInternalConcept IrritatingLotionUse Skin)
+
+(=>
+  (greaterThanByQuality ?A ?B IrritatingLotionUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance SoothingLotionUse ComparativeQuality)
+(documentation SoothingLotionUse EnglishWrittenLanguage "How much one uses a
+skin lotion that soothes the skin.")
+(termFormat EnglishWrittenLanguage SoothingLotionUse "soothing lotion use")
+(relatedInternalConcept SoothingLotionUse Skin)
+
+(=>
+  (greaterThanByQuality ?A ?B SoothingLotionUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance InstallationEase ComparativeQuality)
+(documentation InstallationEase EnglishWrittenLanguage "How simple something is
+to install for the installer in question.")
+(termFormat EnglishWrittenLanguage InstallationEase "installation ease")
+(relatedInternalConcept InstallationEase Installing)
+
+(=>
+  (greaterThanByQuality ?A ?B InstallationEase)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance PriorInstallationCount ComparativeQuality)
+(documentation PriorInstallationCount EnglishWrittenLanguage "How many times the
+installer in question has installed something before.")
+(termFormat EnglishWrittenLanguage PriorInstallationCount "prior installation
+count")
+(relatedInternalConcept PriorInstallationCount Installing)
+
+(=>
+  (greaterThanByQuality ?A ?B PriorInstallationCount)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))

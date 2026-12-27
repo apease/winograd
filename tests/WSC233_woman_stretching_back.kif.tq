@@ -16,7 +16,7 @@
 
 (instance Woman1 Woman)
 (instance Girl1 Woman)
-(instance Girl1 HumanChild)
+(attribute Girl1 HumanChild)
 (instance Smile1 Smiling)
 (agent Smile1 Woman1)
 (destination Smile1 Girl1)

@@ -1308,7 +1308,8 @@ The girl broke Leslie's heart but not Kenneth's because _ used to be in love wit
 **Pronoun:** "_" -- (A) Leslie, (B) Kenneth.  **Answer:** (A) Leslie
 
 ```
-(instance Girl1 Girl)
+(instance Girl1 Woman)
+(attribute Girl1 Girl)
 (instance Leslie Man)
 (instance Kenneth Man)
 ;; 'The girl broke Leslie's heart but not Kenneth's'.
@@ -1342,7 +1343,8 @@ The girl broke Leslie's heart but not Kenneth's because _ was never in love with
 **Pronoun:** "_" -- (A) Leslie, (B) Kenneth.  **Answer:** (B) Kenneth
 
 ```
-(instance Girl1 Girl)
+(instance Girl1 Woman)
+(attribute Girl1 Girl)
 (instance Leslie Man)
 (instance Kenneth Man)
 ;; 'The girl broke Leslie's heart but not Kenneth's'.
@@ -3091,8 +3093,8 @@ Tanya was an adult while Samantha was young and still had room to grow , so _ ga
 (instance Tanya Woman)
 (instance Samantha Woman)
 ;; 'Tanya was an adult while Samantha was young and still had room to grow'.
-(instance Tanya HumanAdult)
-(instance Samantha HumanChild)
+(attribute Tanya HumanAdult)
+(attribute Samantha HumanChild)
 (greaterThanByQuality Tanya Samantha Oldness)
 (instance Clothes2 Clothing)
 ;; 'so she gave her her old clothes'.
@@ -3132,8 +3134,8 @@ Tanya was an adult while Samantha was young and still had room to grow , so _ to
 (instance Tanya Woman)
 (instance Samantha Woman)
 ;; 'Tanya was an adult while Samantha was young and still had room to grow'.
-(instance Tanya HumanAdult)
-(instance Samantha HumanChild)
+(attribute Tanya HumanAdult)
+(attribute Samantha HumanChild)
 (greaterThanByQuality Tanya Samantha Oldness)
 (instance Clothes2 Clothing)
 ;; 'so she took her old clothes'.
@@ -4056,7 +4058,8 @@ Kyle loved to camp in the wilderness but Justin preferred a nice hotel. _ booked
 (greaterThanByQuality Kyle Justin LikingForCamping)
 (greaterThanByQuality Justin Kyle LikingForHotels)
 ;; 'He booked a trip to Yellowstone Park'.
-(instance Yellowstone1 PublicPark)
+(instance Yellowstone1 Park)
+(attribute Yellowstone1 PublicPark)
 (instance Reserve1 Reserving)
 (agent Reserve1 He1)
 (destination Reserve1 Yellowstone1)
@@ -5396,7 +5399,8 @@ The musician liked playing at the auditorium more than at the park because he so
 (instance Musician1 Human)
 (attribute Musician1 Musician)
 (instance Auditorium1 Auditorium)
-(instance Park1 PublicPark)
+(instance Park1 Park)
+(attribute Park1 PublicPark)
 ;; 'The musician liked playing at the auditorium more than at the park'.
 (greaterThanByQuality Auditorium1 Park1 VenuePreference)
 ;; 'because he sounded louder at the auditorium'.
@@ -5431,7 +5435,8 @@ The musician liked playing at the auditorium more than at the park because he so
 (instance Musician1 Human)
 (attribute Musician1 Musician)
 (instance Auditorium1 Auditorium)
-(instance Park1 PublicPark)
+(instance Park1 Park)
+(attribute Park1 PublicPark)
 ;; 'The musician liked playing at the auditorium more than at the park'.
 (greaterThanByQuality Auditorium1 Park1 VenuePreference)
 ;; 'because he sounded quieter at the park'.
@@ -7913,7 +7918,8 @@ You can grow cilantro in a garden or buy it at the store, but the _ variety will
 **Pronoun:** "_" -- (A) garden, (B) store.  **Answer:** (A) garden
 
 ```
-(instance Garden1 Garden)
+(instance Garden1 LandArea)
+(attribute Garden1 Garden)
 (instance Store1 RetailStore)
 ;; 'You can grow cilantro in a garden or buy it at the store'.
 (instance Cilantro1 Cilantro)
@@ -7951,7 +7957,8 @@ You can grow cilantro in a garden or buy it at the store, but the _ variety will
 **Pronoun:** "_" -- (A) garden, (B) store.  **Answer:** (B) store
 
 ```
-(instance Garden1 Garden)
+(instance Garden1 LandArea)
+(attribute Garden1 Garden)
 (instance Store1 RetailStore)
 ;; 'You can grow cilantro in a garden or buy it at the store'.
 (instance Cilantro1 Cilantro)
@@ -8480,3 +8487,672 @@ The teacher asked for the homework. Elena played games the night before and Tany
 ```
 
 Uses WB160, WB273.
+
+## WG241 craig_borrowed_money
+
+Craig gifted Eric a new picnic table, because _ borrowed some money a while ago.
+
+**Pronoun:** "_" -- (A) Craig, (B) Eric.  **Answer:** (A) Craig
+
+```
+(instance Craig Man)
+(instance Eric Man)
+(instance Table1 Table)
+;; 'Craig gifted Eric a new picnic table'.
+(instance Give1 Giving)
+(agent Give1 Craig)
+(destination Give1 Eric)
+(patient Give1 Table1)
+(instance Money1 Currency)
+;; 'because he borrowed some money a while ago'.
+(instance Borrow1 Borrowing)
+(agent Borrow1 He1)
+(patient Borrow1 Money1)
+(causes Borrow1 Give1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Eric))
+(not
+  (equal Craig Eric))
+
+(query (equal He1 Craig))
+```
+
+Uses WB274.
+
+## WG242 eric_lent_money
+
+Craig gifted Eric a new picnic table, because _ lent him some money a while ago.
+
+**Pronoun:** "_" -- (A) Craig, (B) Eric.  **Answer:** (B) Eric
+
+```
+(instance Craig Man)
+(instance Eric Man)
+(instance Table1 Table)
+;; 'Craig gifted Eric a new picnic table'.
+(instance Give1 Giving)
+(agent Give1 Craig)
+(destination Give1 Eric)
+(patient Give1 Table1)
+(instance Money1 Currency)
+;; 'because he lent him some money a while ago'.
+(instance Lend1 Lending)
+(agent Lend1 He1)
+(destination Lend1 Craig)
+(patient Lend1 Money1)
+(causes Lend1 Give1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Eric))
+(not
+  (equal Craig Eric))
+
+(query (equal He1 Eric))
+```
+
+Uses WB274.
+
+## WG243 software_exceeded_capacity
+
+The Windows software attempted to install the upgrades onto the computer, but the _ exceeded data capacity.
+
+**Pronoun:** "_" -- (A) software, (B) computer.  **Answer:** (A) software
+
+```
+(instance Software1 ComputerProgram)
+(instance Computer1 Computer)
+;; 'The Windows software attempted to install the upgrades onto the
+;; computer, but' the installation failed.
+(instance Install1 SoftwareUpgrading)
+(programRunning Install1 Software1)
+(patient Install1 Computer1)
+(manner Install1 ProcessFailure)
+;; 'the software exceeded data capacity': it was too large.
+(reasonAttribute Install1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Software1)
+  (equal It1 Computer1))
+(not
+  (equal Software1 Computer1))
+
+(query (equal It1 Software1))
+```
+
+Uses WB275.
+
+## WG244 computer_outdated
+
+The Windows software attempted to install the upgrades onto the computer, but the _ was outdated.
+
+**Pronoun:** "_" -- (A) software, (B) computer.  **Answer:** (B) computer
+
+```
+(instance Software1 ComputerProgram)
+(instance Computer1 Computer)
+;; 'The Windows software attempted to install the upgrades onto the
+;; computer, but' the installation failed.
+(instance Install1 SoftwareUpgrading)
+(programRunning Install1 Software1)
+(patient Install1 Computer1)
+(manner Install1 ProcessFailure)
+;; 'the computer was outdated'.
+(reasonAttribute Install1 It1 Outdated)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Software1)
+  (equal It1 Computer1))
+(not
+  (equal Software1 Computer1))
+
+(query (equal It1 Computer1))
+```
+
+Uses WB275.
+
+## WG245 hunter_left_food_outside
+
+The food that Hunter ate was spoiled but not that of Brett because _ left his food outside.
+
+**Pronoun:** "_" -- (A) Hunter, (B) Brett.  **Answer:** (A) Hunter
+
+```
+(instance Hunter Man)
+(instance Brett Man)
+;; 'The food that Hunter ate was spoiled but not that of Brett'.
+(greaterThanByQuality Hunter Brett OwnFoodSpoilage)
+;; 'because he left his food outside'.
+(greaterThanByQuality He1 Other1 FoodLeftOutside)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Hunter)
+  (equal He1 Brett))
+(not
+  (equal Hunter Brett))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Hunter)
+    (equal Other1 Brett))
+  (and
+    (equal He1 Brett)
+    (equal Other1 Hunter)))
+
+(query (equal He1 Hunter))
+```
+
+Uses WB160, WB276.
+
+## WG246 brett_food_in_fridge
+
+The food that Hunter ate was spoiled but not that of Brett because _ left his food in the fridge.
+
+**Pronoun:** "_" -- (A) Hunter, (B) Brett.  **Answer:** (B) Brett
+
+```
+(instance Hunter Man)
+(instance Brett Man)
+;; 'The food that Hunter ate was spoiled but not that of Brett'.
+(greaterThanByQuality Hunter Brett OwnFoodSpoilage)
+;; 'because he left his food in the fridge'.
+(greaterThanByQuality He1 Other1 FoodRefrigeration)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Hunter)
+  (equal He1 Brett))
+(not
+  (equal Hunter Brett))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Hunter)
+    (equal Other1 Brett))
+  (and
+    (equal He1 Brett)
+    (equal Other1 Hunter)))
+
+(query (equal He1 Brett))
+```
+
+Uses WB160, WB276.
+
+## WG247 went_to_bar_often
+
+My face was more familiar than it was at the bar than the gym because I went to the _ several times a week.
+
+**Pronoun:** "_" -- (A) bar, (B) gym.  **Answer:** (A) bar
+
+```
+(instance Speaker1 Human)
+(instance Bar1 Tavern)
+(instance Gym1 ExerciseCenter)
+;; 'My face was more familiar at the bar than the gym'.
+(greaterThanByQuality Bar1 Gym1 FaceFamiliarity)
+;; 'because I went to the bar several times a week'.
+(greaterThanByQuality It1 Other1 VisitFrequency)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bar1)
+  (equal It1 Gym1))
+(not
+  (equal Bar1 Gym1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bar1)
+    (equal Other1 Gym1))
+  (and
+    (equal It1 Gym1)
+    (equal Other1 Bar1)))
+
+(query (equal It1 Bar1))
+```
+
+Uses WB160, WB277.
+
+## WG248 went_to_gym_rarely
+
+My face was more familiar than it was at the bar than the gym because I went to the _ very rarely.
+
+**Pronoun:** "_" -- (A) bar, (B) gym.  **Answer:** (B) gym
+
+```
+(instance Speaker1 Human)
+(instance Bar1 Tavern)
+(instance Gym1 ExerciseCenter)
+;; 'My face was more familiar at the bar than the gym'.
+(greaterThanByQuality Bar1 Gym1 FaceFamiliarity)
+;; 'because I went to the gym very rarely'.
+(greaterThanByQuality Other1 It1 VisitFrequency)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bar1)
+  (equal It1 Gym1))
+(not
+  (equal Bar1 Gym1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bar1)
+    (equal Other1 Gym1))
+  (and
+    (equal It1 Gym1)
+    (equal Other1 Bar1)))
+
+(query (equal It1 Gym1))
+```
+
+Uses WB160, WB277.
+
+## WG249 megan_hated_to_cook
+
+Megan picked up some olive oil for Felicia because _ hated to cook but loved to eat.
+
+**Pronoun:** "_" -- (A) Megan, (B) Felicia.  **Answer:** (A) Megan
+
+```
+(instance Megan Woman)
+(instance Felicia Woman)
+(instance Oil1 OliveOil)
+;; 'Megan picked up some olive oil for Felicia'.
+(instance Get1 Getting)
+(agent Get1 Megan)
+(patient Get1 Oil1)
+(destination Get1 Felicia)
+;; 'because she hated to cook but loved to eat'.
+(greaterThanByQuality Other1 She1 LikingForCooking)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Megan)
+  (equal She1 Felicia))
+(not
+  (equal Megan Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Megan)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Megan)))
+
+(query (equal She1 Megan))
+```
+
+Uses WB278.
+
+## WG250 felicia_loved_to_cook
+
+Megan picked up some olive oil for Felicia because _ loved to cook but hated to eat.
+
+**Pronoun:** "_" -- (A) Megan, (B) Felicia.  **Answer:** (B) Felicia
+
+```
+(instance Megan Woman)
+(instance Felicia Woman)
+(instance Oil1 OliveOil)
+;; 'Megan picked up some olive oil for Felicia'.
+(instance Get1 Getting)
+(agent Get1 Megan)
+(patient Get1 Oil1)
+(destination Get1 Felicia)
+;; 'because she loved to cook but hated to eat'.
+(greaterThanByQuality She1 Other1 LikingForCooking)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Megan)
+  (equal She1 Felicia))
+(not
+  (equal Megan Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Megan)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Megan)))
+
+(query (equal She1 Felicia))
+```
+
+Uses WB278.
+
+## WG251 brett_sent_rent
+
+The apartment Brett rented was owned by Jason, so _ sent the rent for the apartment each month.
+
+**Pronoun:** "_" -- (A) Brett, (B) Jason.  **Answer:** (A) Brett
+
+```
+(instance Brett Man)
+(instance Jason Man)
+(instance Apartment1 ApartmentUnit)
+;; 'The apartment Brett rented was owned by Jason'.
+(possesses Jason Apartment1)
+(instance Rent1 Renting)
+(agent Rent1 Brett)
+(patient Rent1 Apartment1)
+;; 'the rent for the apartment each month': a payment the renting causes.
+(instance Pay1 FinancialTransaction)
+(causes Rent1 Pay1)
+;; 'so he sent the rent'.
+(agent Pay1 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Brett)
+  (equal He1 Jason))
+(not
+  (equal Brett Jason))
+
+(query (equal He1 Brett))
+```
+
+Uses WB279.
+
+## WG252 jason_received_rent
+
+The apartment Brett rented was owned by Jason, so _ received the rent for the apartment each month.
+
+**Pronoun:** "_" -- (A) Brett, (B) Jason.  **Answer:** (B) Jason
+
+```
+(instance Brett Man)
+(instance Jason Man)
+(instance Apartment1 ApartmentUnit)
+;; 'The apartment Brett rented was owned by Jason'.
+(possesses Jason Apartment1)
+(instance Rent1 Renting)
+(agent Rent1 Brett)
+(patient Rent1 Apartment1)
+;; 'the rent for the apartment each month': a payment the renting causes.
+(instance Pay1 FinancialTransaction)
+(causes Rent1 Pay1)
+;; 'so he received the rent'.
+(destination Pay1 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Brett)
+  (equal He1 Jason))
+(not
+  (equal Brett Jason))
+
+(query (equal He1 Jason))
+```
+
+Uses WB279.
+
+## WG253 mask_blackened_skin
+
+Jen made charcoal to use as a mask and as toothpaste, but using the _ made her skin very black.
+
+**Pronoun:** "_" -- (A) mask, (B) toothpaste.  **Answer:** (A) mask
+
+```
+(instance Jen Woman)
+(instance Mask1 Mask)
+(instance Paste1 Toothpaste)
+;; 'Jen made charcoal to use as a mask and as toothpaste'.
+(instance Skin1 Skin)
+(part Skin1 Jen)
+(instance Teeth1 Tooth)
+(part Teeth1 Jen)
+(instance Use1 Coloring)
+(agent Use1 Jen)
+;; 'but using the mask made her skin very black'.
+(instrument Use1 It1)
+(patient Use1 Skin1)
+(attribute Skin1 Black)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Mask1)
+  (equal It1 Paste1))
+(not
+  (equal Mask1 Paste1))
+
+(query (equal It1 Mask1))
+```
+
+Uses WB280.
+
+## WG254 toothpaste_whitened_teeth
+
+Jen made charcoal to use as a mask and as toothpaste, but using the _ made her teeth very white.
+
+**Pronoun:** "_" -- (A) mask, (B) toothpaste.  **Answer:** (B) toothpaste
+
+```
+(instance Jen Woman)
+(instance Mask1 Mask)
+(instance Paste1 Toothpaste)
+;; 'Jen made charcoal to use as a mask and as toothpaste'.
+(instance Skin1 Skin)
+(part Skin1 Jen)
+(instance Teeth1 Tooth)
+(part Teeth1 Jen)
+(instance Use1 Coloring)
+(agent Use1 Jen)
+;; 'but using the toothpaste made her teeth very white'.
+(instrument Use1 It1)
+(patient Use1 Teeth1)
+(attribute Teeth1 White)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Mask1)
+  (equal It1 Paste1))
+(not
+  (equal Mask1 Paste1))
+
+(query (equal It1 Paste1))
+```
+
+Uses WB280.
+
+## WG255 bark_was_flimsy
+
+The arrow stuck to the bark but not the stone because the _ was flimsy.
+
+**Pronoun:** "_" -- (A) bark, (B) stone.  **Answer:** (A) bark
+
+```
+(instance Arrow1 ArrowProjectile)
+(instance Bark1 TreeBark)
+(instance Stone1 Rock)
+;; 'The arrow stuck to the bark but not the stone'.
+(greaterThanByQuality Bark1 Stone1 Penetrability)
+;; 'because the bark was flimsy'.
+(greaterThanByQuality Other1 It1 Firmness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bark1)
+  (equal It1 Stone1))
+(not
+  (equal Bark1 Stone1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bark1)
+    (equal Other1 Stone1))
+  (and
+    (equal It1 Stone1)
+    (equal Other1 Bark1)))
+
+(query (equal It1 Bark1))
+```
+
+Uses WB160, WB281.
+
+## WG256 stone_was_hard
+
+The arrow stuck to the bark but not the stone because the _ was hard.
+
+**Pronoun:** "_" -- (A) bark, (B) stone.  **Answer:** (B) stone
+
+```
+(instance Arrow1 ArrowProjectile)
+(instance Bark1 TreeBark)
+(instance Stone1 Rock)
+;; 'The arrow stuck to the bark but not the stone'.
+(greaterThanByQuality Bark1 Stone1 Penetrability)
+;; 'because the stone was hard'.
+(greaterThanByQuality It1 Other1 Firmness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bark1)
+  (equal It1 Stone1))
+(not
+  (equal Bark1 Stone1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bark1)
+    (equal Other1 Stone1))
+  (and
+    (equal It1 Stone1)
+    (equal Other1 Bark1)))
+
+(query (equal It1 Stone1))
+```
+
+Uses WB160, WB281.
+
+## WG257 craig_irritating_lotion
+
+Craig had problems with dry skin but not Hunter because _ used an irritating skin lotion.
+
+**Pronoun:** "_" -- (A) Craig, (B) Hunter.  **Answer:** (A) Craig
+
+```
+(instance Craig Man)
+(instance Hunter Man)
+;; 'Craig had problems with dry skin but not Hunter'.
+(greaterThanByQuality Hunter Craig SkinHealth)
+;; 'because he used an irritating skin lotion'.
+(greaterThanByQuality He1 Other1 IrritatingLotionUse)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Hunter))
+(not
+  (equal Craig Hunter))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 Hunter))
+  (and
+    (equal He1 Hunter)
+    (equal Other1 Craig)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB282.
+
+## WG258 hunter_soothing_lotion
+
+Craig had problems with dry skin but not Hunter since _ used a soothing skin lotion.
+
+**Pronoun:** "_" -- (A) Craig, (B) Hunter.  **Answer:** (B) Hunter
+
+```
+(instance Craig Man)
+(instance Hunter Man)
+;; 'Craig had problems with dry skin but not Hunter'.
+(greaterThanByQuality Hunter Craig SkinHealth)
+;; 'since he used a soothing skin lotion'.
+(greaterThanByQuality He1 Other1 SoothingLotionUse)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Hunter))
+(not
+  (equal Craig Hunter))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 Hunter))
+  (and
+    (equal He1 Hunter)
+    (equal Other1 Craig)))
+
+(query (equal He1 Hunter))
+```
+
+Uses WB160, WB282.
+
+## WG259 installed_cable_before
+
+The installation process was simpler for the cable over the internet because the man had already installed the _ previously.
+
+**Pronoun:** "_" -- (A) cable, (B) internet.  **Answer:** (A) cable
+
+```
+(instance Man1 Man)
+;; Cable television and an internet connection, as communication systems.
+(instance Cable1 CommunicationSystem)
+(instance Internet1 CommunicationSystem)
+;; 'The installation process was simpler for the cable over the internet'
+;; (for the man who installed them).
+(greaterThanByQuality Cable1 Internet1 InstallationEase)
+;; 'because the man had already installed the cable previously'.
+(greaterThanByQuality It1 Other1 PriorInstallationCount)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Cable1)
+  (equal It1 Internet1))
+(not
+  (equal Cable1 Internet1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Cable1)
+    (equal Other1 Internet1))
+  (and
+    (equal It1 Internet1)
+    (equal Other1 Cable1)))
+
+(query (equal It1 Cable1))
+```
+
+Uses WB160, WB283.
+
+## WG260 never_installed_internet
+
+The installation process was simpler for the cable over the internet because the man had never installed the _ previously.
+
+**Pronoun:** "_" -- (A) cable, (B) internet.  **Answer:** (B) internet
+
+```
+(instance Man1 Man)
+;; Cable television and an internet connection, as communication systems.
+(instance Cable1 CommunicationSystem)
+(instance Internet1 CommunicationSystem)
+;; 'The installation process was simpler for the cable over the internet'
+;; (for the man who installed them).
+(greaterThanByQuality Cable1 Internet1 InstallationEase)
+;; 'because the man had never installed the internet previously'.
+(greaterThanByQuality Other1 It1 PriorInstallationCount)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Cable1)
+  (equal It1 Internet1))
+(not
+  (equal Cable1 Internet1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Cable1)
+    (equal Other1 Internet1))
+  (and
+    (equal It1 Internet1)
+    (equal Other1 Cable1)))
+
+(query (equal It1 Internet1))
+```
+
+Uses WB160, WB283.

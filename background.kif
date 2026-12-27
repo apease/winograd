@@ -879,12 +879,12 @@
 (=>
   (parent ?C ?P)
   (not
-    (instance ?P HumanBaby)))
+    (attribute ?P HumanBaby)))
 
 (=>
-  (instance ?X HumanBaby)
+  (attribute ?X HumanBaby)
   (not
-    (instance ?X HumanAdult)))
+    (attribute ?X HumanAdult)))
 
 ;; WB68: chatting at a party is not strange behavior, and neither is stopping
 ;; a person from barking.
@@ -2144,7 +2144,7 @@
     (instance ?B BunkBed)
     (possesses ?X ?B))
   (not
-    (instance ?X HumanAdult)))
+    (attribute ?X HumanAdult)))
 
 ;; WB137: one stretches one's own body, and pats someone else's.
 (=>
@@ -2282,7 +2282,7 @@
     (instance ?B Crib)
     (possesses ?X ?B))
   (not
-    (instance ?X HumanAdult)))
+    (attribute ?X HumanAdult)))
 
 ;; WB143: one is not held against a part of one's own body; an agent's act is
 ;; not against her own will.
@@ -3452,7 +3452,7 @@
 (=>
   (and
     (located ?A ?G)
-    (instance ?G Garden)
+    (attribute ?G Garden)
     (instance ?B Buying)
     (patient ?B ?C)
     (origin ?B ?S)
@@ -3519,3 +3519,114 @@
 ;; WB273: one who played games the night before gets a lower grade on the
 ;; homework.
 (qualityAnticorrelation GamePlayingTime HomeworkGrade)
+
+;; WB274: a gift one gives because one borrowed is one's own repayment; a gift
+;; given because of a loan goes to the lender.
+(=>
+  (and
+    (instance ?B Borrowing)
+    (agent ?B ?X)
+    (causes ?B ?G)
+    (instance ?G Giving)
+    (agent ?G ?A))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?L Lending)
+    (agent ?L ?X)
+    (causes ?L ?G)
+    (instance ?G Giving)
+    (destination ?G ?D))
+  (equal ?X ?D))
+
+;; WB275: what is too large for a software installation is not the computer it
+;; is installed on; what is outdated in a failed upgrade is not the software
+;; running it.
+(=>
+  (and
+    (instance ?I SoftwareInstallation)
+    (patient ?I ?C)
+    (instance ?C Computer)
+    (reasonAttribute ?I ?X Large))
+  (not
+    (equal ?X ?C)))
+
+(=>
+  (and
+    (instance ?I SoftwareUpgrading)
+    (programRunning ?I ?S)
+    (reasonAttribute ?I ?X Outdated))
+  (not
+    (equal ?X ?S)))
+
+;; WB276: food left outside spoils; food kept in a refrigerator does not.
+(qualityCorrelation FoodLeftOutside OwnFoodSpoilage)
+
+(qualityAnticorrelation FoodRefrigeration OwnFoodSpoilage)
+
+;; WB277: one's face is more familiar where one goes more often.
+(qualityCorrelation VisitFrequency FaceFamiliarity)
+
+;; WB278: one who gets cooking oil for another likes cooking less than the
+;; one it is for.
+(=>
+  (and
+    (instance ?G Getting)
+    (agent ?G ?A)
+    (patient ?G ?O)
+    (instance ?O VegetableOil)
+    (destination ?G ?B)
+    (not
+      (equal ?A ?B)))
+  (greaterThanByQuality ?B ?A LikingForCooking))
+
+;; WB279: the payment a renting causes is made by the renter to the owner of
+;; what is rented.
+(=>
+  (and
+    (instance ?R Renting)
+    (agent ?R ?A)
+    (causes ?R ?P)
+    (instance ?P FinancialTransaction)
+    (agent ?P ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?R Renting)
+    (patient ?R ?H)
+    (possesses ?O ?H)
+    (causes ?R ?P)
+    (instance ?P FinancialTransaction)
+    (destination ?P ?Y))
+  (equal ?Y ?O))
+
+;; WB280: toothpaste is not used on the skin, nor a face mask on the teeth.
+(=>
+  (and
+    (instance ?T Toothpaste)
+    (instrument ?U ?T)
+    (patient ?U ?S))
+  (not
+    (instance ?S Skin)))
+
+(=>
+  (and
+    (instance ?M Mask)
+    (instrument ?U ?M)
+    (patient ?U ?T))
+  (not
+    (instance ?T Tooth)))
+
+;; WB281: an arrow sticks in what is less firm.
+(qualityAnticorrelation Firmness Penetrability)
+
+;; WB282: an irritating skin lotion dries the skin; a soothing one keeps it
+;; healthy.
+(qualityAnticorrelation IrritatingLotionUse SkinHealth)
+
+(qualityCorrelation SoothingLotionUse SkinHealth)
+
+;; WB283: what one has installed before is easier to install again.
+(qualityCorrelation PriorInstallationCount InstallationEase)

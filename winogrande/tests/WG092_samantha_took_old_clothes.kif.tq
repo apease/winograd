@@ -18,8 +18,8 @@
 (instance Tanya Woman)
 (instance Samantha Woman)
 ;; 'Tanya was an adult while Samantha was young and still had room to grow'.
-(instance Tanya HumanAdult)
-(instance Samantha HumanChild)
+(attribute Tanya HumanAdult)
+(attribute Samantha HumanChild)
 (greaterThanByQuality Tanya Samantha Oldness)
 (instance Clothes2 Clothing)
 ;; 'so she took her old clothes'.

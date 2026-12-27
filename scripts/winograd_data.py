@@ -168,7 +168,7 @@ PAINTING = ["(instance Mark Man)", "(instance Room1 LivingRoom)", "(possesses Ma
             "(instance Oak1 BotanicalTree)", "(represents Painting1 Oak1)"]
 
 GAP = ["(instance Wall1 Wall)", "(instance Gap1 HoleRegion)", "(hole Gap1 Wall1)",
-       "(instance Garden1 Garden)", "(instance Viewer1 Human)",
+       "(instance Garden1 LandArea)", "(attribute Garden1 Garden)", "(instance Viewer1 Human)",
        "(instance See1 Seeing)", "(agent See1 Viewer1)", "(patient See1 Garden1)"]
 
 DRAIN = ["(instance Drain1 Drain)", "(instance Hair1 Hair)", "(clogs Hair1 Drain1)"]
@@ -521,7 +521,7 @@ CON = ["(instance ConArtist1 Human)", "(instance Sam Man)",
        ";; 'If the con artist had succeeded in fooling Sam'.",
        "(instance Fool1 Defrauding)", "(agent Fool1 ConArtist1)", "(patient Fool1 Sam)"]
 
-DOG_LAWN = ["(instance Dog1 DomesticDog)", "(instance Lawn1 Lawn)", "(located Dog1 Lawn1)",
+DOG_LAWN = ["(instance Dog1 DomesticDog)", "(instance Lawn1 LandArea)", "(attribute Lawn1 Lawn)", "(located Dog1 Lawn1)",
             "(instance Tree1 BotanicalTree)", "(instance Spot1 LandArea)",
             "(orientation Spot1 Tree1 Below)",
             ";; 'it got up and moved to a spot under the tree'.",
@@ -535,7 +535,7 @@ CAT = ["(instance Cat1 DomesticCat)", "(instance Mouse1 Mouse)",
 
 BIRTH = ["(instance Anne Woman)", "(instance Daughter1 Human)", "(daughter Daughter1 Anne)",
          "(instance Birth1 Birth)", "(experiencer Birth1 Daughter1)",
-         ";; 'last month': the daughter is a baby.", "(instance Daughter1 HumanBaby)"]
+         ";; 'last month': the daughter is a baby.", "(attribute Daughter1 HumanBaby)"]
 
 ALICE = ["(instance Alice Woman)", "(instance Daughter1 Human)", "(daughter Daughter1 Alice)",
          "(instance Party1 SocialParty)", "(instance Act1 IntentionalProcess)",
@@ -657,10 +657,10 @@ PROBLEMS += [
              "(reasonAttribute Hunt1 It1 Cautious)"], ["WB66"]),
     P(91, "anne_charming_woman", "She1", ["Anne", "Daughter1"],
       BIRTH + [";; 'She is a very charming woman'.",
-               "(instance She1 HumanAdult)", "(attribute She1 Charming)"], ["WB67"]),
+               "(attribute She1 HumanAdult)", "(attribute She1 Charming)"], ["WB67"]),
     P(92, "daughter_charming_baby", "She1", ["Anne", "Daughter1"],
       BIRTH + [";; 'She is a very charming baby'.",
-               "(instance She1 HumanBaby)", "(attribute She1 Charming)"], ["WB67"]),
+               "(attribute She1 HumanBaby)", "(attribute She1 Charming)"], ["WB67"]),
     P(93, "alice_strange_chatting", "She1", ["Alice", "Daughter1"],
       ALICE + [";; '... from chatting at the party'.", "(instance Act1 Speaking)"], ["WB68"]),
     P(94, "daughter_strange_barking", "She1", ["Alice", "Daughter1"],
@@ -1327,11 +1327,11 @@ GAMEBOY = ["(instance Bill Man)", "(instance John Man)", "(instance Gameboy1 Dev
            "(patient Pass1 Gameboy1)",
            "(instance Turn1 IntentionalProcess)", "(agent Turn1 His1)"]
 
-LIFT3 = ["(instance Man1 Man)", "(instance Boy1 Man)", "(instance Boy1 HumanChild)",
-         "(instance Man1 HumanAdult)",
+LIFT3 = ["(instance Man1 Man)", "(instance Boy1 Man)", "(attribute Boy1 HumanChild)",
+         "(attribute Man1 HumanAdult)",
          "(instance Lift1 Lifting)", "(agent Lift1 Man1)", "(patient Lift1 Boy1)"]
 
-SMILE = ["(instance Woman1 Woman)", "(instance Girl1 Woman)", "(instance Girl1 HumanChild)",
+SMILE = ["(instance Woman1 Woman)", "(instance Girl1 Woman)", "(attribute Girl1 HumanChild)",
          "(instance Smile1 Smiling)", "(agent Smile1 Woman1)", "(destination Smile1 Girl1)",
          ";; 'her back'.", "(instance Back1 Torso)", "(part Back1 Her1)"]
 
@@ -1353,8 +1353,8 @@ STEPS = ["(instance Ollie Man)", "(instance Tommy Man)",
          "(instance Carry1 Carrying)", "(agent Carry1 Ollie)", "(patient Carry1 Tommy)",
          "(instance Legs1 Leg)", "(part Legs1 His1)"]
 
-CARRY = ["(instance Father1 Man)", "(instance Father1 HumanAdult)", "(instance Boy1 Man)",
-         "(instance Boy1 HumanBaby)",
+CARRY = ["(instance Father1 Man)", "(attribute Father1 HumanAdult)", "(instance Boy1 Man)",
+         "(attribute Boy1 HumanBaby)",
          "(instance Carry1 Carrying)", "(agent Carry1 Father1)", "(patient Carry1 Boy1)"]
 
 HOLD = ["(instance Woman1 Woman)", "(instance Girl1 Woman)",

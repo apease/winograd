@@ -20,7 +20,8 @@
 (instance Musician1 Human)
 (attribute Musician1 Musician)
 (instance Auditorium1 Auditorium)
-(instance Park1 PublicPark)
+(instance Park1 Park)
+(attribute Park1 PublicPark)
 ;; 'The musician liked playing at the auditorium more than at the park'.
 (greaterThanByQuality Auditorium1 Park1 VenuePreference)
 ;; 'because he sounded quieter at the park'.

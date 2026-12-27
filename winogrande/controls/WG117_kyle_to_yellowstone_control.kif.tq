@@ -23,7 +23,8 @@
 (greaterThanByQuality Kyle Justin LikingForCamping)
 (greaterThanByQuality Justin Kyle LikingForHotels)
 ;; 'He booked a trip to Yellowstone Park'.
-(instance Yellowstone1 PublicPark)
+(instance Yellowstone1 Park)
+(attribute Yellowstone1 PublicPark)
 (instance Reserve1 Reserving)
 (agent Reserve1 He1)
 (destination Reserve1 Yellowstone1)

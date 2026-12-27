@@ -18,8 +18,8 @@
 
 (instance Man1 Man)
 (instance Boy1 Man)
-(instance Boy1 HumanChild)
-(instance Man1 HumanAdult)
+(attribute Boy1 HumanChild)
+(attribute Man1 HumanAdult)
 (instance Lift1 Lifting)
 (agent Lift1 Man1)
 (patient Lift1 Boy1)

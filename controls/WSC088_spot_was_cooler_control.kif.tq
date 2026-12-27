@@ -19,7 +19,8 @@
 (file background.kif)
 
 (instance Dog1 DomesticDog)
-(instance Lawn1 Lawn)
+(instance Lawn1 LandArea)
+(attribute Lawn1 Lawn)
 (located Dog1 Lawn1)
 (instance Tree1 BotanicalTree)
 (instance Spot1 LandArea)

@@ -15,7 +15,8 @@
 (file winograd_terms.kif)
 (file background.kif)
 
-(instance Girl1 Girl)
+(instance Girl1 Woman)
+(attribute Girl1 Girl)
 (instance Leslie Man)
 (instance Kenneth Man)
 ;; 'The girl broke Leslie's heart but not Kenneth's'.

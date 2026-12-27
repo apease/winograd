@@ -15,9 +15,9 @@
 (file background.kif)
 
 (instance Father1 Man)
-(instance Father1 HumanAdult)
+(attribute Father1 HumanAdult)
 (instance Boy1 Man)
-(instance Boy1 HumanBaby)
+(attribute Boy1 HumanBaby)
 (instance Carry1 Carrying)
 (agent Carry1 Father1)
 (patient Carry1 Boy1)

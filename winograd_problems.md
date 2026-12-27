@@ -1732,7 +1732,8 @@ There is a gap in the wall. You can see the garden through it .
 (instance Wall1 Wall)
 (instance Gap1 HoleRegion)
 (hole Gap1 Wall1)
-(instance Garden1 Garden)
+(instance Garden1 LandArea)
+(attribute Garden1 Garden)
 (instance Viewer1 Human)
 (instance See1 Seeing)
 (agent See1 Viewer1)
@@ -1765,7 +1766,8 @@ There is a gap in the wall. You can see the garden behind it .
 (instance Wall1 Wall)
 (instance Gap1 HoleRegion)
 (hole Gap1 Wall1)
-(instance Garden1 Garden)
+(instance Garden1 LandArea)
+(attribute Garden1 Garden)
 (instance Viewer1 Human)
 (instance See1 Seeing)
 (agent See1 Viewer1)
@@ -2730,7 +2732,8 @@ It was a summer afternoon, and the dog was sitting in the middle of the lawn. Af
 
 ```
 (instance Dog1 DomesticDog)
-(instance Lawn1 Lawn)
+(instance Lawn1 LandArea)
+(attribute Lawn1 Lawn)
 (located Dog1 Lawn1)
 (instance Tree1 BotanicalTree)
 (instance Spot1 LandArea)
@@ -2762,7 +2765,8 @@ It was a summer afternoon, and the dog was sitting in the middle of the lawn. Af
 
 ```
 (instance Dog1 DomesticDog)
-(instance Lawn1 Lawn)
+(instance Lawn1 LandArea)
+(attribute Lawn1 Lawn)
 (located Dog1 Lawn1)
 (instance Tree1 BotanicalTree)
 (instance Spot1 LandArea)
@@ -2799,9 +2803,9 @@ Anne gave birth to a daughter last month. She is a very charming woman.
 (instance Birth1 Birth)
 (experiencer Birth1 Daughter1)
 ;; 'last month': the daughter is a baby.
-(instance Daughter1 HumanBaby)
+(attribute Daughter1 HumanBaby)
 ;; 'She is a very charming woman'.
-(instance She1 HumanAdult)
+(attribute She1 HumanAdult)
 (attribute She1 Charming)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
@@ -2828,9 +2832,9 @@ Anne gave birth to a daughter last month. She is a very charming baby.
 (instance Birth1 Birth)
 (experiencer Birth1 Daughter1)
 ;; 'last month': the daughter is a baby.
-(instance Daughter1 HumanBaby)
+(attribute Daughter1 HumanBaby)
 ;; 'She is a very charming baby'.
-(instance She1 HumanBaby)
+(attribute She1 HumanBaby)
 (attribute She1 Charming)
 ;; The pronoun refers to one of the two candidates, which are distinct.
 (or
@@ -7281,8 +7285,8 @@ The man lifted the boy onto his shoulders.
 ```
 (instance Man1 Man)
 (instance Boy1 Man)
-(instance Boy1 HumanChild)
-(instance Man1 HumanAdult)
+(attribute Boy1 HumanChild)
+(attribute Man1 HumanAdult)
 (instance Lift1 Lifting)
 (agent Lift1 Man1)
 (patient Lift1 Boy1)
@@ -7311,8 +7315,8 @@ The man lifted the boy onto his bunk bed.
 ```
 (instance Man1 Man)
 (instance Boy1 Man)
-(instance Boy1 HumanChild)
-(instance Man1 HumanAdult)
+(attribute Boy1 HumanChild)
+(attribute Man1 HumanAdult)
 (instance Lift1 Lifting)
 (agent Lift1 Man1)
 (patient Lift1 Boy1)
@@ -7341,7 +7345,7 @@ Stretching her back, the woman smiled at the girl.
 ```
 (instance Woman1 Woman)
 (instance Girl1 Woman)
-(instance Girl1 HumanChild)
+(attribute Girl1 HumanChild)
 (instance Smile1 Smiling)
 (agent Smile1 Woman1)
 (destination Smile1 Girl1)
@@ -7373,7 +7377,7 @@ Patting her back, the woman smiled at the girl.
 ```
 (instance Woman1 Woman)
 (instance Girl1 Woman)
-(instance Girl1 HumanChild)
+(attribute Girl1 HumanChild)
 (instance Smile1 Smiling)
 (agent Smile1 Woman1)
 (destination Smile1 Girl1)
@@ -7646,9 +7650,9 @@ The father carried the sleeping boy in his arms
 
 ```
 (instance Father1 Man)
-(instance Father1 HumanAdult)
+(attribute Father1 HumanAdult)
 (instance Boy1 Man)
-(instance Boy1 HumanBaby)
+(attribute Boy1 HumanBaby)
 (instance Carry1 Carrying)
 (agent Carry1 Father1)
 (patient Carry1 Boy1)
@@ -7676,9 +7680,9 @@ The father carried the sleeping boy in his bassinet.
 
 ```
 (instance Father1 Man)
-(instance Father1 HumanAdult)
+(attribute Father1 HumanAdult)
 (instance Boy1 Man)
-(instance Boy1 HumanBaby)
+(attribute Boy1 HumanBaby)
 (instance Carry1 Carrying)
 (agent Carry1 Father1)
 (patient Carry1 Boy1)

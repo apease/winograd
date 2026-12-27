@@ -1197,6 +1197,59 @@ under the six-way load and prove alone in 13-43 s; WSC034 times out alone too.
 * New terms: `Pen` (SUMO has `Pencil` but no pen) and 13 comparative
   qualities, each with axioms covering its documentation.
 
+**Batch 13 (WG241-WG260, pairs 121-130).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 1/20 (WG242) | 1/20 |
+| with WB274-WB283 | 20/20 | 19/20 |
+
+SUPr proves 4/20 (WG241, WG242, WG251, WG252).  E times out on WG252 ("so _
+received the rent") at 60 s and proves it alone in 222 s.  No control is
+proved, and every Vampire and E proof uses its conjecture.  WG242 ("Craig
+gifted Eric a new picnic table, because _ lent him some money") proves from
+SUMO alone, because a giver is not the recipient of its own giving.
+
+All 521 earlier tests were rerun with the new background, along with the 44
+earlier controls that use a predicate, attribute or class of the new rules and
+terms or whose facts changed (see below).  None of them is proved.  Vampire
+still proves every test but WSC027/028, WSC186 and, newly, WSC107 ("John was
+doing research in the library when he heard a man humming and whistling. He
+was very annoyed"), which times out alone on the background before this batch
+as well, so the cause is outside it.  On E, beyond the known timeouts, 11
+tests timed out under the four-way load and alone (WG070, WG080, WG168, WG225,
+WSC002, WSC123, WSC133, WSC165, WSC166, WSC239, WSC240); all but WSC239/240
+time out on the earlier background too.  WSC239/240 ("When Tommy dropped his
+ice cream, Timmy giggled") took 20 s on E before this batch and take 135 s
+and 118 s now.
+
+* WB160 carries 10 of the 20, with correlation facts WB276, WB277 and
+  WB281-WB283.
+* The specific rules: what one borrows leads to a giving by the borrower, and
+  what one lends to a giving to the lender (WB274); software that is too large
+  is not the computer it is installed on, and an outdated thing that blocks an
+  upgrade is not the program being upgraded (WB275, "The Windows software
+  attempted to install the upgrades onto the computer, but the _ exceeded data
+  capacity"); one who gets cooking oil for another likes cooking less than the
+  other (WB278); in a renting, the renter pays and the owner is paid (WB279);
+  and a toothpaste is not put on the skin, nor a mask on the teeth (WB280,
+  "Jen made charcoal to use as a mask and as toothpaste, but using the _ made
+  her skin very black").
+* SUMO's `CableTelevisionSystem` and `Internet` are in Communications.kif,
+  which is not loaded; adding it to the loaded files changed the generated
+  facts of earlier tests, so the cable and the internet are each a
+  `CommunicationSystem`.
+* SUMO now states 47 former classes as attributes (`Girl`, `Boy`,
+  `HumanAdult`, `HumanBaby`, `HumanChild`, `Teenager`, `Garden`, `Lawn`,
+  `PublicPark` among them).  The facts of 21 earlier tests (WSC055/056,
+  087/088, 091/092, 231-234, 243/244; WG039/040, 091/092, 117, 155/156,
+  225/226) and six background rules now use `attribute` for them, with a
+  `Woman`, `Human`, `LandArea` or `Park` as the class.  The same check found
+  `Promise` and `Gas`, which were always attributes, used as classes in three
+  rules of winograd_terms.kif.
+* New terms: `Toothpaste`, `TreeBark`, `Outdated` and 11 comparative
+  qualities, each with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

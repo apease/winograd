@@ -18,7 +18,8 @@
 (file winograd_terms.kif)
 (file background.kif)
 
-(instance Garden1 Garden)
+(instance Garden1 LandArea)
+(attribute Garden1 Garden)
 (instance Store1 RetailStore)
 ;; 'You can grow cilantro in a garden or buy it at the store'.
 (instance Cilantro1 Cilantro)
