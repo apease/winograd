@@ -9879,3 +9879,719 @@ Lawrence liked watching foreign movies with subtitles unlike Jason because _ cri
 ```
 
 Uses WB160, WB293.
+
+## WG281 shirts_on_hanger
+
+The shirts were straighter than the pants because the _ were hanging on the hanger.
+
+**Pronoun:** "_" -- (A) shirt, (B) pants.  **Answer:** (A) shirt
+
+```
+(instance Shirts1 Collection)
+(memberType Shirts1 Shirt)
+(instance Pants1 Collection)
+(memberType Pants1 Trousers)
+;; 'The shirts were straighter than the pants'.
+(greaterThanByQuality Shirts1 Pants1 Straightness)
+;; 'because the shirts were hanging on the hanger'.
+(greaterThanByQuality They1 Other1 HangingStorage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Shirts1)
+  (equal They1 Pants1))
+(not
+  (equal Shirts1 Pants1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Shirts1)
+    (equal Other1 Pants1))
+  (and
+    (equal They1 Pants1)
+    (equal Other1 Shirts1)))
+
+(query (equal They1 Shirts1))
+```
+
+Uses WB160, WB294.
+
+## WG282 pants_on_hanger_although
+
+The shirts were straighter than the pants although the _ were hanging on the hanger.
+
+**Pronoun:** "_" -- (A) shirt, (B) pants.  **Answer:** (B) pants
+
+```
+(instance Shirts1 Collection)
+(memberType Shirts1 Shirt)
+(instance Pants1 Collection)
+(memberType Pants1 Trousers)
+;; 'The shirts were straighter than the pants'.
+(greaterThanByQuality Shirts1 Pants1 Straightness)
+;; 'although the pants were hanging on the hanger': unexpectedly, the
+;; straighter ones are not the ones that hung.
+(unexpectedlyGreaterByQuality They1 Other1 HangingStorage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Shirts1)
+  (equal They1 Pants1))
+(not
+  (equal Shirts1 Pants1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Shirts1)
+    (equal Other1 Pants1))
+  (and
+    (equal They1 Pants1)
+    (equal Other1 Shirts1)))
+
+(query (equal They1 Pants1))
+```
+
+Uses WB204, WB294.
+
+## WG283 michael_liked_to_shop
+
+Michael had less money than Samuel did because _ liked to shop and spend money too much.
+
+**Pronoun:** "_" -- (A) Michael, (B) Samuel.  **Answer:** (A) Michael
+
+```
+(instance Michael Man)
+(instance Samuel Man)
+;; 'Michael had less money than Samuel did'.
+(greaterThanByQuality Samuel Michael AvailableMoney)
+;; 'because he liked to shop and spend money too much'.
+(greaterThanByQuality He1 Other1 SpendingHabit)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Samuel))
+(not
+  (equal Michael Samuel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Samuel))
+  (and
+    (equal He1 Samuel)
+    (equal Other1 Michael)))
+
+(query (equal He1 Michael))
+```
+
+Uses WB160, WB295.
+
+## WG284 samuel_liked_to_shop
+
+Michael had more money than Samuel did because _ like to shop and spend money too much.
+
+**Pronoun:** "_" -- (A) Michael, (B) Samuel.  **Answer:** (B) Samuel
+
+```
+(instance Michael Man)
+(instance Samuel Man)
+;; 'Michael had more money than Samuel did'.
+(greaterThanByQuality Michael Samuel AvailableMoney)
+;; 'because he liked to shop and spend money too much'.
+(greaterThanByQuality He1 Other1 SpendingHabit)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Samuel))
+(not
+  (equal Michael Samuel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Samuel))
+  (and
+    (equal He1 Samuel)
+    (equal Other1 Michael)))
+
+(query (equal He1 Samuel))
+```
+
+Uses WB160, WB295.
+
+## WG285 rachel_missed_hideout
+
+Rachel but not Christine was tracked down by police because _ did not make it to the hideout.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Christine.  **Answer:** (A) Rachel
+
+```
+(instance Rachel Woman)
+(instance Christine Woman)
+(instance Police1 PoliceOrganization)
+;; 'Rachel but not Christine was tracked down by police'.
+(greaterThanByQuality Rachel Christine TrackedDownByPolice)
+;; 'because she did not make it to the hideout'.
+(greaterThanByQuality Other1 She1 HideoutReached)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Christine))
+(not
+  (equal Rachel Christine))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Christine))
+  (and
+    (equal She1 Christine)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Rachel))
+```
+
+Uses WB160, WB296.
+
+## WG286 christine_made_hideout
+
+Rachel but not Christine was tracked down by police because _ made it to the hideout.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Christine.  **Answer:** (B) Christine
+
+```
+(instance Rachel Woman)
+(instance Christine Woman)
+(instance Police1 PoliceOrganization)
+;; 'Rachel but not Christine was tracked down by police'.
+(greaterThanByQuality Rachel Christine TrackedDownByPolice)
+;; 'because she made it to the hideout'.
+(greaterThanByQuality She1 Other1 HideoutReached)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Christine))
+(not
+  (equal Rachel Christine))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Christine))
+  (and
+    (equal She1 Christine)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Christine))
+```
+
+Uses WB160, WB296.
+
+## WG287 leaves_too_massive
+
+I picked up some leaves to put in the books and dry, but they didn't fit because the _ were too massive.
+
+**Pronoun:** "_" -- (A) leaves, (B) books.  **Answer:** (A) leaves
+
+```
+(instance Speaker1 Human)
+(instance Leaves1 Collection)
+(memberType Leaves1 Leaf)
+(instance Books1 Collection)
+(memberType Books1 Book)
+;; 'I picked up some leaves to put in the books and dry, but they didn't
+;; fit'.
+(instance Put1 Putting)
+(agent Put1 Speaker1)
+(patient Put1 Leaves1)
+(destination Put1 Books1)
+(manner Put1 ProcessFailure)
+;; 'because the leaves were too massive'.
+(reasonAttribute Put1 They1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Leaves1)
+  (equal They1 Books1))
+(not
+  (equal Leaves1 Books1))
+
+(query (equal They1 Leaves1))
+```
+
+Uses WB03, WB05.
+
+## WG288 books_too_small
+
+I picked up some leaves to put in the books and dry, but they didn't fit because the _ were too small.
+
+**Pronoun:** "_" -- (A) leaves, (B) books.  **Answer:** (B) books
+
+```
+(instance Speaker1 Human)
+(instance Leaves1 Collection)
+(memberType Leaves1 Leaf)
+(instance Books1 Collection)
+(memberType Books1 Book)
+;; 'I picked up some leaves to put in the books and dry, but they didn't
+;; fit'.
+(instance Put1 Putting)
+(agent Put1 Speaker1)
+(patient Put1 Leaves1)
+(destination Put1 Books1)
+(manner Put1 ProcessFailure)
+;; 'because the books were too small'.
+(reasonAttribute Put1 They1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Leaves1)
+  (equal They1 Books1))
+(not
+  (equal Leaves1 Books1))
+
+(query (equal They1 Books1))
+```
+
+Uses WB04, WB05.
+
+## WG289 rain_louder_kitchen
+
+The dog ran into the bedroom during the rainstorm while we stayed in the kitchen because the rain was louder in the _ .
+
+**Pronoun:** "_" -- (A) kitchen, (B) bedroom.  **Answer:** (A) kitchen
+
+```
+(instance Speaker1 Human)
+(instance Dog1 DomesticDog)
+(instance Bedroom1 Bedroom)
+(instance Kitchen1 Kitchen)
+(instance Rain1 Raining)
+;; 'The dog ran into the bedroom during the rainstorm while we stayed in
+;; the kitchen'.
+(greaterThanByQuality Bedroom1 Kitchen1 PlacePreferredByDog)
+;; 'because the rain was louder in the kitchen'.
+(greaterThanByQuality It1 Other1 RainNoise)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Kitchen1)
+  (equal It1 Bedroom1))
+(not
+  (equal Kitchen1 Bedroom1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Kitchen1)
+    (equal Other1 Bedroom1))
+  (and
+    (equal It1 Bedroom1)
+    (equal Other1 Kitchen1)))
+
+(query (equal It1 Kitchen1))
+```
+
+Uses WB160, WB297.
+
+## WG290 rain_softer_bedroom
+
+The dog ran into the bedroom during the rainstorm while we stayed in the kitchen because the rain was softer in the _ .
+
+**Pronoun:** "_" -- (A) kitchen, (B) bedroom.  **Answer:** (B) bedroom
+
+```
+(instance Speaker1 Human)
+(instance Dog1 DomesticDog)
+(instance Bedroom1 Bedroom)
+(instance Kitchen1 Kitchen)
+(instance Rain1 Raining)
+;; 'The dog ran into the bedroom during the rainstorm while we stayed in
+;; the kitchen'.
+(greaterThanByQuality Bedroom1 Kitchen1 PlacePreferredByDog)
+;; 'because the rain was softer in the bedroom'.
+(greaterThanByQuality Other1 It1 RainNoise)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Kitchen1)
+  (equal It1 Bedroom1))
+(not
+  (equal Kitchen1 Bedroom1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Kitchen1)
+    (equal Other1 Bedroom1))
+  (and
+    (equal It1 Bedroom1)
+    (equal Other1 Kitchen1)))
+
+(query (equal It1 Bedroom1))
+```
+
+Uses WB160, WB297.
+
+## WG291 mary_small_dog_bed
+
+Mary thought poodles were a cool dog but Rachel thought Great Danes were cooler. _ bought a small dog bed for their pet.
+
+**Pronoun:** "_" -- (A) Mary, (B) Rachel.  **Answer:** (A) Mary
+
+```
+(instance Mary Woman)
+(instance Rachel Woman)
+;; 'Mary thought poodles were a cool dog but Rachel thought Great Danes were
+;; cooler'.
+(greaterThanByQuality Mary Rachel LikingForPoodles)
+(greaterThanByQuality Rachel Mary LikingForGreatDanes)
+;; 'She bought a small dog bed for their pet'.
+(greaterThanByQuality Other1 She1 DogBedSize)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Mary)
+  (equal She1 Rachel))
+(not
+  (equal Mary Rachel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Mary)
+    (equal Other1 Rachel))
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Mary)))
+
+(query (equal She1 Mary))
+```
+
+Uses WB160, WB298.
+
+## WG292 rachel_gigantic_dog_bed
+
+Mary thought poodles were a cool dog but Rachel thought Great Danes were cooler. _ bought a gigantic dog bed for their pet.
+
+**Pronoun:** "_" -- (A) Mary, (B) Rachel.  **Answer:** (B) Rachel
+
+```
+(instance Mary Woman)
+(instance Rachel Woman)
+;; 'Mary thought poodles were a cool dog but Rachel thought Great Danes were
+;; cooler'.
+(greaterThanByQuality Mary Rachel LikingForPoodles)
+(greaterThanByQuality Rachel Mary LikingForGreatDanes)
+;; 'She bought a gigantic dog bed for their pet'.
+(greaterThanByQuality She1 Other1 DogBedSize)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Mary)
+  (equal She1 Rachel))
+(not
+  (equal Mary Rachel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Mary)
+    (equal Other1 Rachel))
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Mary)))
+
+(query (equal She1 Rachel))
+```
+
+Uses WB160, WB298.
+
+## WG293 platters_low_demand
+
+The store had 80 platters but only 2 bowls left in stock because the _ were in low demand.
+
+**Pronoun:** "_" -- (A) platters, (B) bowls.  **Answer:** (A) platters
+
+```
+(instance Store1 RetailStore)
+(instance Platters1 Collection)
+(memberType Platters1 Platter)
+(memberCount Platters1 80)
+(instance Bowls1 Collection)
+(memberType Bowls1 Bowl)
+(memberCount Bowls1 2)
+;; 'The store had 80 platters but only 2 bowls left in stock'.
+(greaterThanByQuality Platters1 Bowls1 AmountOnHand)
+;; 'because the platters were in low demand'.
+(greaterThanByQuality Other1 They1 ConsumerDemand)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Platters1)
+  (equal They1 Bowls1))
+(not
+  (equal Platters1 Bowls1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Platters1)
+    (equal Other1 Bowls1))
+  (and
+    (equal They1 Bowls1)
+    (equal Other1 Platters1)))
+
+(query (equal They1 Platters1))
+```
+
+Uses WB160, WB299.
+
+## WG294 bowls_high_demand
+
+The store had 80 platters but only 2 bowls left in stock because the _ were in high demand.
+
+**Pronoun:** "_" -- (A) platters, (B) bowls.  **Answer:** (B) bowls
+
+```
+(instance Store1 RetailStore)
+(instance Platters1 Collection)
+(memberType Platters1 Platter)
+(memberCount Platters1 80)
+(instance Bowls1 Collection)
+(memberType Bowls1 Bowl)
+(memberCount Bowls1 2)
+;; 'The store had 80 platters but only 2 bowls left in stock'.
+(greaterThanByQuality Platters1 Bowls1 AmountOnHand)
+;; 'because the bowls were in high demand'.
+(greaterThanByQuality They1 Other1 ConsumerDemand)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Platters1)
+  (equal They1 Bowls1))
+(not
+  (equal Platters1 Bowls1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Platters1)
+    (equal Other1 Bowls1))
+  (and
+    (equal They1 Bowls1)
+    (equal Other1 Platters1)))
+
+(query (equal They1 Bowls1))
+```
+
+Uses WB160, WB299.
+
+## WG295 megan_liked_quiet
+
+Megan liked to read a book good more than Samantha because _ liked the peace and quiet.
+
+**Pronoun:** "_" -- (A) Megan, (B) Samantha.  **Answer:** (A) Megan
+
+```
+(instance Megan Woman)
+(instance Samantha Woman)
+;; 'Megan liked to read a good book more than Samantha'.
+(greaterThanByQuality Megan Samantha LikingForReading)
+;; 'because she liked the peace and quiet'.
+(greaterThanByQuality She1 Other1 LikingForQuiet)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Megan)
+  (equal She1 Samantha))
+(not
+  (equal Megan Samantha))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Megan)
+    (equal Other1 Samantha))
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Megan)))
+
+(query (equal She1 Megan))
+```
+
+Uses WB160, WB300.
+
+## WG296 samantha_hated_quiet
+
+Megan liked to read a book good more than Samantha because _ hated the peace and quiet.
+
+**Pronoun:** "_" -- (A) Megan, (B) Samantha.  **Answer:** (B) Samantha
+
+```
+(instance Megan Woman)
+(instance Samantha Woman)
+;; 'Megan liked to read a good book more than Samantha'.
+(greaterThanByQuality Megan Samantha LikingForReading)
+;; 'because she hated the peace and quiet'.
+(greaterThanByQuality Other1 She1 LikingForQuiet)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Megan)
+  (equal She1 Samantha))
+(not
+  (equal Megan Samantha))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Megan)
+    (equal Other1 Samantha))
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Megan)))
+
+(query (equal She1 Samantha))
+```
+
+Uses WB160, WB300.
+
+## WG297 ian_shorter_than_owner
+
+Ian needed to adjust the mirror and Craig did not because _ was shorter than the owner of the car.
+
+**Pronoun:** "_" -- (A) Ian, (B) Craig.  **Answer:** (A) Ian
+
+```
+(instance Ian Man)
+(instance Craig Man)
+(instance Owner1 Human)
+(instance Car1 Automobile)
+(possesses Owner1 Car1)
+(instance Mirror1 Mirror)
+(part Mirror1 Car1)
+;; Each of them drove the car.
+(instance Drive1 Driving)
+(agent Drive1 Ian)
+(patient Drive1 Car1)
+(instance Drive2 Driving)
+(agent Drive2 Craig)
+(patient Drive2 Car1)
+;; 'Ian needed to adjust the mirror and Craig did not'.
+(instance Adjust1 Rotating)
+(agent Adjust1 Ian)
+(patient Adjust1 Mirror1)
+(not
+  (exists (?A)
+    (and
+      (instance ?A Rotating)
+      (agent ?A Craig)
+      (patient ?A Mirror1))))
+;; 'because he was shorter than the owner of the car'.
+(greaterThanByQuality Owner1 He1 Tallness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ian)
+  (equal He1 Craig))
+(not
+  (equal Ian Craig))
+
+(query (equal He1 Ian))
+```
+
+Uses WB301.
+
+## WG298 craig_same_height
+
+Ian needed to adjust the mirror and Craig did not because _ was the same height as the owner of the car.
+
+**Pronoun:** "_" -- (A) Ian, (B) Craig.  **Answer:** (B) Craig
+
+```
+(instance Ian Man)
+(instance Craig Man)
+(instance Owner1 Human)
+(instance Car1 Automobile)
+(possesses Owner1 Car1)
+(instance Mirror1 Mirror)
+(part Mirror1 Car1)
+;; Each of them drove the car.
+(instance Drive1 Driving)
+(agent Drive1 Ian)
+(patient Drive1 Car1)
+(instance Drive2 Driving)
+(agent Drive2 Craig)
+(patient Drive2 Car1)
+;; 'Ian needed to adjust the mirror and Craig did not'.
+(instance Adjust1 Rotating)
+(agent Adjust1 Ian)
+(patient Adjust1 Mirror1)
+(not
+  (exists (?A)
+    (and
+      (instance ?A Rotating)
+      (agent ?A Craig)
+      (patient ?A Mirror1))))
+;; 'because he was the same height as the owner of the car'.
+(not
+  (greaterThanByQuality Owner1 He1 Tallness))
+(not
+  (greaterThanByQuality He1 Owner1 Tallness))
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ian)
+  (equal He1 Craig))
+(not
+  (equal Ian Craig))
+
+(query (equal He1 Craig))
+```
+
+Uses WB301.
+
+## WG299 william_argued_for_pool
+
+William liked to be outside more than Kyle so _ spent time arguing for getting a pool.
+
+**Pronoun:** "_" -- (A) William, (B) Kyle.  **Answer:** (A) William
+
+```
+(instance William Man)
+(instance Kyle Man)
+;; 'William liked to be outside more than Kyle'.
+(greaterThanByQuality William Kyle LikingForOutdoors)
+;; 'so he spent time arguing for getting a pool'.
+(greaterThanByQuality He1 Other1 SupportForPool)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 William)
+  (equal He1 Kyle))
+(not
+  (equal William Kyle))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 William)
+    (equal Other1 Kyle))
+  (and
+    (equal He1 Kyle)
+    (equal Other1 William)))
+
+(query (equal He1 William))
+```
+
+Uses WB160, WB302.
+
+## WG300 kyle_argued_against_pool
+
+William liked to be outside more than Kyle so _ spent time arguing against getting a pool.
+
+**Pronoun:** "_" -- (A) William, (B) Kyle.  **Answer:** (B) Kyle
+
+```
+(instance William Man)
+(instance Kyle Man)
+;; 'William liked to be outside more than Kyle'.
+(greaterThanByQuality William Kyle LikingForOutdoors)
+;; 'so he spent time arguing against getting a pool'.
+(greaterThanByQuality Other1 He1 SupportForPool)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 William)
+  (equal He1 Kyle))
+(not
+  (equal William Kyle))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 William)
+    (equal Other1 Kyle))
+  (and
+    (equal He1 Kyle)
+    (equal Other1 William)))
+
+(query (equal He1 Kyle))
+```
+
+Uses WB160, WB302.

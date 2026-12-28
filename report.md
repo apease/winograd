@@ -1286,6 +1286,45 @@ took 18 s and 23 s on E before this batch and take 120 s and 137 s now.
 * New terms: `Frisbee`, `ContactLens`, `BabyPowder` and 15 comparative
   qualities, each with axioms covering its documentation.
 
+**Batch 15 (WG281-WG300, pairs 141-150).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG287, WG288) | 2/20 |
+| with WB294-WB302 | 20/20 | 19/20 |
+
+SUPr proves 1/20 (WG282).  E times out on WG298 ("Ian needed to adjust the
+mirror and Craig did not because _ was the same height as the owner of the
+car") at 60 s and proves it alone in 186 s.  No control is proved, and every
+Vampire and E proof uses its conjecture.  WG287/288 prove at baseline from
+the trophy-and-suitcase rules WB03-WB05, as WG229/230 did.
+
+All 561 earlier tests were rerun with the new background, along with the 36
+earlier controls that use a predicate, attribute or class of the new rules and
+terms.  None of them is proved.  Vampire proves every test but the known
+WSC027/028, WSC107 and WSC186, and WG035 ("_ was made into peanut butter"),
+which took 13-70 s before this batch and now proves alone in 337 s.  Removing
+any one group of the new terms (the leaf and dog, the platter, the qualities)
+does not restore it, but removing all of them does, so the slowdown is
+Vampire's search being sensitive to the larger problem, not one interfering
+axiom.  On E, every timeout is one of the known ones or one that timed out
+under load in an earlier batch.
+
+* WB160 carries 15 of the 20 (WG281, 283-286, 289-296, 299, 300), with
+  correlation facts WB294-WB300 and WB302.  WG282 ("The shirts were
+  straighter than the pants although the _ were hanging on the hanger") is
+  an "although" sentence for WB204.
+* WG287/288 ("I picked up some leaves to put in the books and dry, but they
+  didn't fit because the _ were too massive / too small") reuse WB03-WB05:
+  the leaves are the trophy and the books the suitcase.
+* The specific rule: a driver shorter than a car's owner turns the car's
+  mirror, and a driver of the owner's height does not (WB301).
+* `AvailableMoney`, `AmountOnHand` and `Tallness` recur from earlier batches.
+* New terms: `Leaf`, `GreatDane`, `Platter` and 15 comparative qualities,
+  each with axioms covering its documentation.
+
+This completes the third block of 50 pairs: WG001-WG300, 150 pairs in all.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

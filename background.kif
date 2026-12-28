@@ -3739,3 +3739,69 @@
 ;; WB293: one who appreciates a film's original language likes it subtitled
 ;; rather than dubbed.
 (qualityCorrelation AppreciationOfOriginalLanguage LikingForSubtitledFilms)
+
+;; WB294: clothes kept on a hanger stay straight.
+(qualityCorrelation HangingStorage Straightness)
+
+;; WB295: one who spends more has less money.
+(qualityAnticorrelation SpendingHabit AvailableMoney)
+
+;; WB296: one who reaches a hideout is not tracked down.
+(qualityAnticorrelation HideoutReached TrackedDownByPolice)
+
+;; WB297: a dog in a storm goes where the rain is quieter.
+(qualityAnticorrelation RainNoise PlacePreferredByDog)
+
+;; WB298: a Great Dane is a large dog and a poodle a small one, so one who
+;; likes Great Danes buys a larger dog bed and one who likes poodles a smaller
+;; one.
+(qualityCorrelation LikingForGreatDanes DogBedSize)
+
+(qualityAnticorrelation LikingForPoodles DogBedSize)
+
+;; WB299: what is in more demand is less left in stock.
+(qualityAnticorrelation ConsumerDemand AmountOnHand)
+
+;; WB300: one who likes peace and quiet likes to read.
+(qualityCorrelation LikingForQuiet LikingForReading)
+
+;; WB301: one who drives a car and is shorter than its owner turns its mirror;
+;; one of the owner's height does not.
+(=>
+  (and
+    (instance ?C Automobile)
+    (possesses ?O ?C)
+    (instance ?M Mirror)
+    (part ?M ?C)
+    (instance ?D Driving)
+    (agent ?D ?X)
+    (patient ?D ?C)
+    (greaterThanByQuality ?O ?X Tallness))
+  (exists (?R)
+    (and
+      (instance ?R Rotating)
+      (agent ?R ?X)
+      (patient ?R ?M))))
+
+(=>
+  (and
+    (instance ?C Automobile)
+    (possesses ?O ?C)
+    (instance ?M Mirror)
+    (part ?M ?C)
+    (instance ?D Driving)
+    (agent ?D ?X)
+    (patient ?D ?C)
+    (not
+      (greaterThanByQuality ?O ?X Tallness))
+    (not
+      (greaterThanByQuality ?X ?O Tallness)))
+  (not
+    (exists (?R)
+      (and
+        (instance ?R Rotating)
+        (agent ?R ?X)
+        (patient ?R ?M)))))
+
+;; WB302: one who likes to be outside wants a pool.
+(qualityCorrelation LikingForOutdoors SupportForPool)

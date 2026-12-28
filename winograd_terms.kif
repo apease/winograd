@@ -10142,3 +10142,247 @@ likes watching foreign films with subtitles.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+;; ---------------------------------------- WinoGrande batch 15: WG281-WG300
+
+(subclass Leaf PlantAnatomicalStructure)
+(documentation Leaf EnglishWrittenLanguage "A flat, usually green part of a
+plant that grows from its stem or a branch and makes food for it by
+photosynthesis.")
+(termFormat EnglishWrittenLanguage Leaf "leaf")
+
+(=>
+  (instance ?L Leaf)
+  (exists (?P)
+    (and
+      (instance ?P Plant)
+      (part ?L ?P))))
+
+(subclass GreatDane DomesticDog)
+(documentation GreatDane EnglishWrittenLanguage "A breed of &%DomesticDog that
+is among the largest of dogs.")
+(termFormat EnglishWrittenLanguage GreatDane "Great Dane")
+
+(=>
+  (and
+    (instance ?G GreatDane)
+    (instance ?P Poodle))
+  (larger ?G ?P))
+
+(subclass Platter Dish)
+(documentation Platter EnglishWrittenLanguage "A large, flat &%Dish on which
+food is served.")
+(termFormat EnglishWrittenLanguage Platter "platter")
+
+(=>
+  (instance ?P Platter)
+  (hasPurpose ?P
+    (exists (?S ?F)
+      (and
+        (instance ?S Serving)
+        (instrument ?S ?P)
+        (patient ?S ?F)
+        (instance ?F Food)))))
+
+(instance Straightness ComparativeQuality)
+(documentation Straightness EnglishWrittenLanguage "How straight and free of
+wrinkles a thing is.")
+(termFormat EnglishWrittenLanguage Straightness "straightness")
+(relatedInternalConcept Straightness Clothing)
+
+(=>
+  (greaterThanByQuality ?A ?B Straightness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance HangingStorage ComparativeQuality)
+(documentation HangingStorage EnglishWrittenLanguage "How much clothes are kept
+hanging on a hanger.")
+(termFormat EnglishWrittenLanguage HangingStorage "hanging storage")
+(relatedInternalConcept HangingStorage Clothing)
+
+(=>
+  (greaterThanByQuality ?A ?B HangingStorage)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance SpendingHabit ComparativeQuality)
+(documentation SpendingHabit EnglishWrittenLanguage "How much one likes to shop
+and spend money.")
+(termFormat EnglishWrittenLanguage SpendingHabit "spending habit")
+(relatedInternalConcept SpendingHabit FinancialTransaction)
+
+(=>
+  (greaterThanByQuality ?A ?B SpendingHabit)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B SpendingHabit)
+  (exists (?P)
+    (and
+      (instance ?P Buying)
+      (agent ?P ?A))))
+
+(instance TrackedDownByPolice ComparativeQuality)
+(documentation TrackedDownByPolice EnglishWrittenLanguage "How much one has been
+tracked down by the police.")
+(termFormat EnglishWrittenLanguage TrackedDownByPolice "tracked down by police")
+(relatedInternalConcept TrackedDownByPolice PoliceOrganization)
+
+(=>
+  (greaterThanByQuality ?A ?B TrackedDownByPolice)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B TrackedDownByPolice)
+  (exists (?P ?O)
+    (and
+      (instance ?P Pursuing)
+      (patient ?P ?A)
+      (instance ?O PoliceOrganization)
+      (agent ?P ?O))))
+
+(instance HideoutReached ComparativeQuality)
+(documentation HideoutReached EnglishWrittenLanguage "How far one has got to
+one's hiding place.")
+(termFormat EnglishWrittenLanguage HideoutReached "hideout reached")
+(relatedInternalConcept HideoutReached Pursuing)
+
+(=>
+  (greaterThanByQuality ?A ?B HideoutReached)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance RainNoise ComparativeQuality)
+(documentation RainNoise EnglishWrittenLanguage "How loud the rain sounds in a
+place.")
+(termFormat EnglishWrittenLanguage RainNoise "rain noise")
+(relatedInternalConcept RainNoise Raining)
+
+(=>
+  (greaterThanByQuality ?A ?B RainNoise)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance PlacePreferredByDog ComparativeQuality)
+(documentation PlacePreferredByDog EnglishWrittenLanguage "How much a dog
+prefers to be in a place.")
+(termFormat EnglishWrittenLanguage PlacePreferredByDog "place preferred by dog")
+(relatedInternalConcept PlacePreferredByDog DomesticDog)
+
+(=>
+  (greaterThanByQuality ?A ?B PlacePreferredByDog)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance LikingForPoodles ComparativeQuality)
+(documentation LikingForPoodles EnglishWrittenLanguage "How much one likes
+&%Poodles.")
+(termFormat EnglishWrittenLanguage LikingForPoodles "liking for poodles")
+(relatedInternalConcept LikingForPoodles Poodle)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForPoodles)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LikingForGreatDanes ComparativeQuality)
+(documentation LikingForGreatDanes EnglishWrittenLanguage "How much one likes
+&%GreatDanes.")
+(termFormat EnglishWrittenLanguage LikingForGreatDanes "liking for Great Danes")
+(relatedInternalConcept LikingForGreatDanes GreatDane)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForGreatDanes)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DogBedSize ComparativeQuality)
+(documentation DogBedSize EnglishWrittenLanguage "How large a bed one buys for
+one's dog.")
+(termFormat EnglishWrittenLanguage DogBedSize "dog bed size")
+(relatedInternalConcept DogBedSize Bed)
+
+(=>
+  (greaterThanByQuality ?A ?B DogBedSize)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ConsumerDemand ComparativeQuality)
+(documentation ConsumerDemand EnglishWrittenLanguage "How much people want to
+buy a thing.")
+(termFormat EnglishWrittenLanguage ConsumerDemand "consumer demand")
+(relatedInternalConcept ConsumerDemand Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B ConsumerDemand)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance LikingForQuiet ComparativeQuality)
+(documentation LikingForQuiet EnglishWrittenLanguage "How much one likes peace
+and quiet.")
+(termFormat EnglishWrittenLanguage LikingForQuiet "liking for quiet")
+(relatedInternalConcept LikingForQuiet Reading)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForQuiet)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LikingForReading ComparativeQuality)
+(documentation LikingForReading EnglishWrittenLanguage "How much one likes to
+read.")
+(termFormat EnglishWrittenLanguage LikingForReading "liking for reading")
+(relatedInternalConcept LikingForReading Reading)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForReading)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForReading)
+  (exists (?R)
+    (and
+      (instance ?R Reading)
+      (agent ?R ?A))))
+
+(instance LikingForOutdoors ComparativeQuality)
+(documentation LikingForOutdoors EnglishWrittenLanguage "How much one likes to
+be outside.")
+(termFormat EnglishWrittenLanguage LikingForOutdoors "liking for outdoors")
+(relatedInternalConcept LikingForOutdoors Outdoors)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForOutdoors)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance SupportForPool ComparativeQuality)
+(documentation SupportForPool EnglishWrittenLanguage "How much one argues for
+getting a swimming pool.")
+(termFormat EnglishWrittenLanguage SupportForPool "support for pool")
+(relatedInternalConcept SupportForPool SwimmingPool)
+
+(=>
+  (greaterThanByQuality ?A ?B SupportForPool)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
