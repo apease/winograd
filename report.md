@@ -1250,6 +1250,42 @@ and 118 s now.
 * New terms: `Toothpaste`, `TreeBark`, `Outdated` and 11 comparative
   qualities, each with axioms covering its documentation.
 
+**Batch 14 (WG261-WG280, pairs 131-140).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB284-WB293 | 20/20 | 17/20 |
+
+SUPr proves 0/20.  E times out at 60 s on WG263, WG264 and WG269; alone with
+300 s it proves WG263 in 90 s and WG269 in 200 s, and WG264 still times out.
+No control is proved, and every Vampire and E proof uses its conjecture.
+
+All 541 earlier tests were rerun with the new background, along with the 41
+earlier controls that use a predicate, attribute or class of the new rules and
+terms.  None of them is proved.  Vampire proves every test but the known
+WSC027/028, WSC107 and WSC186.  On E, beyond the known timeouts, WG250, WSC106
+and WSC218 timed out under the four-way load.  WSC106 proves alone in 48 s.
+WG250 ("Megan picked up some olive oil for Felicia because _ loved to cook")
+and WSC218 ("Jim signaled the barman and gestured toward his bathroom key")
+took 18 s and 23 s on E before this batch and take 120 s and 137 s now.
+
+* WB160 carries 13 of the 20, with correlation facts WB285, WB286 and
+  WB289-WB293.  WG264 ("Rachel told Patricia to pick up some baby powder at
+  the store but _ had sweaty feet too") is a "but" sentence for WB204: the one
+  sent for the powder, who needs it less, unexpectedly has the sweatier feet.
+* The specific rules: a television is not too large to be useful, nor a
+  mobile phone too small (WB284); one who asks another to get baby powder for
+  one needs it more (WB285); one who shaves another's beard wants it shorter
+  than its owner does (WB287); a thing thrown right after it is caught is
+  thrown by the catcher, and not to the catcher (WB288, "Donald was able to
+  catch the Frisbee thrown by Eric, then _ threw the Frisbee back"); and a
+  library has more people in it than a house (WB290).
+* SUMO's `TelevisionSet` (Communications.kif) is in a file that is not loaded;
+  the television is an `EntertainmentAppliance` and a `ReceiverDevice`.
+* New terms: `Frisbee`, `ContactLens`, `BabyPowder` and 15 comparative
+  qualities, each with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

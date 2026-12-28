@@ -9156,3 +9156,726 @@ The installation process was simpler for the cable over the internet because the
 ```
 
 Uses WB160, WB283.
+
+## WG261 phone_too_large
+
+My employer offers a bonus of either a phone or a television, but unfortunately the _ is just way too large to be useful.
+
+**Pronoun:** "_" -- (A) phone, (B) television.  **Answer:** (A) phone
+
+```
+(instance Employer1 Organization)
+(instance Speaker1 Human)
+(employs Employer1 Speaker1)
+(instance Phone1 MobileCellPhone)
+;; SUMO's TelevisionSet (Communications.kif) is not loaded; the television is
+;; an entertainment appliance that receives broadcasts.
+(instance TV1 EntertainmentAppliance)
+(instance TV1 ReceiverDevice)
+;; 'My employer offers a bonus of either a phone or a television, but
+;; unfortunately' using it would fail.
+(instance Use1 IntentionalProcess)
+(agent Use1 Speaker1)
+(instrument Use1 It1)
+(manner Use1 ProcessFailure)
+;; 'the phone is just way too large to be useful'.
+(reasonAttribute Use1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Phone1)
+  (equal It1 TV1))
+(not
+  (equal Phone1 TV1))
+
+(query (equal It1 Phone1))
+```
+
+Uses WB284.
+
+## WG262 television_too_small
+
+My employer offers a bonus of either a phone or a television, but unfortunately the _ is just way too small to be useful.
+
+**Pronoun:** "_" -- (A) phone, (B) television.  **Answer:** (B) television
+
+```
+(instance Employer1 Organization)
+(instance Speaker1 Human)
+(employs Employer1 Speaker1)
+(instance Phone1 MobileCellPhone)
+;; SUMO's TelevisionSet (Communications.kif) is not loaded; the television is
+;; an entertainment appliance that receives broadcasts.
+(instance TV1 EntertainmentAppliance)
+(instance TV1 ReceiverDevice)
+;; 'My employer offers a bonus of either a phone or a television, but
+;; unfortunately' using it would fail.
+(instance Use1 IntentionalProcess)
+(agent Use1 Speaker1)
+(instrument Use1 It1)
+(manner Use1 ProcessFailure)
+;; 'the television is just way too small to be useful'.
+(reasonAttribute Use1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Phone1)
+  (equal It1 TV1))
+(not
+  (equal Phone1 TV1))
+
+(query (equal It1 TV1))
+```
+
+Uses WB284.
+
+## WG263 rachel_sweaty_feet
+
+Rachel told Patricia to pick up some baby powder at the store because _ had sweaty feet.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Patricia.  **Answer:** (A) Rachel
+
+```
+(instance Rachel Woman)
+(instance Patricia Woman)
+(instance Powder1 BabyPowder)
+;; 'Rachel told Patricia to pick up some baby powder at the store'.
+(instance Store1 RetailStore)
+(instance Get1 Getting)
+(agent Get1 Patricia)
+(patient Get1 Powder1)
+(origin Get1 Store1)
+(destination Get1 Rachel)
+(instance Ask1 Requesting)
+(agent Ask1 Rachel)
+(destination Ask1 Patricia)
+(refers Ask1 Get1)
+;; 'because she had sweaty feet'.
+(greaterThanByQuality She1 Other1 FootSweatiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Patricia))
+(not
+  (equal Rachel Patricia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Patricia))
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Rachel))
+```
+
+Uses WB160, WB285.
+
+## WG264 patricia_sweaty_feet_too
+
+Rachel told Patricia to pick up some baby powder at the store but _ had sweaty feet too.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Patricia.  **Answer:** (B) Patricia
+
+```
+(instance Rachel Woman)
+(instance Patricia Woman)
+(instance Powder1 BabyPowder)
+;; 'Rachel told Patricia to pick up some baby powder at the store'.
+(instance Store1 RetailStore)
+(instance Get1 Getting)
+(agent Get1 Patricia)
+(patient Get1 Powder1)
+(origin Get1 Store1)
+(destination Get1 Rachel)
+(instance Ask1 Requesting)
+(agent Ask1 Rachel)
+(destination Ask1 Patricia)
+(refers Ask1 Get1)
+;; 'but she had sweaty feet too': unexpectedly, the one sent for the
+;; powder has sweaty feet as well.
+(unexpectedlyGreaterByQuality She1 Other1 FootSweatiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Patricia))
+(not
+  (equal Rachel Patricia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Patricia))
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Patricia))
+```
+
+Uses WB204, WB285.
+
+## WG265 craig_loves_eye_color
+
+Since Craig wears clear contacts and William wears colored ones, it is safe to assume that _ loves the color of their eyes.
+
+**Pronoun:** "_" -- (A) Craig, (B) William.  **Answer:** (A) Craig
+
+```
+(instance Craig Man)
+(instance William Man)
+(instance Lens1 ContactLens)
+(wears Craig Lens1)
+(instance Lens2 ContactLens)
+(wears William Lens2)
+;; 'Craig wears clear contacts and William wears colored ones'.
+(greaterThanByQuality William Craig ColoredContactUse)
+;; 'he loves the color of his eyes'.
+(greaterThanByQuality He1 Other1 LikingForOwnEyeColor)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 William))
+(not
+  (equal Craig William))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 William))
+  (and
+    (equal He1 William)
+    (equal Other1 Craig)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB286.
+
+## WG266 william_dislikes_eye_color
+
+Since Craig wears clear contacts and William wears colored ones, it is safe to assume that _ dislikes the color of their eyes.
+
+**Pronoun:** "_" -- (A) Craig, (B) William.  **Answer:** (B) William
+
+```
+(instance Craig Man)
+(instance William Man)
+(instance Lens1 ContactLens)
+(wears Craig Lens1)
+(instance Lens2 ContactLens)
+(wears William Lens2)
+;; 'Craig wears clear contacts and William wears colored ones'.
+(greaterThanByQuality William Craig ColoredContactUse)
+;; 'he dislikes the color of his eyes'.
+(greaterThanByQuality Other1 He1 LikingForOwnEyeColor)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 William))
+(not
+  (equal Craig William))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 William))
+  (and
+    (equal He1 William)
+    (equal Other1 Craig)))
+
+(query (equal He1 William))
+```
+
+Uses WB160, WB286.
+
+## WG267 adam_beard_too_long
+
+Adam decided to shave Denniss beard before the reuinion, because _ thought it was too long.
+
+**Pronoun:** "_" -- (A) Adam, (B) Dennis.  **Answer:** (A) Adam
+
+```
+(instance Adam Man)
+(instance Dennis Man)
+(instance Beard1 FacialHair)
+(part Beard1 Dennis)
+;; 'Adam decided to shave Dennis's beard before the reunion'.
+(instance Shave1 HairRemoval)
+(agent Shave1 Adam)
+(patient Shave1 Beard1)
+;; 'because he thought it was too long': he wants it shorter.
+(greaterThanByQuality Other1 He1 PreferredBeardLength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Adam)
+  (equal He1 Dennis))
+(not
+  (equal Adam Dennis))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Adam)
+    (equal Other1 Dennis))
+  (and
+    (equal He1 Dennis)
+    (equal Other1 Adam)))
+
+(query (equal He1 Adam))
+```
+
+Uses WB287.
+
+## WG268 dennis_beard_too_short
+
+Adam decided to shave Denniss beard before the reuinion, but _ thought it was too short.
+
+**Pronoun:** "_" -- (A) Adam, (B) Dennis.  **Answer:** (B) Dennis
+
+```
+(instance Adam Man)
+(instance Dennis Man)
+(instance Beard1 FacialHair)
+(part Beard1 Dennis)
+;; 'Adam decided to shave Dennis's beard before the reunion'.
+(instance Shave1 HairRemoval)
+(agent Shave1 Adam)
+(patient Shave1 Beard1)
+;; 'but he thought it was too short': he wants it longer.
+(greaterThanByQuality He1 Other1 PreferredBeardLength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Adam)
+  (equal He1 Dennis))
+(not
+  (equal Adam Dennis))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Adam)
+    (equal Other1 Dennis))
+  (and
+    (equal He1 Dennis)
+    (equal Other1 Adam)))
+
+(query (equal He1 Dennis))
+```
+
+Uses WB287.
+
+## WG269 donald_threw_back
+
+Donald was able to catch the Frisbee thrown by Eric, then _ threw the Frisbee back.
+
+**Pronoun:** "_" -- (A) Donald, (B) Eric.  **Answer:** (A) Donald
+
+```
+(instance Donald Man)
+(instance Eric Man)
+(instance Frisbee1 Frisbee)
+;; 'Donald was able to catch the Frisbee thrown by Eric'.
+(instance Throw1 Throwing)
+(agent Throw1 Eric)
+(patient Throw1 Frisbee1)
+(destination Throw1 Donald)
+(instance Catch1 Catching)
+(agent Catch1 Donald)
+(patient Catch1 Frisbee1)
+(earlier
+  (WhenFn Throw1)
+  (WhenFn Catch1))
+;; 'then' the Frisbee was thrown back, right after the catch.
+(instance Throw2 Throwing)
+(patient Throw2 Frisbee1)
+(meetsTemporally
+  (WhenFn Catch1)
+  (WhenFn Throw2))
+;; 'then he threw the Frisbee back'.
+(agent Throw2 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Donald)
+  (equal He1 Eric))
+(not
+  (equal Donald Eric))
+
+(query (equal He1 Donald))
+```
+
+Uses WB288.
+
+## WG270 eric_thrown_back
+
+Donald was able to catch the Frisbee thrown by Eric, then _ was thrown the Frisbee back.
+
+**Pronoun:** "_" -- (A) Donald, (B) Eric.  **Answer:** (B) Eric
+
+```
+(instance Donald Man)
+(instance Eric Man)
+(instance Frisbee1 Frisbee)
+;; 'Donald was able to catch the Frisbee thrown by Eric'.
+(instance Throw1 Throwing)
+(agent Throw1 Eric)
+(patient Throw1 Frisbee1)
+(destination Throw1 Donald)
+(instance Catch1 Catching)
+(agent Catch1 Donald)
+(patient Catch1 Frisbee1)
+(earlier
+  (WhenFn Throw1)
+  (WhenFn Catch1))
+;; 'then' the Frisbee was thrown back, right after the catch.
+(instance Throw2 Throwing)
+(patient Throw2 Frisbee1)
+(meetsTemporally
+  (WhenFn Catch1)
+  (WhenFn Throw2))
+;; 'then he was thrown the Frisbee back'.
+(destination Throw2 He1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Donald)
+  (equal He1 Eric))
+(not
+  (equal Donald Eric))
+
+(query (equal He1 Eric))
+```
+
+Uses WB288.
+
+## WG271 aaron_stayed_hydrated
+
+Aaron drank plenty of water before the hike, but Christopher forgot to, so _ ended up staying hydrated.
+
+**Pronoun:** "_" -- (A) Aaron, (B) Christopher.  **Answer:** (A) Aaron
+
+```
+(instance Aaron Man)
+(instance Christopher Man)
+;; 'Aaron drank plenty of water before the hike, but Christopher forgot to'.
+(greaterThanByQuality Aaron Christopher WaterIntake)
+;; 'so he ended up staying hydrated'.
+(greaterThanByQuality He1 Other1 Hydration)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Aaron)
+  (equal He1 Christopher))
+(not
+  (equal Aaron Christopher))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Aaron)
+    (equal Other1 Christopher))
+  (and
+    (equal He1 Christopher)
+    (equal Other1 Aaron)))
+
+(query (equal He1 Aaron))
+```
+
+Uses WB160, WB289.
+
+## WG272 christopher_dehydrated
+
+Aaron drank plenty of water before the hike, but Christopher forgot to, so _ ended up getting dehydrated.
+
+**Pronoun:** "_" -- (A) Aaron, (B) Christopher.  **Answer:** (B) Christopher
+
+```
+(instance Aaron Man)
+(instance Christopher Man)
+;; 'Aaron drank plenty of water before the hike, but Christopher forgot to'.
+(greaterThanByQuality Aaron Christopher WaterIntake)
+;; 'so he ended up getting dehydrated'.
+(greaterThanByQuality Other1 He1 Hydration)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Aaron)
+  (equal He1 Christopher))
+(not
+  (equal Aaron Christopher))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Aaron)
+    (equal Other1 Christopher))
+  (and
+    (equal He1 Christopher)
+    (equal Other1 Aaron)))
+
+(query (equal He1 Christopher))
+```
+
+Uses WB160, WB289.
+
+## WG273 people_at_library
+
+I always wonder how people prefer reading in a library instead of at the house because the amount of people at the _ would make it hard to concentrate.
+
+**Pronoun:** "_" -- (A) library, (B) house.  **Answer:** (A) library
+
+```
+(instance Speaker1 Human)
+(instance Library1 LibraryBuilding)
+(instance House1 House)
+;; 'I always wonder how people prefer reading in a library instead of at the
+;; house'.
+;; 'because the amount of people at the library would make it hard to
+;; concentrate'.
+(greaterThanByQuality It1 Other1 ConcentrationDifficulty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Library1)
+  (equal It1 House1))
+(not
+  (equal Library1 House1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Library1)
+    (equal Other1 House1))
+  (and
+    (equal It1 House1)
+    (equal Other1 Library1)))
+
+(query (equal It1 Library1))
+```
+
+Uses WB160, WB290.
+
+## WG274 lack_of_people_at_house
+
+I always wonder how people prefer reading in a library instead of at the house because the lack of people at the _ would make it easier to concentrate.
+
+**Pronoun:** "_" -- (A) library, (B) house.  **Answer:** (B) house
+
+```
+(instance Speaker1 Human)
+(instance Library1 LibraryBuilding)
+(instance House1 House)
+;; 'I always wonder how people prefer reading in a library instead of at the
+;; house'.
+;; 'because the lack of people at the house would make it easier to
+;; concentrate'.
+(greaterThanByQuality Other1 It1 ConcentrationDifficulty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Library1)
+  (equal It1 House1))
+(not
+  (equal Library1 House1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Library1)
+    (equal Other1 House1))
+  (and
+    (equal It1 House1)
+    (equal Other1 Library1)))
+
+(query (equal It1 House1))
+```
+
+Uses WB160, WB290.
+
+## WG275 cynthia_lips_bigger
+
+The lips on Cynthia were much bigger than Monica because _ got hit with a softball in the mouth.
+
+**Pronoun:** "_" -- (A) Cynthia, (B) Monica.  **Answer:** (A) Cynthia
+
+```
+(instance Cynthia Woman)
+(instance Monica Woman)
+;; 'The lips on Cynthia were much bigger than Monica'.
+(greaterThanByQuality Cynthia Monica LipSize)
+;; 'because she got hit with a softball in the mouth'.
+(greaterThanByQuality She1 Other1 BlowsToMouth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Cynthia)
+  (equal She1 Monica))
+(not
+  (equal Cynthia Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Cynthia)))
+
+(query (equal She1 Cynthia))
+```
+
+Uses WB160, WB291.
+
+## WG276 monica_lips_bigger
+
+The lips on Cynthia were much smaller than Monica because _ got hit with a softball in the mouth.
+
+**Pronoun:** "_" -- (A) Cynthia, (B) Monica.  **Answer:** (B) Monica
+
+```
+(instance Cynthia Woman)
+(instance Monica Woman)
+;; 'The lips on Cynthia were much smaller than Monica'.
+(greaterThanByQuality Monica Cynthia LipSize)
+;; 'because she got hit with a softball in the mouth'.
+(greaterThanByQuality She1 Other1 BlowsToMouth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Cynthia)
+  (equal She1 Monica))
+(not
+  (equal Cynthia Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Cynthia)))
+
+(query (equal She1 Monica))
+```
+
+Uses WB160, WB291.
+
+## WG277 logan_is_student
+
+Logan reads a lot, while Donald almost never picks up a book because _ is a student.
+
+**Pronoun:** "_" -- (A) Logan, (B) Donald.  **Answer:** (A) Logan
+
+```
+(instance Logan Man)
+(instance Donald Man)
+;; 'Logan reads a lot, while Donald almost never picks up a book'.
+(greaterThanByQuality Logan Donald ReadingAmount)
+;; 'because he is a student', whose studies call for more reading.
+(attribute He1 Student)
+(greaterThanByQuality He1 Other1 ReadingDemand)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Logan)
+  (equal He1 Donald))
+(not
+  (equal Logan Donald))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Logan)
+    (equal Other1 Donald))
+  (and
+    (equal He1 Donald)
+    (equal Other1 Logan)))
+
+(query (equal He1 Logan))
+```
+
+Uses WB160, WB292.
+
+## WG278 donald_is_plumber
+
+Logan reads a lot, while Donald almost never picks up a book because _ is a plumber.
+
+**Pronoun:** "_" -- (A) Logan, (B) Donald.  **Answer:** (B) Donald
+
+```
+(instance Logan Man)
+(instance Donald Man)
+;; 'Logan reads a lot, while Donald almost never picks up a book'.
+(greaterThanByQuality Logan Donald ReadingAmount)
+;; 'because he is a plumber', whose work calls for less reading.
+(attribute He1 Plumber)
+(greaterThanByQuality Other1 He1 ReadingDemand)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Logan)
+  (equal He1 Donald))
+(not
+  (equal Logan Donald))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Logan)
+    (equal Other1 Donald))
+  (and
+    (equal He1 Donald)
+    (equal Other1 Logan)))
+
+(query (equal He1 Donald))
+```
+
+Uses WB160, WB292.
+
+## WG279 lawrence_appreciated_language
+
+Lawrence liked watching foreign movies with subtitles unlike Jason because _ appreciated the original language of the film.
+
+**Pronoun:** "_" -- (A) Lawrence, (B) Jason.  **Answer:** (A) Lawrence
+
+```
+(instance Lawrence Man)
+(instance Jason Man)
+;; 'Lawrence liked watching foreign movies with subtitles unlike Jason'.
+(greaterThanByQuality Lawrence Jason LikingForSubtitledFilms)
+;; 'because he appreciated the original language of the film'.
+(greaterThanByQuality He1 Other1 AppreciationOfOriginalLanguage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Lawrence)
+  (equal He1 Jason))
+(not
+  (equal Lawrence Jason))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Lawrence)
+    (equal Other1 Jason))
+  (and
+    (equal He1 Jason)
+    (equal Other1 Lawrence)))
+
+(query (equal He1 Lawrence))
+```
+
+Uses WB160, WB293.
+
+## WG280 jason_criticized_language
+
+Lawrence liked watching foreign movies with subtitles unlike Jason because _ criticized the original language of the film.
+
+**Pronoun:** "_" -- (A) Lawrence, (B) Jason.  **Answer:** (B) Jason
+
+```
+(instance Lawrence Man)
+(instance Jason Man)
+;; 'Lawrence liked watching foreign movies with subtitles unlike Jason'.
+(greaterThanByQuality Lawrence Jason LikingForSubtitledFilms)
+;; 'because he criticized the original language of the film'.
+(greaterThanByQuality Other1 He1 AppreciationOfOriginalLanguage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Lawrence)
+  (equal He1 Jason))
+(not
+  (equal Lawrence Jason))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Lawrence)
+    (equal Other1 Jason))
+  (and
+    (equal He1 Jason)
+    (equal Other1 Lawrence)))
+
+(query (equal He1 Jason))
+```
+
+Uses WB160, WB293.

@@ -9883,3 +9883,262 @@ count")
   (and
     (instance ?A Object)
     (instance ?B Object)))
+
+;; ---------------------------------------- WinoGrande batch 14: WG261-WG280
+
+(subclass Frisbee Toy)
+(documentation Frisbee EnglishWrittenLanguage "A light plastic disc that people
+throw to each other in play, and that glides in the air.")
+(termFormat EnglishWrittenLanguage Frisbee "frisbee")
+
+(=>
+  (instance ?F Frisbee)
+  (hasPurpose ?F
+    (exists (?T)
+      (and
+        (instance ?T Throwing)
+        (patient ?T ?F)))))
+
+(subclass ContactLens Lens)
+(subclass ContactLens WearableItem)
+(documentation ContactLens EnglishWrittenLanguage "A thin &%Lens worn on the
+surface of the &%Eye to correct vision or to change the eye's color.")
+(termFormat EnglishWrittenLanguage ContactLens "contact lens")
+
+(=>
+  (and
+    (instance ?L ContactLens)
+    (wears ?P ?L))
+  (exists (?E)
+    (and
+      (instance ?E Eye)
+      (part ?E ?P)
+      (meetsSpatially ?L ?E))))
+
+(subclass BabyPowder Mixture)
+(documentation BabyPowder EnglishWrittenLanguage "A fine powder, usually of talc
+or cornstarch, put on the skin to keep it dry.")
+(termFormat EnglishWrittenLanguage BabyPowder "baby powder")
+
+(=>
+  (instance ?P BabyPowder)
+  (attribute ?P Powder))
+
+(=>
+  (instance ?P BabyPowder)
+  (hasPurpose ?P
+    (exists (?D ?S)
+      (and
+        (instance ?D Drying)
+        (instrument ?D ?P)
+        (patient ?D ?S)
+        (instance ?S Skin)))))
+
+(instance NeedForBabyPowder ComparativeQuality)
+(documentation NeedForBabyPowder EnglishWrittenLanguage "How much one needs
+&%BabyPowder.")
+(termFormat EnglishWrittenLanguage NeedForBabyPowder "need for baby powder")
+(relatedInternalConcept NeedForBabyPowder BabyPowder)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForBabyPowder)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance FootSweatiness ComparativeQuality)
+(documentation FootSweatiness EnglishWrittenLanguage "How much one's feet
+sweat.")
+(termFormat EnglishWrittenLanguage FootSweatiness "foot sweatiness")
+(relatedInternalConcept FootSweatiness Sweat)
+
+(=>
+  (greaterThanByQuality ?A ?B FootSweatiness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B FootSweatiness)
+  (exists (?F ?S)
+    (and
+      (instance ?F Foot)
+      (part ?F ?A)
+      (instance ?S Sweat)
+      (located ?S ?F))))
+
+(instance LikingForOwnEyeColor ComparativeQuality)
+(documentation LikingForOwnEyeColor EnglishWrittenLanguage "How much one likes
+the color of one's own eyes.")
+(termFormat EnglishWrittenLanguage LikingForOwnEyeColor "liking for own eye color")
+(relatedInternalConcept LikingForOwnEyeColor EyeIris)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForOwnEyeColor)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ColoredContactUse ComparativeQuality)
+(documentation ColoredContactUse EnglishWrittenLanguage "How much one wears
+&%ContactLenses that change the color of one's eyes.")
+(termFormat EnglishWrittenLanguage ColoredContactUse "colored contact use")
+(relatedInternalConcept ColoredContactUse ContactLens)
+
+(=>
+  (greaterThanByQuality ?A ?B ColoredContactUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ColoredContactUse)
+  (exists (?L)
+    (and
+      (instance ?L ContactLens)
+      (wears ?A ?L))))
+
+(instance PreferredBeardLength ComparativeQuality)
+(documentation PreferredBeardLength EnglishWrittenLanguage "How long one wants a
+given beard to be.")
+(termFormat EnglishWrittenLanguage PreferredBeardLength "preferred beard length")
+(relatedInternalConcept PreferredBeardLength FacialHair)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferredBeardLength)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance WaterIntake ComparativeQuality)
+(documentation WaterIntake EnglishWrittenLanguage "How much water one drinks.")
+(termFormat EnglishWrittenLanguage WaterIntake "water intake")
+(relatedInternalConcept WaterIntake Drinking)
+
+(=>
+  (greaterThanByQuality ?A ?B WaterIntake)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B WaterIntake)
+  (exists (?D)
+    (and
+      (instance ?D Drinking)
+      (agent ?D ?A))))
+
+(instance Hydration ComparativeQuality)
+(documentation Hydration EnglishWrittenLanguage "How well supplied with water
+one's body is.")
+(termFormat EnglishWrittenLanguage Hydration "hydration")
+(relatedInternalConcept Hydration Drinking)
+
+(=>
+  (greaterThanByQuality ?A ?B Hydration)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PeoplePresent ComparativeQuality)
+(documentation PeoplePresent EnglishWrittenLanguage "How many people are usually
+at a place.")
+(termFormat EnglishWrittenLanguage PeoplePresent "people present")
+(relatedInternalConcept PeoplePresent Human)
+
+(=>
+  (greaterThanByQuality ?A ?B PeoplePresent)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance ConcentrationDifficulty ComparativeQuality)
+(documentation ConcentrationDifficulty EnglishWrittenLanguage "How hard it is to
+concentrate at a place.")
+(termFormat EnglishWrittenLanguage ConcentrationDifficulty "concentration difficulty")
+(relatedInternalConcept ConcentrationDifficulty Reading)
+
+(=>
+  (greaterThanByQuality ?A ?B ConcentrationDifficulty)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance BlowsToMouth ComparativeQuality)
+(documentation BlowsToMouth EnglishWrittenLanguage "How hard one has been struck
+in the &%Mouth.")
+(termFormat EnglishWrittenLanguage BlowsToMouth "blows to mouth")
+(relatedInternalConcept BlowsToMouth Mouth)
+
+(=>
+  (greaterThanByQuality ?A ?B BlowsToMouth)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B BlowsToMouth)
+  (exists (?I ?M)
+    (and
+      (instance ?I Impacting)
+      (instance ?M Mouth)
+      (part ?M ?A)
+      (patient ?I ?M))))
+
+(instance LipSize ComparativeQuality)
+(documentation LipSize EnglishWrittenLanguage "How large one's &%Lips are.")
+(termFormat EnglishWrittenLanguage LipSize "lip size")
+(relatedInternalConcept LipSize Lip)
+
+(=>
+  (greaterThanByQuality ?A ?B LipSize)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ReadingDemand ComparativeQuality)
+(documentation ReadingDemand EnglishWrittenLanguage "How much reading one's role
+or occupation calls for.")
+(termFormat EnglishWrittenLanguage ReadingDemand "reading demand")
+(relatedInternalConcept ReadingDemand Reading)
+
+(=>
+  (greaterThanByQuality ?A ?B ReadingDemand)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ReadingAmount ComparativeQuality)
+(documentation ReadingAmount EnglishWrittenLanguage "How much one reads.")
+(termFormat EnglishWrittenLanguage ReadingAmount "reading amount")
+(relatedInternalConcept ReadingAmount Reading)
+
+(=>
+  (greaterThanByQuality ?A ?B ReadingAmount)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AppreciationOfOriginalLanguage ComparativeQuality)
+(documentation AppreciationOfOriginalLanguage EnglishWrittenLanguage "How much
+one appreciates the original language of a film.")
+(termFormat EnglishWrittenLanguage AppreciationOfOriginalLanguage "appreciation of original language")
+(relatedInternalConcept AppreciationOfOriginalLanguage MotionPicture)
+
+(=>
+  (greaterThanByQuality ?A ?B AppreciationOfOriginalLanguage)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LikingForSubtitledFilms ComparativeQuality)
+(documentation LikingForSubtitledFilms EnglishWrittenLanguage "How much one
+likes watching foreign films with subtitles.")
+(termFormat EnglishWrittenLanguage LikingForSubtitledFilms "liking for subtitled films")
+(relatedInternalConcept LikingForSubtitledFilms MotionPicture)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForSubtitledFilms)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))

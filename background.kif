@@ -3630,3 +3630,112 @@
 
 ;; WB283: what one has installed before is easier to install again.
 (qualityCorrelation PriorInstallationCount InstallationEase)
+
+;; WB284: a television is not too large to be useful, nor a mobile phone too
+;; small.
+(=>
+  (and
+    (instance ?U IntentionalProcess)
+    (instrument ?U ?X)
+    (manner ?U ProcessFailure)
+    (reasonAttribute ?U ?X Large))
+  (not
+    (and
+      (instance ?X EntertainmentAppliance)
+      (instance ?X ReceiverDevice))))
+
+(=>
+  (and
+    (instance ?U IntentionalProcess)
+    (instrument ?U ?X)
+    (manner ?U ProcessFailure)
+    (reasonAttribute ?U ?X Small))
+  (not
+    (instance ?X MobileCellPhone)))
+
+;; WB285: one who asks another to get baby powder for one needs it more than
+;; the other; sweaty feet call for baby powder.
+(=>
+  (and
+    (instance ?R Requesting)
+    (agent ?R ?A)
+    (destination ?R ?B)
+    (refers ?R ?G)
+    (instance ?G Getting)
+    (agent ?G ?B)
+    (patient ?G ?P)
+    (instance ?P BabyPowder)
+    (destination ?G ?A)
+    (not
+      (equal ?A ?B)))
+  (greaterThanByQuality ?A ?B NeedForBabyPowder))
+
+(qualityCorrelation FootSweatiness NeedForBabyPowder)
+
+;; WB286: one who wears colored contact lenses likes the color of one's eyes
+;; less.
+(qualityAnticorrelation LikingForOwnEyeColor ColoredContactUse)
+
+;; WB287: one who shaves another's beard wants it shorter than its owner does.
+(=>
+  (and
+    (instance ?S HairRemoval)
+    (agent ?S ?A)
+    (patient ?S ?H)
+    (instance ?H FacialHair)
+    (part ?H ?B)
+    (not
+      (equal ?A ?B)))
+  (greaterThanByQuality ?B ?A PreferredBeardLength))
+
+;; WB288: a thing thrown right after it is caught is thrown by the catcher, and
+;; not to the catcher.
+(=>
+  (and
+    (instance ?C Catching)
+    (agent ?C ?A)
+    (patient ?C ?F)
+    (instance ?T Throwing)
+    (patient ?T ?F)
+    (meetsTemporally
+      (WhenFn ?C)
+      (WhenFn ?T))
+    (agent ?T ?X))
+  (equal ?X ?A))
+
+(=>
+  (and
+    (instance ?C Catching)
+    (agent ?C ?A)
+    (patient ?C ?F)
+    (instance ?T Throwing)
+    (patient ?T ?F)
+    (meetsTemporally
+      (WhenFn ?C)
+      (WhenFn ?T))
+    (destination ?T ?D))
+  (not
+    (equal ?D ?A)))
+
+;; WB289: drinking water keeps one hydrated.
+(qualityCorrelation WaterIntake Hydration)
+
+;; WB290: a library has more people in it than a house, and more people make it
+;; harder to concentrate.
+(=>
+  (and
+    (instance ?L LibraryBuilding)
+    (instance ?H House))
+  (greaterThanByQuality ?L ?H PeoplePresent))
+
+(qualityCorrelation PeoplePresent ConcentrationDifficulty)
+
+;; WB291: a blow to the mouth makes the lips swell.
+(qualityCorrelation BlowsToMouth LipSize)
+
+;; WB292: one reads more when one's role calls for more reading.
+(qualityCorrelation ReadingDemand ReadingAmount)
+
+;; WB293: one who appreciates a film's original language likes it subtitled
+;; rather than dubbed.
+(qualityCorrelation AppreciationOfOriginalLanguage LikingForSubtitledFilms)
