@@ -10861,3 +10861,295 @@ of the nutrients plants or animals need.")
   (and
     (instance ?A Object)
     (instance ?B Object)))
+
+;; ---------------------------------------- WinoGrande batch 18: WG341-WG360
+
+(subclass NicotinePatch Product)
+(documentation NicotinePatch EnglishWrittenLanguage "A &%Product worn on the
+&%Skin that slowly releases nicotine into the body, used to help one stop
+&%Smoking.")
+(termFormat EnglishWrittenLanguage NicotinePatch "nicotine patch")
+
+(=>
+  (instance ?P NicotinePatch)
+  (hasPurpose ?P
+    (exists (?PUT ?SKIN)
+      (and
+        (instance ?PUT Putting)
+        (patient ?PUT ?P)
+        (destination ?PUT ?SKIN)
+        (instance ?SKIN Skin)))))
+
+(instance LikingForTravel ComparativeQuality)
+(documentation LikingForTravel EnglishWrittenLanguage "How much one likes to
+travel.")
+(termFormat EnglishWrittenLanguage LikingForTravel "liking for travel")
+(relatedInternalConcept LikingForTravel Translocation)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForTravel)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance VacationTravel ComparativeQuality)
+(documentation VacationTravel EnglishWrittenLanguage "How far from home one goes
+on vacation.")
+(termFormat EnglishWrittenLanguage VacationTravel "vacation travel")
+(relatedInternalConcept VacationTravel Translocation)
+
+(=>
+  (greaterThanByQuality ?A ?B VacationTravel)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance BadnessAsPetOwner ComparativeQuality)
+(documentation BadnessAsPetOwner EnglishWrittenLanguage "How bad one is as the
+owner of animals.")
+(termFormat EnglishWrittenLanguage BadnessAsPetOwner "badness as pet owner")
+(relatedInternalConcept BadnessAsPetOwner DomesticAnimal)
+
+(=>
+  (greaterThanByQuality ?A ?B BadnessAsPetOwner)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AnimalMistreatment ComparativeQuality)
+(documentation AnimalMistreatment EnglishWrittenLanguage "How much one hurts the
+animals in one's care.")
+(termFormat EnglishWrittenLanguage AnimalMistreatment "animal mistreatment")
+(relatedInternalConcept AnimalMistreatment DomesticAnimal)
+
+(=>
+  (greaterThanByQuality ?A ?B AnimalMistreatment)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance TreatsGivenToPets ComparativeQuality)
+(documentation TreatsGivenToPets EnglishWrittenLanguage "How much one gives
+treats to the animals in one's care.")
+(termFormat EnglishWrittenLanguage TreatsGivenToPets "treats given to pets")
+(relatedInternalConcept TreatsGivenToPets DomesticAnimal)
+
+(=>
+  (greaterThanByQuality ?A ?B TreatsGivenToPets)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance InterestInSkilledTrade ComparativeQuality)
+(documentation InterestInSkilledTrade EnglishWrittenLanguage "How much one wants
+to work in a skilled trade such as welding.")
+(termFormat EnglishWrittenLanguage InterestInSkilledTrade "interest in skilled trade")
+(relatedInternalConcept InterestInSkilledTrade OccupationalTrade)
+
+(=>
+  (greaterThanByQuality ?A ?B InterestInSkilledTrade)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance TradeSchoolChoice ComparativeQuality)
+(documentation TradeSchoolChoice EnglishWrittenLanguage "How far one chooses a
+trade school over a university.")
+(termFormat EnglishWrittenLanguage TradeSchoolChoice "trade school choice")
+(relatedInternalConcept TradeSchoolChoice VocationalSchool)
+
+(=>
+  (greaterThanByQuality ?A ?B TradeSchoolChoice)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CausedSliding ComparativeQuality)
+(documentation CausedSliding EnglishWrittenLanguage "How much a thing makes
+something held slide off.")
+(termFormat EnglishWrittenLanguage CausedSliding "caused sliding")
+(relatedInternalConcept CausedSliding Motion)
+
+(=>
+  (greaterThanByQuality ?A ?B CausedSliding)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance Slipperiness ComparativeQuality)
+(documentation Slipperiness EnglishWrittenLanguage "How slippery a thing is.")
+(termFormat EnglishWrittenLanguage Slipperiness "slipperiness")
+(relatedInternalConcept Slipperiness Motion)
+
+(=>
+  (greaterThanByQuality ?A ?B Slipperiness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance Dryness ComparativeQuality)
+(documentation Dryness EnglishWrittenLanguage "How dry a thing is.")
+(termFormat EnglishWrittenLanguage Dryness "dryness")
+(relatedInternalConcept Dryness Dry)
+
+(=>
+  (greaterThanByQuality ?A ?B Dryness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance MoneyPlacement ComparativeQuality)
+(documentation MoneyPlacement EnglishWrittenLanguage "How far a place is where
+one puts one's money.")
+(termFormat EnglishWrittenLanguage MoneyPlacement "money placement")
+(relatedInternalConcept MoneyPlacement Currency)
+
+(=>
+  (greaterThanByQuality ?A ?B MoneyPlacement)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance SearchedByBully ComparativeQuality)
+(documentation SearchedByBully EnglishWrittenLanguage "How much a place is
+searched by a bully.")
+(termFormat EnglishWrittenLanguage SearchedByBully "searched by bully")
+(relatedInternalConcept SearchedByBully Searching)
+
+(=>
+  (greaterThanByQuality ?A ?B SearchedByBully)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance LikingForPepperoni ComparativeQuality)
+(documentation LikingForPepperoni EnglishWrittenLanguage "How much one likes
+pepperoni.")
+(termFormat EnglishWrittenLanguage LikingForPepperoni "liking for pepperoni")
+(relatedInternalConcept LikingForPepperoni Meat)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForPepperoni)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LikingForSausage ComparativeQuality)
+(documentation LikingForSausage EnglishWrittenLanguage "How much one likes
+sausage.")
+(termFormat EnglishWrittenLanguage LikingForSausage "liking for sausage")
+(relatedInternalConcept LikingForSausage Meat)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForSausage)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance SatisfactionWithSausagePizza ComparativeQuality)
+(documentation SatisfactionWithSausagePizza EnglishWrittenLanguage "How happy
+one is with a pizza that has only sausage on it.")
+(termFormat EnglishWrittenLanguage SatisfactionWithSausagePizza "satisfaction with sausage pizza")
+(relatedInternalConcept SatisfactionWithSausagePizza Meat)
+
+(=>
+  (greaterThanByQuality ?A ?B SatisfactionWithSausagePizza)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance SatisfactionWithPepperoniPizza ComparativeQuality)
+(documentation SatisfactionWithPepperoniPizza EnglishWrittenLanguage "How happy
+one is with a pizza that has only pepperoni on it.")
+(termFormat EnglishWrittenLanguage SatisfactionWithPepperoniPizza "satisfaction with pepperoni pizza")
+(relatedInternalConcept SatisfactionWithPepperoniPizza Meat)
+
+(=>
+  (greaterThanByQuality ?A ?B SatisfactionWithPepperoniPizza)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Addictiveness ComparativeQuality)
+(documentation Addictiveness EnglishWrittenLanguage "How much a thing makes
+those who use it want to keep using it.")
+(termFormat EnglishWrittenLanguage Addictiveness "addictiveness")
+(relatedInternalConcept Addictiveness PsychologicalDysfunction)
+
+(=>
+  (greaterThanByQuality ?A ?B Addictiveness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance Boringness ComparativeQuality)
+(documentation Boringness EnglishWrittenLanguage "How dull and tiresome a thing
+is.")
+(termFormat EnglishWrittenLanguage Boringness "boringness")
+(relatedInternalConcept Boringness Bored)
+
+(=>
+  (greaterThanByQuality ?A ?B Boringness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance DegreeOfDisappointment ComparativeQuality)
+(documentation DegreeOfDisappointment EnglishWrittenLanguage "How disappointed
+one is.")
+(termFormat EnglishWrittenLanguage DegreeOfDisappointment "degree of disappointment")
+(relatedInternalConcept DegreeOfDisappointment Disappointment)
+
+(=>
+  (greaterThanByQuality ?A ?B DegreeOfDisappointment)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance WishForCannabis ComparativeQuality)
+(documentation WishForCannabis EnglishWrittenLanguage "How much one wants to
+have marijuana.")
+(termFormat EnglishWrittenLanguage WishForCannabis "wish for cannabis")
+(relatedInternalConcept WishForCannabis Smoking)
+
+(=>
+  (greaterThanByQuality ?A ?B WishForCannabis)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CannabisUse ComparativeQuality)
+(documentation CannabisUse EnglishWrittenLanguage "How much one smokes
+marijuana.")
+(termFormat EnglishWrittenLanguage CannabisUse "cannabis use")
+(relatedInternalConcept CannabisUse Smoking)
+
+(=>
+  (greaterThanByQuality ?A ?B CannabisUse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LawAbidingness ComparativeQuality)
+(documentation LawAbidingness EnglishWrittenLanguage "How far one keeps to the
+law.")
+(termFormat EnglishWrittenLanguage LawAbidingness "law abidingness")
+(relatedInternalConcept LawAbidingness Law)
+
+(=>
+  (greaterThanByQuality ?A ?B LawAbidingness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance RestrainingOrderAgainst ComparativeQuality)
+(documentation RestrainingOrderAgainst EnglishWrittenLanguage "How far a court
+has ordered one to stay away from someone.")
+(termFormat EnglishWrittenLanguage RestrainingOrderAgainst "restraining order against")
+(relatedInternalConcept RestrainingOrderAgainst JudicialProcess)
+
+(=>
+  (greaterThanByQuality ?A ?B RestrainingOrderAgainst)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))

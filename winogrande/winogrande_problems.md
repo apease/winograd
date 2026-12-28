@@ -12011,3 +12011,678 @@ In order to grow his plants naturally, he bought fertilizer and water. The _ was
 ```
 
 Uses WB321.
+
+## WG341 angela_staycation
+
+Angela was a homebody while Amy loved to travel the world whenever they could. _ took a staycation at home over the summer.
+
+**Pronoun:** "_" -- (A) Angela, (B) Amy.  **Answer:** (A) Angela
+
+```
+(instance Angela Woman)
+(instance Amy Woman)
+;; 'Angela was a homebody while Amy loved to travel the world'.
+(greaterThanByQuality Amy Angela LikingForTravel)
+;; 'She took a staycation at home over the summer'.
+(greaterThanByQuality Other1 She1 VacationTravel)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Angela)
+  (equal She1 Amy))
+(not
+  (equal Angela Amy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Angela)
+    (equal Other1 Amy))
+  (and
+    (equal She1 Amy)
+    (equal Other1 Angela)))
+
+(query (equal She1 Angela))
+```
+
+Uses WB160, WB322.
+
+## WG342 amy_beach_vacation
+
+Angela was a homebody while Amy loved to travel the world whenever they could. _ took a vacation to the beach over the summer.
+
+**Pronoun:** "_" -- (A) Angela, (B) Amy.  **Answer:** (B) Amy
+
+```
+(instance Angela Woman)
+(instance Amy Woman)
+;; 'Angela was a homebody while Amy loved to travel the world'.
+(greaterThanByQuality Amy Angela LikingForTravel)
+;; 'She took a vacation to the beach over the summer'.
+(greaterThanByQuality She1 Other1 VacationTravel)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Angela)
+  (equal She1 Amy))
+(not
+  (equal Angela Amy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Angela)
+    (equal Other1 Amy))
+  (and
+    (equal She1 Amy)
+    (equal Other1 Angela)))
+
+(query (equal She1 Amy))
+```
+
+Uses WB160, WB322.
+
+## WG343 water_fluid
+
+It doesn't take much to shift between ice and water. The _ is fluid and flexible when its warm.
+
+**Pronoun:** "_" -- (A) water, (B) ice.  **Answer:** (A) water
+
+```
+(instance Water1 WaterSolution)
+(attribute Water1 Liquid)
+(instance Ice1 WaterSolution)
+(attribute Ice1 Ice)
+;; 'It doesn't take much to shift between ice and water'.
+;; 'The water is fluid and flexible when it's warm'.
+(attribute It1 Liquid)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Water1)
+  (equal It1 Ice1))
+(not
+  (equal Water1 Ice1))
+
+(query (equal It1 Water1))
+```
+
+Uses WB323.
+
+## WG344 ice_hard
+
+It doesn't take much to shift between ice and water. The _ is hard and strong when its cold.
+
+**Pronoun:** "_" -- (A) water, (B) ice.  **Answer:** (B) ice
+
+```
+(instance Water1 WaterSolution)
+(attribute Water1 Liquid)
+(instance Ice1 WaterSolution)
+(attribute Ice1 Ice)
+;; 'It doesn't take much to shift between ice and water'.
+;; 'The ice is hard and strong when it's cold'.
+(attribute It1 Solid)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Water1)
+  (equal It1 Ice1))
+(not
+  (equal Water1 Ice1))
+
+(query (equal It1 Ice1))
+```
+
+Uses WB323.
+
+## WG345 jessica_beat_dogs
+
+Of the two owners, Jessica was far worse than Jennifer, because _ like to beat the dogs.
+
+**Pronoun:** "_" -- (A) Jessica, (B) Jennifer.  **Answer:** (A) Jessica
+
+```
+(instance Jessica Woman)
+(instance Jennifer Woman)
+(instance Dogs1 Collection)
+(memberType Dogs1 DomesticDog)
+;; 'Of the two owners, Jessica was far worse than Jennifer'.
+(greaterThanByQuality Jessica Jennifer BadnessAsPetOwner)
+;; 'because she liked to beat the dogs'.
+(greaterThanByQuality She1 Other1 AnimalMistreatment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jessica)
+  (equal She1 Jennifer))
+(not
+  (equal Jessica Jennifer))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Jessica)
+    (equal Other1 Jennifer))
+  (and
+    (equal She1 Jennifer)
+    (equal Other1 Jessica)))
+
+(query (equal She1 Jessica))
+```
+
+Uses WB160, WB324.
+
+## WG346 jennifer_treat_dogs
+
+Of the two owners, Jessica was far worse than Jennifer, because _ like to treat the dogs.
+
+**Pronoun:** "_" -- (A) Jessica, (B) Jennifer.  **Answer:** (B) Jennifer
+
+```
+(instance Jessica Woman)
+(instance Jennifer Woman)
+(instance Dogs1 Collection)
+(memberType Dogs1 DomesticDog)
+;; 'Of the two owners, Jessica was far worse than Jennifer'.
+(greaterThanByQuality Jessica Jennifer BadnessAsPetOwner)
+;; 'because she liked to treat the dogs'.
+(greaterThanByQuality She1 Other1 TreatsGivenToPets)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jessica)
+  (equal She1 Jennifer))
+(not
+  (equal Jessica Jennifer))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Jessica)
+    (equal Other1 Jennifer))
+  (and
+    (equal She1 Jennifer)
+    (equal Other1 Jessica)))
+
+(query (equal She1 Jennifer))
+```
+
+Uses WB160, WB324.
+
+## WG347 megan_trade_school
+
+Because Megan wanted to be a welder and Patricia wanted to be a engineer, _ went to trade school instead of university.
+
+**Pronoun:** "_" -- (A) Megan, (B) Patricia.  **Answer:** (A) Megan
+
+```
+(instance Megan Woman)
+(instance Patricia Woman)
+;; 'Megan wanted to be a welder and Patricia wanted to be an engineer'.
+(greaterThanByQuality Megan Patricia InterestInSkilledTrade)
+;; 'she went to trade school instead of university'.
+(greaterThanByQuality She1 Other1 TradeSchoolChoice)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Megan)
+  (equal She1 Patricia))
+(not
+  (equal Megan Patricia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Megan)
+    (equal Other1 Patricia))
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Megan)))
+
+(query (equal She1 Megan))
+```
+
+Uses WB160, WB325.
+
+## WG348 patricia_university
+
+Because Megan wanted to be a welder and Patricia wanted to be a engineer, _ went to university instead of trade school.
+
+**Pronoun:** "_" -- (A) Megan, (B) Patricia.  **Answer:** (B) Patricia
+
+```
+(instance Megan Woman)
+(instance Patricia Woman)
+;; 'Megan wanted to be a welder and Patricia wanted to be an engineer'.
+(greaterThanByQuality Megan Patricia InterestInSkilledTrade)
+;; 'she went to university instead of trade school'.
+(greaterThanByQuality Other1 She1 TradeSchoolChoice)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Megan)
+  (equal She1 Patricia))
+(not
+  (equal Megan Patricia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Megan)
+    (equal Other1 Patricia))
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Megan)))
+
+(query (equal She1 Patricia))
+```
+
+Uses WB160, WB325.
+
+## WG349 glove_slippery
+
+The box slid down James hand when he was wearing a glove, hence he removed it and lift it again. The _ is slippery.
+
+**Pronoun:** "_" -- (A) glove, (B) hand.  **Answer:** (A) glove
+
+```
+(instance James Man)
+(instance Hand1 Hand)
+(part Hand1 James)
+(instance Glove1 Glove)
+(wears James Glove1)
+(instance Box1 Box)
+;; 'The box slid down James hand when he was wearing a glove, hence he
+;; removed it and lift it again'.
+(greaterThanByQuality Glove1 Hand1 CausedSliding)
+;; 'The glove is slippery'.
+(greaterThanByQuality It1 Other1 Slipperiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Glove1)
+  (equal It1 Hand1))
+(not
+  (equal Glove1 Hand1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Glove1)
+    (equal Other1 Hand1))
+  (and
+    (equal It1 Hand1)
+    (equal Other1 Glove1)))
+
+(query (equal It1 Glove1))
+```
+
+Uses WB160, WB326.
+
+## WG350 hand_dry
+
+The box slid down James hand when he was wearing a glove, hence he removed it and lift it again. The _ is dry.
+
+**Pronoun:** "_" -- (A) glove, (B) hand.  **Answer:** (B) hand
+
+```
+(instance James Man)
+(instance Hand1 Hand)
+(part Hand1 James)
+(instance Glove1 Glove)
+(wears James Glove1)
+(instance Box1 Box)
+;; 'The box slid down James hand when he was wearing a glove, hence he
+;; removed it and lift it again'.
+(greaterThanByQuality Glove1 Hand1 CausedSliding)
+;; 'The hand is dry'.
+(greaterThanByQuality It1 Other1 Dryness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Glove1)
+  (equal It1 Hand1))
+(not
+  (equal Glove1 Hand1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Glove1)
+    (equal Other1 Hand1))
+  (and
+    (equal It1 Hand1)
+    (equal Other1 Glove1)))
+
+(query (equal It1 Hand1))
+```
+
+Uses WB160, WB326.
+
+## WG351 bully_looked_in_pocket
+
+The girl put her money in her bag instead of her pocket because the bully looked in the _ .
+
+**Pronoun:** "_" -- (A) pocket, (B) bag.  **Answer:** (A) pocket
+
+```
+(instance Girl1 Woman)
+(attribute Girl1 Girl)
+(instance Bully1 Human)
+(instance Pocket1 Pocket)
+(instance Bag1 Bag)
+(possesses Girl1 Pocket1)
+(possesses Girl1 Bag1)
+;; 'The girl put her money in her bag instead of her pocket'.
+(greaterThanByQuality Bag1 Pocket1 MoneyPlacement)
+;; 'because the bully looked in the pocket'.
+(greaterThanByQuality It1 Other1 SearchedByBully)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pocket1)
+  (equal It1 Bag1))
+(not
+  (equal Pocket1 Bag1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pocket1)
+    (equal Other1 Bag1))
+  (and
+    (equal It1 Bag1)
+    (equal Other1 Pocket1)))
+
+(query (equal It1 Pocket1))
+```
+
+Uses WB160, WB327.
+
+## WG352 bully_would_look_in_bag
+
+The girl put her money in the bag instead of her pocket although the bully would look in the _ .
+
+**Pronoun:** "_" -- (A) pocket, (B) bag.  **Answer:** (B) bag
+
+```
+(instance Girl1 Woman)
+(attribute Girl1 Girl)
+(instance Bully1 Human)
+(instance Pocket1 Pocket)
+(instance Bag1 Bag)
+(possesses Girl1 Pocket1)
+(possesses Girl1 Bag1)
+;; 'The girl put her money in her bag instead of her pocket'.
+(greaterThanByQuality Bag1 Pocket1 MoneyPlacement)
+;; 'although the bully would look in the bag': unexpectedly, the money
+;; goes where the bully looks.
+(unexpectedlyGreaterByQuality It1 Other1 SearchedByBully)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pocket1)
+  (equal It1 Bag1))
+(not
+  (equal Pocket1 Bag1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pocket1)
+    (equal Other1 Bag1))
+  (and
+    (equal It1 Bag1)
+    (equal Other1 Pocket1)))
+
+(query (equal It1 Bag1))
+```
+
+Uses WB204, WB327.
+
+## WG353 tanya_unhappy_sausage
+
+Tanya loved pepperoni on their pizza and Katrina loved sausage, so when it had just sausage _ was not very happy.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Katrina.  **Answer:** (A) Tanya
+
+```
+(instance Tanya Woman)
+(instance Katrina Woman)
+;; 'Tanya loved pepperoni on their pizza and Katrina loved sausage'.
+(greaterThanByQuality Tanya Katrina LikingForPepperoni)
+(greaterThanByQuality Katrina Tanya LikingForSausage)
+;; 'so when it had just sausage she was not very happy'.
+(greaterThanByQuality Other1 She1 SatisfactionWithSausagePizza)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Katrina))
+(not
+  (equal Tanya Katrina))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Katrina))
+  (and
+    (equal She1 Katrina)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Tanya))
+```
+
+Uses WB160, WB328.
+
+## WG354 katrina_unhappy_pepperoni
+
+Tanya loved pepperoni on their pizza and Katrina loved sausage, so when it had just pepperoni _ was not very happy.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Katrina.  **Answer:** (B) Katrina
+
+```
+(instance Tanya Woman)
+(instance Katrina Woman)
+;; 'Tanya loved pepperoni on their pizza and Katrina loved sausage'.
+(greaterThanByQuality Tanya Katrina LikingForPepperoni)
+(greaterThanByQuality Katrina Tanya LikingForSausage)
+;; 'so when it had just pepperoni she was not very happy'.
+(greaterThanByQuality Other1 She1 SatisfactionWithPepperoniPizza)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Katrina))
+(not
+  (equal Tanya Katrina))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Katrina))
+  (and
+    (equal She1 Katrina)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Katrina))
+```
+
+Uses WB160, WB328.
+
+## WG355 patch_addictive
+
+Samantha wanted to reduce smoking by relying on a new nicotine patch and therapy video, but the _ was addictive.
+
+**Pronoun:** "_" -- (A) patch, (B) video.  **Answer:** (A) patch
+
+```
+(instance Samantha Woman)
+;; 'Samantha wanted to reduce smoking by relying on a new nicotine patch and
+;; therapy video'.
+(instance Patch1 NicotinePatch)
+(instance Video1 VideoRecording)
+;; 'but the patch was addictive'.
+(greaterThanByQuality It1 Other1 Addictiveness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Patch1)
+  (equal It1 Video1))
+(not
+  (equal Patch1 Video1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Patch1)
+    (equal Other1 Video1))
+  (and
+    (equal It1 Video1)
+    (equal Other1 Patch1)))
+
+(query (equal It1 Patch1))
+```
+
+Uses WB329.
+
+## WG356 video_boring
+
+Samantha wanted to reduce smoking by relying on a new nicotine patch and therapy video, but the _ was boring.
+
+**Pronoun:** "_" -- (A) patch, (B) video.  **Answer:** (B) video
+
+```
+(instance Samantha Woman)
+;; 'Samantha wanted to reduce smoking by relying on a new nicotine patch and
+;; therapy video'.
+(instance Patch1 NicotinePatch)
+(instance Video1 VideoRecording)
+;; 'but the video was boring'.
+(greaterThanByQuality It1 Other1 Boringness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Patch1)
+  (equal It1 Video1))
+(not
+  (equal Patch1 Video1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Patch1)
+    (equal Other1 Video1))
+  (and
+    (equal It1 Video1)
+    (equal Other1 Patch1)))
+
+(query (equal It1 Video1))
+```
+
+Uses WB160, WB329.
+
+## WG357 steven_let_down
+
+Steven was disappointed as Logan asked him if he had any herb.  _ was let down.
+
+**Pronoun:** "_" -- (A) Steven, (B) Logan.  **Answer:** (A) Steven
+
+```
+(instance Steven Man)
+(instance Logan Man)
+;; 'Steven was disappointed as Logan asked him if he had any herb'.
+(greaterThanByQuality Steven Logan DegreeOfDisappointment)
+(greaterThanByQuality Logan Steven WishForCannabis)
+;; 'He was let down'.
+(greaterThanByQuality He1 Other1 DegreeOfDisappointment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steven)
+  (equal He1 Logan))
+(not
+  (equal Steven Logan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Steven)
+    (equal Other1 Logan))
+  (and
+    (equal He1 Logan)
+    (equal Other1 Steven)))
+
+(query (equal He1 Steven))
+```
+
+## WG358 logan_stoner
+
+Steven was disappointed as Logan asked him if he had any herb.  _ was a stoner.
+
+**Pronoun:** "_" -- (A) Steven, (B) Logan.  **Answer:** (B) Logan
+
+```
+(instance Steven Man)
+(instance Logan Man)
+;; 'Steven was disappointed as Logan asked him if he had any herb'.
+(greaterThanByQuality Steven Logan DegreeOfDisappointment)
+(greaterThanByQuality Logan Steven WishForCannabis)
+;; 'He was a stoner'.
+(greaterThanByQuality He1 Other1 CannabisUse)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steven)
+  (equal He1 Logan))
+(not
+  (equal Steven Logan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Steven)
+    (equal Other1 Logan))
+  (and
+    (equal He1 Logan)
+    (equal Other1 Steven)))
+
+(query (equal He1 Logan))
+```
+
+Uses WB160, WB330.
+
+## WG359 adam_surprising_order
+
+Adam was law-abiding and not a crook like Joseph, so it was surprising that _ was the one with a restraining order against him.
+
+**Pronoun:** "_" -- (A) Adam, (B) Joseph.  **Answer:** (A) Adam
+
+```
+(instance Adam Man)
+(instance Joseph Man)
+;; 'Adam was law-abiding and not a crook like Joseph'.
+(greaterThanByQuality Adam Joseph LawAbidingness)
+;; 'so it was surprising that he was the one with a restraining order'.
+(unexpectedlyGreaterByQuality He1 Other1 RestrainingOrderAgainst)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Adam)
+  (equal He1 Joseph))
+(not
+  (equal Adam Joseph))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Adam)
+    (equal Other1 Joseph))
+  (and
+    (equal He1 Joseph)
+    (equal Other1 Adam)))
+
+(query (equal He1 Adam))
+```
+
+Uses WB204, WB331.
+
+## WG360 joseph_surprising_order
+
+Adam was a crook and not a law-abiding citizen like Joseph, so it was surprising that _ was the one with a restraining order against him.
+
+**Pronoun:** "_" -- (A) Adam, (B) Joseph.  **Answer:** (B) Joseph
+
+```
+(instance Adam Man)
+(instance Joseph Man)
+;; 'Adam was a crook and not a law-abiding citizen like Joseph'.
+(greaterThanByQuality Joseph Adam LawAbidingness)
+;; 'so it was surprising that he was the one with a restraining order'.
+(unexpectedlyGreaterByQuality He1 Other1 RestrainingOrderAgainst)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Adam)
+  (equal He1 Joseph))
+(not
+  (equal Adam Joseph))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Adam)
+    (equal Other1 Joseph))
+  (and
+    (equal He1 Joseph)
+    (equal Other1 Adam)))
+
+(query (equal He1 Joseph))
+```
+
+Uses WB204, WB331.

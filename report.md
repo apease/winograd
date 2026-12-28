@@ -1391,6 +1391,38 @@ committed background (10 s and 54 s).
 * New terms: `Cosmetic` and 16 comparative qualities, each with axioms
   covering its documentation.
 
+**Batch 18 (WG341-WG360, pairs 171-180).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 1/20 (WG357) | 1/20 |
+| with WB322-WB331 | 20/20 | 20/20 |
+
+SUPr proves 3/20 (WG352, WG359, WG360).  No control is proved, and every
+Vampire and E proof uses its conjecture.  WG357 ("Steven was disappointed as
+Logan asked him if he had any herb.  _ was let down") needs no background rule:
+being let down is being disappointed, and greaterThanByQuality is asymmetric.
+
+All 621 earlier tests were rerun with the new background, along with the 19
+earlier controls that use a class of the new rules or WB204.  None of them is
+proved.  Vampire proves every test but the known WSC027/028, WSC107 and
+WSC186.  On E, every timeout is a known one or one that timed out under load
+in an earlier batch.
+
+* WB160 carries 13 of the 20 (WG341, 342, 345-351, 353, 354, 356, 358), with
+  correlation facts WB322, WB324-WB328, WB330 and WB329's anticorrelation of
+  addictiveness and boredom.  WG352 ("although the bully would look in the
+  _") and WG359/360 ("so it was surprising that _ was the one with a
+  restraining order against him") are sentences for WB204, with WB327 and
+  WB331.
+* The specific rules: what is solid is not liquid (WB323, with SUMO's
+  `WaterSolution` and `Ice` for "It doesn't take much to shift between ice and
+  water"), and a nicotine patch is more addictive than a video (WB329).
+* SUMO's `Cannabis` is in a file that is not loaded; the two cannabis
+  qualities are related to `Smoking`.
+* New terms: `NicotinePatch` and 23 comparative qualities, each with axioms
+  covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

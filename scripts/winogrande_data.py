@@ -1000,6 +1000,52 @@ FERTILIZER = ["(instance Gardener1 Man)",
               "(instance Buy1 Buying)", "(agent Buy1 Gardener1)", "(patient Buy1 Fertilizer1)",
               "(instance Buy2 Buying)", "(agent Buy2 Gardener1)", "(patient Buy2 Water1)"]
 
+HOMEBODY = ["(instance Angela Woman)", "(instance Amy Woman)",
+            ";; 'Angela was a homebody while Amy loved to travel the world'.",
+            "(greaterThanByQuality Amy Angela LikingForTravel)"]
+
+WATERICE = ["(instance Water1 WaterSolution)", "(attribute Water1 Liquid)",
+            "(instance Ice1 WaterSolution)", "(attribute Ice1 Ice)",
+            ";; 'It doesn't take much to shift between ice and water'."]
+
+DOGOWNER = ["(instance Jessica Woman)", "(instance Jennifer Woman)",
+            "(instance Dogs1 Collection)", "(memberType Dogs1 DomesticDog)",
+            ";; 'Of the two owners, Jessica was far worse than Jennifer'.",
+            "(greaterThanByQuality Jessica Jennifer BadnessAsPetOwner)"]
+
+CAREER = ["(instance Megan Woman)", "(instance Patricia Woman)",
+          ";; 'Megan wanted to be a welder and Patricia wanted to be an engineer'.",
+          "(greaterThanByQuality Megan Patricia InterestInSkilledTrade)"]
+
+GLOVE = ["(instance James Man)", "(instance Hand1 Hand)", "(part Hand1 James)",
+         "(instance Glove1 Glove)", "(wears James Glove1)", "(instance Box1 Box)",
+         ";; 'The box slid down James hand when he was wearing a glove, hence he",
+         ";; removed it and lift it again'.",
+         "(greaterThanByQuality Glove1 Hand1 CausedSliding)"]
+
+BULLY = ["(instance Girl1 Woman)", "(attribute Girl1 Girl)", "(instance Bully1 Human)",
+         "(instance Pocket1 Pocket)", "(instance Bag1 Bag)",
+         "(possesses Girl1 Pocket1)", "(possesses Girl1 Bag1)",
+         ";; 'The girl put her money in her bag instead of her pocket'.",
+         "(greaterThanByQuality Bag1 Pocket1 MoneyPlacement)"]
+
+PIZZA = ["(instance Tanya Woman)", "(instance Katrina Woman)",
+         ";; 'Tanya loved pepperoni on their pizza and Katrina loved sausage'.",
+         "(greaterThanByQuality Tanya Katrina LikingForPepperoni)",
+         "(greaterThanByQuality Katrina Tanya LikingForSausage)"]
+
+SMOKING = ["(instance Samantha Woman)",
+           ";; 'Samantha wanted to reduce smoking by relying on a new nicotine patch and",
+           ";; therapy video'.",
+           "(instance Patch1 NicotinePatch)", "(instance Video1 VideoRecording)"]
+
+HERB = ["(instance Steven Man)", "(instance Logan Man)",
+        ";; 'Steven was disappointed as Logan asked him if he had any herb'.",
+        "(greaterThanByQuality Steven Logan DegreeOfDisappointment)",
+        "(greaterThanByQuality Logan Steven WishForCannabis)"]
+
+CROOK = ["(instance Adam Man)", "(instance Joseph Man)"]
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
 
@@ -2308,4 +2354,85 @@ PROBLEMS = [
       FERTILIZER + [";; 'The water was lacking with nutrients'.",
                     "(greaterThanByQuality Other1 It1 NutrientContent)"], ["WB321"],
       other=True),
+    P(341, "angela_staycation", "She1", ["Angela", "Amy"],
+      HOMEBODY + [";; 'She took a staycation at home over the summer'.",
+                  "(greaterThanByQuality Other1 She1 VacationTravel)"], ["WB160", "WB322"],
+      other=True),
+    P(342, "amy_beach_vacation", "She1", ["Angela", "Amy"],
+      HOMEBODY + [";; 'She took a vacation to the beach over the summer'.",
+                  "(greaterThanByQuality She1 Other1 VacationTravel)"], ["WB160", "WB322"],
+      other=True),
+    P(343, "water_fluid", "It1", ["Water1", "Ice1"],
+      WATERICE + [";; 'The water is fluid and flexible when it's warm'.",
+                  "(attribute It1 Liquid)"], ["WB323"]),
+    P(344, "ice_hard", "It1", ["Water1", "Ice1"],
+      WATERICE + [";; 'The ice is hard and strong when it's cold'.",
+                  "(attribute It1 Solid)"], ["WB323"]),
+    P(345, "jessica_beat_dogs", "She1", ["Jessica", "Jennifer"],
+      DOGOWNER + [";; 'because she liked to beat the dogs'.",
+                  "(greaterThanByQuality She1 Other1 AnimalMistreatment)"],
+      ["WB160", "WB324"], other=True),
+    P(346, "jennifer_treat_dogs", "She1", ["Jessica", "Jennifer"],
+      DOGOWNER + [";; 'because she liked to treat the dogs'.",
+                  "(greaterThanByQuality She1 Other1 TreatsGivenToPets)"],
+      ["WB160", "WB324"], other=True),
+    P(347, "megan_trade_school", "She1", ["Megan", "Patricia"],
+      CAREER + [";; 'she went to trade school instead of university'.",
+                "(greaterThanByQuality She1 Other1 TradeSchoolChoice)"], ["WB160", "WB325"],
+      other=True),
+    P(348, "patricia_university", "She1", ["Megan", "Patricia"],
+      CAREER + [";; 'she went to university instead of trade school'.",
+                "(greaterThanByQuality Other1 She1 TradeSchoolChoice)"], ["WB160", "WB325"],
+      other=True),
+    P(349, "glove_slippery", "It1", ["Glove1", "Hand1"],
+      GLOVE + [";; 'The glove is slippery'.",
+               "(greaterThanByQuality It1 Other1 Slipperiness)"], ["WB160", "WB326"],
+      other=True),
+    P(350, "hand_dry", "It1", ["Glove1", "Hand1"],
+      GLOVE + [";; 'The hand is dry'.",
+               "(greaterThanByQuality It1 Other1 Dryness)"], ["WB160", "WB326"],
+      other=True),
+    P(351, "bully_looked_in_pocket", "It1", ["Pocket1", "Bag1"],
+      BULLY + [";; 'because the bully looked in the pocket'.",
+               "(greaterThanByQuality It1 Other1 SearchedByBully)"], ["WB160", "WB327"],
+      other=True),
+    P(352, "bully_would_look_in_bag", "It1", ["Pocket1", "Bag1"],
+      BULLY + [";; 'although the bully would look in the bag': unexpectedly, the money",
+               ";; goes where the bully looks.",
+               "(unexpectedlyGreaterByQuality It1 Other1 SearchedByBully)"],
+      ["WB204", "WB327"], other=True),
+    P(353, "tanya_unhappy_sausage", "She1", ["Tanya", "Katrina"],
+      PIZZA + [";; 'so when it had just sausage she was not very happy'.",
+               "(greaterThanByQuality Other1 She1 SatisfactionWithSausagePizza)"],
+      ["WB160", "WB328"], other=True),
+    P(354, "katrina_unhappy_pepperoni", "She1", ["Tanya", "Katrina"],
+      PIZZA + [";; 'so when it had just pepperoni she was not very happy'.",
+               "(greaterThanByQuality Other1 She1 SatisfactionWithPepperoniPizza)"],
+      ["WB160", "WB328"], other=True),
+    P(355, "patch_addictive", "It1", ["Patch1", "Video1"],
+      SMOKING + [";; 'but the patch was addictive'.",
+                 "(greaterThanByQuality It1 Other1 Addictiveness)"], ["WB329"], other=True),
+    P(356, "video_boring", "It1", ["Patch1", "Video1"],
+      SMOKING + [";; 'but the video was boring'.",
+                 "(greaterThanByQuality It1 Other1 Boringness)"], ["WB160", "WB329"],
+      other=True),
+    P(357, "steven_let_down", "He1", ["Steven", "Logan"],
+      HERB + [";; 'He was let down'.",
+              "(greaterThanByQuality He1 Other1 DegreeOfDisappointment)"], [], other=True),
+    P(358, "logan_stoner", "He1", ["Steven", "Logan"],
+      HERB + [";; 'He was a stoner'.",
+              "(greaterThanByQuality He1 Other1 CannabisUse)"], ["WB160", "WB330"],
+      other=True),
+    P(359, "adam_surprising_order", "He1", ["Adam", "Joseph"],
+      CROOK + [";; 'Adam was law-abiding and not a crook like Joseph'.",
+               "(greaterThanByQuality Adam Joseph LawAbidingness)",
+               ";; 'so it was surprising that he was the one with a restraining order'.",
+               "(unexpectedlyGreaterByQuality He1 Other1 RestrainingOrderAgainst)"],
+      ["WB204", "WB331"], other=True),
+    P(360, "joseph_surprising_order", "He1", ["Adam", "Joseph"],
+      CROOK + [";; 'Adam was a crook and not a law-abiding citizen like Joseph'.",
+               "(greaterThanByQuality Joseph Adam LawAbidingness)",
+               ";; 'so it was surprising that he was the one with a restraining order'.",
+               "(unexpectedlyGreaterByQuality He1 Other1 RestrainingOrderAgainst)"],
+      ["WB204", "WB331"], other=True),
 ]

@@ -3921,3 +3921,50 @@
     (instance ?F Fertilizer)
     (instance ?W DrinkingWater))
   (greaterThanByQuality ?F ?W NutrientContent))
+
+;; WB322: one who loves to travel goes farther on vacation.
+(qualityCorrelation LikingForTravel VacationTravel)
+
+;; WB323: what is solid is not liquid.
+(=>
+  (attribute ?X Solid)
+  (not
+    (attribute ?X Liquid)))
+
+;; WB324: an owner who beats pets is a bad one, and one who gives them treats
+;; is not.
+(qualityCorrelation AnimalMistreatment BadnessAsPetOwner)
+
+(qualityAnticorrelation TreatsGivenToPets BadnessAsPetOwner)
+
+;; WB325: one who wants to work in a skilled trade goes to trade school.
+(qualityCorrelation InterestInSkilledTrade TradeSchoolChoice)
+
+;; WB326: what is slippery makes a thing slide, and what is dry does not.
+(qualityCorrelation Slipperiness CausedSliding)
+
+(qualityAnticorrelation Dryness CausedSliding)
+
+;; WB327: one keeps money out of the place a bully searches.
+(qualityAnticorrelation SearchedByBully MoneyPlacement)
+
+;; WB328: one who loves a topping is happier with a pizza that has it.
+(qualityCorrelation LikingForSausage SatisfactionWithSausagePizza)
+
+(qualityCorrelation LikingForPepperoni SatisfactionWithPepperoniPizza)
+
+;; WB329: a nicotine patch is more addictive than a video, and what is
+;; addictive is not boring.
+(=>
+  (and
+    (instance ?P NicotinePatch)
+    (instance ?V VideoRecording))
+  (greaterThanByQuality ?P ?V Addictiveness))
+
+(qualityAnticorrelation Addictiveness Boringness)
+
+;; WB330: a stoner wants marijuana.
+(qualityCorrelation CannabisUse WishForCannabis)
+
+;; WB331: a law-abiding person has no restraining order against him.
+(qualityAnticorrelation LawAbidingness RestrainingOrderAgainst)
