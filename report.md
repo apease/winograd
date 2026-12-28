@@ -1325,6 +1325,39 @@ under load in an earlier batch.
 
 This completes the third block of 50 pairs: WG001-WG300, 150 pairs in all.
 
+**Batch 16 (WG301-WG320, pairs 151-160).**  The first of a fourth block of
+50 pairs (WG301-WG400), drawn as above with seed 20261216; the first 150 pairs
+are unchanged.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG313, WG314) | 2/20 |
+| with WB303-WB311 | 20/20 | 19/20 |
+
+SUPr proves 0/20.  E times out on WG310 ("Emily delivered the daily newspaper
+to Samantha promptly, so _ gave a nice Christmas bonus") at 60 s and proves it
+alone in 225 s.  No control is proved, and every Vampire and E proof uses its
+conjecture.  WG313/314 prove at baseline from WB03-WB05.
+
+All 581 earlier tests were rerun with the new background, along with the 59
+earlier controls that use a class or predicate of the new rules and terms.
+None of them is proved.  Vampire proves every test but the known WSC027/028,
+WSC107 and WSC186; WG035, slow after batch 15, proves within 60 s again.  On
+E, every timeout is a known one or one that timed out under load in an
+earlier batch.
+
+* WB160 carries 16 of the 20 (WG301-WG308, 311, 312, 315-320), with
+  correlation facts WB303-WB306 and WB308-WB311.  WG317/318 ("Jill bought a
+  slip to go with her new skirt but the _ was too short / too long and it hung
+  out the bottom") correlate hanging below a hem with a garment's length.
+* WG313/314 ("Judy bought new brushes to paint the etched glasses crack but it
+  didn't fit.  The _ was too wide / too narrow") reuse WB03-WB05: the brushes
+  are put into the crack, and too wide counts as too large.
+* The specific rule: money given for a delivery is given by the one delivered
+  to, to the one who delivered (WB307).
+* New terms: `Skirt`, `Slip`, `Paintbrush`, `Crack` and 17 comparative
+  qualities, each with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

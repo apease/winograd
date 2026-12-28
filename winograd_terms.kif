@@ -10386,3 +10386,263 @@ getting a swimming pool.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+;; ---------------------------------------- WinoGrande batch 16: WG301-WG320
+
+(subclass Skirt Clothing)
+(documentation Skirt EnglishWrittenLanguage "An item of &%Clothing that hangs
+from the waist and covers the legs of a &%Human.")
+(termFormat EnglishWrittenLanguage Skirt "skirt")
+(subclass Skirt
+  (CoveringFn Leg))
+
+(=>
+  (and
+    (instance ?SKIRT Skirt)
+    (wears ?PERSON ?SKIRT))
+  (instance ?PERSON Human))
+
+(subclass Slip Clothing)
+(documentation Slip EnglishWrittenLanguage "An item of &%Clothing worn under a
+&%Skirt or a &%Dress.")
+(termFormat EnglishWrittenLanguage Slip "slip")
+
+(=>
+  (and
+    (instance ?SLIP Slip)
+    (wears ?PERSON ?SLIP))
+  (exists (?OUTER)
+    (and
+      (wears ?PERSON ?OUTER)
+      (or
+        (instance ?OUTER Skirt)
+        (instance ?OUTER Dress)))))
+
+(subclass Paintbrush BrushOrComb)
+(documentation Paintbrush EnglishWrittenLanguage "A &%BrushOrComb used to put
+&%Paint on a surface.")
+(termFormat EnglishWrittenLanguage Paintbrush "paintbrush")
+
+(=>
+  (instance ?B Paintbrush)
+  (hasPurpose ?B
+    (exists (?P)
+      (and
+        (instance ?P Painting)
+        (instrument ?P ?B)))))
+
+(subclass Crack HoleRegion)
+(documentation Crack EnglishWrittenLanguage "A long and narrow &%HoleRegion where
+an &%Object has split without coming apart.")
+(termFormat EnglishWrittenLanguage Crack "crack")
+
+(=>
+  (instance ?C Crack)
+  (attribute ?C LongAndThin))
+
+(instance Heaviness ComparativeQuality)
+(documentation Heaviness EnglishWrittenLanguage "How heavy a thing is.")
+(termFormat EnglishWrittenLanguage Heaviness "heaviness")
+(relatedInternalConcept Heaviness weight)
+
+(=>
+  (greaterThanByQuality ?A ?B Heaviness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance CarryingDifficulty ComparativeQuality)
+(documentation CarryingDifficulty EnglishWrittenLanguage "How hard a thing is
+for one person to carry.")
+(termFormat EnglishWrittenLanguage CarryingDifficulty "carrying difficulty")
+(relatedInternalConcept CarryingDifficulty Carrying)
+
+(=>
+  (greaterThanByQuality ?A ?B CarryingDifficulty)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance Sleepiness ComparativeQuality)
+(documentation Sleepiness EnglishWrittenLanguage "How much one feels like
+sleeping.")
+(termFormat EnglishWrittenLanguage Sleepiness "sleepiness")
+(relatedInternalConcept Sleepiness Sleepy)
+
+(=>
+  (greaterThanByQuality ?A ?B Sleepiness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance BedtimeLateness ComparativeQuality)
+(documentation BedtimeLateness EnglishWrittenLanguage "How late one went to bed
+the night before.")
+(termFormat EnglishWrittenLanguage BedtimeLateness "bedtime lateness")
+(relatedInternalConcept BedtimeLateness Sleeping)
+
+(=>
+  (greaterThanByQuality ?A ?B BedtimeLateness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance EmotionalOpenness ComparativeQuality)
+(documentation EmotionalOpenness EnglishWrittenLanguage "How openly one talks
+about one's feelings with others.")
+(termFormat EnglishWrittenLanguage EmotionalOpenness "emotional openness")
+(relatedInternalConcept EmotionalOpenness EmotionalState)
+
+(=>
+  (greaterThanByQuality ?A ?B EmotionalOpenness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PreferenceForTalkTherapy ComparativeQuality)
+(documentation PreferenceForTalkTherapy EnglishWrittenLanguage "How much one
+prefers talking to a therapist over taking medicine to treat one's troubles.")
+(termFormat EnglishWrittenLanguage PreferenceForTalkTherapy "preference for talk therapy")
+(relatedInternalConcept PreferenceForTalkTherapy TherapeuticProcess)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferenceForTalkTherapy)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ClosenessToFriend ComparativeQuality)
+(documentation ClosenessToFriend EnglishWrittenLanguage "How close one's
+relationship with a given friend is.")
+(termFormat EnglishWrittenLanguage ClosenessToFriend "closeness to friend")
+(relatedInternalConcept ClosenessToFriend friend)
+
+(=>
+  (greaterThanByQuality ?A ?B ClosenessToFriend)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance GriefIntensity ComparativeQuality)
+(documentation GriefIntensity EnglishWrittenLanguage "How deeply one grieves a
+death or loss.")
+(termFormat EnglishWrittenLanguage GriefIntensity "grief intensity")
+(relatedInternalConcept GriefIntensity Grief)
+
+(=>
+  (greaterThanByQuality ?A ?B GriefIntensity)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B GriefIntensity)
+  (attribute ?A Grief))
+
+(instance NeedForDate ComparativeQuality)
+(documentation NeedForDate EnglishWrittenLanguage "How much one still needs to
+find someone to go with to a dance or party.")
+(termFormat EnglishWrittenLanguage NeedForDate "need for date")
+(relatedInternalConcept NeedForDate SocialParty)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForDate)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DateSecured ComparativeQuality)
+(documentation DateSecured EnglishWrittenLanguage "How far one already has
+someone to go with to a dance or party.")
+(termFormat EnglishWrittenLanguage DateSecured "date secured")
+(relatedInternalConcept DateSecured SocialParty)
+
+(=>
+  (greaterThanByQuality ?A ?B DateSecured)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DietSuccess ComparativeQuality)
+(documentation DietSuccess EnglishWrittenLanguage "How well a diet one has tried
+has worked for one.")
+(termFormat EnglishWrittenLanguage DietSuccess "diet success")
+(relatedInternalConcept DietSuccess Diet)
+
+(=>
+  (greaterThanByQuality ?A ?B DietSuccess)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DietAdherence ComparativeQuality)
+(documentation DietAdherence EnglishWrittenLanguage "How closely one keeps to
+the diet one is on.")
+(termFormat EnglishWrittenLanguage DietAdherence "diet adherence")
+(relatedInternalConcept DietAdherence Diet)
+
+(=>
+  (greaterThanByQuality ?A ?B DietAdherence)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance HangingBelowHem ComparativeQuality)
+(documentation HangingBelowHem EnglishWrittenLanguage "How far a garment hangs
+out below the bottom of a garment worn over it.")
+(termFormat EnglishWrittenLanguage HangingBelowHem "hanging below hem")
+(relatedInternalConcept HangingBelowHem Clothing)
+
+(=>
+  (greaterThanByQuality ?A ?B HangingBelowHem)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance GarmentLength ComparativeQuality)
+(documentation GarmentLength EnglishWrittenLanguage "How long an item of
+clothing is from top to bottom.")
+(termFormat EnglishWrittenLanguage GarmentLength "garment length")
+(relatedInternalConcept GarmentLength Clothing)
+
+(=>
+  (greaterThanByQuality ?A ?B GarmentLength)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance Materialism ComparativeQuality)
+(documentation Materialism EnglishWrittenLanguage "How much one values money and
+possessions.")
+(termFormat EnglishWrittenLanguage Materialism "materialism")
+(relatedInternalConcept Materialism Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B Materialism)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Realism ComparativeQuality)
+(documentation Realism EnglishWrittenLanguage "How much one sees things as they
+are rather than as one wishes them to be.")
+(termFormat EnglishWrittenLanguage Realism "realism")
+(relatedInternalConcept Realism BeliefInBuyingHappiness)
+
+(=>
+  (greaterThanByQuality ?A ?B Realism)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance BeliefInBuyingHappiness ComparativeQuality)
+(documentation BeliefInBuyingHappiness EnglishWrittenLanguage "How strongly one
+believes that money can buy happiness.")
+(termFormat EnglishWrittenLanguage BeliefInBuyingHappiness "belief in buying happiness")
+(relatedInternalConcept BeliefInBuyingHappiness Happiness)
+
+(=>
+  (greaterThanByQuality ?A ?B BeliefInBuyingHappiness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))

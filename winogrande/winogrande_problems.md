@@ -10595,3 +10595,691 @@ William liked to be outside more than Kyle so _ spent time arguing against getti
 ```
 
 Uses WB160, WB302.
+
+## WG301 camera_heavier
+
+Tommy was able to carry the tripod himself, but his friend had to help him carry the camera because the _ was heavier.
+
+**Pronoun:** "_" -- (A) camera, (B) tripod.  **Answer:** (A) camera
+
+```
+(instance Tommy Man)
+(instance Friend1 Human)
+(instance Camera1 Camera)
+(instance Tripod1 Tripod)
+;; 'Tommy was able to carry the tripod himself, but his friend had to help
+;; him carry the camera'.
+(greaterThanByQuality Camera1 Tripod1 CarryingDifficulty)
+;; 'because the camera was heavier'.
+(greaterThanByQuality It1 Other1 Heaviness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Camera1)
+  (equal It1 Tripod1))
+(not
+  (equal Camera1 Tripod1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Camera1)
+    (equal Other1 Tripod1))
+  (and
+    (equal It1 Tripod1)
+    (equal Other1 Camera1)))
+
+(query (equal It1 Camera1))
+```
+
+Uses WB160, WB303.
+
+## WG302 tripod_lighter
+
+Tommy was able to carry the tripod himself, but his friend had to help him carry the camera because the _ was lighter.
+
+**Pronoun:** "_" -- (A) camera, (B) tripod.  **Answer:** (B) tripod
+
+```
+(instance Tommy Man)
+(instance Friend1 Human)
+(instance Camera1 Camera)
+(instance Tripod1 Tripod)
+;; 'Tommy was able to carry the tripod himself, but his friend had to help
+;; him carry the camera'.
+(greaterThanByQuality Camera1 Tripod1 CarryingDifficulty)
+;; 'because the tripod was lighter'.
+(greaterThanByQuality Other1 It1 Heaviness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Camera1)
+  (equal It1 Tripod1))
+(not
+  (equal Camera1 Tripod1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Camera1)
+    (equal Other1 Tripod1))
+  (and
+    (equal It1 Tripod1)
+    (equal Other1 Camera1)))
+
+(query (equal It1 Tripod1))
+```
+
+Uses WB160, WB303.
+
+## WG303 monica_bed_late
+
+After a boring meeting, Monica closed her eyes and dozed while Carrie took a walk, as _ had gone to bed late the night before.
+
+**Pronoun:** "_" -- (A) Monica, (B) Carrie.  **Answer:** (A) Monica
+
+```
+(instance Monica Woman)
+(instance Carrie Woman)
+;; 'After a boring meeting, Monica closed her eyes and dozed while Carrie took a
+;; walk'.
+(greaterThanByQuality Monica Carrie Sleepiness)
+;; 'as she had gone to bed late the night before'.
+(greaterThanByQuality She1 Other1 BedtimeLateness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Monica)
+  (equal She1 Carrie))
+(not
+  (equal Monica Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Monica)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Monica)))
+
+(query (equal She1 Monica))
+```
+
+Uses WB160, WB304.
+
+## WG304 carrie_bed_early
+
+After a boring meeting, Monica closed her eyes and dozed while Carrie took a walk, as _ had gone to bed early the night before.
+
+**Pronoun:** "_" -- (A) Monica, (B) Carrie.  **Answer:** (B) Carrie
+
+```
+(instance Monica Woman)
+(instance Carrie Woman)
+;; 'After a boring meeting, Monica closed her eyes and dozed while Carrie took a
+;; walk'.
+(greaterThanByQuality Monica Carrie Sleepiness)
+;; 'as she had gone to bed early the night before'.
+(greaterThanByQuality Other1 She1 BedtimeLateness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Monica)
+  (equal She1 Carrie))
+(not
+  (equal Monica Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Monica)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Monica)))
+
+(query (equal She1 Carrie))
+```
+
+Uses WB160, WB304.
+
+## WG305 donald_private_feelings
+
+Donald took medication for their anxiety, and Craig went to therapy because _ was private with their feelings.
+
+**Pronoun:** "_" -- (A) Donald, (B) Craig.  **Answer:** (A) Donald
+
+```
+(instance Donald Man)
+(instance Craig Man)
+;; 'Donald took medication for their anxiety, and Craig went to therapy'.
+(greaterThanByQuality Craig Donald PreferenceForTalkTherapy)
+;; 'because he was private with their feelings'.
+(greaterThanByQuality Other1 He1 EmotionalOpenness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Donald)
+  (equal He1 Craig))
+(not
+  (equal Donald Craig))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Donald)
+    (equal Other1 Craig))
+  (and
+    (equal He1 Craig)
+    (equal Other1 Donald)))
+
+(query (equal He1 Donald))
+```
+
+Uses WB160, WB305.
+
+## WG306 craig_open_feelings
+
+Donald took medication for their anxiety, but Craig went to therapy because _ was open with their feelings.
+
+**Pronoun:** "_" -- (A) Donald, (B) Craig.  **Answer:** (B) Craig
+
+```
+(instance Donald Man)
+(instance Craig Man)
+;; 'Donald took medication for their anxiety, and Craig went to therapy'.
+(greaterThanByQuality Craig Donald PreferenceForTalkTherapy)
+;; 'because he was open with their feelings'.
+(greaterThanByQuality He1 Other1 EmotionalOpenness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Donald)
+  (equal He1 Craig))
+(not
+  (equal Donald Craig))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Donald)
+    (equal Other1 Craig))
+  (and
+    (equal He1 Craig)
+    (equal Other1 Donald)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB305.
+
+## WG307 victoria_close_friend
+
+Victoria was still grieving the death of a friend more than Elena, because _ had a very close relationship with the friend.
+
+**Pronoun:** "_" -- (A) Victoria, (B) Elena.  **Answer:** (A) Victoria
+
+```
+(instance Victoria Woman)
+(instance Elena Woman)
+(instance Friend1 Human)
+;; 'Victoria was still grieving the death of a friend more than Elena'.
+(greaterThanByQuality Victoria Elena GriefIntensity)
+;; 'because she had a very close relationship with the friend'.
+(greaterThanByQuality She1 Other1 ClosenessToFriend)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Victoria)
+  (equal She1 Elena))
+(not
+  (equal Victoria Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Victoria)))
+
+(query (equal She1 Victoria))
+```
+
+Uses WB160, WB306.
+
+## WG308 elena_distant_friend
+
+Victoria was still grieving the death of a friend more than Elena, because _ had a more distant relationship with the friend.
+
+**Pronoun:** "_" -- (A) Victoria, (B) Elena.  **Answer:** (B) Elena
+
+```
+(instance Victoria Woman)
+(instance Elena Woman)
+(instance Friend1 Human)
+;; 'Victoria was still grieving the death of a friend more than Elena'.
+(greaterThanByQuality Victoria Elena GriefIntensity)
+;; 'because she had a more distant relationship with the friend'.
+(greaterThanByQuality Other1 She1 ClosenessToFriend)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Victoria)
+  (equal She1 Elena))
+(not
+  (equal Victoria Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Victoria)))
+
+(query (equal She1 Elena))
+```
+
+Uses WB160, WB306.
+
+## WG309 emily_expected_bonus
+
+Emily delivered the daily newspaper to Samantha promptly, so _ expected a nice Christmas bonus.
+
+**Pronoun:** "_" -- (A) Emily, (B) Samantha.  **Answer:** (A) Emily
+
+```
+(instance Emily Woman)
+(instance Samantha Woman)
+;; 'Emily delivered the daily newspaper to Samantha promptly'.
+(instance Paper1 Newspaper)
+(instance Deliver1 Giving)
+(agent Deliver1 Emily)
+(patient Deliver1 Paper1)
+(destination Deliver1 Samantha)
+;; 'a nice Christmas bonus' for it.
+(instance Bonus1 Currency)
+(instance Give1 Giving)
+(patient Give1 Bonus1)
+(refers Give1 Deliver1)
+;; 'so she expected a nice Christmas bonus': the bonus is given to her.
+(destination Give1 She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emily)
+  (equal She1 Samantha))
+(not
+  (equal Emily Samantha))
+
+(query (equal She1 Emily))
+```
+
+Uses WB307.
+
+## WG310 samantha_gave_bonus
+
+Emily delivered the daily newspaper to Samantha promptly, so _ gave a nice Christmas bonus.
+
+**Pronoun:** "_" -- (A) Emily, (B) Samantha.  **Answer:** (B) Samantha
+
+```
+(instance Emily Woman)
+(instance Samantha Woman)
+;; 'Emily delivered the daily newspaper to Samantha promptly'.
+(instance Paper1 Newspaper)
+(instance Deliver1 Giving)
+(agent Deliver1 Emily)
+(patient Deliver1 Paper1)
+(destination Deliver1 Samantha)
+;; 'a nice Christmas bonus' for it.
+(instance Bonus1 Currency)
+(instance Give1 Giving)
+(patient Give1 Bonus1)
+(refers Give1 Deliver1)
+;; 'so she gave a nice Christmas bonus'.
+(agent Give1 She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emily)
+  (equal She1 Samantha))
+(not
+  (equal Emily Samantha))
+
+(query (equal She1 Samantha))
+```
+
+Uses WB307.
+
+## WG311 nelson_had_date
+
+Nelson teased Christopher about needing to find a homecoming date because _ already had one.
+
+**Pronoun:** "_" -- (A) Nelson, (B) Christopher.  **Answer:** (A) Nelson
+
+```
+(instance Nelson Man)
+(instance Christopher Man)
+;; 'Nelson teased Christopher about needing to find a homecoming date'.
+(instance Tease1 Communication)
+(agent Tease1 Nelson)
+(destination Tease1 Christopher)
+(greaterThanByQuality Christopher Nelson NeedForDate)
+;; 'because he already had one'.
+(greaterThanByQuality He1 Other1 DateSecured)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Nelson)
+  (equal He1 Christopher))
+(not
+  (equal Nelson Christopher))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Nelson)
+    (equal Other1 Christopher))
+  (and
+    (equal He1 Christopher)
+    (equal Other1 Nelson)))
+
+(query (equal He1 Nelson))
+```
+
+Uses WB160, WB308.
+
+## WG312 christopher_no_date
+
+Nelson teased Christopher about needing to find a homecoming date because _ could not find one.
+
+**Pronoun:** "_" -- (A) Nelson, (B) Christopher.  **Answer:** (B) Christopher
+
+```
+(instance Nelson Man)
+(instance Christopher Man)
+;; 'Nelson teased Christopher about needing to find a homecoming date'.
+(instance Tease1 Communication)
+(agent Tease1 Nelson)
+(destination Tease1 Christopher)
+(greaterThanByQuality Christopher Nelson NeedForDate)
+;; 'because he could not find one'.
+(greaterThanByQuality Other1 He1 DateSecured)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Nelson)
+  (equal He1 Christopher))
+(not
+  (equal Nelson Christopher))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Nelson)
+    (equal Other1 Christopher))
+  (and
+    (equal He1 Christopher)
+    (equal Other1 Nelson)))
+
+(query (equal He1 Christopher))
+```
+
+Uses WB160, WB308.
+
+## WG313 brush_too_wide
+
+Judy bought new brushes to paint the etched glasses crack but it didn't fit. The _ was too wide.
+
+**Pronoun:** "_" -- (A) brush, (B) crack.  **Answer:** (A) brush
+
+```
+(instance Judy Woman)
+(instance Glass1 Artifact)
+(material Glass Glass1)
+(instance Crack1 Crack)
+(hole Crack1 Glass1)
+(instance Brushes1 Collection)
+(memberType Brushes1 Paintbrush)
+;; 'Judy bought new brushes to paint the etched glasses crack but it didn't
+;; fit'.
+(instance Put1 Putting)
+(agent Put1 Judy)
+(patient Put1 Brushes1)
+(destination Put1 Crack1)
+(manner Put1 ProcessFailure)
+;; 'The brush was too wide'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Brushes1)
+  (equal It1 Crack1))
+(not
+  (equal Brushes1 Crack1))
+
+(query (equal It1 Brushes1))
+```
+
+Uses WB03, WB05.
+
+## WG314 crack_too_narrow
+
+Judy bought new brushes to paint the etched glasses crack but it didn't fit. The _ was too narrow.
+
+**Pronoun:** "_" -- (A) brush, (B) crack.  **Answer:** (B) crack
+
+```
+(instance Judy Woman)
+(instance Glass1 Artifact)
+(material Glass Glass1)
+(instance Crack1 Crack)
+(hole Crack1 Glass1)
+(instance Brushes1 Collection)
+(memberType Brushes1 Paintbrush)
+;; 'Judy bought new brushes to paint the etched glasses crack but it didn't
+;; fit'.
+(instance Put1 Putting)
+(agent Put1 Judy)
+(patient Put1 Brushes1)
+(destination Put1 Crack1)
+(manner Put1 ProcessFailure)
+;; 'The crack was too narrow'.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Brushes1)
+  (equal It1 Crack1))
+(not
+  (equal Brushes1 Crack1))
+
+(query (equal It1 Crack1))
+```
+
+Uses WB04, WB05.
+
+## WG315 ian_own_thing
+
+Ian was tired of trying new diets while Steven had luck with one, so _ decided to do their own thing.
+
+**Pronoun:** "_" -- (A) Ian, (B) Steven.  **Answer:** (A) Ian
+
+```
+(instance Ian Man)
+(instance Steven Man)
+;; 'Ian was tired of trying new diets while Steven had luck with one'.
+(greaterThanByQuality Steven Ian DietSuccess)
+;; 'so he decided to do their own thing'.
+(greaterThanByQuality Other1 He1 DietAdherence)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ian)
+  (equal He1 Steven))
+(not
+  (equal Ian Steven))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Ian)
+    (equal Other1 Steven))
+  (and
+    (equal He1 Steven)
+    (equal Other1 Ian)))
+
+(query (equal He1 Ian))
+```
+
+Uses WB160, WB309.
+
+## WG316 steven_stuck_to_routine
+
+Ian was tired of trying new diets while Steven had luck with one, so _ stuck to their routine.
+
+**Pronoun:** "_" -- (A) Ian, (B) Steven.  **Answer:** (B) Steven
+
+```
+(instance Ian Man)
+(instance Steven Man)
+;; 'Ian was tired of trying new diets while Steven had luck with one'.
+(greaterThanByQuality Steven Ian DietSuccess)
+;; 'so he stuck to their routine'.
+(greaterThanByQuality He1 Other1 DietAdherence)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ian)
+  (equal He1 Steven))
+(not
+  (equal Ian Steven))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Ian)
+    (equal Other1 Steven))
+  (and
+    (equal He1 Steven)
+    (equal Other1 Ian)))
+
+(query (equal He1 Steven))
+```
+
+Uses WB160, WB309.
+
+## WG317 skirt_too_short
+
+Jill bought a slip to go with her new skirt but the _ was too short and it hung out the bottom.
+
+**Pronoun:** "_" -- (A) skirt, (B) slip.  **Answer:** (A) skirt
+
+```
+(instance Jill Woman)
+(instance Skirt1 Skirt)
+(instance Slip1 Slip)
+(possesses Jill Skirt1)
+(possesses Jill Slip1)
+;; 'it hung out the bottom': the slip shows below the skirt.
+(greaterThanByQuality Slip1 Skirt1 HangingBelowHem)
+;; 'but the skirt was too short'.
+(greaterThanByQuality Other1 It1 GarmentLength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Skirt1)
+  (equal It1 Slip1))
+(not
+  (equal Skirt1 Slip1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Skirt1)
+    (equal Other1 Slip1))
+  (and
+    (equal It1 Slip1)
+    (equal Other1 Skirt1)))
+
+(query (equal It1 Skirt1))
+```
+
+Uses WB160, WB310.
+
+## WG318 slip_too_long
+
+Jill bought a slip to go with her new skirt but the _ was too long and it hung out the bottom.
+
+**Pronoun:** "_" -- (A) skirt, (B) slip.  **Answer:** (B) slip
+
+```
+(instance Jill Woman)
+(instance Skirt1 Skirt)
+(instance Slip1 Slip)
+(possesses Jill Skirt1)
+(possesses Jill Slip1)
+;; 'it hung out the bottom': the slip shows below the skirt.
+(greaterThanByQuality Slip1 Skirt1 HangingBelowHem)
+;; 'but the slip was too long'.
+(greaterThanByQuality It1 Other1 GarmentLength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Skirt1)
+  (equal It1 Slip1))
+(not
+  (equal Skirt1 Slip1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Skirt1)
+    (equal Other1 Slip1))
+  (and
+    (equal It1 Slip1)
+    (equal Other1 Skirt1)))
+
+(query (equal It1 Slip1))
+```
+
+Uses WB160, WB310.
+
+## WG319 steven_materialistic
+
+Steven believes they can buy happiness but Craig thinks otherwise as _ is very materialistic.
+
+**Pronoun:** "_" -- (A) Steven, (B) Craig.  **Answer:** (A) Steven
+
+```
+(instance Steven Man)
+(instance Craig Man)
+;; 'Steven believes they can buy happiness but Craig thinks otherwise'.
+(greaterThanByQuality Steven Craig BeliefInBuyingHappiness)
+;; 'as he is very materialistic'.
+(greaterThanByQuality He1 Other1 Materialism)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steven)
+  (equal He1 Craig))
+(not
+  (equal Steven Craig))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Steven)
+    (equal Other1 Craig))
+  (and
+    (equal He1 Craig)
+    (equal Other1 Steven)))
+
+(query (equal He1 Steven))
+```
+
+Uses WB160, WB311.
+
+## WG320 craig_realistic
+
+Steven believes they can buy happiness but Craig thinks otherwise as _ is very realistic.
+
+**Pronoun:** "_" -- (A) Steven, (B) Craig.  **Answer:** (B) Craig
+
+```
+(instance Steven Man)
+(instance Craig Man)
+;; 'Steven believes they can buy happiness but Craig thinks otherwise'.
+(greaterThanByQuality Steven Craig BeliefInBuyingHappiness)
+;; 'as he is very realistic'.
+(greaterThanByQuality He1 Other1 Realism)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Steven)
+  (equal He1 Craig))
+(not
+  (equal Steven Craig))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Steven)
+    (equal Other1 Craig))
+  (and
+    (equal He1 Craig)
+    (equal Other1 Steven)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB311.

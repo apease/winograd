@@ -3805,3 +3805,55 @@
 
 ;; WB302: one who likes to be outside wants a pool.
 (qualityCorrelation LikingForOutdoors SupportForPool)
+
+;; WB303: what is heavier is harder to carry.
+(qualityCorrelation Heaviness CarryingDifficulty)
+
+;; WB304: one who went to bed later is sleepier.
+(qualityCorrelation BedtimeLateness Sleepiness)
+
+;; WB305: one who is open with one's feelings prefers to talk them out in
+;; therapy.
+(qualityCorrelation EmotionalOpenness PreferenceForTalkTherapy)
+
+;; WB306: the closer one was to a friend, the more one grieves the friend.
+(qualityCorrelation ClosenessToFriend GriefIntensity)
+
+;; WB307: money given for a delivery is given by the one delivered to, to the
+;; one who delivered.
+(=>
+  (and
+    (instance ?D Giving)
+    (destination ?D ?R)
+    (instance ?G Giving)
+    (patient ?G ?M)
+    (instance ?M Currency)
+    (refers ?G ?D)
+    (agent ?G ?X))
+  (equal ?X ?R))
+
+(=>
+  (and
+    (instance ?D Giving)
+    (agent ?D ?A)
+    (instance ?G Giving)
+    (patient ?G ?M)
+    (instance ?M Currency)
+    (refers ?G ?D)
+    (destination ?G ?Y))
+  (equal ?Y ?A))
+
+;; WB308: one who already has a date does not need to find one.
+(qualityAnticorrelation DateSecured NeedForDate)
+
+;; WB309: one who has luck with a diet sticks to it.
+(qualityCorrelation DietSuccess DietAdherence)
+
+;; WB310: a garment that hangs out below another is the longer one.
+(qualityCorrelation HangingBelowHem GarmentLength)
+
+;; WB311: a materialist believes money can buy happiness, and a realist does
+;; not.
+(qualityCorrelation Materialism BeliefInBuyingHappiness)
+
+(qualityAnticorrelation Realism BeliefInBuyingHappiness)
