@@ -1358,6 +1358,39 @@ earlier batch.
 * New terms: `Skirt`, `Slip`, `Paintbrush`, `Crack` and 17 comparative
   qualities, each with axioms covering its documentation.
 
+**Batch 17 (WG321-WG340, pairs 161-170).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB312-WB321 | 20/20 | 20/20 |
+
+SUPr proves 1/20 (WG329).  No control is proved, and every Vampire and E
+proof uses its conjecture.
+
+All 601 earlier tests were rerun with the new background, along with the 39
+earlier controls that use a class or predicate of the new rules.  None of them
+is proved.  Vampire proves every test but the known WSC027/028, WSC107 and
+WSC186.  On E, beyond the known timeouts, WG143 and WSC273 timed out under the
+four-way load; alone they prove in 11 s and 55 s, as they do with the
+committed background (10 s and 54 s).
+
+* WB160 carries 12 of the 20 (WG321, 322, 325-328, 331-336), with
+  correlation facts WB312, WB314, WB315 and WB317-WB319.  WG335/336 ("The TV
+  that Samantha bought costs more than that of Carrie, because _ was rich /
+  poor") reuse `AvailableMoney`.
+* The specific rules: a baseball game calls for more players than a
+  basketball game, following SUMO's documentation of the two (WB313); an
+  animal one owns is sold by oneself and not bought by oneself (WB316, "Elena
+  brought the horse to the stables owned by Cynthia, so _ could sell / buy the
+  animal"); something black is darker than something brown (WB320, the
+  mascara "too heavy / too light"); and fertilizer has more nutrients than
+  water (WB321).
+* SUMO has no class for water as a substance or for cosmetics; the water is
+  `DrinkingWater` and the mascara a new `Cosmetic`.
+* New terms: `Cosmetic` and 16 comparative qualities, each with axioms
+  covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

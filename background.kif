@@ -3857,3 +3857,67 @@
 (qualityCorrelation Materialism BeliefInBuyingHappiness)
 
 (qualityAnticorrelation Realism BeliefInBuyingHappiness)
+
+;; WB312: a buyer upset by a defect in a house wants the sellers to pay for it,
+;; and the realtor is the one who deals with the sellers.
+(qualityCorrelation UpsetAboutHouse WishForSellerPayment)
+
+(qualityCorrelation RoleAsRealtor ContactWithSellers)
+
+;; WB313: a baseball game calls for more players (nine a side) than a
+;; basketball game (five a side).
+(=>
+  (and
+    (instance ?A Baseball)
+    (instance ?B Basketball))
+  (greaterThanByQuality ?A ?B PlayersNeeded))
+
+;; WB314: a woman who became a mother earlier has older children.
+(qualityCorrelation EarlinessOfMotherhood ChildAge)
+
+;; WB315: one who ate less at lunch eats more at dinner.
+(qualityAnticorrelation LunchEaten DinnerEaten)
+
+;; WB316: an animal one owns is sold by oneself and is not bought by oneself.
+(=>
+  (and
+    (instance ?S Selling)
+    (agent ?S ?X)
+    (patient ?S ?A)
+    (instance ?A Animal)
+    (possesses ?O ?A)
+    (instance ?O Human))
+  (equal ?X ?O))
+
+(=>
+  (and
+    (instance ?B Buying)
+    (agent ?B ?X)
+    (patient ?B ?A)
+    (instance ?A Animal)
+    (possesses ?O ?A))
+  (not
+    (equal ?X ?O)))
+
+;; WB317: a drink has more of the ingredient that keeps the drinker awake.
+(qualityCorrelation WakefulnessEffect AmountInDrink)
+
+;; WB318: a wheel boot is put on an illegally parked vehicle.
+(qualityAnticorrelation ParkingLegality WheelClamped)
+
+;; WB319: one with more money spends more on a purchase.
+(qualityCorrelation AvailableMoney AmountSpentOnPurchase)
+
+;; WB320: something black is darker than something brown.
+(=>
+  (and
+    (attribute ?A Black)
+    (attribute ?B Brown))
+  (greaterThanByQuality ?A ?B ColorDarkness))
+
+;; WB321: fertilizer has more nutrients for plants than water.
+(=>
+  (and
+    (instance ?F Fertilizer)
+    (instance ?W DrinkingWater))
+  (greaterThanByQuality ?F ?W NutrientContent))

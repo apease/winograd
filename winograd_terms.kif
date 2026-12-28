@@ -10646,3 +10646,218 @@ believes that money can buy happiness.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+;; ---------------------------------------- WinoGrande batch 17: WG321-WG340
+
+(subclass Cosmetic Product)
+(documentation Cosmetic EnglishWrittenLanguage "A &%Product, such as mascara,
+eyeliner or lipstick, put on the body to change how it looks.")
+(termFormat EnglishWrittenLanguage Cosmetic "cosmetic")
+
+(=>
+  (instance ?C Cosmetic)
+  (hasPurpose ?C
+    (exists (?P ?H)
+      (and
+        (instance ?P Putting)
+        (patient ?P ?C)
+        (destination ?P ?H)
+        (instance ?H Human)))))
+
+(instance UpsetAboutHouse ComparativeQuality)
+(documentation UpsetAboutHouse EnglishWrittenLanguage "How upset one is about a
+defect found in a house.")
+(termFormat EnglishWrittenLanguage UpsetAboutHouse "upset about house")
+(relatedInternalConcept UpsetAboutHouse House)
+
+(=>
+  (greaterThanByQuality ?A ?B UpsetAboutHouse)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance WishForSellerPayment ComparativeQuality)
+(documentation WishForSellerPayment EnglishWrittenLanguage "How much one wants
+the sellers of a thing to pay for what is wrong with it.")
+(termFormat EnglishWrittenLanguage WishForSellerPayment "wish for seller payment")
+(relatedInternalConcept WishForSellerPayment Selling)
+
+(=>
+  (greaterThanByQuality ?A ?B WishForSellerPayment)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance RoleAsRealtor ComparativeQuality)
+(documentation RoleAsRealtor EnglishWrittenLanguage "How far one acts as the
+real estate agent in the sale of a house.")
+(termFormat EnglishWrittenLanguage RoleAsRealtor "role as realtor")
+(relatedInternalConcept RoleAsRealtor Selling)
+
+(=>
+  (greaterThanByQuality ?A ?B RoleAsRealtor)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ContactWithSellers ComparativeQuality)
+(documentation ContactWithSellers EnglishWrittenLanguage "How much one deals
+directly with the sellers of a thing.")
+(termFormat EnglishWrittenLanguage ContactWithSellers "contact with sellers")
+(relatedInternalConcept ContactWithSellers Selling)
+
+(=>
+  (greaterThanByQuality ?A ?B ContactWithSellers)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PlayersNeeded ComparativeQuality)
+(documentation PlayersNeeded EnglishWrittenLanguage "How many players a game
+calls for.")
+(termFormat EnglishWrittenLanguage PlayersNeeded "players needed")
+(relatedInternalConcept PlayersNeeded TeamSport)
+
+(=>
+  (greaterThanByQuality ?A ?B PlayersNeeded)
+  (and
+    (instance ?A Process)
+    (instance ?B Process)))
+
+(instance EarlinessOfMotherhood ComparativeQuality)
+(documentation EarlinessOfMotherhood EnglishWrittenLanguage "How early in life a
+woman became a mother.")
+(termFormat EnglishWrittenLanguage EarlinessOfMotherhood "earliness of motherhood")
+(relatedInternalConcept EarlinessOfMotherhood parent)
+
+(=>
+  (greaterThanByQuality ?A ?B EarlinessOfMotherhood)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ChildAge ComparativeQuality)
+(documentation ChildAge EnglishWrittenLanguage "How old one's children are.")
+(termFormat EnglishWrittenLanguage ChildAge "child age")
+(relatedInternalConcept ChildAge parent)
+
+(=>
+  (greaterThanByQuality ?A ?B ChildAge)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(=>
+  (greaterThanByQuality ?A ?B ChildAge)
+  (and
+    (exists (?C)
+      (parent ?C ?A))
+    (exists (?D)
+      (parent ?D ?B))))
+
+(instance LunchEaten ComparativeQuality)
+(documentation LunchEaten EnglishWrittenLanguage "How much one ate at lunch.")
+(termFormat EnglishWrittenLanguage LunchEaten "lunch eaten")
+(relatedInternalConcept LunchEaten Lunch)
+
+(=>
+  (greaterThanByQuality ?A ?B LunchEaten)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DinnerEaten ComparativeQuality)
+(documentation DinnerEaten EnglishWrittenLanguage "How much one eats at
+dinner.")
+(termFormat EnglishWrittenLanguage DinnerEaten "dinner eaten")
+(relatedInternalConcept DinnerEaten Dinner)
+
+(=>
+  (greaterThanByQuality ?A ?B DinnerEaten)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance WakefulnessEffect ComparativeQuality)
+(documentation WakefulnessEffect EnglishWrittenLanguage "How well a substance
+keeps one who takes it awake.")
+(termFormat EnglishWrittenLanguage WakefulnessEffect "wakefulness effect")
+(relatedInternalConcept WakefulnessEffect Stimulant)
+
+(=>
+  (greaterThanByQuality ?A ?B WakefulnessEffect)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance AmountInDrink ComparativeQuality)
+(documentation AmountInDrink EnglishWrittenLanguage "How much of an ingredient a
+drink contains.")
+(termFormat EnglishWrittenLanguage AmountInDrink "amount in drink")
+(relatedInternalConcept AmountInDrink Beverage)
+
+(=>
+  (greaterThanByQuality ?A ?B AmountInDrink)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance ParkingLegality ComparativeQuality)
+(documentation ParkingLegality EnglishWrittenLanguage "How legally a vehicle is
+parked.")
+(termFormat EnglishWrittenLanguage ParkingLegality "parking legality")
+(relatedInternalConcept ParkingLegality Vehicle)
+
+(=>
+  (greaterThanByQuality ?A ?B ParkingLegality)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance WheelClamped ComparativeQuality)
+(documentation WheelClamped EnglishWrittenLanguage "How far a vehicle has a
+wheel boot clamped on it.")
+(termFormat EnglishWrittenLanguage WheelClamped "wheel clamped")
+(relatedInternalConcept WheelClamped Vehicle)
+
+(=>
+  (greaterThanByQuality ?A ?B WheelClamped)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance AmountSpentOnPurchase ComparativeQuality)
+(documentation AmountSpentOnPurchase EnglishWrittenLanguage "How much one spends
+on a thing one buys.")
+(termFormat EnglishWrittenLanguage AmountSpentOnPurchase "amount spent on purchase")
+(relatedInternalConcept AmountSpentOnPurchase Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B AmountSpentOnPurchase)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ColorDarkness ComparativeQuality)
+(documentation ColorDarkness EnglishWrittenLanguage "How dark the color of a
+thing is.")
+(termFormat EnglishWrittenLanguage ColorDarkness "color darkness")
+(relatedInternalConcept ColorDarkness ColorAttribute)
+
+(=>
+  (greaterThanByQuality ?A ?B ColorDarkness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance NutrientContent ComparativeQuality)
+(documentation NutrientContent EnglishWrittenLanguage "How much a thing contains
+of the nutrients plants or animals need.")
+(termFormat EnglishWrittenLanguage NutrientContent "nutrient content")
+(relatedInternalConcept NutrientContent Nutrient)
+
+(=>
+  (greaterThanByQuality ?A ?B NutrientContent)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))

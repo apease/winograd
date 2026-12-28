@@ -11283,3 +11283,731 @@ Steven believes they can buy happiness but Craig thinks otherwise as _ is very r
 ```
 
 Uses WB160, WB311.
+
+## WG321 patricia_wanted_sellers_pay
+
+In her newly purchased house, Patricia was upset to discover a woodworm infestation and called the realtor Victoria. _ wanted the sellers to pay for an exterminator.
+
+**Pronoun:** "_" -- (A) Patricia, (B) Victoria.  **Answer:** (A) Patricia
+
+```
+(instance Patricia Woman)
+(instance Victoria Woman)
+(instance House1 House)
+(possesses Patricia House1)
+(instance Sellers1 Collection)
+(memberType Sellers1 Human)
+;; 'Patricia was upset to discover a woodworm infestation and called the
+;; realtor Victoria'.
+(greaterThanByQuality Patricia Victoria UpsetAboutHouse)
+(greaterThanByQuality Victoria Patricia RoleAsRealtor)
+;; 'She wanted the sellers to pay for an exterminator'.
+(greaterThanByQuality She1 Other1 WishForSellerPayment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Patricia)
+  (equal She1 Victoria))
+(not
+  (equal Patricia Victoria))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Victoria))
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Patricia)))
+
+(query (equal She1 Patricia))
+```
+
+Uses WB160, WB312.
+
+## WG322 victoria_called_sellers
+
+In her newly purchased house, Patricia was upset to discover a woodworm infestation and called the realtor Victoria. _ called the sellers to ask them pay for an exterminator.
+
+**Pronoun:** "_" -- (A) Patricia, (B) Victoria.  **Answer:** (B) Victoria
+
+```
+(instance Patricia Woman)
+(instance Victoria Woman)
+(instance House1 House)
+(possesses Patricia House1)
+(instance Sellers1 Collection)
+(memberType Sellers1 Human)
+;; 'Patricia was upset to discover a woodworm infestation and called the
+;; realtor Victoria'.
+(greaterThanByQuality Patricia Victoria UpsetAboutHouse)
+(greaterThanByQuality Victoria Patricia RoleAsRealtor)
+;; 'She called the sellers to ask them pay for an exterminator'.
+(greaterThanByQuality She1 Other1 ContactWithSellers)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Patricia)
+  (equal She1 Victoria))
+(not
+  (equal Patricia Victoria))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Victoria))
+  (and
+    (equal She1 Victoria)
+    (equal Other1 Patricia)))
+
+(query (equal She1 Victoria))
+```
+
+Uses WB160, WB312.
+
+## WG323 baseball_more_friends
+
+Jack wanted to start a game, but couldn't decide between baseball or basketball. The _ game would call for more friends.
+
+**Pronoun:** "_" -- (A) baseball, (B) basketball.  **Answer:** (A) baseball
+
+```
+(instance Jack Man)
+(instance Baseball1 Baseball)
+(instance Basketball1 Basketball)
+;; 'Jack wanted to start a game, but couldn't decide between baseball or
+;; basketball'.
+(agent Baseball1 Jack)
+(agent Basketball1 Jack)
+;; 'The game would call for more friends'.
+(greaterThanByQuality It1 Other1 PlayersNeeded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Baseball1)
+  (equal It1 Basketball1))
+(not
+  (equal Baseball1 Basketball1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Baseball1)
+    (equal Other1 Basketball1))
+  (and
+    (equal It1 Basketball1)
+    (equal Other1 Baseball1)))
+
+(query (equal It1 Baseball1))
+```
+
+Uses WB313.
+
+## WG324 basketball_fewer_friends
+
+Jack wanted to start a game, but couldn't decide between baseball or basketball. The _ game would needed fewer of friends.
+
+**Pronoun:** "_" -- (A) baseball, (B) basketball.  **Answer:** (B) basketball
+
+```
+(instance Jack Man)
+(instance Baseball1 Baseball)
+(instance Basketball1 Basketball)
+;; 'Jack wanted to start a game, but couldn't decide between baseball or
+;; basketball'.
+(agent Baseball1 Jack)
+(agent Basketball1 Jack)
+;; 'The game would need fewer friends'.
+(greaterThanByQuality Other1 It1 PlayersNeeded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Baseball1)
+  (equal It1 Basketball1))
+(not
+  (equal Baseball1 Basketball1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Baseball1)
+    (equal Other1 Basketball1))
+  (and
+    (equal It1 Basketball1)
+    (equal Other1 Baseball1)))
+
+(query (equal It1 Basketball1))
+```
+
+Uses WB313.
+
+## WG325 erin_mother_first
+
+Erin has a teenager whereas Patricia has toddler-age children because _ became a mother first.
+
+**Pronoun:** "_" -- (A) Erin, (B) Patricia.  **Answer:** (A) Erin
+
+```
+(instance Erin Woman)
+(instance Patricia Woman)
+;; 'Erin has a teenager whereas Patricia has toddler-age children'.
+(instance Child1 Human)
+(attribute Child1 Teenager)
+(parent Child1 Erin)
+(instance Child2 Human)
+(attribute Child2 HumanChild)
+(parent Child2 Patricia)
+(greaterThanByQuality Erin Patricia ChildAge)
+;; 'because she became a mother first'.
+(greaterThanByQuality She1 Other1 EarlinessOfMotherhood)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Erin)
+  (equal She1 Patricia))
+(not
+  (equal Erin Patricia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Erin)
+    (equal Other1 Patricia))
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Erin)))
+
+(query (equal She1 Erin))
+```
+
+Uses WB160, WB314.
+
+## WG326 patricia_mother_later
+
+Erin has a teenager whereas Patricia has toddler-age children because _ became a mother later.
+
+**Pronoun:** "_" -- (A) Erin, (B) Patricia.  **Answer:** (B) Patricia
+
+```
+(instance Erin Woman)
+(instance Patricia Woman)
+;; 'Erin has a teenager whereas Patricia has toddler-age children'.
+(instance Child1 Human)
+(attribute Child1 Teenager)
+(parent Child1 Erin)
+(instance Child2 Human)
+(attribute Child2 HumanChild)
+(parent Child2 Patricia)
+(greaterThanByQuality Erin Patricia ChildAge)
+;; 'because she became a mother later'.
+(greaterThanByQuality Other1 She1 EarlinessOfMotherhood)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Erin)
+  (equal She1 Patricia))
+(not
+  (equal Erin Patricia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Erin)
+    (equal Other1 Patricia))
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Erin)))
+
+(query (equal She1 Patricia))
+```
+
+Uses WB160, WB314.
+
+## WG327 erin_skipped_lunch
+
+Erin was eating more than Betty was eating for dinner because _ had skipped lunch.
+
+**Pronoun:** "_" -- (A) Erin, (B) Betty.  **Answer:** (A) Erin
+
+```
+(instance Erin Woman)
+(instance Betty Woman)
+;; 'Erin was eating more than Betty was eating for dinner'.
+(greaterThanByQuality Erin Betty DinnerEaten)
+;; 'because she had skipped lunch'.
+(greaterThanByQuality Other1 She1 LunchEaten)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Erin)
+  (equal She1 Betty))
+(not
+  (equal Erin Betty))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Erin)
+    (equal Other1 Betty))
+  (and
+    (equal She1 Betty)
+    (equal Other1 Erin)))
+
+(query (equal She1 Erin))
+```
+
+Uses WB160, WB315.
+
+## WG328 betty_big_lunch
+
+Erin was eating more than Betty was eating for dinner because _ had a big lunch.
+
+**Pronoun:** "_" -- (A) Erin, (B) Betty.  **Answer:** (B) Betty
+
+```
+(instance Erin Woman)
+(instance Betty Woman)
+;; 'Erin was eating more than Betty was eating for dinner'.
+(greaterThanByQuality Erin Betty DinnerEaten)
+;; 'because she had a big lunch'.
+(greaterThanByQuality She1 Other1 LunchEaten)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Erin)
+  (equal She1 Betty))
+(not
+  (equal Erin Betty))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Erin)
+    (equal Other1 Betty))
+  (and
+    (equal She1 Betty)
+    (equal Other1 Erin)))
+
+(query (equal She1 Betty))
+```
+
+Uses WB160, WB315.
+
+## WG329 elena_could_sell
+
+Elena brought the horse to the stables owned by Cynthia, so _ could sell the animal.
+
+**Pronoun:** "_" -- (A) Elena, (B) Cynthia.  **Answer:** (A) Elena
+
+```
+(instance Elena Woman)
+(instance Cynthia Woman)
+(instance Horse1 Horse)
+(possesses Elena Horse1)
+(instance Stables1 Barn)
+(possesses Cynthia Stables1)
+;; 'Elena brought the horse to the stables owned by Cynthia'.
+(instance Bring1 Carrying)
+(agent Bring1 Elena)
+(patient Bring1 Horse1)
+(destination Bring1 Stables1)
+;; 'so she could sell the animal'.
+(instance Sell1 Selling)
+(agent Sell1 She1)
+(patient Sell1 Horse1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Elena)
+  (equal She1 Cynthia))
+(not
+  (equal Elena Cynthia))
+
+(query (equal She1 Elena))
+```
+
+Uses WB316.
+
+## WG330 cynthia_could_buy
+
+Elena brought the horse to the stables owned by Cynthia, so _ could buy the animal.
+
+**Pronoun:** "_" -- (A) Elena, (B) Cynthia.  **Answer:** (B) Cynthia
+
+```
+(instance Elena Woman)
+(instance Cynthia Woman)
+(instance Horse1 Horse)
+(possesses Elena Horse1)
+(instance Stables1 Barn)
+(possesses Cynthia Stables1)
+;; 'Elena brought the horse to the stables owned by Cynthia'.
+(instance Bring1 Carrying)
+(agent Bring1 Elena)
+(patient Bring1 Horse1)
+(destination Bring1 Stables1)
+;; 'so she could buy the animal'.
+(instance Buy1 Buying)
+(agent Buy1 She1)
+(patient Buy1 Horse1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Elena)
+  (equal She1 Cynthia))
+(not
+  (equal Elena Cynthia))
+
+(query (equal She1 Cynthia))
+```
+
+Uses WB316.
+
+## WG331 caffeine_sufficed
+
+The drink was rich in caffeine and low in sugar because the _ was suffice in keeping the drinker awake.
+
+**Pronoun:** "_" -- (A) caffeine, (B) sugar.  **Answer:** (A) caffeine
+
+```
+(instance Drink1 Beverage)
+(instance Caffeine1 Caffeine)
+(part Caffeine1 Drink1)
+(instance Sugar1 Sugar)
+(part Sugar1 Drink1)
+;; 'The drink was rich in caffeine and low in sugar'.
+(greaterThanByQuality Caffeine1 Sugar1 AmountInDrink)
+;; 'because the caffeine sufficed to keep the drinker awake'.
+(greaterThanByQuality It1 Other1 WakefulnessEffect)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Caffeine1)
+  (equal It1 Sugar1))
+(not
+  (equal Caffeine1 Sugar1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Caffeine1)
+    (equal Other1 Sugar1))
+  (and
+    (equal It1 Sugar1)
+    (equal Other1 Caffeine1)))
+
+(query (equal It1 Caffeine1))
+```
+
+Uses WB160, WB317.
+
+## WG332 sugar_not_enough
+
+The drink was rich in caffeine and low in sugar because the _ was not enough to keep the drinker awake.
+
+**Pronoun:** "_" -- (A) caffeine, (B) sugar.  **Answer:** (B) sugar
+
+```
+(instance Drink1 Beverage)
+(instance Caffeine1 Caffeine)
+(part Caffeine1 Drink1)
+(instance Sugar1 Sugar)
+(part Sugar1 Drink1)
+;; 'The drink was rich in caffeine and low in sugar'.
+(greaterThanByQuality Caffeine1 Sugar1 AmountInDrink)
+;; 'because the sugar was not enough to keep the drinker awake'.
+(greaterThanByQuality Other1 It1 WakefulnessEffect)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Caffeine1)
+  (equal It1 Sugar1))
+(not
+  (equal Caffeine1 Sugar1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Caffeine1)
+    (equal Other1 Sugar1))
+  (and
+    (equal It1 Sugar1)
+    (equal Other1 Caffeine1)))
+
+(query (equal It1 Sugar1))
+```
+
+Uses WB160, WB317.
+
+## WG333 car_legally_parked
+
+The boot was removed from the car tire and put on the truck tire, since the _ was now legally parked.
+
+**Pronoun:** "_" -- (A) car, (B) truck.  **Answer:** (A) car
+
+```
+(instance Car1 Automobile)
+(instance Truck1 Truck)
+;; 'The boot was removed from the car tire and put on the truck tire'.
+(greaterThanByQuality Truck1 Car1 WheelClamped)
+;; 'since the car was now legally parked'.
+(greaterThanByQuality It1 Other1 ParkingLegality)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Car1)
+  (equal It1 Truck1))
+(not
+  (equal Car1 Truck1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Car1)
+    (equal Other1 Truck1))
+  (and
+    (equal It1 Truck1)
+    (equal Other1 Car1)))
+
+(query (equal It1 Car1))
+```
+
+Uses WB160, WB318.
+
+## WG334 truck_illegally_parked
+
+The boot was removed from the car tire and put on the truck tire, since the _ was now illegally parked.
+
+**Pronoun:** "_" -- (A) car, (B) truck.  **Answer:** (B) truck
+
+```
+(instance Car1 Automobile)
+(instance Truck1 Truck)
+;; 'The boot was removed from the car tire and put on the truck tire'.
+(greaterThanByQuality Truck1 Car1 WheelClamped)
+;; 'since the truck was now illegally parked'.
+(greaterThanByQuality Other1 It1 ParkingLegality)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Car1)
+  (equal It1 Truck1))
+(not
+  (equal Car1 Truck1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Car1)
+    (equal Other1 Truck1))
+  (and
+    (equal It1 Truck1)
+    (equal Other1 Car1)))
+
+(query (equal It1 Truck1))
+```
+
+Uses WB160, WB318.
+
+## WG335 samantha_rich
+
+The TV that Samantha bought costs more than that of Carrie, because _ was rich.
+
+**Pronoun:** "_" -- (A) Samantha, (B) Carrie.  **Answer:** (A) Samantha
+
+```
+(instance Samantha Woman)
+(instance Carrie Woman)
+;; SUMO's TelevisionSet (Communications.kif) is not loaded.
+(instance TV1 EntertainmentAppliance)
+(instance TV1 ReceiverDevice)
+(possesses Samantha TV1)
+(instance TV2 EntertainmentAppliance)
+(instance TV2 ReceiverDevice)
+(possesses Carrie TV2)
+;; 'The TV that Samantha bought costs more than that of Carrie'.
+(greaterThanByQuality Samantha Carrie AmountSpentOnPurchase)
+;; 'because she was rich'.
+(greaterThanByQuality She1 Other1 AvailableMoney)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Samantha)
+  (equal She1 Carrie))
+(not
+  (equal Samantha Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Samantha)))
+
+(query (equal She1 Samantha))
+```
+
+Uses WB160, WB319.
+
+## WG336 carrie_poor
+
+The TV that Samantha bought costs more than that of Carrie, because _ was poor.
+
+**Pronoun:** "_" -- (A) Samantha, (B) Carrie.  **Answer:** (B) Carrie
+
+```
+(instance Samantha Woman)
+(instance Carrie Woman)
+;; SUMO's TelevisionSet (Communications.kif) is not loaded.
+(instance TV1 EntertainmentAppliance)
+(instance TV1 ReceiverDevice)
+(possesses Samantha TV1)
+(instance TV2 EntertainmentAppliance)
+(instance TV2 ReceiverDevice)
+(possesses Carrie TV2)
+;; 'The TV that Samantha bought costs more than that of Carrie'.
+(greaterThanByQuality Samantha Carrie AmountSpentOnPurchase)
+;; 'because she was poor'.
+(greaterThanByQuality Other1 She1 AvailableMoney)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Samantha)
+  (equal She1 Carrie))
+(not
+  (equal Samantha Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Samantha)))
+
+(query (equal She1 Carrie))
+```
+
+Uses WB160, WB319.
+
+## WG337 black_too_heavy
+
+Jody wanted new mascara and eyeliner, either black or brown, but the _ was too heavy.
+
+**Pronoun:** "_" -- (A) black, (B) brown.  **Answer:** (A) black
+
+```
+(instance Jody Woman)
+;; 'Jody wanted new mascara and eyeliner, either black or brown'.
+(instance Black1 Cosmetic)
+(attribute Black1 Black)
+(instance Brown1 Cosmetic)
+(attribute Brown1 Brown)
+;; 'but the black was too heavy': the darker of the two.
+(greaterThanByQuality It1 Other1 ColorDarkness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Black1)
+  (equal It1 Brown1))
+(not
+  (equal Black1 Brown1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Black1)
+    (equal Other1 Brown1))
+  (and
+    (equal It1 Brown1)
+    (equal Other1 Black1)))
+
+(query (equal It1 Black1))
+```
+
+Uses WB320.
+
+## WG338 brown_too_light
+
+Jody wanted new mascara and eyeliner, either black or brown, but the _ was too light.
+
+**Pronoun:** "_" -- (A) black, (B) brown.  **Answer:** (B) brown
+
+```
+(instance Jody Woman)
+;; 'Jody wanted new mascara and eyeliner, either black or brown'.
+(instance Black1 Cosmetic)
+(attribute Black1 Black)
+(instance Brown1 Cosmetic)
+(attribute Brown1 Brown)
+;; 'but the brown was too light': the lighter of the two.
+(greaterThanByQuality Other1 It1 ColorDarkness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Black1)
+  (equal It1 Brown1))
+(not
+  (equal Black1 Brown1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Black1)
+    (equal Other1 Brown1))
+  (and
+    (equal It1 Brown1)
+    (equal Other1 Black1)))
+
+(query (equal It1 Brown1))
+```
+
+Uses WB320.
+
+## WG339 fertilizer_nutrients
+
+In order to grow his plants naturally, he bought fertilizer and water. The _ was filled with nutrients.
+
+**Pronoun:** "_" -- (A) fertilizer, (B) water.  **Answer:** (A) fertilizer
+
+```
+(instance Gardener1 Man)
+;; 'he bought fertilizer and water'.
+(instance Fertilizer1 Fertilizer)
+(instance Water1 DrinkingWater)
+(instance Buy1 Buying)
+(agent Buy1 Gardener1)
+(patient Buy1 Fertilizer1)
+(instance Buy2 Buying)
+(agent Buy2 Gardener1)
+(patient Buy2 Water1)
+;; 'The fertilizer was filled with nutrients'.
+(greaterThanByQuality It1 Other1 NutrientContent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Fertilizer1)
+  (equal It1 Water1))
+(not
+  (equal Fertilizer1 Water1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Fertilizer1)
+    (equal Other1 Water1))
+  (and
+    (equal It1 Water1)
+    (equal Other1 Fertilizer1)))
+
+(query (equal It1 Fertilizer1))
+```
+
+Uses WB321.
+
+## WG340 water_lacking_nutrients
+
+In order to grow his plants naturally, he bought fertilizer and water. The _ was lacking with nutrients.
+
+**Pronoun:** "_" -- (A) fertilizer, (B) water.  **Answer:** (B) water
+
+```
+(instance Gardener1 Man)
+;; 'he bought fertilizer and water'.
+(instance Fertilizer1 Fertilizer)
+(instance Water1 DrinkingWater)
+(instance Buy1 Buying)
+(agent Buy1 Gardener1)
+(patient Buy1 Fertilizer1)
+(instance Buy2 Buying)
+(agent Buy2 Gardener1)
+(patient Buy2 Water1)
+;; 'The water was lacking with nutrients'.
+(greaterThanByQuality Other1 It1 NutrientContent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Fertilizer1)
+  (equal It1 Water1))
+(not
+  (equal Fertilizer1 Water1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Fertilizer1)
+    (equal Other1 Water1))
+  (and
+    (equal It1 Water1)
+    (equal Other1 Fertilizer1)))
+
+(query (equal It1 Water1))
+```
+
+Uses WB321.
