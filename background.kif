@@ -3968,3 +3968,62 @@
 
 ;; WB331: a law-abiding person has no restraining order against him.
 (qualityAnticorrelation LawAbidingness RestrainingOrderAgainst)
+
+;; WB332: a solid breakfast is eaten, and a liquid one drunk.
+(qualityCorrelation BreakfastSolidity BreakfastEaten)
+
+;; WB333: kicking something hard hurts more than kicking something pliable.
+(=>
+  (and
+    (attribute ?A Hard)
+    (attribute ?B Pliable))
+  (greaterThanByQuality ?A ?B PainWhenKicked))
+
+;; WB334: the police arrest one with graffiti paint on one's hand.
+(qualityCorrelation PaintOnHand ArrestedByPolice)
+
+;; WB335: a place holds more of the things that are smaller.
+(qualityAnticorrelation ItemSize NumberOfItems)
+
+;; WB336: one caught doing wrong shows shame, and one who disapproves shows
+;; anger.
+(qualityCorrelation CaughtInWrongdoing ShameShown)
+
+(qualityCorrelation Disapproval AngerShown)
+
+;; WB337: one who is called a chicken is afraid to climb, not able to.
+(qualityAnticorrelation ClimbingAbility PerceivedCowardice)
+
+(qualityCorrelation FearOfClimbing PerceivedCowardice)
+
+;; WB338: one who is thirsty drinks.
+(qualityCorrelation Thirstiness MilkDrunk)
+
+;; WB339: pouring stops because what is poured from is empty or what is poured
+;; into is full, and the two are not the same.
+(=>
+  (and
+    (instance ?P Pouring)
+    (reasonAttribute ?P ?X Empty))
+  (origin ?P ?X))
+
+(=>
+  (and
+    (instance ?P Pouring)
+    (reasonAttribute ?P ?X Full))
+  (destination ?P ?X))
+
+(=>
+  (and
+    (instance ?P Pouring)
+    (origin ?P ?O)
+    (destination ?P ?D))
+  (not
+    (equal ?O ?D)))
+
+;; WB340: a heating pad is warmer than ice.
+(=>
+  (and
+    (attribute ?I Ice)
+    (instance ?P HeatingPad))
+  (greaterThanByQuality ?P ?I Warmth))

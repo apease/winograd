@@ -12686,3 +12686,702 @@ Adam was a crook and not a law-abiding citizen like Joseph, so it was surprising
 ```
 
 Uses WB204, WB331.
+
+## WG361 craig_finished_eating
+
+Craig had cereal for breakfast while Dennis had a shake, so _ finished eating their breakfast.
+
+**Pronoun:** "_" -- (A) Craig, (B) Dennis.  **Answer:** (A) Craig
+
+```
+(instance Craig Man)
+(instance Dennis Man)
+;; 'Craig had cereal for breakfast while Dennis had a shake'.
+(instance Shake1 Milkshake)
+(greaterThanByQuality Craig Dennis BreakfastSolidity)
+;; 'so he finished eating their breakfast'.
+(greaterThanByQuality He1 Other1 BreakfastEaten)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Dennis))
+(not
+  (equal Craig Dennis))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 Dennis))
+  (and
+    (equal He1 Dennis)
+    (equal Other1 Craig)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB332.
+
+## WG362 dennis_finished_drinking
+
+Craig had cereal for breakfast while Dennis had a shake, so _ finished drinking their breakfast.
+
+**Pronoun:** "_" -- (A) Craig, (B) Dennis.  **Answer:** (B) Dennis
+
+```
+(instance Craig Man)
+(instance Dennis Man)
+;; 'Craig had cereal for breakfast while Dennis had a shake'.
+(instance Shake1 Milkshake)
+(greaterThanByQuality Craig Dennis BreakfastSolidity)
+;; 'so he finished drinking their breakfast'.
+(greaterThanByQuality Other1 He1 BreakfastEaten)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Dennis))
+(not
+  (equal Craig Dennis))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 Dennis))
+  (and
+    (equal He1 Dennis)
+    (equal Other1 Craig)))
+
+(query (equal He1 Dennis))
+```
+
+Uses WB160, WB332.
+
+## WG363 herbs_too_stifled
+
+Jan planted her herbs in small growing bags, but she worried that the _ would be too stifled to put down roots.
+
+**Pronoun:** "_" -- (A) herbs, (B) bags.  **Answer:** (A) herbs
+
+```
+(instance Jan Woman)
+;; Herbs1 stands for her herbs and Bags1 for her growing bags.
+(instance Herbs1 Plant)
+(instance Bags1 Bag)
+;; 'Jan planted her herbs in small growing bags'.
+(instance Plant1 Putting)
+(agent Plant1 Jan)
+(patient Plant1 Herbs1)
+(destination Plant1 Bags1)
+;; 'she worried that the herbs would be too stifled to put down roots'.
+(attribute They1 Stifled)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Herbs1)
+  (equal They1 Bags1))
+(not
+  (equal Herbs1 Bags1))
+
+(query (equal They1 Herbs1))
+```
+
+## WG364 bags_too_shallow
+
+Jan planted her herbs in small growing bags, but she worried that the _ would be too shallow for them to put down roots.
+
+**Pronoun:** "_" -- (A) herbs, (B) bags.  **Answer:** (B) bags
+
+```
+(instance Jan Woman)
+;; Herbs1 stands for her herbs and Bags1 for her growing bags.
+(instance Herbs1 Plant)
+(instance Bags1 Bag)
+;; 'Jan planted her herbs in small growing bags'.
+(instance Plant1 Putting)
+(agent Plant1 Jan)
+(patient Plant1 Herbs1)
+(destination Plant1 Bags1)
+;; 'she worried that the bags would be too shallow for them to put down
+;; roots'.
+(attribute They1 Shallow)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Herbs1)
+  (equal They1 Bags1))
+(not
+  (equal Herbs1 Bags1))
+
+(query (equal They1 Bags1))
+```
+
+## WG365 hard_furniture_hurt
+
+The toddler kicked the hard furniture and soft toy, but only the _ caused pain.
+
+**Pronoun:** "_" -- (A) furniture, (B) toy.  **Answer:** (A) furniture
+
+```
+(instance Toddler1 Human)
+(attribute Toddler1 HumanChild)
+(instance Furniture1 Furniture)
+(instance Toy1 Toy)
+;; 'The toddler kicked the furniture and the toy'.
+(instance Kick1 Kicking)
+(agent Kick1 Toddler1)
+(patient Kick1 Furniture1)
+(instance Kick2 Kicking)
+(agent Kick2 Toddler1)
+(patient Kick2 Toy1)
+;; 'the hard furniture and soft toy'.
+(attribute Furniture1 Hard)
+(attribute Toy1 Pliable)
+;; 'but only the furniture caused pain'.
+(greaterThanByQuality It1 Other1 PainWhenKicked)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Furniture1)
+  (equal It1 Toy1))
+(not
+  (equal Furniture1 Toy1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Furniture1)
+    (equal Other1 Toy1))
+  (and
+    (equal It1 Toy1)
+    (equal Other1 Furniture1)))
+
+(query (equal It1 Furniture1))
+```
+
+Uses WB333.
+
+## WG366 hard_toy_hurt
+
+The toddler kicked the soft furniture and hard toy, but only the _ caused pain.
+
+**Pronoun:** "_" -- (A) furniture, (B) toy.  **Answer:** (B) toy
+
+```
+(instance Toddler1 Human)
+(attribute Toddler1 HumanChild)
+(instance Furniture1 Furniture)
+(instance Toy1 Toy)
+;; 'The toddler kicked the furniture and the toy'.
+(instance Kick1 Kicking)
+(agent Kick1 Toddler1)
+(patient Kick1 Furniture1)
+(instance Kick2 Kicking)
+(agent Kick2 Toddler1)
+(patient Kick2 Toy1)
+;; 'the soft furniture and hard toy'.
+(attribute Furniture1 Pliable)
+(attribute Toy1 Hard)
+;; 'but only the toy caused pain'.
+(greaterThanByQuality It1 Other1 PainWhenKicked)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Furniture1)
+  (equal It1 Toy1))
+(not
+  (equal Furniture1 Toy1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Furniture1)
+    (equal Other1 Toy1))
+  (and
+    (equal It1 Toy1)
+    (equal Other1 Furniture1)))
+
+(query (equal It1 Toy1))
+```
+
+Uses WB333.
+
+## WG367 maria_paint_on_hand
+
+Police arrested Maria but let Cynthia go as _ had some paint on their hand from the spray paint used for graffiti.
+
+**Pronoun:** "_" -- (A) Maria, (B) Cynthia.  **Answer:** (A) Maria
+
+```
+(instance Maria Woman)
+(instance Cynthia Woman)
+(instance Police1 PoliceOrganization)
+;; 'Police arrested Maria but let Cynthia go'.
+(greaterThanByQuality Maria Cynthia ArrestedByPolice)
+;; 'as she had some paint on their hand from the spray paint used for
+;; graffiti'.
+(greaterThanByQuality She1 Other1 PaintOnHand)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Maria)
+  (equal She1 Cynthia))
+(not
+  (equal Maria Cynthia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Maria)
+    (equal Other1 Cynthia))
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Maria)))
+
+(query (equal She1 Maria))
+```
+
+Uses WB160, WB334.
+
+## WG368 cynthia_no_paint
+
+Police arrested Maria but let Cynthia go as _ had no paint on their hand from the spray paint used for graffiti.
+
+**Pronoun:** "_" -- (A) Maria, (B) Cynthia.  **Answer:** (B) Cynthia
+
+```
+(instance Maria Woman)
+(instance Cynthia Woman)
+(instance Police1 PoliceOrganization)
+;; 'Police arrested Maria but let Cynthia go'.
+(greaterThanByQuality Maria Cynthia ArrestedByPolice)
+;; 'as she had no paint on their hand from the spray paint used for
+;; graffiti'.
+(greaterThanByQuality Other1 She1 PaintOnHand)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Maria)
+  (equal She1 Cynthia))
+(not
+  (equal Maria Cynthia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Maria)
+    (equal Other1 Cynthia))
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Maria)))
+
+(query (equal She1 Cynthia))
+```
+
+Uses WB160, WB334.
+
+## WG369 books_smaller
+
+The library always had more books than computers, most likely because the _ are smaller.
+
+**Pronoun:** "_" -- (A) books, (B) computers.  **Answer:** (A) books
+
+```
+(instance Library1 Library)
+(instance Books1 Collection)
+(memberType Books1 Book)
+(instance Computers1 Collection)
+(memberType Computers1 Computer)
+;; 'The library always had more books than computers'.
+(greaterThanByQuality Books1 Computers1 NumberOfItems)
+;; 'most likely because the books are smaller'.
+(greaterThanByQuality Other1 They1 ItemSize)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Books1)
+  (equal They1 Computers1))
+(not
+  (equal Books1 Computers1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Books1)
+    (equal Other1 Computers1))
+  (and
+    (equal They1 Computers1)
+    (equal Other1 Books1)))
+
+(query (equal They1 Books1))
+```
+
+Uses WB160, WB335.
+
+## WG370 computers_bigger
+
+The library always had more books than computers, most likely because the _ are bigger.
+
+**Pronoun:** "_" -- (A) books, (B) computers.  **Answer:** (B) computers
+
+```
+(instance Library1 Library)
+(instance Books1 Collection)
+(memberType Books1 Book)
+(instance Computers1 Collection)
+(memberType Computers1 Computer)
+;; 'The library always had more books than computers'.
+(greaterThanByQuality Books1 Computers1 NumberOfItems)
+;; 'most likely because the computers are bigger'.
+(greaterThanByQuality They1 Other1 ItemSize)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Books1)
+  (equal They1 Computers1))
+(not
+  (equal Books1 Computers1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Books1)
+    (equal Other1 Computers1))
+  (and
+    (equal They1 Computers1)
+    (equal Other1 Books1)))
+
+(query (equal They1 Computers1))
+```
+
+Uses WB160, WB335.
+
+## WG371 randy_shame
+
+Randy was going to see an X-rated film but was stopped on the sidewalk and yelled at by Nick. The shame showed on _ 's face.
+
+**Pronoun:** "_" -- (A) Randy, (B) Nick.  **Answer:** (A) Randy
+
+```
+(instance Randy Man)
+(instance Nick Man)
+;; 'Randy was going to see an X-rated film but was stopped on the sidewalk
+;; and yelled at by Nick'.
+(greaterThanByQuality Randy Nick CaughtInWrongdoing)
+(greaterThanByQuality Nick Randy Disapproval)
+;; 'The shame showed on his face'.
+(greaterThanByQuality He1 Other1 ShameShown)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Randy)
+  (equal He1 Nick))
+(not
+  (equal Randy Nick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Randy)
+    (equal Other1 Nick))
+  (and
+    (equal He1 Nick)
+    (equal Other1 Randy)))
+
+(query (equal He1 Randy))
+```
+
+Uses WB160, WB336.
+
+## WG372 nick_anger
+
+Randy was going to see an X-rated film but was stopped on the sidewalk and yelled at by Nick. The anger showed on _ 's face.
+
+**Pronoun:** "_" -- (A) Randy, (B) Nick.  **Answer:** (B) Nick
+
+```
+(instance Randy Man)
+(instance Nick Man)
+;; 'Randy was going to see an X-rated film but was stopped on the sidewalk
+;; and yelled at by Nick'.
+(greaterThanByQuality Randy Nick CaughtInWrongdoing)
+(greaterThanByQuality Nick Randy Disapproval)
+;; 'The anger showed on his face'.
+(greaterThanByQuality He1 Other1 AngerShown)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Randy)
+  (equal He1 Nick))
+(not
+  (equal Randy Nick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Randy)
+    (equal Other1 Nick))
+  (and
+    (equal He1 Nick)
+    (equal Other1 Randy)))
+
+(query (equal He1 Nick))
+```
+
+Uses WB160, WB336.
+
+## WG373 monica_could_climb
+
+On the playground at school during recess, Monica called Emily a chicken because _ was capable of climbing the ladder.
+
+**Pronoun:** "_" -- (A) Monica, (B) Emily.  **Answer:** (A) Monica
+
+```
+(instance Monica Woman)
+(attribute Monica Girl)
+(instance Emily Woman)
+(attribute Emily Girl)
+(instance Ladder1 Ladder)
+;; 'Monica called Emily a chicken'.
+(greaterThanByQuality Emily Monica PerceivedCowardice)
+;; 'because she was capable of climbing the ladder'.
+(greaterThanByQuality She1 Other1 ClimbingAbility)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Monica)
+  (equal She1 Emily))
+(not
+  (equal Monica Emily))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Monica)
+    (equal Other1 Emily))
+  (and
+    (equal She1 Emily)
+    (equal Other1 Monica)))
+
+(query (equal She1 Monica))
+```
+
+Uses WB160, WB337.
+
+## WG374 emily_scared_to_climb
+
+On the playground at school during recess, Monica called Emily a chicken because _ was scared of climbing the ladder.
+
+**Pronoun:** "_" -- (A) Monica, (B) Emily.  **Answer:** (B) Emily
+
+```
+(instance Monica Woman)
+(attribute Monica Girl)
+(instance Emily Woman)
+(attribute Emily Girl)
+(instance Ladder1 Ladder)
+;; 'Monica called Emily a chicken'.
+(greaterThanByQuality Emily Monica PerceivedCowardice)
+;; 'because she was scared of climbing the ladder'.
+(greaterThanByQuality She1 Other1 FearOfClimbing)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Monica)
+  (equal She1 Emily))
+(not
+  (equal Monica Emily))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Monica)
+    (equal Other1 Emily))
+  (and
+    (equal She1 Emily)
+    (equal Other1 Monica)))
+
+(query (equal She1 Emily))
+```
+
+Uses WB160, WB337.
+
+## WG375 rachel_drank_milk
+
+So _ drank milk from the bottle because Rachel was thirsty and Erin already drank some water.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Erin.  **Answer:** (A) Rachel
+
+```
+(instance Rachel Woman)
+(instance Erin Woman)
+(instance Bottle1 Bottle)
+(instance Milk1 Milk)
+(contains Bottle1 Milk1)
+;; 'Rachel was thirsty and Erin already drank some water'.
+(greaterThanByQuality Rachel Erin Thirstiness)
+(greaterThanByQuality Erin Rachel WaterIntake)
+;; 'So she drank milk from the bottle'.
+(greaterThanByQuality She1 Other1 MilkDrunk)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Erin))
+(not
+  (equal Rachel Erin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Erin))
+  (and
+    (equal She1 Erin)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Rachel))
+```
+
+Uses WB160, WB338.
+
+## WG376 erin_ignored_milk
+
+So _ ignored drinking milk from the bottle because Rachel was thirsty and Erin already drank some water.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Erin.  **Answer:** (B) Erin
+
+```
+(instance Rachel Woman)
+(instance Erin Woman)
+(instance Bottle1 Bottle)
+(instance Milk1 Milk)
+(contains Bottle1 Milk1)
+;; 'Rachel was thirsty and Erin already drank some water'.
+(greaterThanByQuality Rachel Erin Thirstiness)
+(greaterThanByQuality Erin Rachel WaterIntake)
+;; 'So she ignored drinking milk from the bottle'.
+(greaterThanByQuality Other1 She1 MilkDrunk)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Erin))
+(not
+  (equal Rachel Erin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Erin))
+  (and
+    (equal She1 Erin)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Erin))
+```
+
+Uses WB160, WB338.
+
+## WG377 glass_empty
+
+After a short time we stopped pouring the tea glass in the pot because the _ was empty.
+
+**Pronoun:** "_" -- (A) glass, (B) pot.  **Answer:** (A) glass
+
+```
+(instance Speaker1 Human)
+(instance Glass1 DrinkingCup)
+(instance Pot1 Container)
+;; 'we stopped pouring the tea glass in the pot'.
+(instance Pour1 Pouring)
+(agent Pour1 Speaker1)
+(origin Pour1 Glass1)
+(destination Pour1 Pot1)
+;; 'because the glass was empty'.
+(reasonAttribute Pour1 It1 Empty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Glass1)
+  (equal It1 Pot1))
+(not
+  (equal Glass1 Pot1))
+
+(query (equal It1 Glass1))
+```
+
+Uses WB339.
+
+## WG378 pot_full
+
+After a short time we stopped pouring the tea glass in the pot because the _ was full.
+
+**Pronoun:** "_" -- (A) glass, (B) pot.  **Answer:** (B) pot
+
+```
+(instance Speaker1 Human)
+(instance Glass1 DrinkingCup)
+(instance Pot1 Container)
+;; 'we stopped pouring the tea glass in the pot'.
+(instance Pour1 Pouring)
+(agent Pour1 Speaker1)
+(origin Pour1 Glass1)
+(destination Pour1 Pot1)
+;; 'because the pot was full'.
+(reasonAttribute Pour1 It1 Full)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Glass1)
+  (equal It1 Pot1))
+(not
+  (equal Glass1 Pot1))
+
+(query (equal It1 Pot1))
+```
+
+Uses WB339.
+
+## WG379 ice_too_cold
+
+The doctor suggested alternating between ice and a heating pad when I strained a muscle, but he warned me to not let the _ get too cold.
+
+**Pronoun:** "_" -- (A) ice, (B) pad.  **Answer:** (A) ice
+
+```
+(instance Speaker1 Human)
+(instance Doctor1 Human)
+(instance Ice1 WaterSolution)
+(attribute Ice1 Ice)
+(instance Pad1 HeatingPad)
+;; 'The doctor suggested alternating between ice and a heating pad when I
+;; strained a muscle'.
+;; 'he warned me to not let the ice get too cold': the colder of the two.
+(greaterThanByQuality Other1 It1 Warmth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Ice1)
+  (equal It1 Pad1))
+(not
+  (equal Ice1 Pad1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Ice1)
+    (equal Other1 Pad1))
+  (and
+    (equal It1 Pad1)
+    (equal Other1 Ice1)))
+
+(query (equal It1 Ice1))
+```
+
+Uses WB340.
+
+## WG380 pad_too_warm
+
+The doctor suggested alternating between ice and a heating pad when I strained a muscle, but he warned me to not let the _ get too warm.
+
+**Pronoun:** "_" -- (A) ice, (B) pad.  **Answer:** (B) pad
+
+```
+(instance Speaker1 Human)
+(instance Doctor1 Human)
+(instance Ice1 WaterSolution)
+(attribute Ice1 Ice)
+(instance Pad1 HeatingPad)
+;; 'The doctor suggested alternating between ice and a heating pad when I
+;; strained a muscle'.
+;; 'he warned me to not let the pad get too warm': the warmer of the two.
+(greaterThanByQuality It1 Other1 Warmth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Ice1)
+  (equal It1 Pad1))
+(not
+  (equal Ice1 Pad1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Ice1)
+    (equal Other1 Pad1))
+  (and
+    (equal It1 Pad1)
+    (equal Other1 Ice1)))
+
+(query (equal It1 Pad1))
+```
+
+Uses WB340.

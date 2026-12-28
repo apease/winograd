@@ -11153,3 +11153,246 @@ has ordered one to stay away from someone.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+;; ---------------------------------------- WinoGrande batch 19: WG361-WG380
+
+(instance Stifled BiologicalAttribute)
+(documentation Stifled EnglishWrittenLanguage "The &%Attribute of an &%Organism
+that is kept from growing by too little room.")
+(termFormat EnglishWrittenLanguage Stifled "stifled")
+
+(=>
+  (attribute ?O Stifled)
+  (instance ?O Organism))
+
+(instance Shallow ShapeAttribute)
+(documentation Shallow EnglishWrittenLanguage "The &%Attribute of a &%Container
+that is not deep.")
+(termFormat EnglishWrittenLanguage Shallow "shallow")
+
+(=>
+  (attribute ?C Shallow)
+  (instance ?C Container))
+
+(instance Empty InternalAttribute)
+(documentation Empty EnglishWrittenLanguage "The &%Attribute of a &%Container
+that holds nothing.")
+(termFormat EnglishWrittenLanguage Empty "empty")
+
+(=>
+  (attribute ?C Empty)
+  (not
+    (exists (?X)
+      (contains ?C ?X))))
+
+(instance Full InternalAttribute)
+(documentation Full EnglishWrittenLanguage "The &%Attribute of a &%Container
+that can hold no more.")
+(termFormat EnglishWrittenLanguage Full "full")
+
+(=>
+  (attribute ?C Full)
+  (exists (?X)
+    (contains ?C ?X)))
+
+(subclass HeatingPad Device)
+(documentation HeatingPad EnglishWrittenLanguage "A &%Device put against the body
+to warm it, as to ease a strained muscle.")
+(termFormat EnglishWrittenLanguage HeatingPad "heating pad")
+
+(=>
+  (instance ?P HeatingPad)
+  (hasPurpose ?P
+    (exists (?H)
+      (and
+        (instance ?H Heating)
+        (instrument ?H ?P)))))
+
+(instance BreakfastSolidity ComparativeQuality)
+(documentation BreakfastSolidity EnglishWrittenLanguage "How solid, rather than
+liquid, the breakfast one has is.")
+(termFormat EnglishWrittenLanguage BreakfastSolidity "breakfast solidity")
+(relatedInternalConcept BreakfastSolidity Breakfast)
+
+(=>
+  (greaterThanByQuality ?A ?B BreakfastSolidity)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance BreakfastEaten ComparativeQuality)
+(documentation BreakfastEaten EnglishWrittenLanguage "How far one eats, rather
+than drinks, one's breakfast.")
+(termFormat EnglishWrittenLanguage BreakfastEaten "breakfast eaten")
+(relatedInternalConcept BreakfastEaten Breakfast)
+
+(=>
+  (greaterThanByQuality ?A ?B BreakfastEaten)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PainWhenKicked ComparativeQuality)
+(documentation PainWhenKicked EnglishWrittenLanguage "How much it hurts to kick
+a thing.")
+(termFormat EnglishWrittenLanguage PainWhenKicked "pain when kicked")
+(relatedInternalConcept PainWhenKicked Kicking)
+
+(=>
+  (greaterThanByQuality ?A ?B PainWhenKicked)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance PaintOnHand ComparativeQuality)
+(documentation PaintOnHand EnglishWrittenLanguage "How much paint one has on
+one's hand.")
+(termFormat EnglishWrittenLanguage PaintOnHand "paint on hand")
+(relatedInternalConcept PaintOnHand Paint)
+
+(=>
+  (greaterThanByQuality ?A ?B PaintOnHand)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ArrestedByPolice ComparativeQuality)
+(documentation ArrestedByPolice EnglishWrittenLanguage "How far one is arrested,
+rather than let go, by the police.")
+(termFormat EnglishWrittenLanguage ArrestedByPolice "arrested by police")
+(relatedInternalConcept ArrestedByPolice PoliceOrganization)
+
+(=>
+  (greaterThanByQuality ?A ?B ArrestedByPolice)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ItemSize ComparativeQuality)
+(documentation ItemSize EnglishWrittenLanguage "How large the members of a group
+of things are.")
+(termFormat EnglishWrittenLanguage ItemSize "item size")
+(relatedInternalConcept ItemSize memberType)
+
+(=>
+  (greaterThanByQuality ?A ?B ItemSize)
+  (and
+    (instance ?A Collection)
+    (instance ?B Collection)))
+
+(instance CaughtInWrongdoing ComparativeQuality)
+(documentation CaughtInWrongdoing EnglishWrittenLanguage "How far one is caught
+doing something one should be ashamed of.")
+(termFormat EnglishWrittenLanguage CaughtInWrongdoing "caught in wrongdoing")
+(relatedInternalConcept CaughtInWrongdoing Shame)
+
+(=>
+  (greaterThanByQuality ?A ?B CaughtInWrongdoing)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Disapproval ComparativeQuality)
+(documentation Disapproval EnglishWrittenLanguage "How much one disapproves of
+what another does.")
+(termFormat EnglishWrittenLanguage Disapproval "disapproval")
+(relatedInternalConcept Disapproval Anger)
+
+(=>
+  (greaterThanByQuality ?A ?B Disapproval)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ShameShown ComparativeQuality)
+(documentation ShameShown EnglishWrittenLanguage "How much shame shows on one's
+face.")
+(termFormat EnglishWrittenLanguage ShameShown "shame shown")
+(relatedInternalConcept ShameShown Shame)
+
+(=>
+  (greaterThanByQuality ?A ?B ShameShown)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AngerShown ComparativeQuality)
+(documentation AngerShown EnglishWrittenLanguage "How much anger shows on one's
+face.")
+(termFormat EnglishWrittenLanguage AngerShown "anger shown")
+(relatedInternalConcept AngerShown Anger)
+
+(=>
+  (greaterThanByQuality ?A ?B AngerShown)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ClimbingAbility ComparativeQuality)
+(documentation ClimbingAbility EnglishWrittenLanguage "How well one is able to
+climb.")
+(termFormat EnglishWrittenLanguage ClimbingAbility "climbing ability")
+(relatedInternalConcept ClimbingAbility Ladder)
+
+(=>
+  (greaterThanByQuality ?A ?B ClimbingAbility)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance FearOfClimbing ComparativeQuality)
+(documentation FearOfClimbing EnglishWrittenLanguage "How afraid one is to
+climb.")
+(termFormat EnglishWrittenLanguage FearOfClimbing "fear of climbing")
+(relatedInternalConcept FearOfClimbing Fear)
+
+(=>
+  (greaterThanByQuality ?A ?B FearOfClimbing)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PerceivedCowardice ComparativeQuality)
+(documentation PerceivedCowardice EnglishWrittenLanguage "How much others take
+one to be a coward.")
+(termFormat EnglishWrittenLanguage PerceivedCowardice "perceived cowardice")
+(relatedInternalConcept PerceivedCowardice Fear)
+
+(=>
+  (greaterThanByQuality ?A ?B PerceivedCowardice)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Thirstiness ComparativeQuality)
+(documentation Thirstiness EnglishWrittenLanguage "How thirsty one is.")
+(termFormat EnglishWrittenLanguage Thirstiness "thirstiness")
+(relatedInternalConcept Thirstiness Thirsty)
+
+(=>
+  (greaterThanByQuality ?A ?B Thirstiness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance MilkDrunk ComparativeQuality)
+(documentation MilkDrunk EnglishWrittenLanguage "How much milk one drinks.")
+(termFormat EnglishWrittenLanguage MilkDrunk "milk drunk")
+(relatedInternalConcept MilkDrunk Milk)
+
+(=>
+  (greaterThanByQuality ?A ?B MilkDrunk)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Warmth ComparativeQuality)
+(documentation Warmth EnglishWrittenLanguage "How warm a thing is.")
+(termFormat EnglishWrittenLanguage Warmth "warmth")
+(relatedInternalConcept Warmth Heating)
+
+(=>
+  (greaterThanByQuality ?A ?B Warmth)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))

@@ -1423,6 +1423,48 @@ in an earlier batch.
 * New terms: `NicotinePatch` and 23 comparative qualities, each with axioms
   covering its documentation.
 
+**Batch 19 (WG361-WG380, pairs 181-190).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG363, WG364) | 2/20 |
+| with WB332-WB340 | 20/20 | 20/20 |
+
+SUPr proves 0/20 (WG363 times out; the rest give up).  No control is proved,
+and every Vampire and E proof uses its conjecture.  WG363/364 ("Jan planted
+her herbs in small growing bags, but she worried that the _ would be too
+stifled / shallow") need no background rule: `Stifled` applies only to an
+organism and `Shallow` only to a container, and SUMO makes `Organism` and
+`Artifact` disjoint.
+
+All 641 earlier tests were rerun with the new background, along with the 54
+earlier controls that use WB160, WB204 or a term the new rules mention.  None
+of them is proved.  Vampire proves every test but the known WSC027/028, WSC107
+and WSC186.  On E, every timeout is a known one or one that timed out under
+load in an earlier batch, except WG227 and five that prove alone on both
+backgrounds (WG309, WSC205, WSC206, WSC269, WSC270).  WG227 is a real E
+slowdown: alone at 180 s it proves in 50 s on the old background and times out
+on the new one.  It uses only WB160 and WB268, and the new rules and
+attributes leave it unchanged (54 s and 52 s); the new qualities cause it,
+with no single one responsible (six of them give 120 s, the other ten a
+timeout).  As with WG035 on Vampire in batch 15, this is search sensitivity to
+the size of the background, and Vampire still proves WG227.
+
+* WB160 carries 12 of the 20 (WG361, 362, 367-376), with correlation facts
+  WB332 and WB334-WB338: a more solid breakfast is more eaten, paint on the
+  hand goes with arrest, larger items are fewer, being caught goes with shame
+  and disapproval with anger, and thirst goes with milk drunk.  WB337
+  anticorrelates climbing ability with being called a chicken and correlates
+  fear of climbing with it.
+* The specific rules: kicking something hard hurts more than kicking
+  something pliable (WB333, reusing `Hard` and `Pliable`); pouring stops
+  because the origin is empty or the destination full, and they differ
+  (WB339); a heating pad is warmer than ice (WB340, with SUMO's `Ice`).
+* WG369/370 reuse `NumberOfItems`, and WG375/376 reuse `WaterIntake`.
+* New terms: the attributes `Stifled`, `Shallow`, `Empty` and `Full`, the
+  class `HeatingPad`, and 16 comparative qualities, each with axioms covering
+  its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
