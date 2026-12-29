@@ -1563,6 +1563,54 @@ the timeout.  Vampire still proves it.
 * New terms: the class `DentalBraces` and 22 comparative qualities, each
   with axioms covering its documentation.
 
+**Batch 22 (WG421-WG440, pairs 211-220).**  SUMO's `PushUp` is defined only in
+GymEquipment.kif, so that file is now loaded too (`LOADED` in
+`scripts/run_tests.sh`, `KB_FILES` in `scripts/generate.py`).  The regression
+below is run with it.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG427, WG428) | 2/20 |
+| with WB360-WB368 | 20/20 | 19/20 |
+
+SUPr proves 0/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.  E's one miss, WG421, timed out under load: alone at 180 s it
+proves in 22 s.
+
+All 699 earlier tests were rerun with the new background, along with the 49
+earlier controls that use WB204 or a term the new rules mention.  None of them
+is proved.  Vampire proves every test but the known WSC027/028, WSC107 and
+WSC186.  On E, every timeout is a known one or one that timed out under load
+in an earlier batch, except eleven (WG077, WG249, WG270, WG297, WSC017,
+WSC049/050, WSC109, WSC217, WSC267, WSC277), which all prove alone at 180 s on
+both backgrounds.  The cost is GymEquipment.kif, not the new rules or terms:
+alone, WG270 takes 7 s on the old background, 58 s with GymEquipment.kif
+added, and 9 s with the new rules and terms but without that file; WSC109
+takes 14 s, 57 s and 16 s.  Loading it slows E across the board, which is
+also why this regression took 110 minutes rather than 75.  Vampire is
+unaffected.
+
+* WB160 carries 9 of the 20 (WG423, 425, 426, 429, 430, 435-438), with the
+  correlation facts WB362, WB363, WB366 and WB367 and the anticorrelations
+  of WB361 and WB366: a longer route tires one more, more money to spend
+  makes a budget easier to keep, preferring Android goes with buying an
+  Android phone and against buying an iPhone, the busier one asks the other
+  to do a chore, and what is closer in color to a wall contrasts less.
+* The specific rules: one taller than one's date wears the shoes with the
+  lower heels (WB360); what has a wall's color is closer to it in color than
+  what lacks it (WB361); sit-ups train the abdomen and push-ups the chest
+  (WB364); food relieves hunger and a water bottle thirst (WB365); and a
+  closed door or window keeps out heat while an open one lets it out
+  (WB368).  WG427/428 (the cookie too big for the glass, the glass too
+  small) reuse WB03-WB05, so they prove on the baseline too.
+* Reused: the local `Tallness`, `romanticPartner`, `Boot`, `AvailableMoney`,
+  `Large` and `Small`, and SUMO's `Shoe`, `Wall`, `Street`, `Lawn`,
+  `PreparedFood`, `DrinkingCup`, `Restaurant`, `Backpack`, `Hungry`,
+  `Thirsty`, `AppleIPhone`, `Stove`, `Door`, `Window`, `Closed`, `Open` and
+  `PushUp`.
+* New terms: the classes `SitUp` and `WaterBottle` and 17 comparative
+  qualities, each with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

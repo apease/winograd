@@ -11828,3 +11828,237 @@ willing to pay an extra charge.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+;; ---------------------------------------- WinoGrande batch 22: WG421-WG440
+
+(subclass SitUp FitnessExercise)
+(documentation SitUp EnglishWrittenLanguage "A body weight &%FitnessExercise
+that trains the muscles of the &%Abdomen by raising the upper body from lying on
+the back to sitting.")
+(termFormat EnglishWrittenLanguage SitUp "sit-up")
+
+(=>
+  (instance ?S SitUp)
+  (hasPurpose ?S
+    (exists (?G ?A)
+      (and
+        (instance ?G Growth)
+        (instance ?A Abdomen)
+        (patient ?G ?A)))))
+
+(subclass WaterBottle Bottle)
+(documentation WaterBottle EnglishWrittenLanguage "A &%Bottle made to hold
+&%WaterSolution for one to drink.")
+(termFormat EnglishWrittenLanguage WaterBottle "water bottle")
+
+(=>
+  (instance ?B WaterBottle)
+  (hasPurpose ?B
+    (exists (?W)
+      (and
+        (instance ?W WaterSolution)
+        (contains ?B ?W)))))
+
+(instance HeelHeight ComparativeQuality)
+(documentation HeelHeight EnglishWrittenLanguage "How high the heels of a pair
+of &%Shoe are.")
+(termFormat EnglishWrittenLanguage HeelHeight "heel height")
+(relatedInternalConcept HeelHeight Shoe)
+
+(=>
+  (greaterThanByQuality ?A ?B HeelHeight)
+  (and
+    (instance ?A Shoe)
+    (instance ?B Shoe)))
+
+(instance ColorSimilarityToWall ComparativeQuality)
+(documentation ColorSimilarityToWall EnglishWrittenLanguage "How close the color
+of something is to the color of a &%Wall it is seen against.")
+(termFormat EnglishWrittenLanguage ColorSimilarityToWall "color similarity to wall")
+(relatedInternalConcept ColorSimilarityToWall Wall)
+
+(=>
+  (greaterThanByQuality ?A ?B ColorSimilarityToWall)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance ContrastWithWall ComparativeQuality)
+(documentation ContrastWithWall EnglishWrittenLanguage "How much the color of
+something contrasts with the color of a &%Wall it is seen against.")
+(termFormat EnglishWrittenLanguage ContrastWithWall "contrast with wall")
+(relatedInternalConcept ContrastWithWall ColorAttribute)
+
+(=>
+  (greaterThanByQuality ?A ?B ContrastWithWall)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance RouteLength ComparativeQuality)
+(documentation RouteLength EnglishWrittenLanguage "How long a route is, from one
+end to the other.")
+(termFormat EnglishWrittenLanguage RouteLength "route length")
+(relatedInternalConcept RouteLength length)
+
+(=>
+  (greaterThanByQuality ?A ?B RouteLength)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance WalkingFatigue ComparativeQuality)
+(documentation WalkingFatigue EnglishWrittenLanguage "How much walking along a
+route tires one.")
+(termFormat EnglishWrittenLanguage WalkingFatigue "walking fatigue")
+(relatedInternalConcept WalkingFatigue Walking)
+
+(=>
+  (greaterThanByQuality ?A ?B WalkingFatigue)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance EaseOfFollowingBudget ComparativeQuality)
+(documentation EaseOfFollowingBudget EnglishWrittenLanguage "How easy it is for
+an agent to keep its spending within its budget.")
+(termFormat EnglishWrittenLanguage EaseOfFollowingBudget "ease of following budget")
+(relatedInternalConcept EaseOfFollowingBudget AvailableMoney)
+
+(=>
+  (greaterThanByQuality ?A ?B EaseOfFollowingBudget)
+  (and
+    (instance ?A AutonomousAgent)
+    (instance ?B AutonomousAgent)))
+
+(instance AbdomenTraining ComparativeQuality)
+(documentation AbdomenTraining EnglishWrittenLanguage "How much an exercise
+trains the muscles of the &%Abdomen.")
+(termFormat EnglishWrittenLanguage AbdomenTraining "abdomen training")
+(relatedInternalConcept AbdomenTraining Abdomen)
+
+(=>
+  (greaterThanByQuality ?A ?B AbdomenTraining)
+  (and
+    (instance ?A Process)
+    (instance ?B Process)))
+
+(instance ChestTraining ComparativeQuality)
+(documentation ChestTraining EnglishWrittenLanguage "How much an exercise trains
+the muscles of the &%Chest.")
+(termFormat EnglishWrittenLanguage ChestTraining "chest training")
+(relatedInternalConcept ChestTraining Chest)
+
+(=>
+  (greaterThanByQuality ?A ?B ChestTraining)
+  (and
+    (instance ?A Process)
+    (instance ?B Process)))
+
+(instance HungerRelief ComparativeQuality)
+(documentation HungerRelief EnglishWrittenLanguage "How much something one
+brings would relieve one's hunger.")
+(termFormat EnglishWrittenLanguage HungerRelief "hunger relief")
+(relatedInternalConcept HungerRelief Hungry)
+
+(=>
+  (greaterThanByQuality ?A ?B HungerRelief)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance ThirstRelief ComparativeQuality)
+(documentation ThirstRelief EnglishWrittenLanguage "How much something one
+brings would relieve one's thirst.")
+(termFormat EnglishWrittenLanguage ThirstRelief "thirst relief")
+(relatedInternalConcept ThirstRelief Thirsty)
+
+(=>
+  (greaterThanByQuality ?A ?B ThirstRelief)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance PreferenceForAndroid ComparativeQuality)
+(documentation PreferenceForAndroid EnglishWrittenLanguage "How much one prefers
+&%AndroidOS to &%AppleIOS as a phone system.")
+(termFormat EnglishWrittenLanguage PreferenceForAndroid "preference for Android")
+(relatedInternalConcept PreferenceForAndroid AndroidOS)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferenceForAndroid)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AndroidPhoneBought ComparativeQuality)
+(documentation AndroidPhoneBought EnglishWrittenLanguage "How far one bought a
+phone that runs &%AndroidOS.")
+(termFormat EnglishWrittenLanguage AndroidPhoneBought "Android phone bought")
+(relatedInternalConcept AndroidPhoneBought AndroidOS)
+
+(=>
+  (greaterThanByQuality ?A ?B AndroidPhoneBought)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance IPhoneBought ComparativeQuality)
+(documentation IPhoneBought EnglishWrittenLanguage "How far one bought an
+&%AppleIPhone.")
+(termFormat EnglishWrittenLanguage IPhoneBought "iPhone bought")
+(relatedInternalConcept IPhoneBought AppleIPhone)
+
+(=>
+  (greaterThanByQuality ?A ?B IPhoneBought)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Busyness ComparativeQuality)
+(documentation Busyness EnglishWrittenLanguage "How busy one is with what one is
+doing.")
+(termFormat EnglishWrittenLanguage Busyness "busyness")
+(relatedInternalConcept Busyness IntentionalProcess)
+
+(=>
+  (greaterThanByQuality ?A ?B Busyness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ChoreDelegation ComparativeQuality)
+(documentation ChoreDelegation EnglishWrittenLanguage "How far one asks another
+to do a chore for one.")
+(termFormat EnglishWrittenLanguage ChoreDelegation "chore delegation")
+(relatedInternalConcept ChoreDelegation Requesting)
+
+(=>
+  (greaterThanByQuality ?A ?B ChoreDelegation)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance HeatKeptOut ComparativeQuality)
+(documentation HeatKeptOut EnglishWrittenLanguage "How much a door, window or
+the like keeps heat out of a place.")
+(termFormat EnglishWrittenLanguage HeatKeptOut "heat kept out")
+(relatedInternalConcept HeatKeptOut Closed)
+
+(=>
+  (greaterThanByQuality ?A ?B HeatKeptOut)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))
+
+(instance HeatLetOut ComparativeQuality)
+(documentation HeatLetOut EnglishWrittenLanguage "How much a door, window or the
+like lets heat out of a place.")
+(termFormat EnglishWrittenLanguage HeatLetOut "heat let out")
+(relatedInternalConcept HeatLetOut Open)
+
+(=>
+  (greaterThanByQuality ?A ?B HeatLetOut)
+  (and
+    (instance ?A Artifact)
+    (instance ?B Artifact)))

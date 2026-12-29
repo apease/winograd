@@ -4113,3 +4113,79 @@
 
 ;; WB359: one who orders an extra at extra cost accepts the upcharge.
 (qualityCorrelation AcceptanceOfUpcharge AvocadoOrdered)
+
+;; WB360: one who is taller than one's date wears, of one's shoes, those with
+;; the lower heels.
+(=>
+  (and
+    (romanticPartner ?H ?D)
+    (greaterThanByQuality ?H ?D Tallness)
+    (instance ?S1 Shoe)
+    (instance ?S2 Shoe)
+    (possesses ?H ?S1)
+    (possesses ?H ?S2)
+    (wears ?H ?S1)
+    (not
+      (wears ?H ?S2)))
+  (greaterThanByQuality ?S2 ?S1 HeelHeight))
+
+;; WB361: of two things, one with the color of a wall and one without it, the
+;; first is the more similar in color to the wall, and what is more similar
+;; contrasts less.
+(=>
+  (and
+    (instance ?W Wall)
+    (instance ?C ColorAttribute)
+    (attribute ?W ?C)
+    (attribute ?X ?C)
+    (not
+      (attribute ?Y ?C)))
+  (greaterThanByQuality ?X ?Y ColorSimilarityToWall))
+
+(qualityAnticorrelation ColorSimilarityToWall ContrastWithWall)
+
+;; WB362: the longer a route, the more walking it tires one.
+(qualityCorrelation RouteLength WalkingFatigue)
+
+;; WB363: the more money one has to spend, the easier it is to follow a budget.
+(qualityCorrelation AvailableMoney EaseOfFollowingBudget)
+
+;; WB364: sit-ups train the abdomen more than push-ups do, and push-ups the
+;; chest more than sit-ups do.
+(=>
+  (and
+    (instance ?S SitUp)
+    (instance ?P PushUp))
+  (and
+    (greaterThanByQuality ?S ?P AbdomenTraining)
+    (greaterThanByQuality ?P ?S ChestTraining)))
+
+;; WB365: food relieves hunger more than a water bottle does, and a water
+;; bottle relieves thirst more than food does.
+(=>
+  (and
+    (instance ?F Food)
+    (instance ?B WaterBottle))
+  (and
+    (greaterThanByQuality ?F ?B HungerRelief)
+    (greaterThanByQuality ?B ?F ThirstRelief)))
+
+;; WB366: one who prefers Android buys an Android phone, not an iPhone.
+(qualityCorrelation PreferenceForAndroid AndroidPhoneBought)
+
+(qualityAnticorrelation PreferenceForAndroid IPhoneBought)
+
+;; WB367: the busier one asks the other to do a chore.
+(qualityCorrelation Busyness ChoreDelegation)
+
+;; WB368: a closed door or window keeps out heat more than an open one, and an
+;; open one lets out heat more than a closed one.
+(=>
+  (and
+    (instance ?X Artifact)
+    (instance ?Y Artifact)
+    (attribute ?X Closed)
+    (attribute ?Y Open))
+  (and
+    (greaterThanByQuality ?X ?Y HeatKeptOut)
+    (greaterThanByQuality ?Y ?X HeatLetOut)))

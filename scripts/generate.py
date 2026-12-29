@@ -49,7 +49,8 @@ COLL = COLLECTIONS["wsc"]
 KB_FILES = ["Merge.kif", "Mid-level-ontology.kif", "emotion.kif", "QoSontology.kif",
             "Objects.kif", "Food.kif", "Sports.kif", "Law.kif", "MilitaryProcesses.kif",
             "Transportation.kif", "HouseholdAppliances.kif", "FinancialOntology.kif",
-            "Weather.kif", "ComputingBrands.kif", "Economy.kif", "MilitaryPersons.kif", "Dining.kif"]
+            "Weather.kif", "ComputingBrands.kif", "Economy.kif", "MilitaryPersons.kif", "Dining.kif",
+            "GymEquipment.kif"]
 LOCAL_FILES = ["winograd_terms.kif", "background.kif"]
 LOGICAL = {"and", "or", "not", "=>", "<=>", "exists", "forall", "equal"}
 TOKEN = re.compile(r'\(|\)|"[^"]*"|[^\s()]+')
