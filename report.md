@@ -1512,6 +1512,57 @@ and times out on the new one.  It uses only WB146; the new rules leave it at
 * New terms: the attribute `Potent` and 12 comparative qualities, each with
   axioms covering its documentation.
 
+This completes the fourth block of 50 pairs: WG001-WG400, 200 pairs in all,
+of which WG389/390 are excluded.
+
+**Batch 21 (WG401-WG420, pairs 201-210).**  The first of a fifth block of 50
+pairs (WG401-WG500), drawn as above with seed 20261217; the first 200 pairs
+are unchanged.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG401, WG402) | 2/20 |
+| with WB350-WB359 | 20/20 | 20/20 |
+
+SUPr proves 0/20 (13 give up, 7 time out).  No control is proved, and every
+Vampire and E proof uses its conjecture.
+
+All 679 earlier tests were rerun with the new background, along with the 44
+earlier controls that use WB204, a reused term, or a term the new rules
+mention.  None of them is proved.  Vampire proves every test but the known
+WSC027/028, WSC107 and WSC186.  On E, every timeout is a known one or one that
+timed out under load in an earlier batch, except WG226, which proves alone on
+both backgrounds, and WG251.  WG251 ("The apartment Brett rented was owned by
+Jason, so _ sent the rent") slows the way WSC252 did in batch 20: alone at
+180 s it proves in 52 s on the old background and times out on the new one.
+It uses only WB279; the new rules leave it at 51 s, and the new terms cause
+the timeout.  Vampire still proves it.
+
+* WB160 carries 16 of the 20 (WG401-408, 411-416, 419, 420), with
+  correlation facts WB350, WB352, WB355, WB357 and WB359 and the
+  anticorrelations WB351, WB353, WB356 and WB357: impatience goes with
+  frustration in coaching, the one coached has less aptitude, regarding
+  someone as a friend goes with effort, believing vaccines harmful goes
+  against being annoyed that children were not vaccinated, the better
+  surgeon gets the harder cases, eating more leaves one less hungry, being
+  short of time goes with pressing another to decide and against being the
+  undecided one, and ordering the avocado goes with accepting its upcharge.
+* WG401/402 ("enjoys food preparation / distribution more, so she prefers
+  her work in the _ industry") state the correlation in the problem itself:
+  what Caroline enjoys more is what makes her prefer the work.  With that
+  and the facts that catering prepares food and wholesale distributes it,
+  they need only WB160's rules, which are in winograd_terms.kif, so they
+  prove on the baseline too.
+* The specific rules: glasses come off every day and braces do not (WB354),
+  and a theft needs more investigation than a traffic accident (WB358).
+* Reused: SUMO's `CateringService`, `WholesaleStore`, `EyeGlass`, `Surgeon`,
+  `Cassava`, `Requesting`, `Stealing` and `Annoyance`, and the local
+  `TrafficAccident` and `Impatient`.  SUMO's `Vaccination` is in WMD.kif,
+  which is not loaded, so the two vaccination qualities are related to
+  `Annoyance` and `believes`.
+* New terms: the class `DentalBraces` and 22 comparative qualities, each
+  with axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

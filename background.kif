@@ -4071,3 +4071,45 @@
 
 ;; WB349: the younger one's students, the more one reads aloud to them.
 (qualityAnticorrelation StudentAge ReadingAloud)
+
+;; WB350: one who lacks patience grows frustrated in coaching.
+(qualityCorrelation LackOfPatience CoachingFrustration)
+
+;; WB351: the one who is coached has less aptitude than the coach.
+(qualityAnticorrelation SportAptitude CoachingReceived)
+
+;; WB352: one who regards another as a friend puts effort into the friendship.
+(qualityCorrelation PerceivedFriendship RelationshipEffort)
+
+;; WB353: one who believes vaccines harm children is not annoyed that they
+;; were not vaccinated.
+(qualityAnticorrelation BeliefVaccinesCauseAutism AnnoyanceAtNonVaccination)
+
+;; WB354: glasses can be taken off every day; braces cannot.
+(=>
+  (and
+    (instance ?G EyeGlass)
+    (instance ?B DentalBraces))
+  (greaterThanByQuality ?G ?B DailyRemovability))
+
+;; WB355: the better surgeon gets the harder cases.
+(qualityCorrelation SurgicalSkill CaseDifficulty)
+
+;; WB356: one who eats more is less hungry.
+(qualityAnticorrelation AmountEaten HungerRemaining)
+
+;; WB357: one who is short of time presses another to decide, and the one
+;; pressed is the one who has not decided.
+(qualityCorrelation TimeShortage UrgingDecision)
+
+(qualityAnticorrelation Indecision UrgingDecision)
+
+;; WB358: a theft needs more investigation than a traffic accident.
+(=>
+  (and
+    (instance ?S Stealing)
+    (instance ?A TrafficAccident))
+  (greaterThanByQuality ?S ?A InvestigationNeeded))
+
+;; WB359: one who orders an extra at extra cost accepts the upcharge.
+(qualityCorrelation AcceptanceOfUpcharge AvocadoOrdered)

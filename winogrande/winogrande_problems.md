@@ -14006,6 +14006,720 @@ Patricia teaches Kindergarten students, Christine teaches High School students t
 
 Uses WB160, WB349.
 
+## WG401 caroline_prefers_catering
+
+Caroline works in the catering and food wholesale industries, but enjoys food preparation more, so she prefers her work in the _ industry.
+
+**Pronoun:** "_" -- (A) catering, (B) food wholesale.  **Answer:** (A) catering
+
+```
+(instance Caroline Woman)
+;; Catering1 and Wholesale1 stand for the catering and food wholesale
+;; industries; she works in both.
+(instance Catering1 Industry)
+(instance Wholesale1 Industry)
+;; Catering prepares food; food wholesale distributes it.
+(greaterThanByQuality Catering1 Wholesale1 FoodPreparationShare)
+(greaterThanByQuality Wholesale1 Catering1 FoodDistributionShare)
+;; 'but enjoys food preparation more': the more of it, the more she
+;; prefers the work.
+(qualityCorrelation FoodPreparationShare PreferenceOfWorker)
+;; 'so she prefers her work in the catering industry'.
+(greaterThanByQuality It1 Other1 PreferenceOfWorker)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Catering1)
+  (equal It1 Wholesale1))
+(not
+  (equal Catering1 Wholesale1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Catering1)
+    (equal Other1 Wholesale1))
+  (and
+    (equal It1 Wholesale1)
+    (equal Other1 Catering1)))
+
+(query (equal It1 Catering1))
+```
+
+Uses WB160.
+
+## WG402 caroline_prefers_wholesale
+
+Caroline works in the catering and food wholesale industries, but enjoys food distribution more, so she prefers her work in the _ industry.
+
+**Pronoun:** "_" -- (A) catering, (B) food wholesale.  **Answer:** (B) food wholesale
+
+```
+(instance Caroline Woman)
+;; Catering1 and Wholesale1 stand for the catering and food wholesale
+;; industries; she works in both.
+(instance Catering1 Industry)
+(instance Wholesale1 Industry)
+;; Catering prepares food; food wholesale distributes it.
+(greaterThanByQuality Catering1 Wholesale1 FoodPreparationShare)
+(greaterThanByQuality Wholesale1 Catering1 FoodDistributionShare)
+;; 'but enjoys food distribution more': the more of it, the more she
+;; prefers the work.
+(qualityCorrelation FoodDistributionShare PreferenceOfWorker)
+;; 'so she prefers her work in the food wholesale industry'.
+(greaterThanByQuality It1 Other1 PreferenceOfWorker)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Catering1)
+  (equal It1 Wholesale1))
+(not
+  (equal Catering1 Wholesale1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Catering1)
+    (equal Other1 Wholesale1))
+  (and
+    (equal It1 Wholesale1)
+    (equal Other1 Catering1)))
+
+(query (equal It1 Wholesale1))
+```
+
+Uses WB160.
+
+## WG403 craig_lacked_patience
+
+Craig grew frustrated trying to coach Nick in soccer, as _ lacked the patience needed for the task.
+
+**Pronoun:** "_" -- (A) Craig, (B) Nick.  **Answer:** (A) Craig
+
+```
+(instance Craig Man)
+(instance Nick Man)
+;; 'Craig grew frustrated trying to coach Nick in soccer'.
+(instance Coach1 EducationalProcess)
+(agent Coach1 Craig)
+(patient Coach1 Nick)
+(greaterThanByQuality Craig Nick CoachingFrustration)
+(greaterThanByQuality Nick Craig CoachingReceived)
+;; 'as he lacked the patience needed for the task'.
+(greaterThanByQuality He1 Other1 LackOfPatience)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Nick))
+(not
+  (equal Craig Nick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 Nick))
+  (and
+    (equal He1 Nick)
+    (equal Other1 Craig)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB350.
+
+## WG404 nick_lacked_aptitude
+
+Craig grew frustrated trying to coach Nick in soccer, as _ lacked the aptitude needed for the task.
+
+**Pronoun:** "_" -- (A) Craig, (B) Nick.  **Answer:** (B) Nick
+
+```
+(instance Craig Man)
+(instance Nick Man)
+;; 'Craig grew frustrated trying to coach Nick in soccer'.
+(instance Coach1 EducationalProcess)
+(agent Coach1 Craig)
+(patient Coach1 Nick)
+(greaterThanByQuality Craig Nick CoachingFrustration)
+(greaterThanByQuality Nick Craig CoachingReceived)
+;; 'as he lacked the aptitude needed for the task'.
+(greaterThanByQuality Other1 He1 SportAptitude)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Craig)
+  (equal He1 Nick))
+(not
+  (equal Craig Nick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Craig)
+    (equal Other1 Nick))
+  (and
+    (equal He1 Nick)
+    (equal Other1 Craig)))
+
+(query (equal He1 Nick))
+```
+
+Uses WB160, WB351.
+
+## WG405 jason_puts_effort
+
+Jason considers he and Benjamin to be friends so _ puts a lot of effort into their relationship.
+
+**Pronoun:** "_" -- (A) Jason, (B) Benjamin.  **Answer:** (A) Jason
+
+```
+(instance Jason Man)
+(instance Benjamin Man)
+;; 'Jason considers he and Benjamin to be friends'.
+(greaterThanByQuality Jason Benjamin PerceivedFriendship)
+;; 'so he puts a lot of effort into their relationship'.
+(greaterThanByQuality He1 Other1 RelationshipEffort)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jason)
+  (equal He1 Benjamin))
+(not
+  (equal Jason Benjamin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jason)
+    (equal Other1 Benjamin))
+  (and
+    (equal He1 Benjamin)
+    (equal Other1 Jason)))
+
+(query (equal He1 Jason))
+```
+
+Uses WB160, WB352.
+
+## WG406 benjamin_little_effort
+
+Jason considers he and Benjamin to be friends even though _ puts little effort into their relationship.
+
+**Pronoun:** "_" -- (A) Jason, (B) Benjamin.  **Answer:** (B) Benjamin
+
+```
+(instance Jason Man)
+(instance Benjamin Man)
+;; 'Jason considers he and Benjamin to be friends'.
+(greaterThanByQuality Jason Benjamin PerceivedFriendship)
+;; 'even though he puts little effort into their relationship'.
+(greaterThanByQuality Other1 He1 RelationshipEffort)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jason)
+  (equal He1 Benjamin))
+(not
+  (equal Jason Benjamin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jason)
+    (equal Other1 Benjamin))
+  (and
+    (equal He1 Benjamin)
+    (equal Other1 Jason)))
+
+(query (equal He1 Benjamin))
+```
+
+Uses WB160, WB352.
+
+## WG407 betty_believed_harm
+
+The children were not vaccinated, which was fine with Betty but annoyed Mary. _ believed they made kids autistic.
+
+**Pronoun:** "_" -- (A) Betty, (B) Mary.  **Answer:** (A) Betty
+
+```
+(instance Betty Woman)
+(instance Mary Woman)
+(instance Children1 GroupOfPeople)
+;; 'The children were not vaccinated, which was fine with Betty but annoyed
+;; Mary'.
+(greaterThanByQuality Mary Betty AnnoyanceAtNonVaccination)
+;; 'She believed they made kids autistic'.
+(greaterThanByQuality She1 Other1 BeliefVaccinesCauseAutism)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Betty)
+  (equal She1 Mary))
+(not
+  (equal Betty Mary))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Betty)
+    (equal Other1 Mary))
+  (and
+    (equal She1 Mary)
+    (equal Other1 Betty)))
+
+(query (equal She1 Betty))
+```
+
+Uses WB160, WB353.
+
+## WG408 mary_knew_no_harm
+
+The children were not vaccinated, which was fine with Betty but annoyed Mary. _ knew they didn't make kids autistic.
+
+**Pronoun:** "_" -- (A) Betty, (B) Mary.  **Answer:** (B) Mary
+
+```
+(instance Betty Woman)
+(instance Mary Woman)
+(instance Children1 GroupOfPeople)
+;; 'The children were not vaccinated, which was fine with Betty but annoyed
+;; Mary'.
+(greaterThanByQuality Mary Betty AnnoyanceAtNonVaccination)
+;; 'She knew they didn't make kids autistic'.
+(greaterThanByQuality Other1 She1 BeliefVaccinesCauseAutism)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Betty)
+  (equal She1 Mary))
+(not
+  (equal Betty Mary))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Betty)
+    (equal Other1 Mary))
+  (and
+    (equal She1 Mary)
+    (equal Other1 Betty)))
+
+(query (equal She1 Mary))
+```
+
+Uses WB160, WB353.
+
+## WG409 glasses_off_daily
+
+Felicia liked wearing glasses more than braces because she could take the _ off every day.
+
+**Pronoun:** "_" -- (A) glasses, (B) braces.  **Answer:** (A) glasses
+
+```
+(instance Felicia Woman)
+(instance Glasses1 EyeGlass)
+(instance Braces1 DentalBraces)
+;; 'Felicia liked wearing glasses more than braces'.
+;; 'because she could take the glasses off every day'.
+(greaterThanByQuality It1 Other1 DailyRemovability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Glasses1)
+  (equal It1 Braces1))
+(not
+  (equal Glasses1 Braces1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Glasses1)
+    (equal Other1 Braces1))
+  (and
+    (equal It1 Braces1)
+    (equal Other1 Glasses1)))
+
+(query (equal It1 Glasses1))
+```
+
+Uses WB354.
+
+## WG410 braces_off_later
+
+Felicia liked wearing glasses more than braces because she could take the _ off after two years.
+
+**Pronoun:** "_" -- (A) glasses, (B) braces.  **Answer:** (B) braces
+
+```
+(instance Felicia Woman)
+(instance Glasses1 EyeGlass)
+(instance Braces1 DentalBraces)
+;; 'Felicia liked wearing glasses more than braces'.
+;; 'because she could take the braces off after two years': not daily.
+(greaterThanByQuality Other1 It1 DailyRemovability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Glasses1)
+  (equal It1 Braces1))
+(not
+  (equal Glasses1 Braces1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Glasses1)
+    (equal Other1 Braces1))
+  (and
+    (equal It1 Braces1)
+    (equal Other1 Glasses1)))
+
+(query (equal It1 Braces1))
+```
+
+Uses WB354.
+
+## WG411 sarah_harder_cases
+
+Sarah was a much better surgeon than Maria so _ always got the harder cases.
+
+**Pronoun:** "_" -- (A) Sarah, (B) Maria.  **Answer:** (A) Sarah
+
+```
+(instance Sarah Woman)
+(attribute Sarah Surgeon)
+(instance Maria Woman)
+(attribute Maria Surgeon)
+;; 'Sarah was a much better surgeon than Maria'.
+(greaterThanByQuality Sarah Maria SurgicalSkill)
+;; 'so she always got the harder cases'.
+(greaterThanByQuality She1 Other1 CaseDifficulty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Sarah)
+  (equal She1 Maria))
+(not
+  (equal Sarah Maria))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Sarah)
+    (equal Other1 Maria))
+  (and
+    (equal She1 Maria)
+    (equal Other1 Sarah)))
+
+(query (equal She1 Sarah))
+```
+
+Uses WB160, WB355.
+
+## WG412 maria_easier_cases
+
+Sarah was a much better surgeon than Maria so _ always got the easier cases.
+
+**Pronoun:** "_" -- (A) Sarah, (B) Maria.  **Answer:** (B) Maria
+
+```
+(instance Sarah Woman)
+(attribute Sarah Surgeon)
+(instance Maria Woman)
+(attribute Maria Surgeon)
+;; 'Sarah was a much better surgeon than Maria'.
+(greaterThanByQuality Sarah Maria SurgicalSkill)
+;; 'so she always got the easier cases'.
+(greaterThanByQuality Other1 She1 CaseDifficulty)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Sarah)
+  (equal She1 Maria))
+(not
+  (equal Sarah Maria))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Sarah)
+    (equal Other1 Maria))
+  (and
+    (equal She1 Maria)
+    (equal Other1 Sarah)))
+
+(query (equal She1 Maria))
+```
+
+Uses WB160, WB355.
+
+## WG413 emily_not_hungry
+
+Emily decided to eat a lot more yucca than Carrie did. _ was no longer hungry.
+
+**Pronoun:** "_" -- (A) Emily, (B) Carrie.  **Answer:** (A) Emily
+
+```
+(instance Emily Woman)
+(instance Carrie Woman)
+;; 'Emily decided to eat a lot more yucca than Carrie did'.
+(instance Yucca1 Cassava)
+(instance Yucca2 Cassava)
+(instance Eat1 Eating)
+(agent Eat1 Emily)
+(patient Eat1 Yucca1)
+(instance Eat2 Eating)
+(agent Eat2 Carrie)
+(patient Eat2 Yucca2)
+(greaterThanByQuality Emily Carrie AmountEaten)
+;; 'She was no longer hungry'.
+(greaterThanByQuality Other1 She1 HungerRemaining)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emily)
+  (equal She1 Carrie))
+(not
+  (equal Emily Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Emily)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Emily)))
+
+(query (equal She1 Emily))
+```
+
+Uses WB160, WB356.
+
+## WG414 carrie_still_hungry
+
+Emily decided to eat a lot more yucca than Carrie did. _ was still hungry.
+
+**Pronoun:** "_" -- (A) Emily, (B) Carrie.  **Answer:** (B) Carrie
+
+```
+(instance Emily Woman)
+(instance Carrie Woman)
+;; 'Emily decided to eat a lot more yucca than Carrie did'.
+(instance Yucca1 Cassava)
+(instance Yucca2 Cassava)
+(instance Eat1 Eating)
+(agent Eat1 Emily)
+(patient Eat1 Yucca1)
+(instance Eat2 Eating)
+(agent Eat2 Carrie)
+(patient Eat2 Yucca2)
+(greaterThanByQuality Emily Carrie AmountEaten)
+;; 'She was still hungry'.
+(greaterThanByQuality She1 Other1 HungerRemaining)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Emily)
+  (equal She1 Carrie))
+(not
+  (equal Emily Carrie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Emily)
+    (equal Other1 Carrie))
+  (and
+    (equal She1 Carrie)
+    (equal Other1 Emily)))
+
+(query (equal She1 Carrie))
+```
+
+Uses WB160, WB356.
+
+## WG415 kevin_no_time
+
+After visiting their tenth college, Kevin asked Donald to just make up his mind, because _ just didn't have time for more.
+
+**Pronoun:** "_" -- (A) Kevin, (B) Donald.  **Answer:** (A) Kevin
+
+```
+(instance Kevin Man)
+(instance Donald Man)
+;; 'After visiting their tenth college'.
+(instance Request1 Requesting)
+(agent Request1 Kevin)
+(destination Request1 Donald)
+(greaterThanByQuality Kevin Donald UrgingDecision)
+;; 'Kevin asked Donald to just make up his mind, because he just didn't
+;; have time for more'.
+(greaterThanByQuality He1 Other1 TimeShortage)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kevin)
+  (equal He1 Donald))
+(not
+  (equal Kevin Donald))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Kevin)
+    (equal Other1 Donald))
+  (and
+    (equal He1 Donald)
+    (equal Other1 Kevin)))
+
+(query (equal He1 Kevin))
+```
+
+Uses WB160, WB357.
+
+## WG416 donalds_mind
+
+After visiting their tenth college, Kevin demanded that Donald to just make up _ 's mind, because he just didn't have time for more.
+
+**Pronoun:** "_" -- (A) Kevin, (B) Donald.  **Answer:** (B) Donald
+
+```
+(instance Kevin Man)
+(instance Donald Man)
+;; 'After visiting their tenth college'.
+(instance Request1 Requesting)
+(agent Request1 Kevin)
+(destination Request1 Donald)
+(greaterThanByQuality Kevin Donald UrgingDecision)
+;; 'Kevin demanded that Donald just make up his mind': his is the mind
+;; not yet made up.
+(greaterThanByQuality His1 Other1 Indecision)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal His1 Kevin)
+  (equal His1 Donald))
+(not
+  (equal Kevin Donald))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal His1 Kevin)
+    (equal Other1 Donald))
+  (and
+    (equal His1 Donald)
+    (equal Other1 Kevin)))
+
+(query (equal His1 Donald))
+```
+
+Uses WB160, WB357.
+
+## WG417 burglary_more_investigation
+
+She decided to report the accident and the burglary, but the _ required much more investigation.
+
+**Pronoun:** "_" -- (A) burglary, (B) accident.  **Answer:** (A) burglary
+
+```
+(instance Woman1 Woman)
+(instance Accident1 TrafficAccident)
+(instance Burglary1 Stealing)
+;; 'She decided to report the accident and the burglary'.
+;; 'but the burglary required much more investigation'.
+(greaterThanByQuality It1 Other1 InvestigationNeeded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Burglary1)
+  (equal It1 Accident1))
+(not
+  (equal Burglary1 Accident1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Burglary1)
+    (equal Other1 Accident1))
+  (and
+    (equal It1 Accident1)
+    (equal Other1 Burglary1)))
+
+(query (equal It1 Burglary1))
+```
+
+Uses WB358.
+
+## WG418 accident_less_investigation
+
+She decided to report the accident and the burglary, but the _ required much less investigation.
+
+**Pronoun:** "_" -- (A) burglary, (B) accident.  **Answer:** (B) accident
+
+```
+(instance Woman1 Woman)
+(instance Accident1 TrafficAccident)
+(instance Burglary1 Stealing)
+;; 'She decided to report the accident and the burglary'.
+;; 'but the accident required much less investigation'.
+(greaterThanByQuality Other1 It1 InvestigationNeeded)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Burglary1)
+  (equal It1 Accident1))
+(not
+  (equal Burglary1 Accident1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Burglary1)
+    (equal Other1 Accident1))
+  (and
+    (equal It1 Accident1)
+    (equal Other1 Burglary1)))
+
+(query (equal It1 Accident1))
+```
+
+Uses WB358.
+
+## WG419 ryan_ok_upcharge
+
+Ryan ordered the salad with added avocado, but Randy passed, because _ was ok with the $3 upcharge.
+
+**Pronoun:** "_" -- (A) Ryan, (B) Randy.  **Answer:** (A) Ryan
+
+```
+(instance Ryan Man)
+(instance Randy Man)
+;; 'Ryan ordered the salad with added avocado, but Randy passed'.
+(greaterThanByQuality Ryan Randy AvocadoOrdered)
+;; 'because he was ok with the $3 upcharge'.
+(greaterThanByQuality He1 Other1 AcceptanceOfUpcharge)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ryan)
+  (equal He1 Randy))
+(not
+  (equal Ryan Randy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Ryan)
+    (equal Other1 Randy))
+  (and
+    (equal He1 Randy)
+    (equal Other1 Ryan)))
+
+(query (equal He1 Ryan))
+```
+
+Uses WB160, WB359.
+
+## WG420 randy_not_ok_upcharge
+
+Ryan ordered the salad with added avocado, but Randy passed, because _ wasn't ok with the $3 upcharge.
+
+**Pronoun:** "_" -- (A) Ryan, (B) Randy.  **Answer:** (B) Randy
+
+```
+(instance Ryan Man)
+(instance Randy Man)
+;; 'Ryan ordered the salad with added avocado, but Randy passed'.
+(greaterThanByQuality Ryan Randy AvocadoOrdered)
+;; 'because he wasn't ok with the $3 upcharge'.
+(greaterThanByQuality Other1 He1 AcceptanceOfUpcharge)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Ryan)
+  (equal He1 Randy))
+(not
+  (equal Ryan Randy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Ryan)
+    (equal Other1 Randy))
+  (and
+    (equal He1 Randy)
+    (equal Other1 Ryan)))
+
+(query (equal He1 Randy))
+```
+
+Uses WB160, WB359.
+
 ## Excluded
 
 These problems are not tested: their answers ascribe emotions or character

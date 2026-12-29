@@ -11550,3 +11550,281 @@ others.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+;; ---------------------------------------- WinoGrande batch 21: WG401-WG420
+
+(subclass DentalBraces Device)
+(documentation DentalBraces EnglishWrittenLanguage "A &%Device fixed to the teeth
+for a long time, often about two years, to straighten them.")
+(termFormat EnglishWrittenLanguage DentalBraces "dental braces")
+
+(=>
+  (instance ?B DentalBraces)
+  (hasPurpose ?B
+    (exists (?P)
+      (and
+        (instance ?P TherapeuticProcess)
+        (instrument ?P ?B)))))
+
+(instance PreferenceOfWorker ComparativeQuality)
+(documentation PreferenceOfWorker EnglishWrittenLanguage "How much one who works
+in an industry prefers one's work in it.")
+(termFormat EnglishWrittenLanguage PreferenceOfWorker "preference of worker")
+(relatedInternalConcept PreferenceOfWorker Industry)
+
+(=>
+  (greaterThanByQuality ?A ?B PreferenceOfWorker)
+  (and
+    (instance ?A Industry)
+    (instance ?B Industry)))
+
+(instance FoodPreparationShare ComparativeQuality)
+(documentation FoodPreparationShare EnglishWrittenLanguage "How much of the work
+of an industry is preparing food.")
+(termFormat EnglishWrittenLanguage FoodPreparationShare "food preparation share")
+(relatedInternalConcept FoodPreparationShare CateringService)
+
+(=>
+  (greaterThanByQuality ?A ?B FoodPreparationShare)
+  (and
+    (instance ?A Industry)
+    (instance ?B Industry)))
+
+(instance FoodDistributionShare ComparativeQuality)
+(documentation FoodDistributionShare EnglishWrittenLanguage "How much of the
+work of an industry is distributing food.")
+(termFormat EnglishWrittenLanguage FoodDistributionShare "food distribution share")
+(relatedInternalConcept FoodDistributionShare WholesaleStore)
+
+(=>
+  (greaterThanByQuality ?A ?B FoodDistributionShare)
+  (and
+    (instance ?A Industry)
+    (instance ?B Industry)))
+
+(instance CoachingFrustration ComparativeQuality)
+(documentation CoachingFrustration EnglishWrittenLanguage "How frustrated one
+grows in coaching another.")
+(termFormat EnglishWrittenLanguage CoachingFrustration "coaching frustration")
+(relatedInternalConcept CoachingFrustration EducationalProcess)
+
+(=>
+  (greaterThanByQuality ?A ?B CoachingFrustration)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LackOfPatience ComparativeQuality)
+(documentation LackOfPatience EnglishWrittenLanguage "How far one lacks the
+patience a task needs.")
+(termFormat EnglishWrittenLanguage LackOfPatience "lack of patience")
+(relatedInternalConcept LackOfPatience Impatient)
+
+(=>
+  (greaterThanByQuality ?A ?B LackOfPatience)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance SportAptitude ComparativeQuality)
+(documentation SportAptitude EnglishWrittenLanguage "How much natural aptitude
+one has for a sport.")
+(termFormat EnglishWrittenLanguage SportAptitude "sport aptitude")
+(relatedInternalConcept SportAptitude Sport)
+
+(=>
+  (greaterThanByQuality ?A ?B SportAptitude)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CoachingReceived ComparativeQuality)
+(documentation CoachingReceived EnglishWrittenLanguage "How much one is coached
+by another, rather than coaching.")
+(termFormat EnglishWrittenLanguage CoachingReceived "coaching received")
+(relatedInternalConcept CoachingReceived EducationalProcess)
+
+(=>
+  (greaterThanByQuality ?A ?B CoachingReceived)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PerceivedFriendship ComparativeQuality)
+(documentation PerceivedFriendship EnglishWrittenLanguage "How far one regards
+another as a friend.")
+(termFormat EnglishWrittenLanguage PerceivedFriendship "perceived friendship")
+(relatedInternalConcept PerceivedFriendship friend)
+
+(=>
+  (greaterThanByQuality ?A ?B PerceivedFriendship)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance RelationshipEffort ComparativeQuality)
+(documentation RelationshipEffort EnglishWrittenLanguage "How much effort one
+puts into a relationship with another.")
+(termFormat EnglishWrittenLanguage RelationshipEffort "relationship effort")
+(relatedInternalConcept RelationshipEffort friend)
+
+(=>
+  (greaterThanByQuality ?A ?B RelationshipEffort)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AnnoyanceAtNonVaccination ComparativeQuality)
+(documentation AnnoyanceAtNonVaccination EnglishWrittenLanguage "How annoyed one
+is that children were not vaccinated.")
+(termFormat EnglishWrittenLanguage AnnoyanceAtNonVaccination "annoyance at non-vaccination")
+(relatedInternalConcept AnnoyanceAtNonVaccination Annoyance)
+
+(=>
+  (greaterThanByQuality ?A ?B AnnoyanceAtNonVaccination)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance BeliefVaccinesCauseAutism ComparativeQuality)
+(documentation BeliefVaccinesCauseAutism EnglishWrittenLanguage "How far one
+holds the belief, contrary to medical evidence, that vaccines cause autism in
+children.")
+(termFormat EnglishWrittenLanguage BeliefVaccinesCauseAutism "belief vaccines cause autism")
+(relatedInternalConcept BeliefVaccinesCauseAutism believes)
+
+(=>
+  (greaterThanByQuality ?A ?B BeliefVaccinesCauseAutism)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DailyRemovability ComparativeQuality)
+(documentation DailyRemovability EnglishWrittenLanguage "How readily the wearer
+can take a worn device off every day.")
+(termFormat EnglishWrittenLanguage DailyRemovability "daily removability")
+(relatedInternalConcept DailyRemovability EyeGlass)
+
+(=>
+  (greaterThanByQuality ?A ?B DailyRemovability)
+  (and
+    (instance ?A Device)
+    (instance ?B Device)))
+
+(instance SurgicalSkill ComparativeQuality)
+(documentation SurgicalSkill EnglishWrittenLanguage "How skilled a surgeon one
+is.")
+(termFormat EnglishWrittenLanguage SurgicalSkill "surgical skill")
+(relatedInternalConcept SurgicalSkill Surgery)
+
+(=>
+  (greaterThanByQuality ?A ?B SurgicalSkill)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CaseDifficulty ComparativeQuality)
+(documentation CaseDifficulty EnglishWrittenLanguage "How hard the cases one is
+given are.")
+(termFormat EnglishWrittenLanguage CaseDifficulty "case difficulty")
+(relatedInternalConcept CaseDifficulty Surgery)
+
+(=>
+  (greaterThanByQuality ?A ?B CaseDifficulty)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AmountEaten ComparativeQuality)
+(documentation AmountEaten EnglishWrittenLanguage "How much one has eaten.")
+(termFormat EnglishWrittenLanguage AmountEaten "amount eaten")
+(relatedInternalConcept AmountEaten Eating)
+
+(=>
+  (greaterThanByQuality ?A ?B AmountEaten)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance HungerRemaining ComparativeQuality)
+(documentation HungerRemaining EnglishWrittenLanguage "How hungry one still
+is.")
+(termFormat EnglishWrittenLanguage HungerRemaining "hunger remaining")
+(relatedInternalConcept HungerRemaining Eating)
+
+(=>
+  (greaterThanByQuality ?A ?B HungerRemaining)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance TimeShortage ComparativeQuality)
+(documentation TimeShortage EnglishWrittenLanguage "How short of time one is.")
+(termFormat EnglishWrittenLanguage TimeShortage "time shortage")
+(relatedInternalConcept TimeShortage TimeInterval)
+
+(=>
+  (greaterThanByQuality ?A ?B TimeShortage)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance UrgingDecision ComparativeQuality)
+(documentation UrgingDecision EnglishWrittenLanguage "How far one presses
+another to make up his or her mind.")
+(termFormat EnglishWrittenLanguage UrgingDecision "urging decision")
+(relatedInternalConcept UrgingDecision Requesting)
+
+(=>
+  (greaterThanByQuality ?A ?B UrgingDecision)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Indecision ComparativeQuality)
+(documentation Indecision EnglishWrittenLanguage "How far one has not yet made
+up one's mind.")
+(termFormat EnglishWrittenLanguage Indecision "indecision")
+(relatedInternalConcept Indecision Deciding)
+
+(=>
+  (greaterThanByQuality ?A ?B Indecision)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance InvestigationNeeded ComparativeQuality)
+(documentation InvestigationNeeded EnglishWrittenLanguage "How much
+investigation an event calls for.")
+(termFormat EnglishWrittenLanguage InvestigationNeeded "investigation needed")
+(relatedInternalConcept InvestigationNeeded Investigating)
+
+(=>
+  (greaterThanByQuality ?A ?B InvestigationNeeded)
+  (and
+    (instance ?A Process)
+    (instance ?B Process)))
+
+(instance AvocadoOrdered ComparativeQuality)
+(documentation AvocadoOrdered EnglishWrittenLanguage "How far one ordered added
+avocado, at extra cost, rather than passing.")
+(termFormat EnglishWrittenLanguage AvocadoOrdered "avocado ordered")
+(relatedInternalConcept AvocadoOrdered Avocado)
+
+(=>
+  (greaterThanByQuality ?A ?B AvocadoOrdered)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance AcceptanceOfUpcharge ComparativeQuality)
+(documentation AcceptanceOfUpcharge EnglishWrittenLanguage "How far one is
+willing to pay an extra charge.")
+(termFormat EnglishWrittenLanguage AcceptanceOfUpcharge "acceptance of upcharge")
+(relatedInternalConcept AcceptanceOfUpcharge Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B AcceptanceOfUpcharge)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
