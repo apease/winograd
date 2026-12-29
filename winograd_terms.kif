@@ -12062,3 +12062,221 @@ like lets heat out of a place.")
   (and
     (instance ?A Artifact)
     (instance ?B Artifact)))
+
+;; ---------------------------------------- WinoGrande batch 23: WG441-WG460
+
+(instance PopularityInHotWeather ComparativeQuality)
+(documentation PopularityInHotWeather EnglishWrittenLanguage "How popular a
+drink or food is in hot weather.")
+(termFormat EnglishWrittenLanguage PopularityInHotWeather "popularity in hot weather")
+(relatedInternalConcept PopularityInHotWeather HotTemperature)
+
+(=>
+  (greaterThanByQuality ?A ?B PopularityInHotWeather)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance PopularityInCoolWeather ComparativeQuality)
+(documentation PopularityInCoolWeather EnglishWrittenLanguage "How popular a
+drink or food is in cool weather.")
+(termFormat EnglishWrittenLanguage PopularityInCoolWeather "popularity in cool weather")
+(relatedInternalConcept PopularityInCoolWeather CoolTemperature)
+
+(=>
+  (greaterThanByQuality ?A ?B PopularityInCoolWeather)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance AwarenessOfLack ComparativeQuality)
+(documentation AwarenessOfLack EnglishWrittenLanguage "How far one knows that a
+thing is lacking at home.")
+(termFormat EnglishWrittenLanguage AwarenessOfLack "awareness of lack")
+(relatedInternalConcept AwarenessOfLack knows)
+
+(=>
+  (greaterThanByQuality ?A ?B AwarenessOfLack)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance GroceriesAtHome ComparativeQuality)
+(documentation GroceriesAtHome EnglishWrittenLanguage "How much of a grocery one
+already has at home.")
+(termFormat EnglishWrittenLanguage GroceriesAtHome "groceries at home")
+(relatedInternalConcept GroceriesAtHome Food)
+
+(=>
+  (greaterThanByQuality ?A ?B GroceriesAtHome)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance GroceryProvision ComparativeQuality)
+(documentation GroceryProvision EnglishWrittenLanguage "How far one gets
+groceries for another.")
+(termFormat EnglishWrittenLanguage GroceryProvision "grocery provision")
+(relatedInternalConcept GroceryProvision Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B GroceryProvision)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DegreeOfSweetness ComparativeQuality)
+(documentation DegreeOfSweetness EnglishWrittenLanguage "How sweet a food
+tastes: how much it has the &%TasteAttribute &%Sweetness.")
+(termFormat EnglishWrittenLanguage DegreeOfSweetness "degree of sweetness")
+(relatedInternalConcept DegreeOfSweetness Sweetness)
+
+(=>
+  (greaterThanByQuality ?A ?B DegreeOfSweetness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance ToothPainCaused ComparativeQuality)
+(documentation ToothPainCaused EnglishWrittenLanguage "How much eating a food
+makes one's teeth hurt.")
+(termFormat EnglishWrittenLanguage ToothPainCaused "tooth pain caused")
+(relatedInternalConcept ToothPainCaused Tooth)
+
+(=>
+  (greaterThanByQuality ?A ?B ToothPainCaused)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance DesireToVisit ComparativeQuality)
+(documentation DesireToVisit EnglishWrittenLanguage "How much one wants to pay
+or receive a visit.")
+(termFormat EnglishWrittenLanguage DesireToVisit "desire to visit")
+(relatedInternalConcept DesireToVisit Meeting)
+
+(=>
+  (greaterThanByQuality ?A ?B DesireToVisit)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DemandToLeave ComparativeQuality)
+(documentation DemandToLeave EnglishWrittenLanguage "How far one demands that
+another leave a place.")
+(termFormat EnglishWrittenLanguage DemandToLeave "demand to leave")
+(relatedInternalConcept DemandToLeave Ordering)
+
+(=>
+  (greaterThanByQuality ?A ?B DemandToLeave)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance MealPaidForOther ComparativeQuality)
+(documentation MealPaidForOther EnglishWrittenLanguage "How far one pays for
+another's meal.")
+(termFormat EnglishWrittenLanguage MealPaidForOther "meal paid for other")
+(relatedInternalConcept MealPaidForOther Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B MealPaidForOther)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LetterSending ComparativeQuality)
+(documentation LetterSending EnglishWrittenLanguage "How far one sends letters
+to another.")
+(termFormat EnglishWrittenLanguage LetterSending "letter sending")
+(relatedInternalConcept LetterSending Letter)
+
+(=>
+  (greaterThanByQuality ?A ?B LetterSending)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LetterReceiving ComparativeQuality)
+(documentation LetterReceiving EnglishWrittenLanguage "How far one receives
+letters from another.")
+(termFormat EnglishWrittenLanguage LetterReceiving "letter receiving")
+(relatedInternalConcept LetterReceiving Letter)
+
+(=>
+  (greaterThanByQuality ?A ?B LetterReceiving)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance EnjoymentOfSendingLetters ComparativeQuality)
+(documentation EnjoymentOfSendingLetters EnglishWrittenLanguage "How much one
+enjoys sending letters to friends.")
+(termFormat EnglishWrittenLanguage EnjoymentOfSendingLetters "enjoyment of sending letters")
+(relatedInternalConcept EnjoymentOfSendingLetters Letter)
+
+(=>
+  (greaterThanByQuality ?A ?B EnjoymentOfSendingLetters)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance EnjoymentOfReceivingLetters ComparativeQuality)
+(documentation EnjoymentOfReceivingLetters EnglishWrittenLanguage "How much one
+enjoys receiving letters from friends.")
+(termFormat EnglishWrittenLanguage EnjoymentOfReceivingLetters "enjoyment of receiving letters")
+(relatedInternalConcept EnjoymentOfReceivingLetters Letter)
+
+(=>
+  (greaterThanByQuality ?A ?B EnjoymentOfReceivingLetters)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance BlanketRemoved ComparativeQuality)
+(documentation BlanketRemoved EnglishWrittenLanguage "How far a &%Blanket is
+taken away from one.")
+(termFormat EnglishWrittenLanguage BlanketRemoved "blanket removed")
+(relatedInternalConcept BlanketRemoved Blanket)
+
+(=>
+  (greaterThanByQuality ?A ?B BlanketRemoved)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance Fragility ComparativeQuality)
+(documentation Fragility EnglishWrittenLanguage "How easily a thing breaks: how
+far it is &%Fragile.")
+(termFormat EnglishWrittenLanguage Fragility "fragility")
+(relatedInternalConcept Fragility Fragile)
+
+(=>
+  (greaterThanByQuality ?A ?B Fragility)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance PaintingPressure ComparativeQuality)
+(documentation PaintingPressure EnglishWrittenLanguage "How much pressure one
+applies when painting a thing.")
+(termFormat EnglishWrittenLanguage PaintingPressure "painting pressure")
+(relatedInternalConcept PaintingPressure Painting)
+
+(=>
+  (greaterThanByQuality ?A ?B PaintingPressure)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance TimeKeptOutside ComparativeQuality)
+(documentation TimeKeptOutside EnglishWrittenLanguage "How much of the time a
+thing is kept outdoors.")
+(termFormat EnglishWrittenLanguage TimeKeptOutside "time kept outside")
+(relatedInternalConcept TimeKeptOutside Outside)
+
+(=>
+  (greaterThanByQuality ?A ?B TimeKeptOutside)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))

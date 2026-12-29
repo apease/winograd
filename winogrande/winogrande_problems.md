@@ -15458,6 +15458,706 @@ Keeping the doors closed and the windows opened kept the apartment cool , becaus
 
 Uses WB368.
 
+## WG441 iced_hot_weather
+
+The barista loved to make all types of coffee including iced and hot. The _ coffee was popular in the hotter weathers.
+
+**Pronoun:** "_" -- (A) iced, (B) hot.  **Answer:** (A) iced
+
+```
+(instance Barista1 Human)
+;; 'The barista loved to make all types of coffee including iced and hot'.
+(instance Iced1 Coffee)
+(attribute Iced1 ColdTemperature)
+(instance Hot1 Coffee)
+(attribute Hot1 HotTemperature)
+;; 'The iced coffee was popular in the hotter weathers'.
+(greaterThanByQuality It1 Other1 PopularityInHotWeather)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Iced1)
+  (equal It1 Hot1))
+(not
+  (equal Iced1 Hot1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Iced1)
+    (equal Other1 Hot1))
+  (and
+    (equal It1 Hot1)
+    (equal Other1 Iced1)))
+
+(query (equal It1 Iced1))
+```
+
+Uses WB369.
+
+## WG442 hot_cool_weather
+
+The barista loved to make all types of coffee including iced and hot. The _ coffee was popular in the cooler weathers.
+
+**Pronoun:** "_" -- (A) iced, (B) hot.  **Answer:** (B) hot
+
+```
+(instance Barista1 Human)
+;; 'The barista loved to make all types of coffee including iced and hot'.
+(instance Iced1 Coffee)
+(attribute Iced1 ColdTemperature)
+(instance Hot1 Coffee)
+(attribute Hot1 HotTemperature)
+;; 'The hot coffee was popular in the cooler weathers'.
+(greaterThanByQuality It1 Other1 PopularityInCoolWeather)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Iced1)
+  (equal It1 Hot1))
+(not
+  (equal Iced1 Hot1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Iced1)
+    (equal Other1 Hot1))
+  (and
+    (equal It1 Hot1)
+    (equal Other1 Iced1)))
+
+(query (equal It1 Hot1))
+```
+
+Uses WB369.
+
+## WG443 logan_knew_none
+
+While at the store, Logan grabbed a head of lettuce for Eric to use for dinner because _ knew there was none at home.
+
+**Pronoun:** "_" -- (A) Logan, (B) Eric.  **Answer:** (A) Logan
+
+```
+(instance Logan Man)
+(instance Eric Man)
+(instance Lettuce1 Lettuce)
+;; 'While at the store, Logan grabbed a head of lettuce for Eric to use for
+;; dinner'.
+(instance Buy1 Buying)
+(agent Buy1 Logan)
+(patient Buy1 Lettuce1)
+(greaterThanByQuality Logan Eric GroceryProvision)
+;; 'because he knew there was none at home'.
+(greaterThanByQuality He1 Other1 AwarenessOfLack)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Logan)
+  (equal He1 Eric))
+(not
+  (equal Logan Eric))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Logan)
+    (equal Other1 Eric))
+  (and
+    (equal He1 Eric)
+    (equal Other1 Logan)))
+
+(query (equal He1 Logan))
+```
+
+Uses WB160, WB370.
+
+## WG444 eric_had_some
+
+While at the store, Logan grabbed a head of lettuce for Eric to use for dinner, but _ already had some at home.
+
+**Pronoun:** "_" -- (A) Logan, (B) Eric.  **Answer:** (B) Eric
+
+```
+(instance Logan Man)
+(instance Eric Man)
+(instance Lettuce1 Lettuce)
+;; 'While at the store, Logan grabbed a head of lettuce for Eric to use for
+;; dinner'.
+(instance Buy1 Buying)
+(agent Buy1 Logan)
+(patient Buy1 Lettuce1)
+(greaterThanByQuality Logan Eric GroceryProvision)
+;; 'but he already had some at home'.
+(greaterThanByQuality He1 Other1 GroceriesAtHome)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Logan)
+  (equal He1 Eric))
+(not
+  (equal Logan Eric))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Logan)
+    (equal Other1 Eric))
+  (and
+    (equal He1 Eric)
+    (equal Other1 Logan)))
+
+(query (equal He1 Eric))
+```
+
+Uses WB160, WB370.
+
+## WG445 pie_less_sweet
+
+My teeth hurt more after eating the cake than the pie because the _ was not as sweet.
+
+**Pronoun:** "_" -- (A) pie, (B) cake.  **Answer:** (A) pie
+
+```
+(instance Speaker1 Human)
+(instance Cake1 PreparedFood)
+(instance Pie1 PreparedFood)
+;; Cake1 is the cake and Pie1 the pie.
+;; 'My teeth hurt more after eating the cake than the pie'.
+(greaterThanByQuality Cake1 Pie1 ToothPainCaused)
+;; 'because the pie was not as sweet'.
+(greaterThanByQuality Other1 It1 DegreeOfSweetness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pie1)
+  (equal It1 Cake1))
+(not
+  (equal Pie1 Cake1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pie1)
+    (equal Other1 Cake1))
+  (and
+    (equal It1 Cake1)
+    (equal Other1 Pie1)))
+
+(query (equal It1 Pie1))
+```
+
+Uses WB160, WB371.
+
+## WG446 cake_sweeter
+
+My teeth hurt more after eating the cake than the pie because the _ was sweeter tasting.
+
+**Pronoun:** "_" -- (A) pie, (B) cake.  **Answer:** (B) cake
+
+```
+(instance Speaker1 Human)
+(instance Cake1 PreparedFood)
+(instance Pie1 PreparedFood)
+;; Cake1 is the cake and Pie1 the pie.
+;; 'My teeth hurt more after eating the cake than the pie'.
+(greaterThanByQuality Cake1 Pie1 ToothPainCaused)
+;; 'because the cake was sweeter tasting'.
+(greaterThanByQuality It1 Other1 DegreeOfSweetness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Pie1)
+  (equal It1 Cake1))
+(not
+  (equal Pie1 Cake1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Pie1)
+    (equal Other1 Cake1))
+  (and
+    (equal It1 Cake1)
+    (equal Other1 Pie1)))
+
+(query (equal It1 Cake1))
+```
+
+Uses WB160, WB371.
+
+## WG447 katrina_not_in_mood
+
+Katrina demanded that Jessica get off of their property, because _ wasn't in the mood for visiting.
+
+**Pronoun:** "_" -- (A) Katrina, (B) Jessica.  **Answer:** (A) Katrina
+
+```
+(instance Katrina Woman)
+(instance Jessica Woman)
+;; 'Katrina demanded that Jessica get off of their property'.
+(instance Order1 Ordering)
+(agent Order1 Katrina)
+(destination Order1 Jessica)
+(greaterThanByQuality Katrina Jessica DemandToLeave)
+;; 'because she wasn't in the mood for visiting'.
+(greaterThanByQuality Other1 She1 DesireToVisit)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Katrina)
+  (equal She1 Jessica))
+(not
+  (equal Katrina Jessica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Katrina)
+    (equal Other1 Jessica))
+  (and
+    (equal She1 Jessica)
+    (equal Other1 Katrina)))
+
+(query (equal She1 Katrina))
+```
+
+Uses WB160, WB372.
+
+## WG448 jessica_visiting
+
+Katrina demanded that Jessica get off of their property, because _ was in the neighborhood for visiting.
+
+**Pronoun:** "_" -- (A) Katrina, (B) Jessica.  **Answer:** (B) Jessica
+
+```
+(instance Katrina Woman)
+(instance Jessica Woman)
+;; 'Katrina demanded that Jessica get off of their property'.
+(instance Order1 Ordering)
+(agent Order1 Katrina)
+(destination Order1 Jessica)
+(greaterThanByQuality Katrina Jessica DemandToLeave)
+;; 'because she was in the neighborhood for visiting'.
+(greaterThanByQuality She1 Other1 DesireToVisit)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Katrina)
+  (equal She1 Jessica))
+(not
+  (equal Katrina Jessica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Katrina)
+    (equal Other1 Jessica))
+  (and
+    (equal She1 Jessica)
+    (equal Other1 Katrina)))
+
+(query (equal She1 Jessica))
+```
+
+Uses WB160, WB372.
+
+## WG449 ear_too_tiny
+
+Mary wanted to get another piercing in her ear, but the _ was much too tiny.
+
+**Pronoun:** "_" -- (A) ear, (B) piercing.  **Answer:** (A) ear
+
+```
+(instance Mary Woman)
+(instance Ear1 Ear)
+(part Ear1 Mary)
+(instance Piercing1 Jewelry)
+;; 'Mary wanted to get another piercing in her ear, but' it could not be
+;; put in.
+(instance Put1 Putting)
+(patient Put1 Piercing1)
+(destination Put1 Ear1)
+(manner Put1 ProcessFailure)
+;; 'but the ear was much too tiny'.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Ear1)
+  (equal It1 Piercing1))
+(not
+  (equal Ear1 Piercing1))
+
+(query (equal It1 Ear1))
+```
+
+Uses WB04, WB05.
+
+## WG450 piercing_too_huge
+
+Mary wanted to get another piercing in her ear, but the _ was much too huge.
+
+**Pronoun:** "_" -- (A) ear, (B) piercing.  **Answer:** (B) piercing
+
+```
+(instance Mary Woman)
+(instance Ear1 Ear)
+(part Ear1 Mary)
+(instance Piercing1 Jewelry)
+;; 'Mary wanted to get another piercing in her ear, but' it could not be
+;; put in.
+(instance Put1 Putting)
+(patient Put1 Piercing1)
+(destination Put1 Ear1)
+(manner Put1 ProcessFailure)
+;; 'but the piercing was much too huge'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Ear1)
+  (equal It1 Piercing1))
+(not
+  (equal Ear1 Piercing1))
+
+(query (equal It1 Piercing1))
+```
+
+Uses WB03, WB05.
+
+## WG451 patricia_inherited
+
+Patricia decided to buy Felicia dinner because they had been through a lot and _ just inherited some money.
+
+**Pronoun:** "_" -- (A) Patricia, (B) Felicia.  **Answer:** (A) Patricia
+
+```
+(instance Patricia Woman)
+(instance Felicia Woman)
+;; 'Patricia decided to buy Felicia dinner'.
+(greaterThanByQuality Patricia Felicia MealPaidForOther)
+;; 'and she just inherited some money': she has more to spend.
+(greaterThanByQuality She1 Other1 AvailableMoney)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Patricia)
+  (equal She1 Felicia))
+(not
+  (equal Patricia Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Patricia)))
+
+(query (equal She1 Patricia))
+```
+
+Uses WB160, WB373.
+
+## WG452 felicia_lost_money
+
+Patricia decided to buy Felicia dinner because they had been through a lot and _ just lost some money.
+
+**Pronoun:** "_" -- (A) Patricia, (B) Felicia.  **Answer:** (B) Felicia
+
+```
+(instance Patricia Woman)
+(instance Felicia Woman)
+;; 'Patricia decided to buy Felicia dinner'.
+(greaterThanByQuality Patricia Felicia MealPaidForOther)
+;; 'and she just lost some money': she has less to spend.
+(greaterThanByQuality Other1 She1 AvailableMoney)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Patricia)
+  (equal She1 Felicia))
+(not
+  (equal Patricia Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Patricia)))
+
+(query (equal She1 Felicia))
+```
+
+Uses WB160, WB373.
+
+## WG453 kyle_enjoyed_sending
+
+Kyle wanted to write to Aaron every day, because _ enjoyed sending letters to friends.
+
+**Pronoun:** "_" -- (A) Kyle, (B) Aaron.  **Answer:** (A) Kyle
+
+```
+(instance Kyle Man)
+(instance Aaron Man)
+;; 'Kyle wanted to write to Aaron every day'.
+(instance Write1 Writing)
+(agent Write1 Kyle)
+(destination Write1 Aaron)
+(greaterThanByQuality Kyle Aaron LetterSending)
+(greaterThanByQuality Aaron Kyle LetterReceiving)
+;; 'because he enjoyed sending letters to friends'.
+(greaterThanByQuality He1 Other1 EnjoymentOfSendingLetters)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kyle)
+  (equal He1 Aaron))
+(not
+  (equal Kyle Aaron))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Kyle)
+    (equal Other1 Aaron))
+  (and
+    (equal He1 Aaron)
+    (equal Other1 Kyle)))
+
+(query (equal He1 Kyle))
+```
+
+Uses WB160, WB374.
+
+## WG454 aaron_enjoyed_receiving
+
+Kyle wanted to write to Aaron every day, because _ enjoyed receiving letters from friends.
+
+**Pronoun:** "_" -- (A) Kyle, (B) Aaron.  **Answer:** (B) Aaron
+
+```
+(instance Kyle Man)
+(instance Aaron Man)
+;; 'Kyle wanted to write to Aaron every day'.
+(instance Write1 Writing)
+(agent Write1 Kyle)
+(destination Write1 Aaron)
+(greaterThanByQuality Kyle Aaron LetterSending)
+(greaterThanByQuality Aaron Kyle LetterReceiving)
+;; 'because he enjoyed receiving letters from friends'.
+(greaterThanByQuality He1 Other1 EnjoymentOfReceivingLetters)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Kyle)
+  (equal He1 Aaron))
+(not
+  (equal Kyle Aaron))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Kyle)
+    (equal Other1 Aaron))
+  (and
+    (equal He1 Aaron)
+    (equal Other1 Kyle)))
+
+(query (equal He1 Aaron))
+```
+
+Uses WB160, WB374.
+
+## WG455 lawrence_very_hot
+
+The maid took away a cozy blanket from Lawrence but not Nick because _ was very hot.
+
+**Pronoun:** "_" -- (A) Lawrence, (B) Nick.  **Answer:** (A) Lawrence
+
+```
+(instance Maid1 Human)
+(attribute Maid1 Maid)
+(instance Lawrence Man)
+(instance Nick Man)
+;; 'The maid took away a cozy blanket from Lawrence but not Nick'.
+(greaterThanByQuality Lawrence Nick BlanketRemoved)
+;; 'because he was very hot'.
+(greaterThanByQuality He1 Other1 Warmth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Lawrence)
+  (equal He1 Nick))
+(not
+  (equal Lawrence Nick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Lawrence)
+    (equal Other1 Nick))
+  (and
+    (equal He1 Nick)
+    (equal Other1 Lawrence)))
+
+(query (equal He1 Lawrence))
+```
+
+Uses WB160, WB375.
+
+## WG456 nick_very_cold
+
+The maid took away a cozy blanket from Lawrence but not Nick because _ was very cold.
+
+**Pronoun:** "_" -- (A) Lawrence, (B) Nick.  **Answer:** (B) Nick
+
+```
+(instance Maid1 Human)
+(attribute Maid1 Maid)
+(instance Lawrence Man)
+(instance Nick Man)
+;; 'The maid took away a cozy blanket from Lawrence but not Nick'.
+(greaterThanByQuality Lawrence Nick BlanketRemoved)
+;; 'because he was very cold'.
+(greaterThanByQuality Other1 He1 Warmth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Lawrence)
+  (equal He1 Nick))
+(not
+  (equal Lawrence Nick))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Lawrence)
+    (equal Other1 Nick))
+  (and
+    (equal He1 Nick)
+    (equal Other1 Lawrence)))
+
+(query (equal He1 Nick))
+```
+
+Uses WB160, WB375.
+
+## WG457 urn_more_fragile
+
+The woman used a gentle technique when painting the urn but applied more pressure when painting the vase, because the _ was more fragile.
+
+**Pronoun:** "_" -- (A) Urn, (B) Vase.  **Answer:** (A) Urn
+
+```
+(instance Woman1 Woman)
+(instance Urn1 Container)
+(instance Urn1 ArtWork)
+;; Urn1 is the urn.
+(instance Vase1 Vase)
+;; 'The woman used a gentle technique when painting the urn but applied more
+;; pressure when painting the vase'.
+(greaterThanByQuality Vase1 Urn1 PaintingPressure)
+;; 'because the urn was more fragile'.
+(greaterThanByQuality It1 Other1 Fragility)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Urn1)
+  (equal It1 Vase1))
+(not
+  (equal Urn1 Vase1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Urn1)
+    (equal Other1 Vase1))
+  (and
+    (equal It1 Vase1)
+    (equal Other1 Urn1)))
+
+(query (equal It1 Urn1))
+```
+
+Uses WB160, WB376.
+
+## WG458 vase_less_fragile
+
+The woman used a gentle technique when painting the urn but applied more pressure when painting the vase, because the _ was less fragile.
+
+**Pronoun:** "_" -- (A) Urn, (B) Vase.  **Answer:** (B) Vase
+
+```
+(instance Woman1 Woman)
+(instance Urn1 Container)
+(instance Urn1 ArtWork)
+;; Urn1 is the urn.
+(instance Vase1 Vase)
+;; 'The woman used a gentle technique when painting the urn but applied more
+;; pressure when painting the vase'.
+(greaterThanByQuality Vase1 Urn1 PaintingPressure)
+;; 'because the vase was less fragile'.
+(greaterThanByQuality Other1 It1 Fragility)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Urn1)
+  (equal It1 Vase1))
+(not
+  (equal Urn1 Vase1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Urn1)
+    (equal Other1 Vase1))
+  (and
+    (equal It1 Vase1)
+    (equal Other1 Urn1)))
+
+(query (equal It1 Vase1))
+```
+
+Uses WB160, WB376.
+
+## WG459 bike_kept_inside
+
+There was more dirt on the car than the bike because the _ was kept inside.
+
+**Pronoun:** "_" -- (A) bike, (B) car.  **Answer:** (A) bike
+
+```
+(instance Car1 Automobile)
+(instance Bike1 Bicycle)
+;; 'There was more dirt on the car than the bike'.
+(greaterThanByQuality Bike1 Car1 Cleanliness)
+;; 'because the bike was kept inside'.
+(greaterThanByQuality Other1 It1 TimeKeptOutside)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bike1)
+  (equal It1 Car1))
+(not
+  (equal Bike1 Car1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bike1)
+    (equal Other1 Car1))
+  (and
+    (equal It1 Car1)
+    (equal Other1 Bike1)))
+
+(query (equal It1 Bike1))
+```
+
+Uses WB160, WB377.
+
+## WG460 car_kept_outside
+
+There was more dirt on the car than the bike because the _ was kept outside.
+
+**Pronoun:** "_" -- (A) bike, (B) car.  **Answer:** (B) car
+
+```
+(instance Car1 Automobile)
+(instance Bike1 Bicycle)
+;; 'There was more dirt on the car than the bike'.
+(greaterThanByQuality Bike1 Car1 Cleanliness)
+;; 'because the car was kept outside'.
+(greaterThanByQuality It1 Other1 TimeKeptOutside)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Bike1)
+  (equal It1 Car1))
+(not
+  (equal Bike1 Car1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Bike1)
+    (equal Other1 Car1))
+  (and
+    (equal It1 Car1)
+    (equal Other1 Bike1)))
+
+(query (equal It1 Car1))
+```
+
+Uses WB160, WB377.
+
 ## Excluded
 
 These problems are not tested: their answers ascribe emotions or character

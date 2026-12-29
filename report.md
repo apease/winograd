@@ -1611,6 +1611,47 @@ unaffected.
 * New terms: the classes `SitUp` and `WaterBottle` and 17 comparative
   qualities, each with axioms covering its documentation.
 
+**Batch 23 (WG441-WG460, pairs 221-230).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 2/20 (WG449, WG450) | 2/20 |
+| with WB369-WB377 | 20/20 | 20/20 |
+
+SUPr proves 0/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.  Every test proves in under 5 s on both.
+
+All 719 earlier tests were rerun with the new background, along with the 31
+earlier controls that use WB204 or a term the new rules mention.  None of the
+controls is proved.  Vampire proves every test but the known WSC027/028,
+WSC107 and WSC186.  On E, every timeout is a known one or one that timed out
+under load in an earlier batch, except WG015 and WG138.  Alone at 180 s both
+prove on both backgrounds and are as slow on the old one (90 s and 115 s) as
+on the new (87 s and 98 s), so the timeouts come from load, not the new rules.
+
+* WB160 carries 16 of the 20 (WG443-448, 451-460), with the correlation
+  facts WB370, WB371, WB373, WB374 and WB375 and the anticorrelations of
+  WB370, WB372, WB376 and WB377: one who knows a grocery is lacking at home
+  gets it and one who already has it does not, sweeter food hurts the teeth
+  more, one who wants a visit does not demand that the visitor leave, the
+  one with more money pays for the meal, one who enjoys sending letters sends
+  them and one who enjoys receiving them receives them, the warmer one has
+  the blanket taken away, the more fragile thing gets the gentler touch, and
+  what is kept outside is the dirtier.
+* WB369 is the one specific rule: a cold drink is more popular in hot
+  weather and a hot one in cool weather.  WG449/450 (the ear too tiny for the
+  piercing, the piercing too huge) reuse WB03-WB05, so they prove on the
+  baseline too.
+* Reused: the local `AvailableMoney`, `Warmth`, `Cleanliness`, `Large` and
+  `Small`, and SUMO's `Coffee`, `ColdTemperature`, `HotTemperature`,
+  `Lettuce`, `PreparedFood`, `Ordering`, `Ear`, `Jewelry`, `Writing`, `Maid`,
+  `Vase`, `ArtWork`, `Automobile` and `Bicycle`.  SUMO has no cake, pie or
+  urn, so those are a `PreparedFood` and a `Container` that is an `ArtWork`.
+  SUMO's `Sweetness` is a `TasteAttribute`, so the comparative is
+  `DegreeOfSweetness`.
+* New terms: 18 comparative qualities, each with axioms covering its
+  documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

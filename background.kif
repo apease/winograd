@@ -4189,3 +4189,45 @@
   (and
     (greaterThanByQuality ?X ?Y HeatKeptOut)
     (greaterThanByQuality ?Y ?X HeatLetOut)))
+
+;; WB369: in hot weather a cold drink is more popular than a hot one, and in
+;; cool weather a hot drink is more popular than a cold one.
+(=>
+  (and
+    (instance ?C Beverage)
+    (attribute ?C ColdTemperature)
+    (instance ?H Beverage)
+    (attribute ?H HotTemperature))
+  (and
+    (greaterThanByQuality ?C ?H PopularityInHotWeather)
+    (greaterThanByQuality ?H ?C PopularityInCoolWeather)))
+
+;; WB370: one who knows a grocery is lacking at home is the one who gets it,
+;; and one who already has it at home is not.
+(qualityCorrelation AwarenessOfLack GroceryProvision)
+
+(qualityAnticorrelation GroceriesAtHome GroceryProvision)
+
+;; WB371: the sweeter a food, the more it hurts one's teeth.
+(qualityCorrelation DegreeOfSweetness ToothPainCaused)
+
+;; WB372: one who wants a visit does not demand that the visitor leave.
+(qualityAnticorrelation DesireToVisit DemandToLeave)
+
+;; WB373: one with more money to spend is the one who pays for a meal.
+(qualityCorrelation AvailableMoney MealPaidForOther)
+
+;; WB374: one who enjoys sending letters sends them, and one who enjoys
+;; receiving letters receives them.
+(qualityCorrelation EnjoymentOfSendingLetters LetterSending)
+
+(qualityCorrelation EnjoymentOfReceivingLetters LetterReceiving)
+
+;; WB375: the warmer one is, the more a blanket is taken away from one.
+(qualityCorrelation Warmth BlanketRemoved)
+
+;; WB376: the more fragile a thing, the less pressure one applies to it.
+(qualityAnticorrelation Fragility PaintingPressure)
+
+;; WB377: the longer a thing is kept outside, the less clean it is.
+(qualityAnticorrelation TimeKeptOutside Cleanliness)
