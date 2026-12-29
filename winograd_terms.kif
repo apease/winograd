@@ -11396,3 +11396,157 @@ one to be a coward.")
   (and
     (instance ?A Object)
     (instance ?B Object)))
+
+;; ---------------------------------------- WinoGrande batch 20: WG381-WG400
+
+(instance Potent InternalAttribute)
+(documentation Potent EnglishWrittenLanguage "The &%Attribute of a &%Substance,
+such as a medicine or supplement, that acts strongly on the body.")
+(termFormat EnglishWrittenLanguage Potent "potent")
+
+(=>
+  (attribute ?S Potent)
+  (instance ?S Substance))
+
+(instance WheelOldness ComparativeQuality)
+(documentation WheelOldness EnglishWrittenLanguage "How old and worn the wheels
+on one's vehicle are.")
+(termFormat EnglishWrittenLanguage WheelOldness "wheel oldness")
+(relatedInternalConcept WheelOldness Wheel)
+
+(=>
+  (greaterThanByQuality ?A ?B WheelOldness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance NewWheelsBought ComparativeQuality)
+(documentation NewWheelsBought EnglishWrittenLanguage "How far one has bought
+new wheels for one's vehicle.")
+(termFormat EnglishWrittenLanguage NewWheelsBought "new wheels bought")
+(relatedInternalConcept NewWheelsBought Buying)
+
+(=>
+  (greaterThanByQuality ?A ?B NewWheelsBought)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance FleeingFromPolice ComparativeQuality)
+(documentation FleeingFromPolice EnglishWrittenLanguage "How far one runs away
+from the police rather than staying.")
+(termFormat EnglishWrittenLanguage FleeingFromPolice "fleeing from police")
+(relatedInternalConcept FleeingFromPolice PoliceOrganization)
+
+(=>
+  (greaterThanByQuality ?A ?B FleeingFromPolice)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance EngineRunRecency ComparativeQuality)
+(documentation EngineRunRecency EnglishWrittenLanguage "How recently the engine
+of a vehicle has run.")
+(termFormat EnglishWrittenLanguage EngineRunRecency "engine run recency")
+(relatedInternalConcept EngineRunRecency Engine)
+
+(=>
+  (greaterThanByQuality ?A ?B EngineRunRecency)
+  (and
+    (instance ?A Vehicle)
+    (instance ?B Vehicle)))
+
+(instance WaterWarmthInside ComparativeQuality)
+(documentation WaterWarmthInside EnglishWrittenLanguage "How warm the water
+carried in a vehicle is.")
+(termFormat EnglishWrittenLanguage WaterWarmthInside "water warmth inside")
+(relatedInternalConcept WaterWarmthInside Warmth)
+
+(=>
+  (greaterThanByQuality ?A ?B WaterWarmthInside)
+  (and
+    (instance ?A Vehicle)
+    (instance ?B Vehicle)))
+
+(instance GarmentDiscomfort ComparativeQuality)
+(documentation GarmentDiscomfort EnglishWrittenLanguage "How uncomfortable, as
+by being itchy, a garment feels to one who tries it on.")
+(termFormat EnglishWrittenLanguage GarmentDiscomfort "garment discomfort")
+(relatedInternalConcept GarmentDiscomfort Clothing)
+
+(=>
+  (greaterThanByQuality ?A ?B GarmentDiscomfort)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance PartingWithGarment ComparativeQuality)
+(documentation PartingWithGarment EnglishWrittenLanguage "How far one gives a
+garment away, rather than keeping or receiving it.")
+(termFormat EnglishWrittenLanguage PartingWithGarment "parting with garment")
+(relatedInternalConcept PartingWithGarment Giving)
+
+(=>
+  (greaterThanByQuality ?A ?B PartingWithGarment)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance HoleDepth ComparativeQuality)
+(documentation HoleDepth EnglishWrittenLanguage "How deep a hole is.")
+(termFormat EnglishWrittenLanguage HoleDepth "hole depth")
+(relatedInternalConcept HoleDepth HoleRegion)
+
+(=>
+  (greaterThanByQuality ?A ?B HoleDepth)
+  (and
+    (instance ?A HoleRegion)
+    (instance ?B HoleRegion)))
+
+(instance AvoidedByWalker ComparativeQuality)
+(documentation AvoidedByWalker EnglishWrittenLanguage "How far a walker goes
+around a place rather than stepping over or across it.")
+(termFormat EnglishWrittenLanguage AvoidedByWalker "avoided by walker")
+(relatedInternalConcept AvoidedByWalker Walking)
+
+(=>
+  (greaterThanByQuality ?A ?B AvoidedByWalker)
+  (and
+    (instance ?A Region)
+    (instance ?B Region)))
+
+(instance SlowDanceParticipation ComparativeQuality)
+(documentation SlowDanceParticipation EnglishWrittenLanguage "How far one dances
+in a slow dance, rather than sitting it out.")
+(termFormat EnglishWrittenLanguage SlowDanceParticipation "slow dance participation")
+(relatedInternalConcept SlowDanceParticipation Dancing)
+
+(=>
+  (greaterThanByQuality ?A ?B SlowDanceParticipation)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance StudentAge ComparativeQuality)
+(documentation StudentAge EnglishWrittenLanguage "How old the students one
+teaches are.")
+(termFormat EnglishWrittenLanguage StudentAge "student age")
+(relatedInternalConcept StudentAge Student)
+
+(=>
+  (greaterThanByQuality ?A ?B StudentAge)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ReadingAloud ComparativeQuality)
+(documentation ReadingAloud EnglishWrittenLanguage "How much one reads aloud to
+others.")
+(termFormat EnglishWrittenLanguage ReadingAloud "reading aloud")
+(relatedInternalConcept ReadingAloud Reading)
+
+(=>
+  (greaterThanByQuality ?A ?B ReadingAloud)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))

@@ -4027,3 +4027,47 @@
     (attribute ?I Ice)
     (instance ?P HeatingPad))
   (greaterThanByQuality ?P ?I Warmth))
+
+;; WB341: one whose wheels are old buys new ones.
+(qualityCorrelation WheelOldness NewWheelsBought)
+
+;; WB342: the police arrest one who stays, not one who flees.
+(qualityAnticorrelation FleeingFromPolice ArrestedByPolice)
+
+;; WB343: what is fragile is a body, not a substance, as the documentation of
+;; BreakabilityAttribute says.
+(=>
+  (attribute ?X Fragile)
+  (instance ?X CorpuscularObject))
+
+;; WB344: the water in a vehicle whose engine ran more recently is warmer.
+(qualityCorrelation EngineRunRecency WaterWarmthInside)
+
+;; WB345: a thing melts right away because it is soft, or because what it is
+;; on is hot; what is hot is the source of the heat, not what melts.
+(=>
+  (and
+    (instance ?M Melting)
+    (patient ?M ?P)
+    (reasonAttribute ?M ?X Pliable))
+  (equal ?X ?P))
+
+(=>
+  (and
+    (instance ?M Melting)
+    (patient ?M ?P)
+    (reasonAttribute ?M ?X HotTemperature))
+  (not
+    (equal ?X ?P)))
+
+;; WB346: one gives away a garment that is uncomfortable to wear.
+(qualityCorrelation GarmentDiscomfort PartingWithGarment)
+
+;; WB347: a walker goes around a deep hole and steps over a shallow one.
+(qualityCorrelation HoleDepth AvoidedByWalker)
+
+;; WB348: one who has someone to dance with stays for the slow dance.
+(qualityCorrelation DateSecured SlowDanceParticipation)
+
+;; WB349: the younger one's students, the more one reads aloud to them.
+(qualityAnticorrelation StudentAge ReadingAloud)

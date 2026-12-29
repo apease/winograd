@@ -1104,6 +1104,53 @@ HEATPAD = ["(instance Speaker1 Human)", "(instance Doctor1 Human)",
            ";; 'The doctor suggested alternating between ice and a heating pad when I",
            ";; strained a muscle'."]
 
+WHEELS = ["(instance Michael Man)", "(instance Leslie Woman)",
+          "(instance Truck1 Truck)", "(possesses Michael Truck1)",
+          ";; 'Michael just bought brand new wheels for his truck unlike Leslie'.",
+          "(greaterThanByQuality Michael Leslie NewWheelsBought)"]
+
+HEMP = ["(instance Jessica Woman)", "(instance Sarah Woman)",
+        "(instance Police1 PoliceOrganization)",
+        ";; 'Jessica was arrested for growing hemp by the police but not Sarah'.",
+        "(greaterThanByQuality Jessica Sarah ArrestedByPolice)"]
+
+BONE = ["(instance Patient1 Human)", "(instance Bone1 Bone)", "(part Bone1 Patient1)",
+        "(attribute Bone1 Broken)", "(instance Calcium1 Calcium)",
+        ";; 'The patient took calcium to fix his broken bone'.",
+        "(instance Take1 Ingesting)", "(agent Take1 Patient1)", "(patient Take1 Calcium1)"]
+
+ENGINES = ["(instance Car1 Automobile)", "(instance Truck1 Truck)"]
+
+BUTTER = ["(instance Chef1 Human)", "(attribute Chef1 Chef)", "(instance Butter1 Butter)",
+          "(instance Pan1 PotOrPan)", "(instance Stove1 Stove)", "(orientation Pan1 Stove1 On)",
+          ";; 'The chef added butter to the pan on the stove'.",
+          "(instance Put1 Putting)", "(agent Put1 Chef1)", "(patient Put1 Butter1)",
+          "(destination Put1 Pan1)",
+          ";; 'and it began to melt right away'.",
+          "(instance Melt1 Melting)", "(patient Melt1 Butter1)"]
+
+BATHROBE = ["(instance Samantha Woman)", "(instance Betty Woman)", "(instance Robe1 Clothing)",
+            ";; 'Samantha gifted her new bathrobe to Betty'.",
+            "(instance Give1 Giving)", "(agent Give1 Samantha)", "(patient Give1 Robe1)",
+            "(destination Give1 Betty)",
+            "(greaterThanByQuality Samantha Betty PartingWithGarment)"]
+
+HOLEPIT = ["(instance Woman1 Woman)", "(instance Hole1 HoleRegion)", "(instance Pit1 HoleRegion)",
+           ";; 'The woman avoided the hole but easily stepped over the pit'.",
+           "(greaterThanByQuality Hole1 Pit1 AvoidedByWalker)"]
+
+DANCEFLOOR = ["(instance Natalie Woman)", "(attribute Natalie Girl)",
+              "(instance Maria Woman)", "(attribute Maria Girl)",
+              ";; 'Natalie stayed on the floor for the slow dance while Maria got food",
+              ";; during it'.",
+              "(greaterThanByQuality Natalie Maria SlowDanceParticipation)"]
+
+TEACHING = ["(instance Patricia Woman)", "(attribute Patricia Teacher)",
+            "(instance Christine Woman)", "(attribute Christine Teacher)",
+            ";; 'Patricia teaches Kindergarten students, Christine teaches High School",
+            ";; students'.",
+            "(greaterThanByQuality Christine Patricia StudentAge)"]
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
 
@@ -2572,4 +2619,83 @@ PROBLEMS = [
     P(380, "pad_too_warm", "It1", ["Ice1", "Pad1"],
       HEATPAD + [";; 'he warned me to not let the pad get too warm': the warmer of the two.",
                  "(greaterThanByQuality It1 Other1 Warmth)"], ["WB340"], other=True),
+    P(381, "michael_old_wheels", "Their1", ["Michael", "Leslie"],
+      WHEELS + [";; 'because their wheels were old and used'.",
+                "(greaterThanByQuality Their1 Other1 WheelOldness)"], ["WB160", "WB341"],
+      other=True),
+    P(382, "leslie_new_wheels", "Their1", ["Michael", "Leslie"],
+      WHEELS + [";; 'because their wheels were new and perfect'.",
+                "(greaterThanByQuality Other1 Their1 WheelOldness)"], ["WB160", "WB341"],
+      other=True),
+    P(383, "jessica_stayed", "She1", ["Jessica", "Sarah"],
+      HEMP + [";; 'because she stayed during the field raid': the other fled more.",
+              "(greaterThanByQuality Other1 She1 FleeingFromPolice)"], ["WB160", "WB342"],
+      other=True),
+    P(384, "sarah_fled", "She1", ["Jessica", "Sarah"],
+      HEMP + [";; 'because she fled during the field raid'.",
+              "(greaterThanByQuality She1 Other1 FleeingFromPolice)"], ["WB160", "WB342"],
+      other=True),
+    P(385, "bone_too_weak", "It1", ["Bone1", "Calcium1"],
+      BONE + [";; 'but the bone was too weak': too breakable.",
+              "(attribute It1 Fragile)"], ["WB343"]),
+    P(386, "calcium_too_strong", "It1", ["Bone1", "Calcium1"],
+      BONE + [";; 'but the calcium was too strong'.",
+              "(attribute It1 Potent)"], []),
+    P(387, "truck_engine_ran", "It1", ["Truck1", "Car1"],
+      ENGINES + [";; 'The water in the car was cooler than the water in the truck'.",
+                 "(greaterThanByQuality Truck1 Car1 WaterWarmthInside)",
+                 ";; 'because the engine in the truck had run more recently'.",
+                 "(greaterThanByQuality It1 Other1 EngineRunRecency)"], ["WB160", "WB344"],
+      other=True),
+    P(388, "car_engine_ran", "It1", ["Truck1", "Car1"],
+      ENGINES + [";; 'The water in the car was hotter than the water in the truck'.",
+                 "(greaterThanByQuality Car1 Truck1 WaterWarmthInside)",
+                 ";; 'because the engine in the car had run more recently'.",
+                 "(greaterThanByQuality It1 Other1 EngineRunRecency)"], ["WB160", "WB344"],
+      other=True),
+    P(391, "pan_was_hot", "It1", ["Pan1", "Butter1"],
+      BUTTER + [";; 'because the pan was hot'.",
+                "(reasonAttribute Melt1 It1 HotTemperature)"], ["WB345"]),
+    P(392, "butter_was_soft", "It1", ["Pan1", "Butter1"],
+      BUTTER + [";; 'because the butter was soft'.",
+                "(reasonAttribute Melt1 It1 Pliable)"], ["WB345"]),
+    P(393, "itchy_for_samantha", "Her1", ["Samantha", "Betty"],
+      BATHROBE + [";; 'because it felt very itchy for her when she tried it on'.",
+                  "(greaterThanByQuality Her1 Other1 GarmentDiscomfort)"], ["WB160", "WB346"],
+      other=True),
+    P(394, "comfortable_for_betty", "Her1", ["Samantha", "Betty"],
+      BATHROBE + [";; 'because it felt very comfortable for her when she tried it on'.",
+                  "(greaterThanByQuality Other1 Her1 GarmentDiscomfort)"], ["WB160", "WB346"],
+      other=True),
+    P(395, "hole_very_deep", "It1", ["Hole1", "Pit1"],
+      HOLEPIT + [";; 'because the hole was very deep'.",
+                 "(greaterThanByQuality It1 Other1 HoleDepth)"], ["WB160", "WB347"],
+      other=True),
+    P(396, "pit_very_shallow", "It1", ["Hole1", "Pit1"],
+      HOLEPIT + [";; 'because the pit was very shallow'.",
+                 "(greaterThanByQuality Other1 It1 HoleDepth)"], ["WB160", "WB347"],
+      other=True),
+    P(397, "natalie_had_partner", "She1", ["Natalie", "Maria"],
+      DANCEFLOOR + [";; 'because she currently had a significant other'.",
+                    "(greaterThanByQuality She1 Other1 DateSecured)"], ["WB160", "WB348"],
+      other=True),
+    P(398, "maria_broke_up", "She1", ["Natalie", "Maria"],
+      DANCEFLOOR + [";; 'because she had broken up with her significant other'.",
+                    "(greaterThanByQuality Other1 She1 DateSecured)"], ["WB160", "WB348"],
+      other=True),
+    P(399, "patricia_reads_aloud", "She1", ["Patricia", "Christine"],
+      TEACHING + [";; 'therefore she reads aloud a lot'.",
+                  "(greaterThanByQuality She1 Other1 ReadingAloud)"], ["WB160", "WB349"],
+      other=True),
+    P(400, "christine_reads_less", "She1", ["Patricia", "Christine"],
+      TEACHING + [";; 'therefore she doesn't read aloud a lot'.",
+                  "(greaterThanByQuality Other1 She1 ReadingAloud)"], ["WB160", "WB349"],
+      other=True),
 ]
+
+# Problems left out of the tests: their answers ascribe emotions or character
+# traits to animals, which is anthropomorphization.
+EXCLUDED = {
+    389: "ascribes hatred and love to a dog",
+    390: "ascribes love and hatred to a dog",
+}

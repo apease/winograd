@@ -1465,6 +1465,53 @@ the size of the background, and Vampire still proves WG227.
   class `HeatingPad`, and 16 comparative qualities, each with axioms covering
   its documentation.
 
+**Batch 20 (WG381-WG400, pairs 191-200).**  WG389/390 ("The dog hated Kevin
+but loved Derrick, so _ started bringing the dog treats to change its mind")
+are excluded: their answers turn on a dog's love and hatred, which is
+anthropomorphization.  They are listed in `EXCLUDED` in
+`scripts/winogrande_data.py` and get no test or control, so 18 sentences are
+tested.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 1/18 (WG386) | 1/18 |
+| with WB341-WB349 | 18/18 | 18/18 |
+
+SUPr proves 1/18 (WG392).  No control is proved, and every Vampire and E
+proof uses its conjecture.  WG386 ("The patient took calcium to fix his
+broken bone but the _ was too strong") needs no background rule: `Potent`
+applies only to a substance, and SUMO makes `CorpuscularObject` and
+`Substance` disjoint.
+
+All 661 earlier tests were rerun with the new background, along with the 42
+earlier controls that use WB204, a reused quality, or a term the new rules
+mention.  None of them is proved.  Vampire proves every test but the known
+WSC027/028, WSC107 and WSC186.  On E, every timeout is a known one or one that
+timed out under load in an earlier batch, except four that prove alone on both
+backgrounds (WG079, WSC006, WSC069, WSC126) and WSC252.  WSC252 ("Dan had to
+stop Bill from toying with the injured bird.  He is very cruel") slows the way
+WG227 did in batch 19: alone at 180 s it proves in 85 s on the old background
+and times out on the new one.  It uses only WB146; the new rules leave it at
+50 s, and the new terms cause the timeout.  Vampire still proves it.
+
+* WB160 carries 14 of the 18 (WG381-384, 387, 388, 393-400), with
+  correlation facts WB341 and WB344-WB349 and WB342's anticorrelation of
+  fleeing and being arrested: old wheels go with buying new ones, a recently
+  run engine with warm water, an uncomfortable garment with giving it away,
+  a deep hole with going around it, having a date with staying for the slow
+  dance, and the age of one's students against reading aloud.
+* The specific rules: what is fragile is a body, not a substance (WB343, as
+  SUMO's documentation of `BreakabilityAttribute` says), and a thing melts
+  right away because it is soft, or because what is hot heats it (WB345, with
+  SUMO's `HotTemperature` and the local `Pliable`).  A first form of WB343,
+  quantified over every `BreakabilityAttribute`, left WG385 unproved on all
+  three provers; stated for `Fragile` alone, it proves in 6-8 s.
+* Reused: `ArrestedByPolice` (WG383/384), `DateSecured` (WG397/398),
+  `Broken`, and SUMO's `Fragile`, `PotOrPan`, `HoleRegion`, `Calcium` and
+  `Bone`.
+* New terms: the attribute `Potent` and 12 comparative qualities, each with
+  axioms covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
