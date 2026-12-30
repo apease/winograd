@@ -12280,3 +12280,223 @@ thing is kept outdoors.")
   (and
     (instance ?A Object)
     (instance ?B Object)))
+
+;; ---------------------------------------- WinoGrande batch 24: WG461-WG480
+
+(subclass Corsage WearableItem)
+(documentation Corsage EnglishWrittenLanguage "A small bunch of &%Flowers worn
+on the wrist or pinned to a dress.")
+(termFormat EnglishWrittenLanguage Corsage "corsage")
+
+(=>
+  (instance ?C Corsage)
+  (exists (?F)
+    (and
+      (instance ?F Flower)
+      (part ?F ?C))))
+
+(subclass Teacup DrinkingCup)
+(documentation Teacup EnglishWrittenLanguage "A small &%DrinkingCup with a
+&%Handle, from which tea is drunk.")
+(termFormat EnglishWrittenLanguage Teacup "teacup")
+
+(=>
+  (instance ?T Teacup)
+  (exists (?H)
+    (and
+      (instance ?H Handle)
+      (part ?H ?T))))
+
+(subclass Examination EducationalProcess)
+(documentation Examination EnglishWrittenLanguage "An &%EducationalProcess in
+which what someone has learned is tested, as by questions to answer.")
+(termFormat EnglishWrittenLanguage Examination "examination")
+
+(=>
+  (instance ?E Examination)
+  (exists (?S)
+    (and
+      (instance ?S CognitiveAgent)
+      (patient ?E ?S))))
+
+(instance Overlong TimeAttribute)
+(documentation Overlong EnglishWrittenLanguage "Of a &%Process, or of a topic
+discussed: going on longer than usual or than planned.")
+(termFormat EnglishWrittenLanguage Overlong "overlong")
+(contraryAttribute Overlong Brief)
+
+(=>
+  (manner ?PROC Overlong)
+  (exists (?OTHER ?CLASS ?D1 ?D2)
+    (and
+      (immediateInstance ?PROC ?CLASS)
+      (instance ?OTHER ?CLASS)
+      (duration
+        (WhenFn ?PROC) ?D1)
+      (duration
+        (WhenFn ?OTHER) ?D2)
+      (greaterThan ?D1 ?D2))))
+
+(instance SoilDryness ComparativeQuality)
+(documentation SoilDryness EnglishWrittenLanguage "How dry the soil a plant
+grows in is.")
+(termFormat EnglishWrittenLanguage SoilDryness "soil dryness")
+(relatedInternalConcept SoilDryness Soil)
+
+(=>
+  (greaterThanByQuality ?A ?B SoilDryness)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance WateringReceived ComparativeQuality)
+(documentation WateringReceived EnglishWrittenLanguage "How much a plant or
+other thing is watered.")
+(termFormat EnglishWrittenLanguage WateringReceived "watering received")
+(relatedInternalConcept WateringReceived Wetting)
+
+(=>
+  (greaterThanByQuality ?A ?B WateringReceived)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance DesireForChildren ComparativeQuality)
+(documentation DesireForChildren EnglishWrittenLanguage "How much one wants to
+have children.")
+(termFormat EnglishWrittenLanguage DesireForChildren "desire for children")
+(relatedInternalConcept DesireForChildren Birth)
+
+(=>
+  (greaterThanByQuality ?A ?B DesireForChildren)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CoParentSought ComparativeQuality)
+(documentation CoParentSought EnglishWrittenLanguage "How far one looks for
+someone to have children with.")
+(termFormat EnglishWrittenLanguage CoParentSought "co-parent sought")
+(relatedInternalConcept CoParentSought Searching)
+
+(=>
+  (greaterThanByQuality ?A ?B CoParentSought)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ChildFreePartnerSought ComparativeQuality)
+(documentation ChildFreePartnerSought EnglishWrittenLanguage "How far one looks
+for someone to stay free of children with.")
+(termFormat EnglishWrittenLanguage ChildFreePartnerSought "child-free partner sought")
+(relatedInternalConcept ChildFreePartnerSought Searching)
+
+(=>
+  (greaterThanByQuality ?A ?B ChildFreePartnerSought)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance NeedForDrugApproval ComparativeQuality)
+(documentation NeedForDrugApproval EnglishWrittenLanguage "How far a thing needs
+approval from a regulator as a drug before it is sold.")
+(termFormat EnglishWrittenLanguage NeedForDrugApproval "need for drug approval")
+(relatedInternalConcept NeedForDrugApproval ExpressingApproval)
+
+(=>
+  (greaterThanByQuality ?A ?B NeedForDrugApproval)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance CapacityForDrugs ComparativeQuality)
+(documentation CapacityForDrugs EnglishWrittenLanguage "How far a thing can hold
+drugs.")
+(termFormat EnglishWrittenLanguage CapacityForDrugs "capacity for drugs")
+(relatedInternalConcept CapacityForDrugs capacity)
+
+(=>
+  (greaterThanByQuality ?A ?B CapacityForDrugs)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance TimeUntilStart ComparativeQuality)
+(documentation TimeUntilStart EnglishWrittenLanguage "How far in the future a
+thing begins.")
+(termFormat EnglishWrittenLanguage TimeUntilStart "time until start")
+(relatedInternalConcept TimeUntilStart BeginFn)
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B TimeUntilStart)
+    (instance ?A Process)
+    (instance ?B Process))
+  (before
+    (BeginFn
+      (WhenFn ?B))
+    (BeginFn
+      (WhenFn ?A))))
+
+(instance TemporalLength ComparativeQuality)
+(documentation TemporalLength EnglishWrittenLanguage "How long a thing lasts.")
+(termFormat EnglishWrittenLanguage TemporalLength "temporal length")
+(relatedInternalConcept TemporalLength duration)
+
+(=>
+  (and
+    (greaterThanByQuality ?A ?B TemporalLength)
+    (instance ?A Process)
+    (instance ?B Process))
+  (not
+    (during
+      (WhenFn ?A)
+      (WhenFn ?B))))
+
+(instance BreathFreshness ComparativeQuality)
+(documentation BreathFreshness EnglishWrittenLanguage "How fresh one's breath
+is.")
+(termFormat EnglishWrittenLanguage BreathFreshness "breath freshness")
+(relatedInternalConcept BreathFreshness Breathing)
+
+(=>
+  (greaterThanByQuality ?A ?B BreathFreshness)
+  (and
+    (instance ?A Animal)
+    (instance ?B Animal)))
+
+(instance GumRequesting ComparativeQuality)
+(documentation GumRequesting EnglishWrittenLanguage "How far one asks another
+for chewing gum.")
+(termFormat EnglishWrittenLanguage GumRequesting "gum requesting")
+(relatedInternalConcept GumRequesting ChewingGum)
+
+(=>
+  (greaterThanByQuality ?A ?B GumRequesting)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DesireForCredit ComparativeQuality)
+(documentation DesireForCredit EnglishWrittenLanguage "How much one wants the
+credit for a deed.")
+(termFormat EnglishWrittenLanguage DesireForCredit "desire for credit")
+(relatedInternalConcept DesireForCredit desires)
+
+(=>
+  (greaterThanByQuality ?A ?B DesireForCredit)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CreditReceived ComparativeQuality)
+(documentation CreditReceived EnglishWrittenLanguage "How much credit one gets
+for a deed.")
+(termFormat EnglishWrittenLanguage CreditReceived "credit received")
+(relatedInternalConcept CreditReceived ExpressingApproval)
+
+(=>
+  (greaterThanByQuality ?A ?B CreditReceived)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))

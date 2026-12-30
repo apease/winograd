@@ -1652,6 +1652,61 @@ on the new (87 s and 98 s), so the timeouts come from load, not the new rules.
 * New terms: 18 comparative qualities, each with axioms covering its
   documentation.
 
+**Batch 24 (WG461-WG480, pairs 231-240).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 4/20 (WG461/462, WG471/472) | 4/20 |
+| with WB378-WB385 | 20/20 | 20/20 |
+
+SUPr proves 0/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.  Every test proves in under 5 s on Vampire, and on E all but
+WG465 (13 s) do.
+
+All 739 earlier tests were rerun with the new background, along with the 48
+earlier controls that use WB204 or a term the new rules mention.  None of the
+controls is proved.  Vampire proves every test but the known WSC027/028,
+WSC107 and WSC186.  On E, every timeout is a known one or one that timed out
+under load in an earlier batch, except WSC029, WSC233 and WSC260.  Alone at
+180 s all three prove on both backgrounds, in about the same time (31, 150
+and 66 s on the old one; 36, 133 and 80 s on the new), so the timeouts come
+from load, not the new rules.
+
+* WB160 carries 12 of the 20 (WG463-466, 469, 470, 473-478), with the
+  correlation facts WB378, WB381 and WB384 and the anticorrelations of WB378
+  and WB383: one who wants children looks for someone else to have them with
+  and one who does not looks for someone to stay free with, the drier a
+  plant's soil the more it is watered, the fresher one's breath the less one
+  asks for gum, and one who wants the credit for a deed gets it.
+* The specific rules: of the substance and the container a product is made
+  of, the substance is what needs approval as a drug and the container what
+  holds the drugs (WB379); a failed building of a room inside a house fails
+  because of what is built when something is too large and because of where
+  it is built when something is too small (WB380, the counterpart of WB03-WB05
+  for `Constructing`); a plan made for an exam runs until it, so the exam
+  begins later and the plan lasts longer (WB382); and of a meeting and its
+  topic, the boring one and the one that runs long are different (WB385).
+* WG461/462 (the wrist too big for the corsage, the corsage too small) and
+  WG471/472 (the teacup too big for the bowl, the bowl too small) reuse
+  WB03-WB05, so they prove on the baseline too.  Fitting a corsage around a
+  wrist puts the wrist through its band, so the wrist is the patient.  The
+  teacup is the `instrument` of the pouring, and SUMO makes `instrument` a
+  subrelation of `patient`, so the teacup cannot be the destination.
+* Odd sentences: WG479/480 ("the budget was boring and the meeting was ran
+  long", "the meeting was boring and the topic of the budget ran long") turn
+  only on which of the two the other clause names.  They are formalized as
+  their answers read: one of the two is boring because, or so that, the other
+  runs long.
+* Reused: the local `Boring`, `Brief`, `ChewingGum`, `Large` and `Small`, and
+  SUMO's `Wrist`, `DrugStore`, `Product`, `CompoundSubstance`, `Container`,
+  `House`, `Room`, `Constructing`, `FloweringPlant`, `Wetting`, `Flour`,
+  `Bowl`, `Plan`, `Planning`, `Requesting` and `Meeting`.  `Cactus` is defined
+  only in Geography.kif, which is not loaded, and SUMO has no rose, so both
+  plants are a `FloweringPlant`.  The budget is a `Plan`.
+* New terms: the classes `Corsage`, `Teacup` and `Examination`, the
+  `TimeAttribute` `Overlong`, and 13 comparative qualities, each with axioms
+  covering its documentation.
+
 ## Next steps
 
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).

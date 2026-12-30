@@ -1320,6 +1320,62 @@ DIRT = ["(instance Car1 Automobile)", "(instance Bike1 Bicycle)",
         ";; 'There was more dirt on the car than the bike'.",
         "(greaterThanByQuality Bike1 Car1 Cleanliness)"]
 
+CORSAGE = ["(instance James Man)", "(instance Wrist1 Wrist)", "(part Wrist1 James)",
+           "(instance Corsage1 Corsage)",
+           ";; 'James wanted to wear the corsage but it wouldn't fit around his wrist':",
+           ";; fitting a corsage around a wrist puts the wrist through its band.",
+           "(instance Put1 Putting)", "(agent Put1 James)", "(patient Put1 Wrist1)",
+           "(destination Put1 Corsage1)", "(manner Put1 ProcessFailure)"]
+
+CHILDREN = ["(instance Rachel Woman)", "(instance Megan Woman)",
+            ";; 'Rachel wanted children, but Megan had no interest'.",
+            "(greaterThanByQuality Rachel Megan DesireForChildren)"]
+
+PHARMACY = ["(instance Store1 DrugStore)", "(instance Product1 Product)",
+            ";; 'The pharmacy offered a product that could cure any disease, made of a",
+            ";; new chemical and container'.",
+            "(instance Chemical1 CompoundSubstance)", "(part Chemical1 Product1)",
+            "(instance Container1 Container)", "(part Container1 Product1)"]
+
+ROOM = ["(instance Architect1 Human)", "(instance House1 House)", "(instance Room1 Room)",
+        ";; 'The architect tried to build the room inside the house but' failed.",
+        "(instance Build1 Constructing)", "(agent Build1 Architect1)",
+        "(result Build1 Room1)", "(located Build1 House1)", "(manner Build1 ProcessFailure)"]
+
+WATERING = ["(instance Woman1 Woman)",
+            "(instance Rose1 FloweringPlant)", "(instance Cactus1 FloweringPlant)",
+            ";; Rose1 is the rose and Cactus1 the cactus.",
+            ";; 'She watered the rose but not the cactus'.",
+            "(instance Water1 Wetting)", "(agent Water1 Woman1)", "(patient Water1 Rose1)",
+            "(greaterThanByQuality Rose1 Cactus1 WateringReceived)"]
+
+FLOUR = ["(instance Cook1 Human)", "(instance Flour1 Flour)",
+         "(instance Teacup1 Teacup)", "(instance Bowl1 Bowl)",
+         ";; 'The flour spills out when we ... pour three teacups of flour into our",
+         ";; bowl'.",
+         "(instance Put1 Putting)", "(agent Put1 Cook1)", "(patient Put1 Flour1)",
+         "(instrument Put1 Teacup1)", "(destination Put1 Bowl1)",
+         "(manner Put1 ProcessFailure)"]
+
+EXAM = ["(instance Sally Woman)", "(instance Exam1 Examination)",
+        "(instance Schedule1 Plan)",
+        ";; 'Sally knew the exam would be hard so she developed a study schedule'.",
+        "(instance Plan1 Planning)", "(agent Plan1 Sally)", "(result Plan1 Schedule1)",
+        "(refers Schedule1 Exam1)"]
+
+GUM = ["(instance Jeffrey Man)", "(instance Craig Man)", "(instance Gum1 ChewingGum)",
+       ";; 'Jeffrey thought Craig probably had gum and asked for a piece'.",
+       "(instance Ask1 Requesting)", "(agent Ask1 Jeffrey)", "(destination Ask1 Craig)",
+       "(greaterThanByQuality Jeffrey Craig GumRequesting)"]
+
+DEEDS = ["(instance Natalie Woman)", "(instance Samantha Woman)",
+         ";; 'Natalie committed a bunch of good deeds in Samantha's name'.",
+         "(greaterThanByQuality Samantha Natalie CreditReceived)"]
+
+MEETING = ["(instance Meeting1 Meeting)", "(instance Budget1 Plan)",
+           ";; 'They discussed the company's budget at the business meeting'.",
+           "(refers Meeting1 Budget1)"]
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
 
@@ -3110,6 +3166,80 @@ PROBLEMS = [
       DIRT + [";; 'because the car was kept outside'.",
              "(greaterThanByQuality It1 Other1 TimeKeptOutside)"], ["WB160", "WB377"],
       other=True),
+    P(461, "wrist_too_big", "It1", ["Wrist1", "Corsage1"],
+      CORSAGE + [";; 'because the wrist was too big'.", "(reasonAttribute Put1 It1 Large)"],
+      ["WB03", "WB05"]),
+    P(462, "corsage_too_small", "It1", ["Wrist1", "Corsage1"],
+      CORSAGE + [";; 'because his corsage was too small'.", "(reasonAttribute Put1 It1 Small)"],
+      ["WB04", "WB05"]),
+    P(463, "rachel_babies", "She1", ["Rachel", "Megan"],
+      CHILDREN + [";; 'so she looked for someone else to have babies with'.",
+                 "(greaterThanByQuality She1 Other1 CoParentSought)"], ["WB160", "WB378"],
+      other=True),
+    P(464, "megan_freedom", "She1", ["Rachel", "Megan"],
+      CHILDREN + [";; 'so she looked for someone else to have freedom with'.",
+                 "(greaterThanByQuality She1 Other1 ChildFreePartnerSought)"], ["WB160", "WB378"],
+      other=True),
+    P(465, "chemical_not_approved", "It1", ["Chemical1", "Container1"],
+      PHARMACY + [";; 'but the chemical was not FDA approved': only what needs approval as",
+                 ";; a drug can lack it.",
+                 "(greaterThanByQuality It1 Other1 NeedForDrugApproval)"], ["WB160", "WB379"],
+      other=True),
+    P(466, "container_held_few", "It1", ["Chemical1", "Container1"],
+      PHARMACY + [";; 'but the container could hold few drugs': only what holds drugs can",
+                 ";; hold few.",
+                 "(greaterThanByQuality It1 Other1 CapacityForDrugs)"], ["WB160", "WB379"],
+      other=True),
+    P(467, "house_too_small", "It1", ["House1", "Room1"],
+      ROOM + [";; 'but the house was too small'.", "(reasonAttribute Build1 It1 Small)"],
+      ["WB380"]),
+    P(468, "room_too_large", "It1", ["House1", "Room1"],
+      ROOM + [";; 'but the room was too large'.", "(reasonAttribute Build1 It1 Large)"],
+      ["WB380"]),
+    P(469, "rose_soil_dry", "It1", ["Rose1", "Cactus1"],
+      WATERING + [";; 'because the soil of the rose was already dry'.",
+                 "(greaterThanByQuality It1 Other1 SoilDryness)"], ["WB160", "WB381"],
+      other=True),
+    P(470, "cactus_soil_wet", "It1", ["Rose1", "Cactus1"],
+      WATERING + [";; 'because the soil of the cactus was already wet'.",
+                 "(greaterThanByQuality Other1 It1 SoilDryness)"], ["WB160", "WB381"],
+      other=True),
+    P(471, "teacup_too_big", "It1", ["Teacup1", "Bowl1"],
+      FLOUR + [";; 'The teacup is too big'.", "(reasonAttribute Put1 It1 Large)"],
+      ["WB03", "WB05"]),
+    P(472, "bowl_too_small", "It1", ["Teacup1", "Bowl1"],
+      FLOUR + [";; 'The bowl is too small'.", "(reasonAttribute Put1 It1 Small)"],
+      ["WB04", "WB05"]),
+    P(473, "exam_weeks_away", "It1", ["Exam1", "Schedule1"],
+      EXAM + [";; 'The exam was 4 weeks away': it begins later than the other.",
+             "(greaterThanByQuality It1 Other1 TimeUntilStart)"], ["WB160", "WB382"],
+      other=True),
+    P(474, "schedule_weeks_long", "It1", ["Exam1", "Schedule1"],
+      EXAM + [";; 'The schedule was 4 weeks long': it lasts longer than the other.",
+             "(greaterThanByQuality It1 Other1 TemporalLength)"], ["WB160", "WB382"],
+      other=True),
+    P(475, "jeffrey_bad_breath", "He1", ["Jeffrey", "Craig"],
+      GUM + [";; 'because he had bad breath'.",
+            "(greaterThanByQuality Other1 He1 BreathFreshness)"], ["WB160", "WB383"],
+      other=True),
+    P(476, "craig_fresh_breath", "He1", ["Jeffrey", "Craig"],
+      GUM + [";; 'because he had fresh breath'.",
+            "(greaterThanByQuality He1 Other1 BreathFreshness)"], ["WB160", "WB383"],
+      other=True),
+    P(477, "natalie_no_credit", "She1", ["Natalie", "Samantha"],
+      DEEDS + [";; 'because she didn\'t want the credit'.",
+              "(greaterThanByQuality Other1 She1 DesireForCredit)"], ["WB160", "WB384"],
+      other=True),
+    P(478, "samantha_all_credit", "She1", ["Natalie", "Samantha"],
+      DEEDS + [";; 'because she wanted all the credit'.",
+              "(greaterThanByQuality She1 Other1 DesireForCredit)"], ["WB160", "WB384"],
+      other=True),
+    P(479, "budget_boring", "It1", ["Budget1", "Meeting1"],
+      MEETING + [";; 'but the budget was boring and the meeting was ran long'.",
+                "(property It1 Boring)", "(property Meeting1 Overlong)"], ["WB385"]),
+    P(480, "meeting_boring", "It1", ["Budget1", "Meeting1"],
+      MEETING + [";; 'but the meeting was boring and the topic of the budget ran long'.",
+                "(property It1 Boring)", "(property Budget1 Overlong)"], ["WB385"]),
 ]
 
 # Problems left out of the tests: their answers ascribe emotions or character

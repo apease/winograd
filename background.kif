@@ -4231,3 +4231,86 @@
 
 ;; WB377: the longer a thing is kept outside, the less clean it is.
 (qualityAnticorrelation TimeKeptOutside Cleanliness)
+
+;; WB378: one who wants children looks for someone else to have them with, and
+;; one who does not looks for someone else to stay free with.
+(qualityCorrelation DesireForChildren CoParentSought)
+
+(qualityAnticorrelation DesireForChildren ChildFreePartnerSought)
+
+;; WB379: of the substance and the container a product is made of, the
+;; substance is what needs approval as a drug and the container is what holds
+;; the drugs.
+(=>
+  (and
+    (instance ?P Product)
+    (instance ?S CompoundSubstance)
+    (part ?S ?P)
+    (instance ?C Container)
+    (part ?C ?P))
+  (and
+    (greaterThanByQuality ?S ?C NeedForDrugApproval)
+    (greaterThanByQuality ?C ?S CapacityForDrugs)))
+
+;; WB380: building something inside something else that fails because
+;; something is too large fails because of what is built, and because
+;; something is too small, because of where it is built; what is built is not
+;; where it is built.
+(=>
+  (and
+    (instance ?C Constructing)
+    (manner ?C ProcessFailure)
+    (reasonAttribute ?C ?X Large))
+  (result ?C ?X))
+
+(=>
+  (and
+    (instance ?C Constructing)
+    (manner ?C ProcessFailure)
+    (reasonAttribute ?C ?X Small))
+  (located ?C ?X))
+
+(=>
+  (and
+    (instance ?C Constructing)
+    (result ?C ?R))
+  (not
+    (located ?C ?R)))
+
+;; WB381: the drier the soil a plant grows in, the more it is watered.
+(qualityCorrelation SoilDryness WateringReceived)
+
+;; WB382: a plan made for an exam runs until the exam, so the exam begins later
+;; and the plan lasts longer.
+(=>
+  (and
+    (instance ?E Examination)
+    (instance ?S Plan)
+    (refers ?S ?E))
+  (and
+    (greaterThanByQuality ?E ?S TimeUntilStart)
+    (greaterThanByQuality ?S ?E TemporalLength)))
+
+;; WB383: the fresher one's breath, the less one asks for gum.
+(qualityAnticorrelation BreathFreshness GumRequesting)
+
+;; WB384: one who wants the credit for a deed is the one who gets it.
+(qualityCorrelation DesireForCredit CreditReceived)
+
+;; WB385: of a meeting and the topic discussed at it, a boring one makes the
+;; other run long, or is made boring by the other running long, so the one
+;; that is boring and the one that runs long are different.
+(=>
+  (and
+    (instance ?M Meeting)
+    (refers ?M ?T)
+    (property ?X Boring)
+    (property ?Y Overlong)
+    (or
+      (equal ?X ?M)
+      (equal ?X ?T))
+    (or
+      (equal ?Y ?M)
+      (equal ?Y ?T)))
+  (not
+    (equal ?X ?Y)))

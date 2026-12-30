@@ -16158,6 +16158,680 @@ There was more dirt on the car than the bike because the _ was kept outside.
 
 Uses WB160, WB377.
 
+## WG461 wrist_too_big
+
+James wanted to wear the corsage but it wouldn't fit around his wrist because the _ was too big.
+
+**Pronoun:** "_" -- (A) wrist, (B) corsage.  **Answer:** (A) wrist
+
+```
+(instance James Man)
+(instance Wrist1 Wrist)
+(part Wrist1 James)
+(instance Corsage1 Corsage)
+;; 'James wanted to wear the corsage but it wouldn't fit around his wrist':
+;; fitting a corsage around a wrist puts the wrist through its band.
+(instance Put1 Putting)
+(agent Put1 James)
+(patient Put1 Wrist1)
+(destination Put1 Corsage1)
+(manner Put1 ProcessFailure)
+;; 'because the wrist was too big'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wrist1)
+  (equal It1 Corsage1))
+(not
+  (equal Wrist1 Corsage1))
+
+(query (equal It1 Wrist1))
+```
+
+Uses WB03, WB05.
+
+## WG462 corsage_too_small
+
+James wanted to wear the corsage but it wouldn't fit around his wrist because his _ was too small.
+
+**Pronoun:** "_" -- (A) wrist, (B) corsage.  **Answer:** (B) corsage
+
+```
+(instance James Man)
+(instance Wrist1 Wrist)
+(part Wrist1 James)
+(instance Corsage1 Corsage)
+;; 'James wanted to wear the corsage but it wouldn't fit around his wrist':
+;; fitting a corsage around a wrist puts the wrist through its band.
+(instance Put1 Putting)
+(agent Put1 James)
+(patient Put1 Wrist1)
+(destination Put1 Corsage1)
+(manner Put1 ProcessFailure)
+;; 'because his corsage was too small'.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Wrist1)
+  (equal It1 Corsage1))
+(not
+  (equal Wrist1 Corsage1))
+
+(query (equal It1 Corsage1))
+```
+
+Uses WB04, WB05.
+
+## WG463 rachel_babies
+
+Rachel wanted children, but Megan had no interest, so _ looked for someone else to have babies with.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Megan.  **Answer:** (A) Rachel
+
+```
+(instance Rachel Woman)
+(instance Megan Woman)
+;; 'Rachel wanted children, but Megan had no interest'.
+(greaterThanByQuality Rachel Megan DesireForChildren)
+;; 'so she looked for someone else to have babies with'.
+(greaterThanByQuality She1 Other1 CoParentSought)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Megan))
+(not
+  (equal Rachel Megan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Megan))
+  (and
+    (equal She1 Megan)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Rachel))
+```
+
+Uses WB160, WB378.
+
+## WG464 megan_freedom
+
+Rachel wanted children, but Megan had no interest, so _ looked for someone else to have freedom with.
+
+**Pronoun:** "_" -- (A) Rachel, (B) Megan.  **Answer:** (B) Megan
+
+```
+(instance Rachel Woman)
+(instance Megan Woman)
+;; 'Rachel wanted children, but Megan had no interest'.
+(greaterThanByQuality Rachel Megan DesireForChildren)
+;; 'so she looked for someone else to have freedom with'.
+(greaterThanByQuality She1 Other1 ChildFreePartnerSought)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rachel)
+  (equal She1 Megan))
+(not
+  (equal Rachel Megan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rachel)
+    (equal Other1 Megan))
+  (and
+    (equal She1 Megan)
+    (equal Other1 Rachel)))
+
+(query (equal She1 Megan))
+```
+
+Uses WB160, WB378.
+
+## WG465 chemical_not_approved
+
+The pharmacy offered a product that could cure any disease, made of a new chemical and container, but the _ was not FDA approved.
+
+**Pronoun:** "_" -- (A) chemical, (B) container.  **Answer:** (A) chemical
+
+```
+(instance Store1 DrugStore)
+(instance Product1 Product)
+;; 'The pharmacy offered a product that could cure any disease, made of a
+;; new chemical and container'.
+(instance Chemical1 CompoundSubstance)
+(part Chemical1 Product1)
+(instance Container1 Container)
+(part Container1 Product1)
+;; 'but the chemical was not FDA approved': only what needs approval as
+;; a drug can lack it.
+(greaterThanByQuality It1 Other1 NeedForDrugApproval)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Chemical1)
+  (equal It1 Container1))
+(not
+  (equal Chemical1 Container1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Chemical1)
+    (equal Other1 Container1))
+  (and
+    (equal It1 Container1)
+    (equal Other1 Chemical1)))
+
+(query (equal It1 Chemical1))
+```
+
+Uses WB160, WB379.
+
+## WG466 container_held_few
+
+The pharmacy offered a product that could cure any disease, made of a new chemical and container, but the _ could hold few drugs.
+
+**Pronoun:** "_" -- (A) chemical, (B) container.  **Answer:** (B) container
+
+```
+(instance Store1 DrugStore)
+(instance Product1 Product)
+;; 'The pharmacy offered a product that could cure any disease, made of a
+;; new chemical and container'.
+(instance Chemical1 CompoundSubstance)
+(part Chemical1 Product1)
+(instance Container1 Container)
+(part Container1 Product1)
+;; 'but the container could hold few drugs': only what holds drugs can
+;; hold few.
+(greaterThanByQuality It1 Other1 CapacityForDrugs)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Chemical1)
+  (equal It1 Container1))
+(not
+  (equal Chemical1 Container1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Chemical1)
+    (equal Other1 Container1))
+  (and
+    (equal It1 Container1)
+    (equal Other1 Chemical1)))
+
+(query (equal It1 Container1))
+```
+
+Uses WB160, WB379.
+
+## WG467 house_too_small
+
+The architect tried to build the room inside the house but the _ was too small.
+
+**Pronoun:** "_" -- (A) house, (B) room.  **Answer:** (A) house
+
+```
+(instance Architect1 Human)
+(instance House1 House)
+(instance Room1 Room)
+;; 'The architect tried to build the room inside the house but' failed.
+(instance Build1 Constructing)
+(agent Build1 Architect1)
+(result Build1 Room1)
+(located Build1 House1)
+(manner Build1 ProcessFailure)
+;; 'but the house was too small'.
+(reasonAttribute Build1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 House1)
+  (equal It1 Room1))
+(not
+  (equal House1 Room1))
+
+(query (equal It1 House1))
+```
+
+Uses WB380.
+
+## WG468 room_too_large
+
+The architect tried to build the room inside the house but the _ was too large.
+
+**Pronoun:** "_" -- (A) house, (B) room.  **Answer:** (B) room
+
+```
+(instance Architect1 Human)
+(instance House1 House)
+(instance Room1 Room)
+;; 'The architect tried to build the room inside the house but' failed.
+(instance Build1 Constructing)
+(agent Build1 Architect1)
+(result Build1 Room1)
+(located Build1 House1)
+(manner Build1 ProcessFailure)
+;; 'but the room was too large'.
+(reasonAttribute Build1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 House1)
+  (equal It1 Room1))
+(not
+  (equal House1 Room1))
+
+(query (equal It1 Room1))
+```
+
+Uses WB380.
+
+## WG469 rose_soil_dry
+
+She watered the rose but not the cactus, because the soil of the _ was already dry.
+
+**Pronoun:** "_" -- (A) rose, (B) cactus.  **Answer:** (A) rose
+
+```
+(instance Woman1 Woman)
+(instance Rose1 FloweringPlant)
+(instance Cactus1 FloweringPlant)
+;; Rose1 is the rose and Cactus1 the cactus.
+;; 'She watered the rose but not the cactus'.
+(instance Water1 Wetting)
+(agent Water1 Woman1)
+(patient Water1 Rose1)
+(greaterThanByQuality Rose1 Cactus1 WateringReceived)
+;; 'because the soil of the rose was already dry'.
+(greaterThanByQuality It1 Other1 SoilDryness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Rose1)
+  (equal It1 Cactus1))
+(not
+  (equal Rose1 Cactus1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Rose1)
+    (equal Other1 Cactus1))
+  (and
+    (equal It1 Cactus1)
+    (equal Other1 Rose1)))
+
+(query (equal It1 Rose1))
+```
+
+Uses WB160, WB381.
+
+## WG470 cactus_soil_wet
+
+She watered the rose but not the cactus, because the soil of the _ was already wet.
+
+**Pronoun:** "_" -- (A) rose, (B) cactus.  **Answer:** (B) cactus
+
+```
+(instance Woman1 Woman)
+(instance Rose1 FloweringPlant)
+(instance Cactus1 FloweringPlant)
+;; Rose1 is the rose and Cactus1 the cactus.
+;; 'She watered the rose but not the cactus'.
+(instance Water1 Wetting)
+(agent Water1 Woman1)
+(patient Water1 Rose1)
+(greaterThanByQuality Rose1 Cactus1 WateringReceived)
+;; 'because the soil of the cactus was already wet'.
+(greaterThanByQuality Other1 It1 SoilDryness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Rose1)
+  (equal It1 Cactus1))
+(not
+  (equal Rose1 Cactus1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Rose1)
+    (equal Other1 Cactus1))
+  (and
+    (equal It1 Cactus1)
+    (equal Other1 Rose1)))
+
+(query (equal It1 Cactus1))
+```
+
+Uses WB160, WB381.
+
+## WG471 teacup_too_big
+
+The flour spills out when we use an ancient family recipe and pour three teacups of flour into our bowl. The _ is too big.
+
+**Pronoun:** "_" -- (A) teacup, (B) bowl.  **Answer:** (A) teacup
+
+```
+(instance Cook1 Human)
+(instance Flour1 Flour)
+(instance Teacup1 Teacup)
+(instance Bowl1 Bowl)
+;; 'The flour spills out when we ... pour three teacups of flour into our
+;; bowl'.
+(instance Put1 Putting)
+(agent Put1 Cook1)
+(patient Put1 Flour1)
+(instrument Put1 Teacup1)
+(destination Put1 Bowl1)
+(manner Put1 ProcessFailure)
+;; 'The teacup is too big'.
+(reasonAttribute Put1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Teacup1)
+  (equal It1 Bowl1))
+(not
+  (equal Teacup1 Bowl1))
+
+(query (equal It1 Teacup1))
+```
+
+Uses WB03, WB05.
+
+## WG472 bowl_too_small
+
+The flour spills out when we use an ancient family recipe and pour three teacups of flour into our bowl. The _ is too small.
+
+**Pronoun:** "_" -- (A) teacup, (B) bowl.  **Answer:** (B) bowl
+
+```
+(instance Cook1 Human)
+(instance Flour1 Flour)
+(instance Teacup1 Teacup)
+(instance Bowl1 Bowl)
+;; 'The flour spills out when we ... pour three teacups of flour into our
+;; bowl'.
+(instance Put1 Putting)
+(agent Put1 Cook1)
+(patient Put1 Flour1)
+(instrument Put1 Teacup1)
+(destination Put1 Bowl1)
+(manner Put1 ProcessFailure)
+;; 'The bowl is too small'.
+(reasonAttribute Put1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Teacup1)
+  (equal It1 Bowl1))
+(not
+  (equal Teacup1 Bowl1))
+
+(query (equal It1 Bowl1))
+```
+
+Uses WB04, WB05.
+
+## WG473 exam_weeks_away
+
+Sally knew the exam would be hard so she developed a study schedule. The _ was 4 weeks away.
+
+**Pronoun:** "_" -- (A) exam, (B) schedule.  **Answer:** (A) exam
+
+```
+(instance Sally Woman)
+(instance Exam1 Examination)
+(instance Schedule1 Plan)
+;; 'Sally knew the exam would be hard so she developed a study schedule'.
+(instance Plan1 Planning)
+(agent Plan1 Sally)
+(result Plan1 Schedule1)
+(refers Schedule1 Exam1)
+;; 'The exam was 4 weeks away': it begins later than the other.
+(greaterThanByQuality It1 Other1 TimeUntilStart)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Exam1)
+  (equal It1 Schedule1))
+(not
+  (equal Exam1 Schedule1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Exam1)
+    (equal Other1 Schedule1))
+  (and
+    (equal It1 Schedule1)
+    (equal Other1 Exam1)))
+
+(query (equal It1 Exam1))
+```
+
+Uses WB160, WB382.
+
+## WG474 schedule_weeks_long
+
+Sally knew the exam would be hard so she developed a study schedule. The _ was 4 weeks long.
+
+**Pronoun:** "_" -- (A) exam, (B) schedule.  **Answer:** (B) schedule
+
+```
+(instance Sally Woman)
+(instance Exam1 Examination)
+(instance Schedule1 Plan)
+;; 'Sally knew the exam would be hard so she developed a study schedule'.
+(instance Plan1 Planning)
+(agent Plan1 Sally)
+(result Plan1 Schedule1)
+(refers Schedule1 Exam1)
+;; 'The schedule was 4 weeks long': it lasts longer than the other.
+(greaterThanByQuality It1 Other1 TemporalLength)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Exam1)
+  (equal It1 Schedule1))
+(not
+  (equal Exam1 Schedule1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Exam1)
+    (equal Other1 Schedule1))
+  (and
+    (equal It1 Schedule1)
+    (equal Other1 Exam1)))
+
+(query (equal It1 Schedule1))
+```
+
+Uses WB160, WB382.
+
+## WG475 jeffrey_bad_breath
+
+Jeffrey thought Craig probably had gum and asked for a piece, because _ had bad breath.
+
+**Pronoun:** "_" -- (A) Jeffrey, (B) Craig.  **Answer:** (A) Jeffrey
+
+```
+(instance Jeffrey Man)
+(instance Craig Man)
+(instance Gum1 ChewingGum)
+;; 'Jeffrey thought Craig probably had gum and asked for a piece'.
+(instance Ask1 Requesting)
+(agent Ask1 Jeffrey)
+(destination Ask1 Craig)
+(greaterThanByQuality Jeffrey Craig GumRequesting)
+;; 'because he had bad breath'.
+(greaterThanByQuality Other1 He1 BreathFreshness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jeffrey)
+  (equal He1 Craig))
+(not
+  (equal Jeffrey Craig))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jeffrey)
+    (equal Other1 Craig))
+  (and
+    (equal He1 Craig)
+    (equal Other1 Jeffrey)))
+
+(query (equal He1 Jeffrey))
+```
+
+Uses WB160, WB383.
+
+## WG476 craig_fresh_breath
+
+Jeffrey thought Craig probably had gum and asked for a piece, because _ had fresh breath.
+
+**Pronoun:** "_" -- (A) Jeffrey, (B) Craig.  **Answer:** (B) Craig
+
+```
+(instance Jeffrey Man)
+(instance Craig Man)
+(instance Gum1 ChewingGum)
+;; 'Jeffrey thought Craig probably had gum and asked for a piece'.
+(instance Ask1 Requesting)
+(agent Ask1 Jeffrey)
+(destination Ask1 Craig)
+(greaterThanByQuality Jeffrey Craig GumRequesting)
+;; 'because he had fresh breath'.
+(greaterThanByQuality He1 Other1 BreathFreshness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jeffrey)
+  (equal He1 Craig))
+(not
+  (equal Jeffrey Craig))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jeffrey)
+    (equal Other1 Craig))
+  (and
+    (equal He1 Craig)
+    (equal Other1 Jeffrey)))
+
+(query (equal He1 Craig))
+```
+
+Uses WB160, WB383.
+
+## WG477 natalie_no_credit
+
+Natalie committed a bunch of good deeds in Samantha's name, because _ didn't want the credit.
+
+**Pronoun:** "_" -- (A) Natalie, (B) Samantha.  **Answer:** (A) Natalie
+
+```
+(instance Natalie Woman)
+(instance Samantha Woman)
+;; 'Natalie committed a bunch of good deeds in Samantha's name'.
+(greaterThanByQuality Samantha Natalie CreditReceived)
+;; 'because she didn't want the credit'.
+(greaterThanByQuality Other1 She1 DesireForCredit)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Natalie)
+  (equal She1 Samantha))
+(not
+  (equal Natalie Samantha))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Natalie)
+    (equal Other1 Samantha))
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Natalie)))
+
+(query (equal She1 Natalie))
+```
+
+Uses WB160, WB384.
+
+## WG478 samantha_all_credit
+
+Natalie committed a bunch of good deeds in Samantha's name, because _ wanted all the credit.
+
+**Pronoun:** "_" -- (A) Natalie, (B) Samantha.  **Answer:** (B) Samantha
+
+```
+(instance Natalie Woman)
+(instance Samantha Woman)
+;; 'Natalie committed a bunch of good deeds in Samantha's name'.
+(greaterThanByQuality Samantha Natalie CreditReceived)
+;; 'because she wanted all the credit'.
+(greaterThanByQuality She1 Other1 DesireForCredit)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Natalie)
+  (equal She1 Samantha))
+(not
+  (equal Natalie Samantha))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Natalie)
+    (equal Other1 Samantha))
+  (and
+    (equal She1 Samantha)
+    (equal Other1 Natalie)))
+
+(query (equal She1 Samantha))
+```
+
+Uses WB160, WB384.
+
+## WG479 budget_boring
+
+They discussed the company's budget at the business meeting but the _ was boring and the meeting was ran long.
+
+**Pronoun:** "_" -- (A) budget, (B) meeting.  **Answer:** (A) budget
+
+```
+(instance Meeting1 Meeting)
+(instance Budget1 Plan)
+;; 'They discussed the company's budget at the business meeting'.
+(refers Meeting1 Budget1)
+;; 'but the budget was boring and the meeting was ran long'.
+(property It1 Boring)
+(property Meeting1 Overlong)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Budget1)
+  (equal It1 Meeting1))
+(not
+  (equal Budget1 Meeting1))
+
+(query (equal It1 Budget1))
+```
+
+Uses WB385.
+
+## WG480 meeting_boring
+
+They discussed the company's budget at the business meeting but the _ was boring and the topic of the budget ran long.
+
+**Pronoun:** "_" -- (A) budget, (B) meeting.  **Answer:** (B) meeting
+
+```
+(instance Meeting1 Meeting)
+(instance Budget1 Plan)
+;; 'They discussed the company's budget at the business meeting'.
+(refers Meeting1 Budget1)
+;; 'but the meeting was boring and the topic of the budget ran long'.
+(property It1 Boring)
+(property Budget1 Overlong)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Budget1)
+  (equal It1 Meeting1))
+(not
+  (equal Budget1 Meeting1))
+
+(query (equal It1 Meeting1))
+```
+
+Uses WB385.
+
 ## Excluded
 
 These problems are not tested: their answers ascribe emotions or character
