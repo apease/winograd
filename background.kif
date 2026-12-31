@@ -4312,3 +4312,101 @@
       (equal ?Y ?T)))
   (not
     (equal ?X ?Y)))
+
+;; WB386: a text written over two different sheets spans more writing space
+;; than either sheet.
+(=>
+  (and
+    (instance ?T Text)
+    (instance ?P1 Paper)
+    (instance ?P2 Paper)
+    (not
+      (equal ?P1 ?P2))
+    (partlyLocated ?T ?P1)
+    (partlyLocated ?T ?P2))
+  (and
+    (greaterThanByQuality ?T ?P1 WrittenExtent)
+    (greaterThanByQuality ?T ?P2 WrittenExtent)))
+
+;; WB387: the better one knows where one is, and the longer one has been
+;; driving, the less one asks others where one is.
+(qualityAnticorrelation LocationAwareness WhereaboutsQuestioning)
+
+(qualityAnticorrelation TimeSpentDriving WhereaboutsQuestioning)
+
+;; WB388: a fall that does no harm because something is unbreakable is
+;; harmless because of what falls, and because something is pliable, because
+;; of what it falls onto; what falls is not what it falls onto.
+(=>
+  (and
+    (instance ?F Falling)
+    (manner ?F Harmless)
+    (reasonAttribute ?F ?X Unbreakable))
+  (patient ?F ?X))
+
+(=>
+  (and
+    (instance ?F Falling)
+    (manner ?F Harmless)
+    (reasonAttribute ?F ?X Pliable))
+  (destination ?F ?X))
+
+(=>
+  (and
+    (instance ?F Falling)
+    (patient ?F ?X))
+  (not
+    (destination ?F ?X)))
+
+;; WB389: one who wants to be aware of everything around one looks for a way
+;; out, and one who likes to live in the moment does not.
+(qualityCorrelation DesireForSituationalAwareness EscapeRouteSeeking)
+
+(qualityAnticorrelation LikingForLivingInTheMoment EscapeRouteSeeking)
+
+;; WB390: a fedora is a stylish hat, so the more stylishly one dresses, the
+;; likelier one is to wear one.
+(qualityCorrelation DressStylishness FedoraWearing)
+
+;; WB391: of two garments one wears together, one bought new and the other
+;; older, the new one is the one expected to be noticed more: one who must
+;; spend little spends it on what will be noticed.
+(=>
+  (and
+    (instance ?B Buying)
+    (agent ?B ?A)
+    (patient ?B ?X)
+    (wears ?A ?X)
+    (wears ?A ?Y)
+    (greaterThanByQuality ?Y ?X Oldness))
+  (greaterThanByQuality ?X ?Y ExpectedNoticeability))
+
+;; WB392: dental implants cost more than dentures, and dentures can be taken
+;; out every day while implants are permanent.
+(=>
+  (and
+    (instance ?D Denture)
+    (instance ?I DentalImplant))
+  (and
+    (greaterThanByQuality ?I ?D Price)
+    (greaterThanByQuality ?D ?I DailyRemovability)))
+
+;; WB393: of two who each spilled a liquid, the one whose liquid is darker
+;; spilled the darker one.
+(=>
+  (and
+    (instance ?S1 LiquidMotion)
+    (agent ?S1 ?A)
+    (patient ?S1 ?W1)
+    (instance ?S2 LiquidMotion)
+    (agent ?S2 ?B)
+    (patient ?S2 ?W2)
+    (greaterThanByQuality ?W1 ?W2 ColorDarkness))
+  (greaterThanByQuality ?A ?B DarknessOfSpill))
+
+;; WB394: the sleepier one is, the more readily one falls asleep.
+(qualityCorrelation Sleepiness EaseOfFallingAsleep)
+
+;; WB395: the more calories a food gives newborns, the better they thrive on
+;; it.
+(qualityCorrelation CalorieContent NewbornThriving)

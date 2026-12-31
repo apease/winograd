@@ -12500,3 +12500,212 @@ for a deed.")
   (and
     (instance ?A Human)
     (instance ?B Human)))
+
+(subclass Notepad Artifact)
+(documentation Notepad EnglishWrittenLanguage "A pad of blank sheets of &%Paper
+bound at one edge, for writing on.")
+(termFormat EnglishWrittenLanguage Notepad "notepad")
+
+(=>
+  (instance ?N Notepad)
+  (exists (?P)
+    (and
+      (instance ?P Paper)
+      (part ?P ?N))))
+
+(subclass Denture Device)
+(documentation Denture EnglishWrittenLanguage "A removable set of artificial
+teeth that replaces missing ones, worn by day and taken out at night.")
+(termFormat EnglishWrittenLanguage Denture "dentures")
+
+(=>
+  (instance ?D Denture)
+  (hasPurpose ?D
+    (exists (?C)
+      (and
+        (instance ?C Chewing)
+        (instrument ?C ?D)))))
+
+(subclass DentalImplant Device)
+(documentation DentalImplant EnglishWrittenLanguage "An artificial tooth root
+fixed permanently in the jaw, which carries a replacement &%Tooth.")
+(termFormat EnglishWrittenLanguage DentalImplant "dental implant")
+
+(=>
+  (instance ?I DentalImplant)
+  (hasPurpose ?I
+    (exists (?C)
+      (and
+        (instance ?C Chewing)
+        (instrument ?C ?I)))))
+
+(instance WrittenExtent ComparativeQuality)
+(documentation WrittenExtent EnglishWrittenLanguage "How much writing space a
+thing spans: a &%Text written over several sheets has more of it than any one
+sheet.")
+(termFormat EnglishWrittenLanguage WrittenExtent "written extent")
+(relatedInternalConcept WrittenExtent Text)
+
+(=>
+  (greaterThanByQuality ?A ?B WrittenExtent)
+  (and
+    (instance ?A Object)
+    (instance ?B Object)))
+
+(instance LocationAwareness ComparativeQuality)
+(documentation LocationAwareness EnglishWrittenLanguage "How well one knows
+where one is.")
+(termFormat EnglishWrittenLanguage LocationAwareness "location awareness")
+(relatedInternalConcept LocationAwareness knows)
+
+(=>
+  (greaterThanByQuality ?A ?B LocationAwareness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance WhereaboutsQuestioning ComparativeQuality)
+(documentation WhereaboutsQuestioning EnglishWrittenLanguage "How much one asks
+others where one is.")
+(termFormat EnglishWrittenLanguage WhereaboutsQuestioning "whereabouts questioning")
+(relatedInternalConcept WhereaboutsQuestioning Questioning)
+
+(=>
+  (greaterThanByQuality ?A ?B WhereaboutsQuestioning)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance TimeSpentDriving ComparativeQuality)
+(documentation TimeSpentDriving EnglishWrittenLanguage "How long one has been
+driving on a trip.")
+(termFormat EnglishWrittenLanguage TimeSpentDriving "time spent driving")
+(relatedInternalConcept TimeSpentDriving Driving)
+
+(=>
+  (greaterThanByQuality ?A ?B TimeSpentDriving)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DesireForSituationalAwareness ComparativeQuality)
+(documentation DesireForSituationalAwareness EnglishWrittenLanguage "How much
+one wants to be aware of everything around one.")
+(termFormat EnglishWrittenLanguage DesireForSituationalAwareness "desire for situational awareness")
+(relatedInternalConcept DesireForSituationalAwareness Perception)
+
+(=>
+  (greaterThanByQuality ?A ?B DesireForSituationalAwareness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance LikingForLivingInTheMoment ComparativeQuality)
+(documentation LikingForLivingInTheMoment EnglishWrittenLanguage "How much one
+likes to attend to the present rather than plan for what may come.")
+(termFormat EnglishWrittenLanguage LikingForLivingInTheMoment "liking for living in the moment")
+(relatedInternalConcept LikingForLivingInTheMoment Planning)
+
+(=>
+  (greaterThanByQuality ?A ?B LikingForLivingInTheMoment)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance EscapeRouteSeeking ComparativeQuality)
+(documentation EscapeRouteSeeking EnglishWrittenLanguage "How much one looks
+for a way out of a place in case one must leave it in a hurry.")
+(termFormat EnglishWrittenLanguage EscapeRouteSeeking "escape route seeking")
+(relatedInternalConcept EscapeRouteSeeking Searching)
+
+(=>
+  (greaterThanByQuality ?A ?B EscapeRouteSeeking)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance DressStylishness ComparativeQuality)
+(documentation DressStylishness EnglishWrittenLanguage "How stylishly one
+dresses.")
+(termFormat EnglishWrittenLanguage DressStylishness "dress stylishness")
+(relatedInternalConcept DressStylishness Clothing)
+
+(=>
+  (greaterThanByQuality ?A ?B DressStylishness)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance FedoraWearing ComparativeQuality)
+(documentation FedoraWearing EnglishWrittenLanguage "How likely one is to wear
+a fedora, a soft felt &%Hat with a creased crown and a brim, worn for style.")
+(termFormat EnglishWrittenLanguage FedoraWearing "fedora wearing")
+(relatedInternalConcept FedoraWearing Hat)
+
+(=>
+  (greaterThanByQuality ?A ?B FedoraWearing)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance ExpectedNoticeability ComparativeQuality)
+(documentation ExpectedNoticeability EnglishWrittenLanguage "How much one who
+wears a garment expects others to notice it.")
+(termFormat EnglishWrittenLanguage ExpectedNoticeability "expected noticeability")
+(relatedInternalConcept ExpectedNoticeability Perception)
+
+(=>
+  (greaterThanByQuality ?A ?B ExpectedNoticeability)
+  (and
+    (instance ?A WearableItem)
+    (instance ?B WearableItem)))
+
+(instance DarknessOfSpill ComparativeQuality)
+(documentation DarknessOfSpill EnglishWrittenLanguage "How dark the liquid one
+spilled is: more of it for one who spilled red wine than for one who spilled
+white wine.")
+(termFormat EnglishWrittenLanguage DarknessOfSpill "darkness of spill")
+(relatedInternalConcept DarknessOfSpill ColorDarkness)
+
+(=>
+  (greaterThanByQuality ?A ?B DarknessOfSpill)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance EaseOfFallingAsleep ComparativeQuality)
+(documentation EaseOfFallingAsleep EnglishWrittenLanguage "How readily one
+falls asleep on going to bed.")
+(termFormat EnglishWrittenLanguage EaseOfFallingAsleep "ease of falling asleep")
+(relatedInternalConcept EaseOfFallingAsleep FallingAsleep)
+
+(=>
+  (greaterThanByQuality ?A ?B EaseOfFallingAsleep)
+  (and
+    (instance ?A Human)
+    (instance ?B Human)))
+
+(instance CalorieContent ComparativeQuality)
+(documentation CalorieContent EnglishWrittenLanguage "How much food energy a
+&%Food holds per serving.")
+(termFormat EnglishWrittenLanguage CalorieContent "calorie content")
+(relatedInternalConcept CalorieContent Calorie)
+
+(=>
+  (greaterThanByQuality ?A ?B CalorieContent)
+  (and
+    (instance ?A Food)
+    (instance ?B Food)))
+
+(instance NewbornThriving ComparativeQuality)
+(documentation NewbornThriving EnglishWrittenLanguage "How well the newborns fed
+a &%Food thrive on it: more of it for a food that makes them hardy than for one
+that leaves them frail.")
+(termFormat EnglishWrittenLanguage NewbornThriving "newborn thriving")
+(relatedInternalConcept NewbornThriving HumanBaby)
+
+(=>
+  (greaterThanByQuality ?A ?B NewbornThriving)
+  (and
+    (instance ?A Food)
+    (instance ?B Food)))

@@ -1761,8 +1761,67 @@ one, except WG034 and WSC137, which prove alone at 180 s (51.6 s and
 10.4 s).  The regression took 2 h 27 min.
 
 
+**Batch 25 (WG481-WG500, pairs 241-250).**  This completes the sample of 500.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB386-WB395 | 20/20 | 18/20 |
+
+SUPr proves 0/20.  No control is proved, and every Vampire and E proof uses
+its conjecture.  Vampire proves every test in under 13 s.  E proves all but
+WG491/492 in under 36 s.  Those two (the new dress and the old hat) sit at
+E's 60 s limit: alone they proved in 4 of 6 runs, in 32-48 s.  E proves the
+same problem file in 12-15 s when given it directly, and neither dropping a
+premise of WB391 nor stating that Jill is an `Animal` speeds it up.
+
+The full regression ran the 779 tests and the 72 earlier controls that
+mention a symbol of WB386-WB395.  No control is proved.  Vampire fails only
+on the known WSC027/028 and WSC107.  E times out on 33: WG491/492, 25 known
+ones, and six more (WG015, WG251, WG310, WSC123, WSC137, WSC248), all of
+which prove alone at 180 s with the new background, in 7-111 s.  WG250,
+WSC133 and WSC273, known E timeouts, now prove.  The regression took
+1 h 26 min.
+
+* WB160 carries 10 of the 20 (WG483, 484, 487-490, 497-500), with the
+  anticorrelations of WB387 and WB389 and the correlations of WB389, WB390,
+  WB394 and WB395: the better one knows where one is, and the longer one has
+  driven, the less one asks where one is; one who wants to be aware of
+  everything looks for a way out and one who lives in the moment does not; a
+  fedora is a stylish hat; the sleepier one is the sooner one falls asleep;
+  and newborns thrive on the food with more calories.
+* The specific rules: a text written over two sheets spans more than either
+  (WB386); a fall that does no harm because something is unbreakable does no
+  harm because of what falls, and because something is pliable, because of
+  what it falls onto (WB388, the counterpart of WB03-WB05 for `Falling`); of
+  a new garment and an old one worn together, the new one is expected to be
+  noticed more (WB391); implants cost more than dentures and dentures can be
+  taken out every day (WB392); and of two who spilled liquids, the one whose
+  liquid is darker spilled the darker one (WB393).
+* Odd sentences: WG484 ("_ had had been driving after he fell asleep") is
+  formalized as its answer reads: Nelson had been driving while Brett slept.
+  WG495/496 share the clause "because _ spilled red wine and not white wine";
+  only the stain, darker or lighter on Jason's shirt, differs.  In WG499/500
+  the candidates are the words "high" and "low", so the constants are the
+  high and low calorie foods of the experiment.
+* "Strong" is read as SUMO's `Unbreakable` and "soft" as `Pliable`.  The
+  stain is the spilled wine.  SUMO has no fedora; `FedoraWearing` is the
+  quality, and its documentation says what a fedora is.
+* Reused: the local `Oldness`, `Price`, `DailyRemovability`, `ColorDarkness`
+  and `Sleepiness`, and SUMO's `Text`, `Paper`, `Writing`, `partlyLocated`,
+  `Questioning`, `MobileCellPhone`, `Table`, `Falling`, `Harmless`,
+  `Unbreakable`, `Pliable`, `Dress`, `Hat`, `Ceremony`, `Buying`, `wears`,
+  `Selecting`, `Shirt`, `Wine`, `LiquidMotion`, `Nursery`, `HumanBaby`,
+  `Feeding` and `Food`.
+* New terms: the classes `Notepad`, `Denture` and `DentalImplant`, and 14
+  comparative qualities, each with axioms covering its documentation.
+
+
 ## Next steps
 
+* The sample of 500 is complete: 498 are formalized and proved by Vampire,
+  WG389/390 are left out.  E still times out under load on WG491/492 and on
+  WSC013/014/278, whose SInE selection loses needed rules with Cars.kif.
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,
   239, 240); a longer limit or E's `--auto-schedule` may close the gap.

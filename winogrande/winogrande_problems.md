@@ -16806,6 +16806,762 @@ They discussed the company's budget at the business meeting but the _ was boring
 
 Uses WB385.
 
+## WG481 list_is_long
+
+James wanted to write a list of what he can do for Christmas and he ended up using all the pages in the notepad. The _ is long.
+
+**Pronoun:** "_" -- (A) list, (B) page.  **Answer:** (A) list
+
+```
+(instance James Man)
+(instance Notepad1 Notepad)
+(instance Page1 Paper)
+(instance Page2 Paper)
+(part Page1 Notepad1)
+(part Page2 Notepad1)
+(not
+  (equal Page1 Page2))
+;; Page1 is the page; Page2 is another page of the notepad.
+(instance List1 Text)
+;; 'James wanted to write a list ... and he ended up using all the pages in
+;; the notepad'.
+(instance Write1 Writing)
+(agent Write1 James)
+(result Write1 List1)
+(partlyLocated List1 Page1)
+(partlyLocated List1 Page2)
+;; 'The list is long': it spans more than the other.
+(greaterThanByQuality It1 Other1 WrittenExtent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 List1)
+  (equal It1 Page1))
+(not
+  (equal List1 Page1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 List1)
+    (equal Other1 Page1))
+  (and
+    (equal It1 Page1)
+    (equal Other1 List1)))
+
+(query (equal It1 List1))
+```
+
+Uses WB386.
+
+## WG482 page_is_short
+
+James wanted to write a list of what he can do for Christmas and he ended up using all the pages in the notepad. The _ is short.
+
+**Pronoun:** "_" -- (A) list, (B) page.  **Answer:** (B) page
+
+```
+(instance James Man)
+(instance Notepad1 Notepad)
+(instance Page1 Paper)
+(instance Page2 Paper)
+(part Page1 Notepad1)
+(part Page2 Notepad1)
+(not
+  (equal Page1 Page2))
+;; Page1 is the page; Page2 is another page of the notepad.
+(instance List1 Text)
+;; 'James wanted to write a list ... and he ended up using all the pages in
+;; the notepad'.
+(instance Write1 Writing)
+(agent Write1 James)
+(result Write1 List1)
+(partlyLocated List1 Page1)
+(partlyLocated List1 Page2)
+;; 'The page is short': it spans less than the other.
+(greaterThanByQuality Other1 It1 WrittenExtent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 List1)
+  (equal It1 Page1))
+(not
+  (equal List1 Page1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 List1)
+    (equal Other1 Page1))
+  (and
+    (equal It1 Page1)
+    (equal Other1 List1)))
+
+(query (equal It1 Page1))
+```
+
+Uses WB386.
+
+## WG483 brett_no_idea
+
+Brett asked Nelson where they were because _ had no idea after he fell asleep.
+
+**Pronoun:** "_" -- (A) Brett, (B) Nelson.  **Answer:** (A) Brett
+
+```
+(instance Brett Man)
+(instance Nelson Man)
+;; 'Brett asked Nelson where they were'.
+(instance Ask1 Questioning)
+(agent Ask1 Brett)
+(destination Ask1 Nelson)
+(greaterThanByQuality Brett Nelson WhereaboutsQuestioning)
+;; 'because he had no idea after he fell asleep'.
+(greaterThanByQuality Other1 He1 LocationAwareness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Brett)
+  (equal He1 Nelson))
+(not
+  (equal Brett Nelson))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Brett)
+    (equal Other1 Nelson))
+  (and
+    (equal He1 Nelson)
+    (equal Other1 Brett)))
+
+(query (equal He1 Brett))
+```
+
+Uses WB160, WB387.
+
+## WG484 nelson_had_been_driving
+
+Brett asked Nelson where they were because _ had had been driving after he fell asleep.
+
+**Pronoun:** "_" -- (A) Brett, (B) Nelson.  **Answer:** (B) Nelson
+
+```
+(instance Brett Man)
+(instance Nelson Man)
+;; 'Brett asked Nelson where they were'.
+(instance Ask1 Questioning)
+(agent Ask1 Brett)
+(destination Ask1 Nelson)
+(greaterThanByQuality Brett Nelson WhereaboutsQuestioning)
+;; 'because he had been driving after he fell asleep'.
+(greaterThanByQuality He1 Other1 TimeSpentDriving)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Brett)
+  (equal He1 Nelson))
+(not
+  (equal Brett Nelson))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Brett)
+    (equal Other1 Nelson))
+  (and
+    (equal He1 Nelson)
+    (equal Other1 Brett)))
+
+(query (equal He1 Nelson))
+```
+
+Uses WB160, WB387.
+
+## WG485 phone_is_strong
+
+James panicked when his phone fell on the table thinking it will break but the _ is strong.
+
+**Pronoun:** "_" -- (A) phone, (B) table.  **Answer:** (A) phone
+
+```
+(instance James Man)
+(instance Phone1 MobileCellPhone)
+(possesses James Phone1)
+(instance Table1 Table)
+;; 'his phone fell on the table', and did not break as James feared.
+(instance Fall1 Falling)
+(patient Fall1 Phone1)
+(destination Fall1 Table1)
+(manner Fall1 Harmless)
+;; 'but the phone is strong': unbreakable, so the fall did no harm.
+(reasonAttribute Fall1 It1 Unbreakable)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Phone1)
+  (equal It1 Table1))
+(not
+  (equal Phone1 Table1))
+
+(query (equal It1 Phone1))
+```
+
+Uses WB388.
+
+## WG486 table_is_soft
+
+James panicked when his phone fell on the table thinking it will break but the _ is soft.
+
+**Pronoun:** "_" -- (A) phone, (B) table.  **Answer:** (B) table
+
+```
+(instance James Man)
+(instance Phone1 MobileCellPhone)
+(possesses James Phone1)
+(instance Table1 Table)
+;; 'his phone fell on the table', and did not break as James feared.
+(instance Fall1 Falling)
+(patient Fall1 Phone1)
+(destination Fall1 Table1)
+(manner Fall1 Harmless)
+;; 'but the table is soft': pliable, so the fall did no harm.
+(reasonAttribute Fall1 It1 Pliable)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Phone1)
+  (equal It1 Table1))
+(not
+  (equal Phone1 Table1))
+
+(query (equal It1 Table1))
+```
+
+Uses WB388.
+
+## WG487 tanya_aware
+
+Tanya looked for an escape route while Elena did not because _ liked to be aware of all the surroundings.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Elena.  **Answer:** (A) Tanya
+
+```
+(instance Tanya Woman)
+(instance Elena Woman)
+;; 'Tanya looked for an escape route while Elena did not'.
+(greaterThanByQuality Tanya Elena EscapeRouteSeeking)
+;; 'because she liked to be aware of all the surroundings'.
+(greaterThanByQuality She1 Other1 DesireForSituationalAwareness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Elena))
+(not
+  (equal Tanya Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Tanya))
+```
+
+Uses WB160, WB389.
+
+## WG488 elena_in_the_moment
+
+Tanya looked for an escape route while Elena did not because _ liked to live in the moment.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Elena.  **Answer:** (B) Elena
+
+```
+(instance Tanya Woman)
+(instance Elena Woman)
+;; 'Tanya looked for an escape route while Elena did not'.
+(greaterThanByQuality Tanya Elena EscapeRouteSeeking)
+;; 'because she liked to live in the moment'.
+(greaterThanByQuality She1 Other1 LikingForLivingInTheMoment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Elena))
+(not
+  (equal Tanya Elena))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Elena))
+  (and
+    (equal She1 Elena)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Elena))
+```
+
+Uses WB160, WB389.
+
+## WG489 brett_stylish
+
+It seemed more likely that Brett would wear a fedora rather than Justin because _ was known to dress stylishly.
+
+**Pronoun:** "_" -- (A) Brett, (B) Justin.  **Answer:** (A) Brett
+
+```
+(instance Brett Man)
+(instance Justin Man)
+;; 'It seemed more likely that Brett would wear a fedora rather than Justin'.
+(greaterThanByQuality Brett Justin FedoraWearing)
+;; 'because he was known to dress stylishly'.
+(greaterThanByQuality He1 Other1 DressStylishness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Brett)
+  (equal He1 Justin))
+(not
+  (equal Brett Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Brett)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Brett)))
+
+(query (equal He1 Brett))
+```
+
+Uses WB160, WB390.
+
+## WG490 justin_not_stylish
+
+It seemed more likely that Brett would wear a fedora rather than Justin because _ did not often dress stylishly.
+
+**Pronoun:** "_" -- (A) Brett, (B) Justin.  **Answer:** (B) Justin
+
+```
+(instance Brett Man)
+(instance Justin Man)
+;; 'It seemed more likely that Brett would wear a fedora rather than Justin'.
+(greaterThanByQuality Brett Justin FedoraWearing)
+;; 'because he did not often dress stylishly'.
+(greaterThanByQuality Other1 He1 DressStylishness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Brett)
+  (equal He1 Justin))
+(not
+  (equal Brett Justin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Brett)
+    (equal Other1 Justin))
+  (and
+    (equal He1 Justin)
+    (equal Other1 Brett)))
+
+(query (equal He1 Justin))
+```
+
+Uses WB160, WB390.
+
+## WG491 dress_more_noticeable
+
+Jill was on a budget so she only bought a new dress for the ceremony and wore an old hat. She figured the _ would be more noticeable.
+
+**Pronoun:** "_" -- (A) dress, (B) hat.  **Answer:** (A) dress
+
+```
+(instance Jill Woman)
+(instance Dress1 Dress)
+(instance Hat1 Hat)
+;; 'Jill was on a budget so she only bought a new dress for the ceremony and
+;; wore an old hat'.
+(instance Ceremony1 Ceremony)
+(instance Buy1 Buying)
+(agent Buy1 Jill)
+(patient Buy1 Dress1)
+(wears Jill Dress1)
+(wears Jill Hat1)
+(greaterThanByQuality Hat1 Dress1 Oldness)
+;; 'She figured the dress would be more noticeable'.
+(greaterThanByQuality It1 Other1 ExpectedNoticeability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dress1)
+  (equal It1 Hat1))
+(not
+  (equal Dress1 Hat1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Dress1)
+    (equal Other1 Hat1))
+  (and
+    (equal It1 Hat1)
+    (equal Other1 Dress1)))
+
+(query (equal It1 Dress1))
+```
+
+Uses WB391.
+
+## WG492 hat_less_noticeable
+
+Jill was on a budget so she only bought a new dress for the ceremony and wore an old hat. She figured the _ would be less noticeable.
+
+**Pronoun:** "_" -- (A) dress, (B) hat.  **Answer:** (B) hat
+
+```
+(instance Jill Woman)
+(instance Dress1 Dress)
+(instance Hat1 Hat)
+;; 'Jill was on a budget so she only bought a new dress for the ceremony and
+;; wore an old hat'.
+(instance Ceremony1 Ceremony)
+(instance Buy1 Buying)
+(agent Buy1 Jill)
+(patient Buy1 Dress1)
+(wears Jill Dress1)
+(wears Jill Hat1)
+(greaterThanByQuality Hat1 Dress1 Oldness)
+;; 'She figured the hat would be less noticeable'.
+(greaterThanByQuality Other1 It1 ExpectedNoticeability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Dress1)
+  (equal It1 Hat1))
+(not
+  (equal Dress1 Hat1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Dress1)
+    (equal Other1 Hat1))
+  (and
+    (equal It1 Hat1)
+    (equal Other1 Dress1)))
+
+(query (equal It1 Hat1))
+```
+
+Uses WB391.
+
+## WG493 dentures_cheaper
+
+Donna needed dentures or implants for her bad teeth. She chose the _ because they are cheaper.
+
+**Pronoun:** "_" -- (A) dentures, (B) implants.  **Answer:** (A) dentures
+
+```
+(instance Donna Woman)
+(instance Dentures1 Denture)
+(instance Implants1 DentalImplant)
+;; 'Donna needed dentures or implants for her bad teeth. She chose the _'.
+(instance Choose1 Selecting)
+(agent Choose1 Donna)
+(patient Choose1 They1)
+;; 'because they are cheaper'.
+(greaterThanByQuality Other1 They1 Price)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Dentures1)
+  (equal They1 Implants1))
+(not
+  (equal Dentures1 Implants1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Dentures1)
+    (equal Other1 Implants1))
+  (and
+    (equal They1 Implants1)
+    (equal Other1 Dentures1)))
+
+(query (equal They1 Dentures1))
+```
+
+Uses WB392.
+
+## WG494 implants_permanent
+
+Donna needed dentures or implants for her bad teeth. She chose the _ because they are permanent.
+
+**Pronoun:** "_" -- (A) dentures, (B) implants.  **Answer:** (B) implants
+
+```
+(instance Donna Woman)
+(instance Dentures1 Denture)
+(instance Implants1 DentalImplant)
+;; 'Donna needed dentures or implants for her bad teeth. She chose the _'.
+(instance Choose1 Selecting)
+(agent Choose1 Donna)
+(patient Choose1 They1)
+;; 'because they are permanent': less removable than the other.
+(greaterThanByQuality Other1 They1 DailyRemovability)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Dentures1)
+  (equal They1 Implants1))
+(not
+  (equal Dentures1 Implants1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Dentures1)
+    (equal Other1 Implants1))
+  (and
+    (equal They1 Implants1)
+    (equal Other1 Dentures1)))
+
+(query (equal They1 Implants1))
+```
+
+Uses WB392.
+
+## WG495 jason_darker_stain
+
+The stain was darker on Jason's shirt than Donald's because _ spilled red wine and not white wine.
+
+**Pronoun:** "_" -- (A) Jason, (B) Donald.  **Answer:** (A) Jason
+
+```
+(instance Jason Man)
+(instance Donald Man)
+(instance Shirt1 Shirt)
+(wears Jason Shirt1)
+(instance Shirt2 Shirt)
+(wears Donald Shirt2)
+;; Each spilled wine on his shirt; the wine is the stain.
+(instance Wine1 Wine)
+(instance Spill1 LiquidMotion)
+(agent Spill1 Jason)
+(patient Spill1 Wine1)
+(destination Spill1 Shirt1)
+(instance Wine2 Wine)
+(instance Spill2 LiquidMotion)
+(agent Spill2 Donald)
+(patient Spill2 Wine2)
+(destination Spill2 Shirt2)
+;; 'The stain was darker on Jason's shirt than Donald's'.
+(greaterThanByQuality Wine1 Wine2 ColorDarkness)
+;; 'because he spilled red wine and not white wine'.
+(greaterThanByQuality He1 Other1 DarknessOfSpill)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jason)
+  (equal He1 Donald))
+(not
+  (equal Jason Donald))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jason)
+    (equal Other1 Donald))
+  (and
+    (equal He1 Donald)
+    (equal Other1 Jason)))
+
+(query (equal He1 Jason))
+```
+
+Uses WB393.
+
+## WG496 jason_lighter_stain
+
+The stain was lighter on Jason's shirt than Donald's because _ spilled red wine and not white wine.
+
+**Pronoun:** "_" -- (A) Jason, (B) Donald.  **Answer:** (B) Donald
+
+```
+(instance Jason Man)
+(instance Donald Man)
+(instance Shirt1 Shirt)
+(wears Jason Shirt1)
+(instance Shirt2 Shirt)
+(wears Donald Shirt2)
+;; Each spilled wine on his shirt; the wine is the stain.
+(instance Wine1 Wine)
+(instance Spill1 LiquidMotion)
+(agent Spill1 Jason)
+(patient Spill1 Wine1)
+(destination Spill1 Shirt1)
+(instance Wine2 Wine)
+(instance Spill2 LiquidMotion)
+(agent Spill2 Donald)
+(patient Spill2 Wine2)
+(destination Spill2 Shirt2)
+;; 'The stain was lighter on Jason's shirt than Donald's'.
+(greaterThanByQuality Wine2 Wine1 ColorDarkness)
+;; 'because he spilled red wine and not white wine'.
+(greaterThanByQuality He1 Other1 DarknessOfSpill)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Jason)
+  (equal He1 Donald))
+(not
+  (equal Jason Donald))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Jason)
+    (equal Other1 Donald))
+  (and
+    (equal He1 Donald)
+    (equal Other1 Jason)))
+
+(query (equal He1 Donald))
+```
+
+Uses WB393.
+
+## WG497 rebecca_slept
+
+Late at night, Rebecca was more tired than Jessica so _ was able to go right to sleep.
+
+**Pronoun:** "_" -- (A) Rebecca, (B) Jessica.  **Answer:** (A) Rebecca
+
+```
+(instance Rebecca Woman)
+(instance Jessica Woman)
+;; 'Late at night, Rebecca was more tired than Jessica'.
+(greaterThanByQuality Rebecca Jessica Sleepiness)
+;; 'so she was able to go right to sleep'.
+(greaterThanByQuality She1 Other1 EaseOfFallingAsleep)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rebecca)
+  (equal She1 Jessica))
+(not
+  (equal Rebecca Jessica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rebecca)
+    (equal Other1 Jessica))
+  (and
+    (equal She1 Jessica)
+    (equal Other1 Rebecca)))
+
+(query (equal She1 Rebecca))
+```
+
+Uses WB160, WB394.
+
+## WG498 jessica_awake
+
+Late at night, Rebecca was more tired than Jessica so _ was unable to go right to sleep.
+
+**Pronoun:** "_" -- (A) Rebecca, (B) Jessica.  **Answer:** (B) Jessica
+
+```
+(instance Rebecca Woman)
+(instance Jessica Woman)
+;; 'Late at night, Rebecca was more tired than Jessica'.
+(greaterThanByQuality Rebecca Jessica Sleepiness)
+;; 'so she was unable to go right to sleep'.
+(greaterThanByQuality Other1 She1 EaseOfFallingAsleep)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Rebecca)
+  (equal She1 Jessica))
+(not
+  (equal Rebecca Jessica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Rebecca)
+    (equal Other1 Jessica))
+  (and
+    (equal She1 Jessica)
+    (equal Other1 Rebecca)))
+
+(query (equal She1 Jessica))
+```
+
+Uses WB160, WB394.
+
+## WG499 hardy_high_calorie
+
+The newborns in the nursery were very hardy because they were fed the _ calorie food during the high and low calorie experiment.
+
+**Pronoun:** "_" -- (A) high, (B) low.  **Answer:** (A) high
+
+```
+(instance Nursery1 Nursery)
+(instance Baby1 Human)
+(attribute Baby1 HumanBaby)
+(located Baby1 Nursery1)
+;; HighCalorieFood1 and LowCalorieFood1 are the high and low calorie food
+;; of the experiment.
+(instance HighCalorieFood1 Food)
+(instance LowCalorieFood1 Food)
+(greaterThanByQuality HighCalorieFood1 LowCalorieFood1 CalorieContent)
+;; 'The newborns ... were very hardy because they were fed the _
+;; calorie food'.
+(instance Feed1 Feeding)
+(patient Feed1 It1)
+(destination Feed1 Baby1)
+(greaterThanByQuality It1 Other1 NewbornThriving)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 HighCalorieFood1)
+  (equal It1 LowCalorieFood1))
+(not
+  (equal HighCalorieFood1 LowCalorieFood1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 HighCalorieFood1)
+    (equal Other1 LowCalorieFood1))
+  (and
+    (equal It1 LowCalorieFood1)
+    (equal Other1 HighCalorieFood1)))
+
+(query (equal It1 HighCalorieFood1))
+```
+
+Uses WB160, WB395.
+
+## WG500 frail_low_calorie
+
+The newborns in the nursery were very frail because they were fed the _ calorie food during the high and low calorie experiment..
+
+**Pronoun:** "_" -- (A) high, (B) low.  **Answer:** (B) low
+
+```
+(instance Nursery1 Nursery)
+(instance Baby1 Human)
+(attribute Baby1 HumanBaby)
+(located Baby1 Nursery1)
+;; HighCalorieFood1 and LowCalorieFood1 are the high and low calorie food
+;; of the experiment.
+(instance HighCalorieFood1 Food)
+(instance LowCalorieFood1 Food)
+(greaterThanByQuality HighCalorieFood1 LowCalorieFood1 CalorieContent)
+;; 'The newborns ... were very frail because they were fed the _
+;; calorie food'.
+(instance Feed1 Feeding)
+(patient Feed1 It1)
+(destination Feed1 Baby1)
+(greaterThanByQuality Other1 It1 NewbornThriving)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 HighCalorieFood1)
+  (equal It1 LowCalorieFood1))
+(not
+  (equal HighCalorieFood1 LowCalorieFood1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 HighCalorieFood1)
+    (equal Other1 LowCalorieFood1))
+  (and
+    (equal It1 LowCalorieFood1)
+    (equal Other1 HighCalorieFood1)))
+
+(query (equal It1 LowCalorieFood1))
+```
+
+Uses WB160, WB395.
+
 ## Excluded
 
 These problems are not tested: their answers ascribe emotions or character
