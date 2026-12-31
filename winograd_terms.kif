@@ -10145,19 +10145,6 @@ likes watching foreign films with subtitles.")
 
 ;; ---------------------------------------- WinoGrande batch 15: WG281-WG300
 
-(subclass Leaf PlantAnatomicalStructure)
-(documentation Leaf EnglishWrittenLanguage "A flat, usually green part of a
-plant that grows from its stem or a branch and makes food for it by
-photosynthesis.")
-(termFormat EnglishWrittenLanguage Leaf "leaf")
-
-(=>
-  (instance ?L Leaf)
-  (exists (?P)
-    (and
-      (instance ?P Plant)
-      (part ?L ?P))))
-
 (subclass GreatDane DomesticDog)
 (documentation GreatDane EnglishWrittenLanguage "A breed of &%DomesticDog that
 is among the largest of dogs.")

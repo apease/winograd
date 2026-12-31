@@ -832,7 +832,7 @@ HIDEOUT = ["(instance Rachel Woman)", "(instance Christine Woman)",
            "(greaterThanByQuality Rachel Christine TrackedDownByPolice)"]
 
 PRESSING = ["(instance Speaker1 Human)",
-            "(instance Leaves1 Collection)", "(memberType Leaves1 Leaf)",
+            "(instance Leaves1 Collection)", "(memberType Leaves1 PlantLeaf)",
             "(instance Books1 Collection)", "(memberType Books1 Book)",
             ";; 'I picked up some leaves to put in the books and dry, but they didn't",
             ";; fit'.",

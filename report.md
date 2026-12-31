@@ -1320,8 +1320,9 @@ under load in an earlier batch.
 * The specific rule: a driver shorter than a car's owner turns the car's
   mirror, and a driver of the owner's height does not (WB301).
 * `AvailableMoney`, `AmountOnHand` and `Tallness` recur from earlier batches.
-* New terms: `Leaf`, `GreatDane`, `Platter` and 15 comparative qualities,
-  each with axioms covering its documentation.
+* New terms: `GreatDane`, `Platter` and 15 comparative qualities, each with
+  axioms covering its documentation.  The leaves are SUMO's `PlantLeaf` (a
+  local `Leaf` used at first duplicated it and was removed).
 
 This completes the third block of 50 pairs: WG001-WG300, 150 pairs in all.
 
