@@ -13,13 +13,13 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file Hotel.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
-;; SUMO's HotelBuilding is in Hotel.kif, which is not loaded; the hotel and
-;; the inn are each a ResidentialBuilding.
-(instance Hotel1 ResidentialBuilding)
-(instance Inn1 ResidentialBuilding)
+;; SUMO has no inn class; an inn is a small hotel.
+(instance Hotel1 HotelBuilding)
+(instance Inn1 HotelBuilding)
 (instance Room1 Room)
 (part Room1 Hotel1)
 (instance Room2 Room)

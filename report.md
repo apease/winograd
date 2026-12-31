@@ -1700,12 +1700,66 @@ from load, not the new rules.
 * Reused: the local `Boring`, `Brief`, `ChewingGum`, `Large` and `Small`, and
   SUMO's `Wrist`, `DrugStore`, `Product`, `CompoundSubstance`, `Container`,
   `House`, `Room`, `Constructing`, `FloweringPlant`, `Wetting`, `Flour`,
-  `Bowl`, `Plan`, `Planning`, `Requesting` and `Meeting`.  `Cactus` is defined
-  only in Geography.kif, which is not loaded, and SUMO has no rose, so both
-  plants are a `FloweringPlant`.  The budget is a `Plan`.
+  `Bowl`, `Plan`, `Planning`, `Requesting`, `Meeting` and `Cactus`
+  (Geography.kif, loaded from now on; see below).  SUMO has no rose, so the
+  rose is a `FloweringPlant`.  The budget is a `Plan`.
 * New terms: the classes `Corsage`, `Teacup` and `Examination`, the
   `TimeAttribute` `Overlong`, and 13 comparative qualities, each with axioms
   covering its documentation.
+
+**All SUMO files where needed.**  Earlier batches stated some SUMO terms by
+their superclasses because the file defining them was not loaded.  Eight more
+files are now loaded (`LOADED` in `scripts/run_tests.sh`, `KB_FILES` in
+`scripts/generate.py`), and those problems use the SUMO terms:
+
+| file | term | problems | stated before as |
+|---|---|---|---|
+| Geography.kif | `Cactus` | WG469/470 | `FloweringPlant` |
+| Geography.kif | `PineTree`, `DeciduousTree` | WG179/180 | `BotanicalTree` |
+| Media.kif | `Poster` | WG141/142 | `PrintedSheet`, `DisplayArtifact` |
+| ArabicCulture.kif | `Hijab` | WG181/182 | `Veil` |
+| Cars.kif | `GasTank`, `Hose` | WG185/186 | `FluidContainer`, `Tube` |
+| Hotel.kif | `HotelBuilding` | WG207/208 | `ResidentialBuilding` |
+| Communications.kif | `CableTelevisionSystem` | WG259/260 | `CommunicationSystem` |
+| Hotel.kif | `InternetConnection` | WG259/260 | `CommunicationSystem` |
+| Communications.kif | `TelevisionSet` | WG261/262, WG335/336 | two classes |
+| TransnationalIssues.kif | `Cannabis` | WG357/358 terms | `Smoking` |
+| WMD.kif | `Vaccination` | WG407/408 terms | `Annoyance`, `believes` |
+
+SUMO has no oak, so the oaks are `DeciduousTree`s, and no inn, so the inn is a
+`HotelBuilding`.  WB284 now says that what is too large to be useful is not a
+`TelevisionSet`, rather than not both an `EntertainmentAppliance` and a
+`ReceiverDevice`.  `Cannabis` and `Vaccination` are only the related concepts
+of four comparative qualities.  `Cannabis` is also in MedicalConditions.kif
+(40,000 lines); the 160-line TransnationalIssues.kif is loaded instead.
+
+The 20 changed tests prove on Vampire and E in under 6 s, with their
+conjectures, and none of their controls is proved.
+
+Cars.kif declared `RotationFn` a `BinaryFunction`, but its axioms apply it
+to one argument.  When both forms were selected, E rejected the problem as a
+type error, so WG297/298 gave up at once.  `RotationFn` is now a
+`UnaryFunction` in SUMO (Cars.kif, sumo commit ba07ca4b), and both prove.
+
+All 759 tests were rerun with the eight files loaded, along with 194
+controls.  None of the controls is proved.  Vampire proves every test but
+the known WSC027/028 and WSC107.  On E, three proofs are lost to Cars.kif:
+
+| test | old | new, alone at 180 s |
+|---|---|---|
+| WSC013 | Theorem 55.2 s | Timeout |
+| WSC014 | Theorem 66.6 s | Timeout |
+| WSC278 | Theorem 53.1 s | Timeout |
+
+With Cars.kif loaded, the capped SInE selection for WSC013/014 leaves out the
+background rules that the proof needs (a `GoodStart` wins, a `BadStart`
+loses, and what has `Won` has not `Lost`), although Cars.kif mentions none
+of their symbols.  WSC278 proves with Cars.kif alone and times out only with
+all eight files.  Cars.kif is kept, so that `GasTank` and `Hose` are SUMO's
+own; the selection is the thing to fix.  Every other E timeout is a known
+one, except WG034 and WSC137, which prove alone at 180 s (51.6 s and
+10.4 s).  The regression took 2 h 27 min.
+
 
 ## Next steps
 

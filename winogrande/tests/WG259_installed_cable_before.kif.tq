@@ -12,13 +12,14 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file Hotel.kif)
+(file Communications.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
 (instance Man1 Man)
-;; Cable television and an internet connection, as communication systems.
-(instance Cable1 CommunicationSystem)
-(instance Internet1 CommunicationSystem)
+(instance Cable1 CableTelevisionSystem)
+(instance Internet1 InternetConnection)
 ;; 'The installation process was simpler for the cable over the internet'
 ;; (for the man who installed them).
 (greaterThanByQuality Cable1 Internet1 InstallationEase)

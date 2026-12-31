@@ -12,14 +12,12 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file Media.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
 (instance Stores1 Group)
-;; Posters: SUMO's Poster (Media.kif, not loaded) is a PrintedSheet and a
-;; DisplayArtifact.
-(instance Posters1 PrintedSheet)
-(instance Posters1 DisplayArtifact)
+(instance Posters1 Poster)
 (instance Flyers1 Flyer)
 ;; 'The stores used posters instead of flyers'.
 (greaterThanByQuality Posters1 Flyers1 UsePreference)

@@ -4916,10 +4916,7 @@ The stores used posters instead of flyers, because the overall cost of distribut
 
 ```
 (instance Stores1 Group)
-;; Posters: SUMO's Poster (Media.kif, not loaded) is a PrintedSheet and a
-;; DisplayArtifact.
-(instance Posters1 PrintedSheet)
-(instance Posters1 DisplayArtifact)
+(instance Posters1 Poster)
 (instance Flyers1 Flyer)
 ;; 'The stores used posters instead of flyers'.
 (greaterThanByQuality Posters1 Flyers1 UsePreference)
@@ -4954,10 +4951,7 @@ The stores used posters instead of flyers, but the overall cost of distribution 
 
 ```
 (instance Stores1 Group)
-;; Posters: SUMO's Poster (Media.kif, not loaded) is a PrintedSheet and a
-;; DisplayArtifact.
-(instance Posters1 PrintedSheet)
-(instance Posters1 DisplayArtifact)
+(instance Posters1 Poster)
 (instance Flyers1 Flyer)
 ;; 'The stores used posters instead of flyers'.
 (greaterThanByQuality Posters1 Flyers1 UsePreference)
@@ -6237,13 +6231,12 @@ The pine trees were still green in December, but the oak trees were not, because
 **Pronoun:** "_" -- (A) oak trees, (B) pine trees.  **Answer:** (A) oak trees
 
 ```
-;; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,
-;; which is not loaded; the trees are stated as BotanicalTrees.
 (instance Pines1 Group)
 (instance Oaks1 Group)
-(instance PineA BotanicalTree)
+;; SUMO has no oak class; oaks are deciduous.
+(instance PineA PineTree)
 (member PineA Pines1)
-(instance OakA BotanicalTree)
+(instance OakA DeciduousTree)
 (member OakA Oaks1)
 ;; 'The pine trees were still green in December, but the oak trees were
 ;; not'.
@@ -6277,13 +6270,12 @@ The pine trees were still green in December, but the oak trees were not, because
 **Pronoun:** "_" -- (A) oak trees, (B) pine trees.  **Answer:** (B) pine trees
 
 ```
-;; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,
-;; which is not loaded; the trees are stated as BotanicalTrees.
 (instance Pines1 Group)
 (instance Oaks1 Group)
-(instance PineA BotanicalTree)
+;; SUMO has no oak class; oaks are deciduous.
+(instance PineA PineTree)
 (member PineA Pines1)
-(instance OakA BotanicalTree)
+(instance OakA DeciduousTree)
 (member OakA Oaks1)
 ;; 'The pine trees were still green in December, but the oak trees were
 ;; not'.
@@ -6319,8 +6311,7 @@ Emily said that Victoria's hijab was silly and old fashioned. _ said some very o
 ```
 (instance Emily Woman)
 (instance Victoria Woman)
-;; SUMO's Hijab is in ArabicCulture.kif, which is not loaded; it is a Veil.
-(instance Hijab1 Veil)
+(instance Hijab1 Hijab)
 (wears Victoria Hijab1)
 ;; 'Emily said that Victoria's hijab was silly and old fashioned'.
 (instance Say1 Stating)
@@ -6350,8 +6341,7 @@ Emily said that Victoria's hijab was silly and old fashioned. _ heard some very 
 ```
 (instance Emily Woman)
 (instance Victoria Woman)
-;; SUMO's Hijab is in ArabicCulture.kif, which is not loaded; it is a Veil.
-(instance Hijab1 Veil)
+(instance Hijab1 Hijab)
 (wears Victoria Hijab1)
 ;; 'Emily said that Victoria's hijab was silly and old fashioned'.
 (instance Say1 Stating)
@@ -6455,8 +6445,8 @@ The gas was not smelling out of the tank but out of the hose because the _ is le
 **Pronoun:** "_" -- (A) hose, (B) tank.  **Answer:** (A) hose
 
 ```
-(instance Tank1 FluidContainer)
-(instance Hose1 Tube)
+(instance Tank1 GasTank)
+(instance Hose1 Hose)
 (connected Hose1 Tank1)
 (instance Gas1 Gasoline)
 (contains Tank1 Gas1)
@@ -6491,8 +6481,8 @@ The gas was not smelling out of the tank but out of the hose because the _ is se
 **Pronoun:** "_" -- (A) hose, (B) tank.  **Answer:** (B) tank
 
 ```
-(instance Tank1 FluidContainer)
-(instance Hose1 Tube)
+(instance Tank1 GasTank)
+(instance Hose1 Hose)
 (connected Hose1 Tank1)
 (instance Gas1 Gasoline)
 (contains Tank1 Gas1)
@@ -7273,10 +7263,9 @@ The room at the hotel cost more to stay in than the room at the inn because the 
 **Pronoun:** "_" -- (A) hotel, (B) inn.  **Answer:** (A) hotel
 
 ```
-;; SUMO's HotelBuilding is in Hotel.kif, which is not loaded; the hotel and
-;; the inn are each a ResidentialBuilding.
-(instance Hotel1 ResidentialBuilding)
-(instance Inn1 ResidentialBuilding)
+;; SUMO has no inn class; an inn is a small hotel.
+(instance Hotel1 HotelBuilding)
+(instance Inn1 HotelBuilding)
 (instance Room1 Room)
 (part Room1 Hotel1)
 (instance Room2 Room)
@@ -7312,10 +7301,9 @@ The room at the hotel cost more to stay in than the room at the inn because the 
 **Pronoun:** "_" -- (A) hotel, (B) inn.  **Answer:** (B) inn
 
 ```
-;; SUMO's HotelBuilding is in Hotel.kif, which is not loaded; the hotel and
-;; the inn are each a ResidentialBuilding.
-(instance Hotel1 ResidentialBuilding)
-(instance Inn1 ResidentialBuilding)
+;; SUMO has no inn class; an inn is a small hotel.
+(instance Hotel1 HotelBuilding)
+(instance Inn1 HotelBuilding)
 (instance Room1 Room)
 (part Room1 Hotel1)
 (instance Room2 Room)
@@ -9093,9 +9081,8 @@ The installation process was simpler for the cable over the internet because the
 
 ```
 (instance Man1 Man)
-;; Cable television and an internet connection, as communication systems.
-(instance Cable1 CommunicationSystem)
-(instance Internet1 CommunicationSystem)
+(instance Cable1 CableTelevisionSystem)
+(instance Internet1 InternetConnection)
 ;; 'The installation process was simpler for the cable over the internet'
 ;; (for the man who installed them).
 (greaterThanByQuality Cable1 Internet1 InstallationEase)
@@ -9129,9 +9116,8 @@ The installation process was simpler for the cable over the internet because the
 
 ```
 (instance Man1 Man)
-;; Cable television and an internet connection, as communication systems.
-(instance Cable1 CommunicationSystem)
-(instance Internet1 CommunicationSystem)
+(instance Cable1 CableTelevisionSystem)
+(instance Internet1 InternetConnection)
 ;; 'The installation process was simpler for the cable over the internet'
 ;; (for the man who installed them).
 (greaterThanByQuality Cable1 Internet1 InstallationEase)
@@ -9168,10 +9154,7 @@ My employer offers a bonus of either a phone or a television, but unfortunately 
 (instance Speaker1 Human)
 (employs Employer1 Speaker1)
 (instance Phone1 MobileCellPhone)
-;; SUMO's TelevisionSet (Communications.kif) is not loaded; the television is
-;; an entertainment appliance that receives broadcasts.
-(instance TV1 EntertainmentAppliance)
-(instance TV1 ReceiverDevice)
+(instance TV1 TelevisionSet)
 ;; 'My employer offers a bonus of either a phone or a television, but
 ;; unfortunately' using it would fail.
 (instance Use1 IntentionalProcess)
@@ -9203,10 +9186,7 @@ My employer offers a bonus of either a phone or a television, but unfortunately 
 (instance Speaker1 Human)
 (employs Employer1 Speaker1)
 (instance Phone1 MobileCellPhone)
-;; SUMO's TelevisionSet (Communications.kif) is not loaded; the television is
-;; an entertainment appliance that receives broadcasts.
-(instance TV1 EntertainmentAppliance)
-(instance TV1 ReceiverDevice)
+(instance TV1 TelevisionSet)
 ;; 'My employer offers a bonus of either a phone or a television, but
 ;; unfortunately' using it would fail.
 (instance Use1 IntentionalProcess)
@@ -11793,12 +11773,9 @@ The TV that Samantha bought costs more than that of Carrie, because _ was rich.
 ```
 (instance Samantha Woman)
 (instance Carrie Woman)
-;; SUMO's TelevisionSet (Communications.kif) is not loaded.
-(instance TV1 EntertainmentAppliance)
-(instance TV1 ReceiverDevice)
+(instance TV1 TelevisionSet)
 (possesses Samantha TV1)
-(instance TV2 EntertainmentAppliance)
-(instance TV2 ReceiverDevice)
+(instance TV2 TelevisionSet)
 (possesses Carrie TV2)
 ;; 'The TV that Samantha bought costs more than that of Carrie'.
 (greaterThanByQuality Samantha Carrie AmountSpentOnPurchase)
@@ -11833,12 +11810,9 @@ The TV that Samantha bought costs more than that of Carrie, because _ was poor.
 ```
 (instance Samantha Woman)
 (instance Carrie Woman)
-;; SUMO's TelevisionSet (Communications.kif) is not loaded.
-(instance TV1 EntertainmentAppliance)
-(instance TV1 ReceiverDevice)
+(instance TV1 TelevisionSet)
 (possesses Samantha TV1)
-(instance TV2 EntertainmentAppliance)
-(instance TV2 ReceiverDevice)
+(instance TV2 TelevisionSet)
 (possesses Carrie TV2)
 ;; 'The TV that Samantha bought costs more than that of Carrie'.
 (greaterThanByQuality Samantha Carrie AmountSpentOnPurchase)
@@ -16433,8 +16407,8 @@ She watered the rose but not the cactus, because the soil of the _ was already d
 ```
 (instance Woman1 Woman)
 (instance Rose1 FloweringPlant)
-(instance Cactus1 FloweringPlant)
-;; Rose1 is the rose and Cactus1 the cactus.
+(instance Cactus1 Cactus)
+;; Rose1 is the rose; SUMO has no rose class.
 ;; 'She watered the rose but not the cactus'.
 (instance Water1 Wetting)
 (agent Water1 Woman1)
@@ -16471,8 +16445,8 @@ She watered the rose but not the cactus, because the soil of the _ was already w
 ```
 (instance Woman1 Woman)
 (instance Rose1 FloweringPlant)
-(instance Cactus1 FloweringPlant)
-;; Rose1 is the rose and Cactus1 the cactus.
+(instance Cactus1 Cactus)
+;; Rose1 is the rose; SUMO has no rose class.
 ;; 'She watered the rose but not the cactus'.
 (instance Water1 Wetting)
 (agent Water1 Woman1)

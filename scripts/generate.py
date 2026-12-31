@@ -50,7 +50,8 @@ KB_FILES = ["Merge.kif", "Mid-level-ontology.kif", "emotion.kif", "QoSontology.k
             "Objects.kif", "Food.kif", "Sports.kif", "Law.kif", "MilitaryProcesses.kif",
             "Transportation.kif", "HouseholdAppliances.kif", "FinancialOntology.kif",
             "Weather.kif", "ComputingBrands.kif", "Economy.kif", "MilitaryPersons.kif", "Dining.kif",
-            "GymEquipment.kif"]
+            "GymEquipment.kif", "Geography.kif", "Media.kif", "ArabicCulture.kif", "Cars.kif",
+            "Hotel.kif", "Communications.kif", "TransnationalIssues.kif", "WMD.kif"]
 LOCAL_FILES = ["winograd_terms.kif", "background.kif"]
 LOGICAL = {"and", "or", "not", "=>", "<=>", "exists", "forall", "equal"}
 TOKEN = re.compile(r'\(|\)|"[^"]*"|[^\s()]+')

@@ -14,18 +14,15 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
-(file HouseholdAppliances.kif)
+(file Communications.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
 (instance Samantha Woman)
 (instance Carrie Woman)
-;; SUMO's TelevisionSet (Communications.kif) is not loaded.
-(instance TV1 EntertainmentAppliance)
-(instance TV1 ReceiverDevice)
+(instance TV1 TelevisionSet)
 (possesses Samantha TV1)
-(instance TV2 EntertainmentAppliance)
-(instance TV2 ReceiverDevice)
+(instance TV2 TelevisionSet)
 (possesses Carrie TV2)
 ;; 'The TV that Samantha bought costs more than that of Carrie'.
 (greaterThanByQuality Samantha Carrie AmountSpentOnPurchase)

@@ -16,6 +16,7 @@
 (file Mid-level-ontology.kif)
 (file QoSontology.kif)
 (file HouseholdAppliances.kif)
+(file Communications.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
@@ -23,10 +24,7 @@
 (instance Speaker1 Human)
 (employs Employer1 Speaker1)
 (instance Phone1 MobileCellPhone)
-;; SUMO's TelevisionSet (Communications.kif) is not loaded; the television is
-;; an entertainment appliance that receives broadcasts.
-(instance TV1 EntertainmentAppliance)
-(instance TV1 ReceiverDevice)
+(instance TV1 TelevisionSet)
 ;; 'My employer offers a bonus of either a phone or a television, but
 ;; unfortunately' using it would fail.
 (instance Use1 IntentionalProcess)

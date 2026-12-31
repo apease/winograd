@@ -11110,7 +11110,7 @@ one is.")
 (documentation WishForCannabis EnglishWrittenLanguage "How much one wants to
 have marijuana.")
 (termFormat EnglishWrittenLanguage WishForCannabis "wish for cannabis")
-(relatedInternalConcept WishForCannabis Smoking)
+(relatedInternalConcept WishForCannabis Cannabis)
 
 (=>
   (greaterThanByQuality ?A ?B WishForCannabis)
@@ -11122,7 +11122,7 @@ have marijuana.")
 (documentation CannabisUse EnglishWrittenLanguage "How much one smokes
 marijuana.")
 (termFormat EnglishWrittenLanguage CannabisUse "cannabis use")
-(relatedInternalConcept CannabisUse Smoking)
+(relatedInternalConcept CannabisUse Cannabis)
 
 (=>
   (greaterThanByQuality ?A ?B CannabisUse)
@@ -11678,7 +11678,7 @@ puts into a relationship with another.")
 (documentation AnnoyanceAtNonVaccination EnglishWrittenLanguage "How annoyed one
 is that children were not vaccinated.")
 (termFormat EnglishWrittenLanguage AnnoyanceAtNonVaccination "annoyance at non-vaccination")
-(relatedInternalConcept AnnoyanceAtNonVaccination Annoyance)
+(relatedInternalConcept AnnoyanceAtNonVaccination Vaccination)
 
 (=>
   (greaterThanByQuality ?A ?B AnnoyanceAtNonVaccination)
@@ -11691,7 +11691,7 @@ is that children were not vaccinated.")
 holds the belief, contrary to medical evidence, that vaccines cause autism in
 children.")
 (termFormat EnglishWrittenLanguage BeliefVaccinesCauseAutism "belief vaccines cause autism")
-(relatedInternalConcept BeliefVaccinesCauseAutism believes)
+(relatedInternalConcept BeliefVaccinesCauseAutism Vaccination)
 
 (=>
   (greaterThanByQuality ?A ?B BeliefVaccinesCauseAutism)

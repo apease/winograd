@@ -3640,9 +3640,7 @@
     (manner ?U ProcessFailure)
     (reasonAttribute ?U ?X Large))
   (not
-    (and
-      (instance ?X EntertainmentAppliance)
-      (instance ?X ReceiverDevice))))
+    (instance ?X TelevisionSet)))
 
 (=>
   (and

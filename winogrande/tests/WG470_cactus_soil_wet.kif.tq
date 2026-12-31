@@ -11,13 +11,14 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file Geography.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
 (instance Woman1 Woman)
 (instance Rose1 FloweringPlant)
-(instance Cactus1 FloweringPlant)
-;; Rose1 is the rose and Cactus1 the cactus.
+(instance Cactus1 Cactus)
+;; Rose1 is the rose; SUMO has no rose class.
 ;; 'She watered the rose but not the cactus'.
 (instance Water1 Wetting)
 (agent Water1 Woman1)

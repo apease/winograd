@@ -422,9 +422,7 @@ LIPS = ["(instance Lindsey Woman)", "(instance Elena Woman)",
         ";; 'Lindsey has dark lips unlike Elena'.",
         "(greaterThanByQuality Lindsey Elena LipDarkness)"]
 
-ADVERTS = ["(instance Stores1 Group)", ";; Posters: SUMO's Poster (Media.kif, not loaded) is a PrintedSheet and a",
-           ";; DisplayArtifact.",
-           "(instance Posters1 PrintedSheet)", "(instance Posters1 DisplayArtifact)",
+ADVERTS = ["(instance Stores1 Group)", "(instance Posters1 Poster)",
            "(instance Flyers1 Flyer)",
            ";; 'The stores used posters instead of flyers'.",
            "(greaterThanByQuality Posters1 Flyers1 UsePreference)"]
@@ -531,11 +529,10 @@ BEAUTY = ["(instance Angela Woman)", "(instance Emily Woman)",
           ";; Emily'.",
           "(greaterThanByQuality Angela Emily EmphasisOnLooks)"]
 
-TREES = [";; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,",
-         ";; which is not loaded; the trees are stated as BotanicalTrees.",
-         "(instance Pines1 Group)", "(instance Oaks1 Group)",
-         "(instance PineA BotanicalTree)", "(member PineA Pines1)",
-         "(instance OakA BotanicalTree)", "(member OakA Oaks1)",
+TREES = ["(instance Pines1 Group)", "(instance Oaks1 Group)",
+         ";; SUMO has no oak class; oaks are deciduous.",
+         "(instance PineA PineTree)", "(member PineA Pines1)",
+         "(instance OakA DeciduousTree)", "(member OakA Oaks1)",
          ";; 'The pine trees were still green in December, but the oak trees were",
          ";; not'.",
          "(greaterThanByQuality Pines1 Oaks1 WinterGreenness)"]
@@ -545,8 +542,7 @@ CRASH_DIET = ("WinoGrande's labels for WG169 and WG170 appear swapped: a crash d
               "did not keep it off.")
 
 HIJAB = ["(instance Emily Woman)", "(instance Victoria Woman)",
-         ";; SUMO's Hijab is in ArabicCulture.kif, which is not loaded; it is a Veil.",
-         "(instance Hijab1 Veil)", "(wears Victoria Hijab1)",
+         "(instance Hijab1 Hijab)", "(wears Victoria Hijab1)",
          ";; 'Emily said that Victoria's hijab was silly and old fashioned'.",
          "(instance Say1 Stating)", "(agent Say1 Emily)", "(destination Say1 Victoria)",
          "(refers Say1 Hijab1)"]
@@ -558,7 +554,7 @@ HARVEST = ["(instance Farmer1 Human)",
            ";; 'The farmer had more corn to harvest than yams'.",
            "(greaterThanByQuality Corn1 Yams1 AmountLeftToHarvest)"]
 
-GASLEAK = ["(instance Tank1 FluidContainer)", "(instance Hose1 Tube)", "(connected Hose1 Tank1)",
+GASLEAK = ["(instance Tank1 GasTank)", "(instance Hose1 Hose)", "(connected Hose1 Tank1)",
            "(instance Gas1 Gasoline)", "(contains Tank1 Gas1)",
            ";; 'The gas was not smelling out of the tank but out of the hose'.",
            "(greaterThanByQuality Hose1 Tank1 GasSmellGivenOff)"]
@@ -625,9 +621,8 @@ CHAIRS = ["(instance John Man)",
           "(transactionAmount Buy1 Amount1)",
           "(greaterThanByQuality Shoes1 Chairs1 NumberOfItems)"]
 
-LODGING = [";; SUMO's HotelBuilding is in Hotel.kif, which is not loaded; the hotel and",
-           ";; the inn are each a ResidentialBuilding.",
-           "(instance Hotel1 ResidentialBuilding)", "(instance Inn1 ResidentialBuilding)",
+LODGING = [";; SUMO has no inn class; an inn is a small hotel.",
+           "(instance Hotel1 HotelBuilding)", "(instance Inn1 HotelBuilding)",
            "(instance Room1 Room)", "(part Room1 Hotel1)",
            "(instance Room2 Room)", "(part Room2 Inn1)",
            ";; 'The room at the hotel cost more to stay in than the room at the inn'.",
@@ -762,8 +757,7 @@ LOTION = ["(instance Craig Man)", "(instance Hunter Man)",
           "(greaterThanByQuality Hunter Craig SkinHealth)"]
 
 CABLE = ["(instance Man1 Man)",
-         ";; Cable television and an internet connection, as communication systems.",
-         "(instance Cable1 CommunicationSystem)", "(instance Internet1 CommunicationSystem)",
+         "(instance Cable1 CableTelevisionSystem)", "(instance Internet1 InternetConnection)",
          ";; 'The installation process was simpler for the cable over the internet'",
          ";; (for the man who installed them).",
          "(greaterThanByQuality Cable1 Internet1 InstallationEase)"]
@@ -771,9 +765,7 @@ CABLE = ["(instance Man1 Man)",
 BONUS = ["(instance Employer1 Organization)", "(instance Speaker1 Human)",
          "(employs Employer1 Speaker1)",
          "(instance Phone1 MobileCellPhone)",
-         ";; SUMO's TelevisionSet (Communications.kif) is not loaded; the television is",
-         ";; an entertainment appliance that receives broadcasts.",
-         "(instance TV1 EntertainmentAppliance)", "(instance TV1 ReceiverDevice)",
+         "(instance TV1 TelevisionSet)",
          ";; 'My employer offers a bonus of either a phone or a television, but",
          ";; unfortunately' using it would fail.",
          "(instance Use1 IntentionalProcess)", "(agent Use1 Speaker1)", "(instrument Use1 It1)",
@@ -981,10 +973,9 @@ WHEELBOOT = ["(instance Car1 Automobile)", "(instance Truck1 Truck)",
              "(greaterThanByQuality Truck1 Car1 WheelClamped)"]
 
 TVPRICE = ["(instance Samantha Woman)", "(instance Carrie Woman)",
-           ";; SUMO's TelevisionSet (Communications.kif) is not loaded.",
-           "(instance TV1 EntertainmentAppliance)", "(instance TV1 ReceiverDevice)",
+           "(instance TV1 TelevisionSet)",
            "(possesses Samantha TV1)",
-           "(instance TV2 EntertainmentAppliance)", "(instance TV2 ReceiverDevice)",
+           "(instance TV2 TelevisionSet)",
            "(possesses Carrie TV2)",
            ";; 'The TV that Samantha bought costs more than that of Carrie'.",
            "(greaterThanByQuality Samantha Carrie AmountSpentOnPurchase)"]
@@ -1343,8 +1334,8 @@ ROOM = ["(instance Architect1 Human)", "(instance House1 House)", "(instance Roo
         "(result Build1 Room1)", "(located Build1 House1)", "(manner Build1 ProcessFailure)"]
 
 WATERING = ["(instance Woman1 Woman)",
-            "(instance Rose1 FloweringPlant)", "(instance Cactus1 FloweringPlant)",
-            ";; Rose1 is the rose and Cactus1 the cactus.",
+            "(instance Rose1 FloweringPlant)", "(instance Cactus1 Cactus)",
+            ";; Rose1 is the rose; SUMO has no rose class.",
             ";; 'She watered the rose but not the cactus'.",
             "(instance Water1 Wetting)", "(agent Water1 Woman1)", "(patient Water1 Rose1)",
             "(greaterThanByQuality Rose1 Cactus1 WateringReceived)"]

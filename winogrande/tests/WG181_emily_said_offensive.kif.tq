@@ -12,13 +12,13 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file ArabicCulture.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
 (instance Emily Woman)
 (instance Victoria Woman)
-;; SUMO's Hijab is in ArabicCulture.kif, which is not loaded; it is a Veil.
-(instance Hijab1 Veil)
+(instance Hijab1 Hijab)
 (wears Victoria Hijab1)
 ;; 'Emily said that Victoria's hijab was silly and old fashioned'.
 (instance Say1 Stating)

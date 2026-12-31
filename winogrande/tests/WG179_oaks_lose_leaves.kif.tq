@@ -12,16 +12,16 @@
 (time 60)
 (file Merge.kif)
 (file Mid-level-ontology.kif)
+(file Geography.kif)
 (file winograd_terms.kif)
 (file background.kif)
 
-;; SUMO's PineTree, DeciduousTree and EvergreenTree are in Geography.kif,
-;; which is not loaded; the trees are stated as BotanicalTrees.
 (instance Pines1 Group)
 (instance Oaks1 Group)
-(instance PineA BotanicalTree)
+;; SUMO has no oak class; oaks are deciduous.
+(instance PineA PineTree)
 (member PineA Pines1)
-(instance OakA BotanicalTree)
+(instance OakA DeciduousTree)
 (member OakA Oaks1)
 ;; 'The pine trees were still green in December, but the oak trees were
 ;; not'.
