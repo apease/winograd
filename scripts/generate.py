@@ -3,18 +3,21 @@
 
   scripts/generate.py [--kbdir DIR] [--collection wsc|wg]
 
-Reads scripts/winograd_data.py and data/wsc285.json and writes
-  tests/WSCnnn_slug.kif.tq       one test per schema sentence
-  winograd_problems.md           the sentences, their answers and formalizations
-With --collection wg it reads scripts/winogrande_data.py and
-data/winogrande_sample.json instead, and writes winogrande/tests/WGnnn_slug.kif.tq,
-winogrande/controls/ and winogrande/winogrande_problems.md.
+Reads scripts/winograd_data.py and data/wsc285.json and writes, in the SUMO
+directory (--kbdir),
+  tests/WinogradSchema/WSCnnn_slug.kif.tq          one test per schema sentence
+  tests/WinogradSchema/WSCnnn_slug_control.kif.tq  its consistency control
+and, here, winograd_problems.md, the sentences, their answers and
+formalizations.  With --collection wg it reads scripts/winogrande_data.py and
+data/winogrande_sample.json instead, and writes tests/WinoGrande/WGnnn_slug.kif.tq
+and its controls in the SUMO directory and winogrande/winogrande_problems.md
+here.
 
 It checks every problem against the SUMO files (KB_FILES) and the new terms of
-winograd_terms.kif:
+WinogradTerms.kif:
   * every relation, function, class and attribute a problem uses must be
     defined there (problem individuals such as Joan or Trophy1 are exempt);
-  * a term defined in winograd_terms.kif must not also be defined in SUMO;
+  * a term defined in WinogradTerms.kif must not also be defined elsewhere in SUMO;
   * an individual used as an argument gets that argument's domain class, for
     example (instance Insert1 Process) for (reasonAttribute Insert1 ...).
     SUMO's domain declarations entail these types, but Sigma-rs uses them only
@@ -23,7 +26,7 @@ Problems listed in the data module's EXCLUDED table get no test or control.
 Each test names the files it needs with (file F): Merge.kif and
 Mid-level-ontology.kif always, the SUMO file that defines each term the problem
 uses and the files that define that term's superclasses, and
-winograd_terms.kif and background.kif.
+WinogradTerms.kif and WinogradBackground.kif.
 
 It exits non-zero, writing nothing, when a check fails.
 """
@@ -35,11 +38,12 @@ sys.path.insert(0, HERE)
 
 COLLECTIONS = {
     "wsc": dict(prefix="WSC", name="WSC285", module="winograd_data", data="wsc285.json",
-                out=".", md="winograd_problems.md", title="Winograd schemas in SUMO",
+                out=".", suite="WinogradSchema", md="winograd_problems.md", title="Winograd schemas in SUMO",
                 what="Each sentence of the Winograd Schema Challenge collection (WSC285) formalized",
                 kind="Winograd schema"),
     "wg": dict(prefix="WG", name="the WinoGrande sample", module="winogrande_data",
-               data="winogrande_sample.json", out="winogrande", md="winogrande_problems.md",
+               data="winogrande_sample.json", out="winogrande", suite="WinoGrande",
+               md="winogrande_problems.md",
                title="WinoGrande sample in SUMO",
                what="Each sentence of the WinoGrande dev-set sample (data/winogrande_sample.json)",
                kind="WinoGrande problem"),
@@ -51,8 +55,10 @@ KB_FILES = ["Merge.kif", "Mid-level-ontology.kif", "emotion.kif", "QoSontology.k
             "Transportation.kif", "HouseholdAppliances.kif", "FinancialOntology.kif",
             "Weather.kif", "ComputingBrands.kif", "Economy.kif", "MilitaryPersons.kif", "Dining.kif",
             "GymEquipment.kif", "Geography.kif", "Media.kif", "ArabicCulture.kif", "Cars.kif",
-            "Hotel.kif", "Communications.kif", "TransnationalIssues.kif", "WMD.kif"]
-LOCAL_FILES = ["winograd_terms.kif", "background.kif"]
+            "Hotel.kif", "Communications.kif", "TransnationalIssues.kif", "WMD.kif",
+            "ElectricalEngineering.kif", "VirusProteinAndCellPart.kif",
+            "Medicine.kif", "MedicalConditions.kif"]
+LOCAL_FILES = ["WinogradTerms.kif", "WinogradBackground.kif"]
 LOGICAL = {"and", "or", "not", "=>", "<=>", "exists", "forall", "equal"}
 TOKEN = re.compile(r'\(|\)|"[^"]*"|[^\s()]+')
 
@@ -104,7 +110,7 @@ class KB:
         self.terms, self.sup, self.domain, self.file = set(), {}, {}, {}
         self.sumo_terms = set()
         for f in KB_FILES + LOCAL_FILES:
-            path = os.path.join(ROOT if f in LOCAL_FILES else kbdir, f)
+            path = os.path.join(kbdir, f)
             text = open(path, encoding="utf-8", errors="replace").read()
             for m in DECL.finditer(text):
                 self.terms.add(m.group(2))
@@ -116,7 +122,7 @@ class KB:
             for m in DOM.finditer(text):
                 self.domain[(m.group(1), int(m.group(2)))] = m.group(3)
         local = set()
-        text = open(os.path.join(ROOT, "winograd_terms.kif"), encoding="utf-8").read()
+        text = open(os.path.join(kbdir, "WinogradTerms.kif"), encoding="utf-8").read()
         for m in DECL.finditer(text):
             if m.group(1) in ("instance", "subclass"):
                 local.add(m.group(2))
@@ -173,7 +179,7 @@ def check_and_type(p, kb):
         sumo_symbols(f, used)
     for s in sorted(used):
         if not s.startswith("?") and s not in kb.terms:
-            errors.append(f"{COLL['prefix']}{p['n']:03d}: {s} is not a SUMO term (nor in winograd_terms.kif)")
+            errors.append(f"{COLL['prefix']}{p['n']:03d}: {s} is not a SUMO term (nor in WinogradTerms.kif)")
     known = {}
     for f in forms:
         if isinstance(f, list) and f[0] == "instance" and isinstance(f[2], str) and f[2] in kb.terms:
@@ -239,8 +245,9 @@ def tq_text(p, w, extra, files):
         lines.append(wrap(f"RELABELED: the test asks for {ans}, not the collection's answer: "
                           + p["relabel"]))
     if p["rules"]:
-        lines.append(wrap("Background rules (background.kif): " + ", ".join(p["rules"])))
-    lines += [f";; Generated by scripts/generate.py from scripts/{COLL['module']}.py; edit that file.",
+        lines.append(wrap("Background rules (WinogradBackground.kif): " + ", ".join(p["rules"])))
+    lines += [f";; Generated by scripts/generate.py of https://github.com/apease/winograd",
+              f";; from scripts/{COLL['module']}.py; edit that file.",
               f"(note {sid}_{p['slug']})", "(category WinogradSchema)", "(time 60)"]
     lines += [f"(file {f})" for f in files] + [""]
     for f in p["facts"]:
@@ -274,7 +281,7 @@ def md_text(problems, wsc, typed, excluded):
            COLL["what"],
            "so far, with its SUMO formalization.  This file is generated by",
            f"`scripts/generate.py` from `scripts/{COLL['module']}.py`; `WBnn` names a rule",
-           "of `background.kif`.", ""]
+           "of SUMO's `WinogradBackground.kif`.", ""]
     for p in problems:
         w = wsc[p["n"]]
         out += [f"## {COLL['prefix']}{p['n']:03d} {p['slug']}", "", w["sentence"], "",
@@ -310,7 +317,7 @@ def main():
     wsc = {w["id"]: w for w in json.load(open(os.path.join(ROOT, "data", COLL["data"])))}
     errors = []
     for t in sorted(kb.local & kb.sumo_terms):
-        errors.append(f"winograd_terms.kif: {t} is already a SUMO term")
+        errors.append(f"WinogradTerms.kif: {t} is already a SUMO term")
     seen = set()
     typed, files = {}, {}
     for p in PROBLEMS:
@@ -327,25 +334,22 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
-    tdir = os.path.join(out, "tests")
+    tdir = os.path.join(args.kbdir, "tests", COLL["suite"])
     os.makedirs(tdir, exist_ok=True)
+    mine = re.compile(rf"^{pre}[0-9]{{3}}_.*\.kif\.tq$")
     for old in os.listdir(tdir):
-        if old.endswith(".kif.tq"):
+        if mine.match(old):
             os.remove(os.path.join(tdir, old))
     for p in PROBLEMS:
-        with open(os.path.join(tdir, f"{pre}{p['n']:03d}_{p['slug']}.kif.tq"), "w") as fh:
-            fh.write(tq_text(p, wsc[p["n"]], typed[p["n"]], files[p["n"]]))
-    cdir = os.path.join(out, "controls")
-    os.makedirs(cdir, exist_ok=True)
-    for old in os.listdir(cdir):
-        if old.endswith(".kif.tq"):
-            os.remove(os.path.join(cdir, old))
-    for p in PROBLEMS:
-        with open(os.path.join(cdir, f"{pre}{p['n']:03d}_{p['slug']}_control.kif.tq"), "w") as fh:
-            fh.write(control_text(tq_text(p, wsc[p["n"]], typed[p["n"]], files[p["n"]]), p, wsc[p["n"]]))
+        text = tq_text(p, wsc[p["n"]], typed[p["n"]], files[p["n"]])
+        base = os.path.join(tdir, f"{pre}{p['n']:03d}_{p['slug']}")
+        with open(base + ".kif.tq", "w") as fh:
+            fh.write(text)
+        with open(base + "_control.kif.tq", "w") as fh:
+            fh.write(control_text(text, p, wsc[p["n"]]))
     with open(os.path.join(out, COLL["md"]), "w") as fh:
         fh.write(md_text(PROBLEMS, wsc, typed, excluded))
-    print(f"wrote {len(PROBLEMS)} tests to {os.path.relpath(tdir, ROOT)}/ and {COLL['md']}")
+    print(f"wrote {len(PROBLEMS)} tests and controls to {tdir}/ and {COLL['md']}")
 
 
 if __name__ == "__main__":

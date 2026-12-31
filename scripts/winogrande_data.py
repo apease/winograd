@@ -10,7 +10,7 @@ greaterThanByQuality: the main clause says which candidate has more of one
 quality, the blank's clause that the blank has more (or less) of another than
 Other1, the candidate the blank does not refer to.  Rule WB160 connects the two
 qualities through a qualityCorrelation or qualityAnticorrelation fact of
-background.kif.
+WinogradBackground.kif.
 """
 
 
@@ -29,7 +29,7 @@ BLADDER = ["(instance Cynthia Woman)", "(instance Betty Woman)",
            "(instance Coffee2 Coffee)", "(instance Drink2 Drinking)", "(agent Drink2 Betty)",
            "(patient Drink2 Coffee2)",
            ";; 'Cynthia had to pee ... but Betty did not'.",
-           "(greaterThanByQuality Cynthia Betty UrinaryUrgency)"]
+           "(greaterThanByQuality Cynthia Betty DegreeOfUrinaryUrgency)"]
 
 LIQUOR = ["(instance Monica Woman)", "(instance Felicia Woman)",
           ";; 'Monica really enjoys a vodka drink, but Felicia prefers whiskey'.",
@@ -1478,11 +1478,11 @@ PROBLEMS = [
       ["WB160", "WB166"], other=True),
     P(13, "she_was_blind", "She1", ["Jennifer", "Mary"],
       GUIDEDOG + [";; 'because she was blind' (and the other was not).",
-                  "(greaterThanByQuality She1 Other1 VisualImpairment)"], ["WB160", "WB167"],
+                  "(greaterThanByQuality She1 Other1 DegreeOfVisualImpairment)"], ["WB160", "WB167"],
       other=True),
     P(14, "she_was_sighted", "She1", ["Jennifer", "Mary"],
       GUIDEDOG + [";; 'because she was sighted'.",
-                  "(greaterThanByQuality Other1 She1 VisualImpairment)"], ["WB160", "WB167"],
+                  "(greaterThanByQuality Other1 She1 DegreeOfVisualImpairment)"], ["WB160", "WB167"],
       other=True),
     P(15, "manager_wrote_her_up", "She1", ["Felicia", "Mary"],
       SHIRT + [";; 'so the manager wrote her up'.",
@@ -1526,7 +1526,7 @@ PROBLEMS = [
       ["WB172"]),
     P(27, "tongue_was_numb", "It1", ["Tongue1", "Nose1"],
       PIERCING + [";; 'because the tongue was numb'.",
-                  "(greaterThanByQuality It1 Other1 Numbness)"], ["WB160", "WB173"], other=True),
+                  "(greaterThanByQuality It1 Other1 DegreeOfNumbness)"], ["WB160", "WB173"], other=True),
     P(28, "nose_still_sensitive", "It1", ["Tongue1", "Nose1"],
       PIERCING + [";; 'because the nose was still sensitive'.",
                   "(greaterThanByQuality It1 Other1 Sensitivity)"], ["WB160", "WB173"],
@@ -2886,10 +2886,10 @@ PROBLEMS = [
       other=True),
     P(377, "glass_empty", "It1", ["Glass1", "Pot1"],
       TEAPOUR + [";; 'because the glass was empty'.",
-                 "(reasonAttribute Pour1 It1 Empty)"], ["WB339"]),
+                 "(reasonAttribute Pour1 It1 ContainerEmpty)"], ["WB339"]),
     P(378, "pot_full", "It1", ["Glass1", "Pot1"],
       TEAPOUR + [";; 'because the pot was full'.",
-                 "(reasonAttribute Pour1 It1 Full)"], ["WB339"]),
+                 "(reasonAttribute Pour1 It1 ContainerFull)"], ["WB339"]),
     P(379, "ice_too_cold", "It1", ["Ice1", "Pad1"],
       HEATPAD + [";; 'he warned me to not let the ice get too cold': the colder of the two.",
                  "(greaterThanByQuality Other1 It1 Warmth)"], ["WB340"], other=True),

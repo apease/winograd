@@ -2,7 +2,8 @@
 # update.sh: put this directory (the Winograd schemas in SUMO, "winograd") on GitHub
 # the first time, and commit and push its changes every time after that.  Run it
 # whenever tests or refinements are added; scripts/generate.py is run first, so the
-# tests, controls and winograd_problems.md always match scripts/winograd_data.py.
+# tests and controls (written into SUMO's tests/, and committed there) and
+# winograd_problems.md always match scripts/winograd_data.py.
 #
 # Usage: ./update.sh [OPTIONS]
 #   -m MESSAGE       the commit message (default: "Update <date>: <changed paths>")

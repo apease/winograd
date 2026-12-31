@@ -7,7 +7,7 @@ Replaces the text between the markers
   <!-- results:start -->  and  <!-- results:end -->
 in report.md with tables built from the CSV that scripts/run_tests.sh writes
 (test,backend,status,seconds) and the problem table in scripts/winograd_data.py.
-The optional second CSV is the run of the consistency controls (controls/),
+The optional second CSV is the run of the consistency controls (the _control tests),
 which ask for the wrong candidate; none of them may be proved.
 Everything outside the markers is left as written.
 
@@ -72,7 +72,7 @@ def fullkb_table(res, full_rows):
     bad = [t for t in sorted(full) if any(full[t].get(b, {}).get("status") in
                                           ("Theorem", "ContradictoryAxioms") for b, _ in PROVERS)]
     out = ["### Consistency controls", "",
-           "Each test run again asking for the wrong candidate (`controls/`).  A proof",
+           "Each test run again asking for the wrong candidate (the `_control` tests).  A proof",
            "would show that the test's facts and the background rules contradict each",
            "other (or SUMO).  Statuses of the controls, by prover:", "",
            "| prover | " + " | ".join(SHORT) + " |", "|---|" + "---:|" * len(SHORT)]

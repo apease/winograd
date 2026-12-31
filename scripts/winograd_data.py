@@ -9,7 +9,7 @@ Each problem is a dict:
   other   if True, the generator also introduces Other1, the candidate the
           pronoun does not refer to (for 'another one', 'the other')
   facts   SUO-KIF assertions: the main clause and the pronoun's clause
-  rules   the background.kif rules (WBnn) the expected proof uses
+  rules   the WinogradBackground.kif rules (WBnn) the expected proof uses
 
 The generator adds, for every problem:
   (or (equal PRON A) (equal PRON B))     the pronoun refers to a candidate
@@ -66,7 +66,7 @@ BALL = ["(instance Ball1 Ball)", "(attribute Ball1 Large)", "(instance Table1 Ta
         "(instance Roll1 Motion)", "(patient Roll1 Ball1)",
         "(instance Break1 Breaking)", "(patient Break1 Table1)", "(causes Roll1 Break1)"]
 
-STAGE = ["(instance John Man)", "(instance Billy Man)", "(instance Stage1 Stage)",
+STAGE = ["(instance John Man)", "(instance Billy Man)", "(instance Stage1 PerformanceStage)",
          ";; 'with Billy in front of him': Billy is between John and the stage.",
          "(between John Billy Stage1)",
          "(instance See1 Seeing)", "(agent See1 John)", "(patient See1 Stage1)",
@@ -178,7 +178,7 @@ MEETING = ["(instance Speaker1 Human)", "(instance Meeting1 Meeting)", "(agent M
            "(instance Board1 Boarding)", "(agent Board1 Speaker1)", "(destination Board1 Train1)",
            "(earlier (WhenFn Meeting1) (WhenFn Board1))"]
 
-PILLAR = ["(instance Speaker1 Human)", "(instance Pillar1 Pillar)", "(instance Stage1 Stage)",
+PILLAR = ["(instance Speaker1 Human)", "(instance Pillar1 Pillar)", "(instance Stage1 PerformanceStage)",
           "(between Speaker1 Pillar1 Stage1)",
           "(instance See1 Seeing)", "(agent See1 Speaker1)", "(manner See1 ProcessFailure)"]
 
@@ -1635,7 +1635,7 @@ PROBLEMS += [
                  "(looksLike They1 LightBulb)"], ["WB148"]),
     P(259, "trees_like_poles", "They1", ["Lemons1", "Trees1"],
       ORCHARD + [";; 'they came out looking more like telephone poles'.",
-                 "(looksLike They1 TelephonePole)"], ["WB148"]),
+                 "(looksLike They1 UtilityPole)"], ["WB148"]),
     P(260, "james_was_refused", "He1", ["James", "Robert"],
       FAVOR + [";; 'but he was refused'.", "(destination Refuse1 He1)"], ["WB149"]),
     P(261, "robert_refused", "He1", ["James", "Robert"],

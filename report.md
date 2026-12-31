@@ -1818,8 +1818,58 @@ WSC133 and WSC273, known E timeouts, now prove.  The regression took
   comparative qualities, each with axioms covering its documentation.
 
 
+**SUMO terms for local duplicates.**  An audit of the 650 terms then in
+`winograd_terms.kif` against every SUMO file (same name, same English
+wording, and SUMO's WordNet mappings) found five more duplicates besides
+`Leaf`: `Empty`, `Full`, `Stage`, `TelephonePole` and `TrafficAccident`.  They
+are replaced by SUMO's `ContainerEmpty`, `ContainerFull`, `PerformanceStage`,
+`UtilityPole` and `TrafficAccident`.  The local axioms SUMO lacks are kept,
+stated for SUMO's terms, except that a utility pole is no longer said to be
+wooden.  Three local qualities had the names of `MedicalConditions.kif`
+clinical findings; they are now `DegreeOfNumbness`, `DegreeOfUrinaryUrgency`
+and `DegreeOfVisualImpairment`, each related to the finding.  The KB now also
+loads `ElectricalEngineering.kif` and `MedicalConditions.kif`, and
+`Medicine.kif` and `VirusProteinAndCellPart.kif`, which declare relations
+`MedicalConditions.kif` uses (without them E rejects every problem:
+`processSymptom` is used both as a relation and as a constant).
+
+The 20 tests that changed prove on Vampire and E, using their conjectures,
+and their controls are not proved.  The regression (779 tests, the 20
+changed controls, the 8 that use terms of the new files and 100 drawn at
+random) proves no control.  The larger KB costs proofs, as `Cars.kif` did:
+
+| | Vampire | E |
+|---|---:|---:|
+| proved | 773/779 | 727/779 |
+| lost, also alone at 180 s | 3 | 26 |
+| gained | 0 | 12 |
+
+Vampire loses WG035/036 (a peanut allergy) and WG386 (calcium and a broken
+bone): `allergic` and the medical terms now occur in many more axioms, and
+the capped SInE selection leaves out the rules the proofs need.  E loses
+WG033, 034, 069, 137, 138, 167, 226, 252, 297, 386, 495, 496 and WSC078-080,
+101, 109, 110, 188, 203, 204, 217, 233, 234, 240, 250.  Four of these (WG033,
+WG495, WSC078, WSC203) prove alone in under 50 s without the four new files,
+so the selection, not the term changes, is the cause.  Five more of the new
+E timeouts (WG080, 250, 267, WSC049, 069) prove alone at 180 s.  E now proves
+WG251, WG309, WG491/492, WSC002, WSC013/014, WSC137, WSC248, WSC252 and
+WSC269/270, which timed out before.
+
+**Moved to SUMO.**  The ontology files and the tests are now part of SUMO
+(ontologyportal/sumo): `winograd_terms.kif` is `WinogradTerms.kif`,
+`background.kif` is `WinogradBackground.kif`, both constituents of the SUMO
+knowledge base, and the tests and their controls are in SUMO's
+`tests/WinogradSchema` (281 each) and `tests/WinoGrande` (498 each).  This
+repository keeps the formalizations they are generated from, the generator,
+the test runner and the reports.  The tq-batch runs take all 1558 TQs as the
+source `winograd`; before, they ran only the 281 WSC tests.  A duplicate of
+WB16 inside WB105 was removed.
+
 ## Next steps
 
+* The four medical and electrical files cost Vampire 3 proofs and E 26
+  (see "SUMO terms for local duplicates"); SInE's capped selection is the
+  thing to fix.
 * The sample of 500 is complete: 498 are formalized and proved by Vampire,
   WG389/390 are left out.  E still times out under load on WG491/492 and on
   WSC013/014/278, whose SInE selection loses needed rules with Cars.kif.

@@ -1,10 +1,12 @@
 #!/bin/bash
-# run_tests.sh -- run the Winograd schema tests (tests/WSC*.kif.tq) through Sigma-rs
+# run_tests.sh -- run the Winograd tests (KBDIR/tests/WinogradSchema and
+# KBDIR/tests/WinoGrande) through Sigma-rs
 # with its embedded Vampire, the E prover and the native SUPr prover.
 #
 #   scripts/run_tests.sh OUT.csv [TEST.kif.tq ...]
 #
-# With no tests named, runs every tests/WSC*.kif.tq.  Writes one CSV row per test
+# With no tests named, runs every KBDIR/tests/WinogradSchema/WSC*.kif.tq test
+# (not the controls).  Writes one CSV row per test
 # and prover: test,backend,status,seconds.  status is the SZS status Sigma-rs
 # reports, Hang when the run had to be killed (the prover ignored its time
 # limit), or Error.
@@ -27,12 +29,11 @@
 #             a check that those files are enough for the test's answer
 #
 # Every test names the files it needs with (file F).  Before running, each
-# name is checked against the files loaded: SUMO files come from KBDIR, and
-# winograd_terms.kif and background.kif are files of this repository.  A test
-# that names a file that is not loaded stops the run.
+# name is checked against the files loaded, all from KBDIR.  A test that names
+# a file that is not loaded stops the run.
 #
-# The knowledge base is the SUMO files of LOADED below plus winograd_terms.kif
-# and background.kif.
+# The knowledge base is the SUMO files of LOADED below plus WinogradTerms.kif
+# and WinogradBackground.kif.
 #
 # SIGMA_PINNED_OWNERSHIP_DISABLE=1 is set: without it Sigma-rs's SInE leaves out
 # background rules that share no rare symbol with the query.
@@ -42,7 +43,6 @@
 set -u
 out=${1:?usage: run_tests.sh OUT.csv [TEST.kif.tq ...]}
 shift
-here=$(cd "$(dirname "$0")/.." && pwd)
 SUMO=${SUMO:-sumo}
 KBDIR=${KBDIR:-$HOME/workspace/sumo}
 EPROVER=${EPROVER:-eprover}
@@ -56,16 +56,16 @@ trap 'rm -rf "$work"' EXIT
 DB=${DB:-$work/winograd.lmdb}
 
 
-LOADED="Merge.kif Mid-level-ontology.kif emotion.kif QoSontology.kif Objects.kif Food.kif Sports.kif Law.kif MilitaryProcesses.kif Transportation.kif HouseholdAppliances.kif FinancialOntology.kif Weather.kif ComputingBrands.kif Economy.kif MilitaryPersons.kif Dining.kif GymEquipment.kif Geography.kif Media.kif ArabicCulture.kif Cars.kif Hotel.kif Communications.kif TransnationalIssues.kif WMD.kif"
-LOCAL="winograd_terms.kif background.kif"
+LOADED="Merge.kif Mid-level-ontology.kif emotion.kif QoSontology.kif Objects.kif Food.kif Sports.kif Law.kif MilitaryProcesses.kif Transportation.kif HouseholdAppliances.kif FinancialOntology.kif Weather.kif ComputingBrands.kif Economy.kif MilitaryPersons.kif Dining.kif GymEquipment.kif Geography.kif Media.kif ArabicCulture.kif Cars.kif Hotel.kif Communications.kif TransnationalIssues.kif WMD.kif ElectricalEngineering.kif VirusProteinAndCellPart.kif Medicine.kif MedicalConditions.kif"
+LOCAL="WinogradTerms.kif WinogradBackground.kif"
 resolve() {
   case "$1" in
-    *) if [ -f "$KBDIR/$1" ]; then echo "$KBDIR/$1"; else echo "$here/$1"; fi ;;
+    *) echo "$KBDIR/$1" ;;
   esac
 }
 files_of() { grep -oE '^\(file [^)]+\)' "$1" | sed 's/^(file //; s/)$//'; }
 
-[ $# -eq 0 ] && set -- "$here"/tests/WSC*.kif.tq
+[ $# -eq 0 ] && set -- $(ls "$KBDIR"/tests/WinogradSchema/WSC*.kif.tq | grep -v _control)
 
 TQFILES=${TQFILES:-0}
 bad=0
