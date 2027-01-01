@@ -1916,15 +1916,63 @@ two others, and WG309 gains one.  The regression took 1 h 43 min.
 * New terms: 17 comparative qualities, each with an axiom typing what it
   compares.
 
+**Batch 27 (WG521-WG540, pairs 261-270).**
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/20 | 0/20 |
+| with WB406-WB414 | 20/20 | 20/20 |
+
+SUPr proves none of the 20.  No control is proved, and every Vampire and E
+proof uses its conjecture.  Vampire proves every test in under 6 s, and E in
+under 21 s.
+
+The full regression ran the 797 earlier tests and the 10 earlier controls
+that mention `Pouring`, `Employment` or `Hair`.  No control is proved.
+Vampire fails only on the same six (WG035/036, WG386, WSC027/028, WSC107).
+E times out on 45, down from 52.  WG016, WG310, WSC002, WSC006, WSC021,
+WSC101, WSC123, WSC126, WSC188, WSC250 and WSC269 now prove.  WG080, WG143,
+WSC084 and WSC248 now time out.  Alone at 180 s, WG080 and WG143 prove (in
+128 s and 26 s).  WSC084 and WSC248 do not, and they do not prove without
+the batch's additions either, so their E results vary from run to run
+rather than depend on this batch.  The regression took 33 min.
+
+* WB160 carries 14 of the 20 (WG521-524, 529-536), with the correlations and
+  anticorrelations of WB406, WB407 and WB410-WB413: children of wealthy and
+  generous parents are more spoiled; one needs to learn Chinese for a job
+  where Chinese is spoken; one who makes more money pays more tax; a brutal
+  boxing match suits one who does damage to the opponent; one with a job
+  seeks one less; and an owner sells off what is less useful and keeps what
+  is more.
+* The specific rules: hair extensions one brings to another are put in one's
+  own hair, and by the other (WB408); pouring something into a place puts it
+  there (WB409), so the putting rules WB05 and WB215 carry WG527/528 ("the
+  hole was deep", "the water was little") as they carry WG539/540 with no new
+  rule (`Concealing` is a `Putting`); and what is filtered is not solid,
+  while what is scrubbed is not liquid (WB414).
+* Plurals: `Products1` and `Lots1` stand for the market's products and lots
+  (WG535/536), and `Dreads1` for the dreads (WG525/526).  "Deep" is read as
+  `Large`, and "little" as `Small`.
+* Reused: the local `Employment`, `Large`, `Small` and WB05/WB215, and
+  SUMO's `Working`, `ChineseLanguage`, `China`, `England`, `Hair`,
+  `Carrying`, `ServiceProcess`, `Pouring`, `HoleRegion`, `WaterSolution`,
+  `Unemployed`, `RetailStore`, `Product`, `LandArea`, `Selling`,
+  `FishTank`, `Sand`, `Liquid`, `Solid`, `Dirty`, `Concealing`, `Pocket`,
+  `Tax` and `Boxing`.
+* New terms: 11 comparative qualities, each with an axiom typing what it
+  compares, and the classes `HairExtension` (a `WearableItem`), `Filtering`
+  and `Scrubbing` (both `Cleaning`).
+
 ## Next steps
 
 * The four medical and electrical files cost Vampire 3 proofs and E 26
   (see "SUMO terms for local duplicates"), and batch 26 costs E three more
   (WG309, WSC002, WSC267).  SInE's capped selection is the thing to fix.
-* The first 500 of the sample are complete: 498 are formalized and proved
-  by Vampire, WG389/390 are left out.  WG521-WG568, the last 24 pairs of the
-  dev set, remain.  E still times out under load on WG491/492 and on
-  WSC013/014/278, whose SInE selection loses needed rules with Cars.kif.
+* WG001-WG540 are complete: 538 are formalized (Vampire proves all but
+  WG035/036 and WG386 at 60 s), and WG389/390 are left out.  WG541-WG568,
+  the last 14 pairs of the dev set, remain.  E still times out under load
+  on WG491/492 and on WSC013/014/278, whose SInE selection loses needed
+  rules with Cars.kif.
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,
   239, 240); a longer limit or E's `--auto-schedule` may close the gap.

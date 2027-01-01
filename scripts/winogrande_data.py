@@ -1489,6 +1489,61 @@ FILTERS = ["(instance LivingRoom1 LivingRoom)", "(instance Bedroom1 Bedroom)",
            ";; one in the bedroom'.",
            "(greaterThanByQuality Filter1 Filter2 ReplacementFrequency)"]
 
+SPOILEDCHILD = ["(instance Katrina Woman)", "(instance Felicia Woman)",
+                ";; 'Katrina turned out to be much more spoiled than Felicia'.",
+                "(greaterThanByQuality Katrina Felicia Spoiledness)"]
+
+CHINESE = ["(instance Michael Man)", "(instance Matthew Man)",
+           ";; 'Michael had to learn how to speak Chinese for his job unlike Matthew'.",
+           "(greaterThanByQuality Michael Matthew NeedToLearnChineseForJob)"]
+
+EXTENSIONS = ["(instance Laura Woman)", "(instance Monica Woman)",
+              "(instance Extensions1 HairExtension)", "(instance Dreads1 Hair)",
+              ";; 'Laura brought extensions to Monica at the salon'.",
+              "(instance Bring1 Carrying)", "(agent Bring1 Laura)",
+              "(patient Bring1 Extensions1)", "(destination Bring1 Monica)",
+              ";; 'so that' the dreads could be treated professionally with them.",
+              "(instance Treat1 ServiceProcess)", "(resource Treat1 Extensions1)",
+              "(patient Treat1 Dreads1)"]
+
+HOLE = ["(instance Water1 WaterSolution)", "(instance Hole1 HoleRegion)",
+        ";; 'the water poured freely into the hole until it disappeared': all of it",
+        ";; went in.",
+        "(instance Pour1 Pouring)", "(patient Pour1 Water1)", "(destination Pour1 Hole1)",
+        "(manner Pour1 ProcessSuccess)"]
+
+TAX = ["(instance Patricia Woman)", "(instance Cynthia Woman)",
+       ";; 'Patricia had to pay less tax than Cynthia'.",
+       "(greaterThanByQuality Cynthia Patricia TaxPaid)"]
+
+BOXING = ["(instance Christopher Man)", "(instance Samuel Man)",
+          ";; 'The brutal boxing match was suitable for Christopher but not Samuel'.",
+          "(greaterThanByQuality Christopher Samuel SuitabilityForBrutalBoxing)"]
+
+JOBAPP = ["(instance Tanya Woman)", "(instance Megan Woman)",
+          ";; 'Tanya recently finished filling out a job application but not Megan'.",
+          "(greaterThanByQuality Tanya Megan JobSeeking)"]
+
+CLOSING = ["(instance Market1 RetailStore)", "(instance Products1 Product)",
+           "(instance Lots1 LandArea)", "(possesses Market1 Products1)",
+           "(possesses Market1 Lots1)",
+           ";; 'The market was going out of business so they sold their products but",
+           ";; not the lots'.",
+           "(instance Sell1 Selling)", "(agent Sell1 Market1)", "(patient Sell1 Products1)",
+           "(greaterThanByQuality Products1 Lots1 DisposalBySale)"]
+
+FISHTANK = ["(instance Tank1 FishTank)", "(instance Sand1 Sand)", "(instance Water1 WaterSolution)",
+            "(located Sand1 Tank1)", "(located Water1 Tank1)",
+            ";; The water in a fish tank is liquid, and sand is made of solid grains.",
+            "(attribute Water1 Liquid)", "(attribute Sand1 Solid)",
+            ";; 'The sand and water in the fish tank were very dirty'.",
+            "(attribute Sand1 Dirty)", "(attribute Water1 Dirty)"]
+
+POCKET = ["(instance James Man)", "(instance Gift1 Artifact)", "(instance Pocket1 Pocket)",
+          ";; 'James was able to hide the gift he brought with him in his pocket'.",
+          "(instance Hide1 Concealing)", "(agent Hide1 James)", "(patient Hide1 Gift1)",
+          "(destination Hide1 Pocket1)", "(manner Hide1 ProcessSuccess)"]
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
 
@@ -3515,6 +3570,83 @@ PROBLEMS = [
     P(520, "bedroom_cleaner", "It1", ["LivingRoom1", "Bedroom1"],
       FILTERS + [";; 'because the bedroom was cleaner'.",
                  "(greaterThanByQuality It1 Other1 Cleanliness)"], ["WB405"], other=True),
+    P(521, "katrina_wealthy_parents", "She1", ["Katrina", "Felicia"],
+      SPOILEDCHILD + [";; 'because she had wealthy and generous parents'.",
+                      "(greaterThanByQuality She1 Other1 ParentalIndulgence)"],
+      ["WB160", "WB406"],
+      other=True),
+    P(522, "felicia_not_wealthy_parents", "She1", ["Katrina", "Felicia"],
+      SPOILEDCHILD + [";; 'because she did not have wealthy or generous parents'.",
+                      "(greaterThanByQuality Other1 She1 ParentalIndulgence)"],
+      ["WB160", "WB406"],
+      other=True),
+    P(523, "michael_worked_in_china", "He1", ["Michael", "Matthew"],
+      CHINESE + [";; 'because he worked in China', where Chinese is spoken.",
+                 "(instance Work1 Working)", "(agent Work1 He1)", "(located Work1 China)",
+                 "(greaterThanByQuality He1 Other1 ChineseSpokenAtWork)"], ["WB160", "WB407"],
+      other=True),
+    P(524, "matthew_worked_in_england", "He1", ["Michael", "Matthew"],
+      CHINESE + [";; 'because he worked in England', where less Chinese is spoken.",
+                 "(instance Work1 Working)", "(agent Work1 He1)", "(located Work1 England)",
+                 "(greaterThanByQuality Other1 He1 ChineseSpokenAtWork)"], ["WB160", "WB407"],
+      other=True),
+    P(525, "laura_gets_dreads_treated", "She1", ["Laura", "Monica"],
+      EXTENSIONS + [";; 'so that she could get their dreads treated professionally'.",
+                    "(part Dreads1 She1)"], ["WB408"]),
+    P(526, "monica_treats_dreads", "She1", ["Laura", "Monica"],
+      EXTENSIONS + [";; 'so that she could treat their dreads professionally'.",
+                    "(agent Treat1 She1)"], ["WB408"]),
+    P(527, "hole_was_deep", "It1", ["Hole1", "Water1"],
+      HOLE + [";; 'the hole was deep': big enough to take all the water.",
+              "(reasonAttribute Pour1 It1 Large)"], ["WB05", "WB215", "WB409"]),
+    P(528, "water_was_little", "It1", ["Hole1", "Water1"],
+      HOLE + [";; 'the water was little': little enough to fit.",
+              "(reasonAttribute Pour1 It1 Small)"], ["WB05", "WB215", "WB409"]),
+    P(529, "patricia_made_less", "She1", ["Patricia", "Cynthia"],
+      TAX + [";; 'because she made less money in the year'.",
+             "(greaterThanByQuality Other1 She1 AnnualEarnings)"], ["WB160", "WB410"],
+      other=True),
+    P(530, "cynthia_made_more", "She1", ["Patricia", "Cynthia"],
+      TAX + [";; 'because she made more money in the year'.",
+             "(greaterThanByQuality She1 Other1 AnnualEarnings)"], ["WB160", "WB410"],
+      other=True),
+    P(531, "christopher_did_damage", "He1", ["Christopher", "Samuel"],
+      BOXING + [";; 'because he did damage to his opponent'.",
+                "(greaterThanByQuality He1 Other1 DamageDoneToOpponent)"], ["WB160", "WB411"],
+      other=True),
+    P(532, "samuel_no_damage", "He1", ["Christopher", "Samuel"],
+      BOXING + [";; 'because he did not damage his opponent'.",
+                "(greaterThanByQuality Other1 He1 DamageDoneToOpponent)"], ["WB160", "WB411"],
+      other=True),
+    P(533, "tanya_unemployed", "She1", ["Tanya", "Megan"],
+      JOBAPP + [";; 'because she is currently unemployed', unlike the other.",
+                "(attribute She1 Unemployed)",
+                "(greaterThanByQuality Other1 She1 Employment)"], ["WB160", "WB412"],
+      other=True),
+    P(534, "megan_working", "She1", ["Tanya", "Megan"],
+      JOBAPP + [";; 'because she is currently working', unlike the other.",
+                "(greaterThanByQuality She1 Other1 Employment)"], ["WB160", "WB412"],
+      other=True),
+    P(535, "products_useless", "They1", ["Products1", "Lots1"],
+      CLOSING + [";; 'as the products were useless' to the market.",
+                 "(greaterThanByQuality Other1 They1 UsefulnessToOwner)"], ["WB160", "WB413"],
+      other=True),
+    P(536, "lots_useful", "They1", ["Products1", "Lots1"],
+      CLOSING + [";; 'as the lots were useful' to the market.",
+                 "(greaterThanByQuality They1 Other1 UsefulnessToOwner)"], ["WB160", "WB413"],
+      other=True),
+    P(537, "water_filtered", "It1", ["Water1", "Sand1"],
+      FISHTANK + [";; 'so the water needed to be filtered'.",
+                  "(instance Filter1 Filtering)", "(patient Filter1 It1)"], ["WB414"]),
+    P(538, "sand_scrubbed", "It1", ["Water1", "Sand1"],
+      FISHTANK + [";; 'so the sand needed to be scrubbed'.",
+                  "(instance Scrub1 Scrubbing)", "(patient Scrub1 It1)"], ["WB414"]),
+    P(539, "gift_is_small", "It1", ["Gift1", "Pocket1"],
+      POCKET + [";; 'because the gift is small'.",
+                "(reasonAttribute Hide1 It1 Small)"], ["WB05", "WB215"]),
+    P(540, "pocket_is_big", "It1", ["Gift1", "Pocket1"],
+      POCKET + [";; 'because the pocket is big'.",
+                "(reasonAttribute Hide1 It1 Large)"], ["WB05", "WB215"]),
 ]
 
 # Problems left out of the tests: their answers ascribe emotions or character

@@ -18280,6 +18280,675 @@ The filter in the living room needed to be changed more often than the one in th
 
 Uses WB405.
 
+## WG521 katrina_wealthy_parents
+
+Katrina turned out to be much more spoiled than Felicia because _ had wealthy and generous parents.
+
+**Pronoun:** "_" -- (A) Katrina, (B) Felicia.  **Answer:** (A) Katrina
+
+```
+(instance Katrina Woman)
+(instance Felicia Woman)
+;; 'Katrina turned out to be much more spoiled than Felicia'.
+(greaterThanByQuality Katrina Felicia Spoiledness)
+;; 'because she had wealthy and generous parents'.
+(greaterThanByQuality She1 Other1 ParentalIndulgence)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Katrina)
+  (equal She1 Felicia))
+(not
+  (equal Katrina Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Katrina)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Katrina)))
+
+(query (equal She1 Katrina))
+```
+
+Uses WB160, WB406.
+
+## WG522 felicia_not_wealthy_parents
+
+Katrina turned out to be much more spoiled than Felicia because _ did not have wealthy or generous parents.
+
+**Pronoun:** "_" -- (A) Katrina, (B) Felicia.  **Answer:** (B) Felicia
+
+```
+(instance Katrina Woman)
+(instance Felicia Woman)
+;; 'Katrina turned out to be much more spoiled than Felicia'.
+(greaterThanByQuality Katrina Felicia Spoiledness)
+;; 'because she did not have wealthy or generous parents'.
+(greaterThanByQuality Other1 She1 ParentalIndulgence)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Katrina)
+  (equal She1 Felicia))
+(not
+  (equal Katrina Felicia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Katrina)
+    (equal Other1 Felicia))
+  (and
+    (equal She1 Felicia)
+    (equal Other1 Katrina)))
+
+(query (equal She1 Felicia))
+```
+
+Uses WB160, WB406.
+
+## WG523 michael_worked_in_china
+
+Michael had to learn how to speak Chinese for his job unlike Matthew, because _ worked in China.
+
+**Pronoun:** "_" -- (A) Michael, (B) Matthew.  **Answer:** (A) Michael
+
+```
+(instance Michael Man)
+(instance Matthew Man)
+;; 'Michael had to learn how to speak Chinese for his job unlike Matthew'.
+(greaterThanByQuality Michael Matthew NeedToLearnChineseForJob)
+;; 'because he worked in China', where Chinese is spoken.
+(instance Work1 Working)
+(agent Work1 He1)
+(located Work1 China)
+(greaterThanByQuality He1 Other1 ChineseSpokenAtWork)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Matthew))
+(not
+  (equal Michael Matthew))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Matthew))
+  (and
+    (equal He1 Matthew)
+    (equal Other1 Michael)))
+
+(query (equal He1 Michael))
+```
+
+Uses WB160, WB407.
+
+## WG524 matthew_worked_in_england
+
+Michael had to learn how to speak Chinese for his job unlike Matthew, because _ worked in England.
+
+**Pronoun:** "_" -- (A) Michael, (B) Matthew.  **Answer:** (B) Matthew
+
+```
+(instance Michael Man)
+(instance Matthew Man)
+;; 'Michael had to learn how to speak Chinese for his job unlike Matthew'.
+(greaterThanByQuality Michael Matthew NeedToLearnChineseForJob)
+;; 'because he worked in England', where less Chinese is spoken.
+(instance Work1 Working)
+(agent Work1 He1)
+(located Work1 England)
+(greaterThanByQuality Other1 He1 ChineseSpokenAtWork)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Matthew))
+(not
+  (equal Michael Matthew))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Matthew))
+  (and
+    (equal He1 Matthew)
+    (equal Other1 Michael)))
+
+(query (equal He1 Matthew))
+```
+
+Uses WB160, WB407.
+
+## WG525 laura_gets_dreads_treated
+
+Laura brought extensions to Monica at the salon, so that _ could get their dreads treated professionally.
+
+**Pronoun:** "_" -- (A) Laura, (B) Monica.  **Answer:** (A) Laura
+
+```
+(instance Laura Woman)
+(instance Monica Woman)
+(instance Extensions1 HairExtension)
+(instance Dreads1 Hair)
+;; 'Laura brought extensions to Monica at the salon'.
+(instance Bring1 Carrying)
+(agent Bring1 Laura)
+(patient Bring1 Extensions1)
+(destination Bring1 Monica)
+;; 'so that' the dreads could be treated professionally with them.
+(instance Treat1 ServiceProcess)
+(resource Treat1 Extensions1)
+(patient Treat1 Dreads1)
+;; 'so that she could get their dreads treated professionally'.
+(part Dreads1 She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Laura)
+  (equal She1 Monica))
+(not
+  (equal Laura Monica))
+
+(query (equal She1 Laura))
+```
+
+Uses WB408.
+
+## WG526 monica_treats_dreads
+
+Laura brought extensions to Monica at the salon, so that _ could treat their dreads professionally.
+
+**Pronoun:** "_" -- (A) Laura, (B) Monica.  **Answer:** (B) Monica
+
+```
+(instance Laura Woman)
+(instance Monica Woman)
+(instance Extensions1 HairExtension)
+(instance Dreads1 Hair)
+;; 'Laura brought extensions to Monica at the salon'.
+(instance Bring1 Carrying)
+(agent Bring1 Laura)
+(patient Bring1 Extensions1)
+(destination Bring1 Monica)
+;; 'so that' the dreads could be treated professionally with them.
+(instance Treat1 ServiceProcess)
+(resource Treat1 Extensions1)
+(patient Treat1 Dreads1)
+;; 'so that she could treat their dreads professionally'.
+(agent Treat1 She1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Laura)
+  (equal She1 Monica))
+(not
+  (equal Laura Monica))
+
+(query (equal She1 Monica))
+```
+
+Uses WB408.
+
+## WG527 hole_was_deep
+
+the water poured freely into the hole until it disappeared , the _ was deep.
+
+**Pronoun:** "_" -- (A) hole, (B) water.  **Answer:** (A) hole
+
+```
+(instance Water1 WaterSolution)
+(instance Hole1 HoleRegion)
+;; 'the water poured freely into the hole until it disappeared': all of it
+;; went in.
+(instance Pour1 Pouring)
+(patient Pour1 Water1)
+(destination Pour1 Hole1)
+(manner Pour1 ProcessSuccess)
+;; 'the hole was deep': big enough to take all the water.
+(reasonAttribute Pour1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Hole1)
+  (equal It1 Water1))
+(not
+  (equal Hole1 Water1))
+
+(query (equal It1 Hole1))
+```
+
+Uses WB05, WB215, WB409.
+
+## WG528 water_was_little
+
+the water poured freely into the hole until it disappeared , the _ was  little.
+
+**Pronoun:** "_" -- (A) hole, (B) water.  **Answer:** (B) water
+
+```
+(instance Water1 WaterSolution)
+(instance Hole1 HoleRegion)
+;; 'the water poured freely into the hole until it disappeared': all of it
+;; went in.
+(instance Pour1 Pouring)
+(patient Pour1 Water1)
+(destination Pour1 Hole1)
+(manner Pour1 ProcessSuccess)
+;; 'the water was little': little enough to fit.
+(reasonAttribute Pour1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Hole1)
+  (equal It1 Water1))
+(not
+  (equal Hole1 Water1))
+
+(query (equal It1 Water1))
+```
+
+Uses WB05, WB215, WB409.
+
+## WG529 patricia_made_less
+
+Patricia had to pay less tax than Cynthia because _ made less money in the year.
+
+**Pronoun:** "_" -- (A) Patricia, (B) Cynthia.  **Answer:** (A) Patricia
+
+```
+(instance Patricia Woman)
+(instance Cynthia Woman)
+;; 'Patricia had to pay less tax than Cynthia'.
+(greaterThanByQuality Cynthia Patricia TaxPaid)
+;; 'because she made less money in the year'.
+(greaterThanByQuality Other1 She1 AnnualEarnings)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Patricia)
+  (equal She1 Cynthia))
+(not
+  (equal Patricia Cynthia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Cynthia))
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Patricia)))
+
+(query (equal She1 Patricia))
+```
+
+Uses WB160, WB410.
+
+## WG530 cynthia_made_more
+
+Patricia had to pay less tax than Cynthia because _ made more money in the year.
+
+**Pronoun:** "_" -- (A) Patricia, (B) Cynthia.  **Answer:** (B) Cynthia
+
+```
+(instance Patricia Woman)
+(instance Cynthia Woman)
+;; 'Patricia had to pay less tax than Cynthia'.
+(greaterThanByQuality Cynthia Patricia TaxPaid)
+;; 'because she made more money in the year'.
+(greaterThanByQuality She1 Other1 AnnualEarnings)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Patricia)
+  (equal She1 Cynthia))
+(not
+  (equal Patricia Cynthia))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Patricia)
+    (equal Other1 Cynthia))
+  (and
+    (equal She1 Cynthia)
+    (equal Other1 Patricia)))
+
+(query (equal She1 Cynthia))
+```
+
+Uses WB160, WB410.
+
+## WG531 christopher_did_damage
+
+The brutal boxing match was suitable for Christopher but not Samuel because _ did damage to his opponent.
+
+**Pronoun:** "_" -- (A) Christopher, (B) Samuel.  **Answer:** (A) Christopher
+
+```
+(instance Christopher Man)
+(instance Samuel Man)
+;; 'The brutal boxing match was suitable for Christopher but not Samuel'.
+(greaterThanByQuality Christopher Samuel SuitabilityForBrutalBoxing)
+;; 'because he did damage to his opponent'.
+(greaterThanByQuality He1 Other1 DamageDoneToOpponent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Christopher)
+  (equal He1 Samuel))
+(not
+  (equal Christopher Samuel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Christopher)
+    (equal Other1 Samuel))
+  (and
+    (equal He1 Samuel)
+    (equal Other1 Christopher)))
+
+(query (equal He1 Christopher))
+```
+
+Uses WB160, WB411.
+
+## WG532 samuel_no_damage
+
+The brutal boxing match was suitable for Christopher but not Samuel because _ did not damage his opponent.
+
+**Pronoun:** "_" -- (A) Christopher, (B) Samuel.  **Answer:** (B) Samuel
+
+```
+(instance Christopher Man)
+(instance Samuel Man)
+;; 'The brutal boxing match was suitable for Christopher but not Samuel'.
+(greaterThanByQuality Christopher Samuel SuitabilityForBrutalBoxing)
+;; 'because he did not damage his opponent'.
+(greaterThanByQuality Other1 He1 DamageDoneToOpponent)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Christopher)
+  (equal He1 Samuel))
+(not
+  (equal Christopher Samuel))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Christopher)
+    (equal Other1 Samuel))
+  (and
+    (equal He1 Samuel)
+    (equal Other1 Christopher)))
+
+(query (equal He1 Samuel))
+```
+
+Uses WB160, WB411.
+
+## WG533 tanya_unemployed
+
+Tanya recently finished filling out a job application but not Megan because _ is currently unemployed.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Megan.  **Answer:** (A) Tanya
+
+```
+(instance Tanya Woman)
+(instance Megan Woman)
+;; 'Tanya recently finished filling out a job application but not Megan'.
+(greaterThanByQuality Tanya Megan JobSeeking)
+;; 'because she is currently unemployed', unlike the other.
+(attribute She1 Unemployed)
+(greaterThanByQuality Other1 She1 Employment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Megan))
+(not
+  (equal Tanya Megan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Megan))
+  (and
+    (equal She1 Megan)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Tanya))
+```
+
+Uses WB160, WB412.
+
+## WG534 megan_working
+
+Tanya recently finished filling out a job application but not Megan because _ is currently working.
+
+**Pronoun:** "_" -- (A) Tanya, (B) Megan.  **Answer:** (B) Megan
+
+```
+(instance Tanya Woman)
+(instance Megan Woman)
+;; 'Tanya recently finished filling out a job application but not Megan'.
+(greaterThanByQuality Tanya Megan JobSeeking)
+;; 'because she is currently working', unlike the other.
+(greaterThanByQuality She1 Other1 Employment)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Tanya)
+  (equal She1 Megan))
+(not
+  (equal Tanya Megan))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Tanya)
+    (equal Other1 Megan))
+  (and
+    (equal She1 Megan)
+    (equal Other1 Tanya)))
+
+(query (equal She1 Megan))
+```
+
+Uses WB160, WB412.
+
+## WG535 products_useless
+
+The market was going out of business so they sold their products but not the lots as the _ were useless.
+
+**Pronoun:** "_" -- (A) products, (B) lots.  **Answer:** (A) products
+
+```
+(instance Market1 RetailStore)
+(instance Products1 Product)
+(instance Lots1 LandArea)
+(possesses Market1 Products1)
+(possesses Market1 Lots1)
+;; 'The market was going out of business so they sold their products but
+;; not the lots'.
+(instance Sell1 Selling)
+(agent Sell1 Market1)
+(patient Sell1 Products1)
+(greaterThanByQuality Products1 Lots1 DisposalBySale)
+;; 'as the products were useless' to the market.
+(greaterThanByQuality Other1 They1 UsefulnessToOwner)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Products1)
+  (equal They1 Lots1))
+(not
+  (equal Products1 Lots1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Products1)
+    (equal Other1 Lots1))
+  (and
+    (equal They1 Lots1)
+    (equal Other1 Products1)))
+
+(query (equal They1 Products1))
+```
+
+Uses WB160, WB413.
+
+## WG536 lots_useful
+
+The market was going out of business so they sold their products but not the lots as the _ were useful.
+
+**Pronoun:** "_" -- (A) products, (B) lots.  **Answer:** (B) lots
+
+```
+(instance Market1 RetailStore)
+(instance Products1 Product)
+(instance Lots1 LandArea)
+(possesses Market1 Products1)
+(possesses Market1 Lots1)
+;; 'The market was going out of business so they sold their products but
+;; not the lots'.
+(instance Sell1 Selling)
+(agent Sell1 Market1)
+(patient Sell1 Products1)
+(greaterThanByQuality Products1 Lots1 DisposalBySale)
+;; 'as the lots were useful' to the market.
+(greaterThanByQuality They1 Other1 UsefulnessToOwner)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Products1)
+  (equal They1 Lots1))
+(not
+  (equal Products1 Lots1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal They1 Products1)
+    (equal Other1 Lots1))
+  (and
+    (equal They1 Lots1)
+    (equal Other1 Products1)))
+
+(query (equal They1 Lots1))
+```
+
+Uses WB160, WB413.
+
+## WG537 water_filtered
+
+The sand and water in the fish tank were very dirty, so the _ needed to be filtered.
+
+**Pronoun:** "_" -- (A) water, (B) sand.  **Answer:** (A) water
+
+```
+(instance Tank1 FishTank)
+(instance Sand1 Sand)
+(instance Water1 WaterSolution)
+(located Sand1 Tank1)
+(located Water1 Tank1)
+;; The water in a fish tank is liquid, and sand is made of solid grains.
+(attribute Water1 Liquid)
+(attribute Sand1 Solid)
+;; 'The sand and water in the fish tank were very dirty'.
+(attribute Sand1 Dirty)
+(attribute Water1 Dirty)
+;; 'so the water needed to be filtered'.
+(instance Filter1 Filtering)
+(patient Filter1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Water1)
+  (equal It1 Sand1))
+(not
+  (equal Water1 Sand1))
+
+(query (equal It1 Water1))
+```
+
+Uses WB414.
+
+## WG538 sand_scrubbed
+
+The sand and water in the fish tank were very dirty, so the _ needed to be scrubbed.
+
+**Pronoun:** "_" -- (A) water, (B) sand.  **Answer:** (B) sand
+
+```
+(instance Tank1 FishTank)
+(instance Sand1 Sand)
+(instance Water1 WaterSolution)
+(located Sand1 Tank1)
+(located Water1 Tank1)
+;; The water in a fish tank is liquid, and sand is made of solid grains.
+(attribute Water1 Liquid)
+(attribute Sand1 Solid)
+;; 'The sand and water in the fish tank were very dirty'.
+(attribute Sand1 Dirty)
+(attribute Water1 Dirty)
+;; 'so the sand needed to be scrubbed'.
+(instance Scrub1 Scrubbing)
+(patient Scrub1 It1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Water1)
+  (equal It1 Sand1))
+(not
+  (equal Water1 Sand1))
+
+(query (equal It1 Sand1))
+```
+
+Uses WB414.
+
+## WG539 gift_is_small
+
+James was able to hide to gift he brought wit him in his pocket because the _ is small.
+
+**Pronoun:** "_" -- (A) gift, (B) pocket.  **Answer:** (A) gift
+
+```
+(instance James Man)
+(instance Gift1 Artifact)
+(instance Pocket1 Pocket)
+;; 'James was able to hide the gift he brought with him in his pocket'.
+(instance Hide1 Concealing)
+(agent Hide1 James)
+(patient Hide1 Gift1)
+(destination Hide1 Pocket1)
+(manner Hide1 ProcessSuccess)
+;; 'because the gift is small'.
+(reasonAttribute Hide1 It1 Small)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Gift1)
+  (equal It1 Pocket1))
+(not
+  (equal Gift1 Pocket1))
+
+(query (equal It1 Gift1))
+```
+
+Uses WB05, WB215.
+
+## WG540 pocket_is_big
+
+James was able to hide to gift he brought wit him in his pocket because the _ is big.
+
+**Pronoun:** "_" -- (A) gift, (B) pocket.  **Answer:** (B) pocket
+
+```
+(instance James Man)
+(instance Gift1 Artifact)
+(instance Pocket1 Pocket)
+;; 'James was able to hide the gift he brought with him in his pocket'.
+(instance Hide1 Concealing)
+(agent Hide1 James)
+(patient Hide1 Gift1)
+(destination Hide1 Pocket1)
+(manner Hide1 ProcessSuccess)
+;; 'because the pocket is big'.
+(reasonAttribute Hide1 It1 Large)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Gift1)
+  (equal It1 Pocket1))
+(not
+  (equal Gift1 Pocket1))
+
+(query (equal It1 Pocket1))
+```
+
+Uses WB05, WB215.
+
 ## Excluded
 
 These problems are not tested: their answers ascribe emotions or character
