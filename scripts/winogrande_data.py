@@ -1544,8 +1544,82 @@ POCKET = ["(instance James Man)", "(instance Gift1 Artifact)", "(instance Pocket
           "(instance Hide1 Concealing)", "(agent Hide1 James)", "(patient Hide1 Gift1)",
           "(destination Hide1 Pocket1)", "(manner Hide1 ProcessSuccess)"]
 
+COSTUME = ["(instance PeterPanCostume1 Clothing)", "(instance SnowWhiteCostume1 Clothing)",
+           ";; 'I couldn't figure out what my costume would be for Halloween, Peter Pan",
+           ";; or Snow White': Peter Pan is a boy, and Snow White a girl.",
+           "(greaterThanByQuality PeterPanCostume1 SnowWhiteCostume1 MaleCharacterPortrayal)"]
+
+SPEECHVENUE = ["(instance President1 Human)", "(instance Auditorium1 Auditorium)",
+               "(instance Park1 Park)",
+               ";; 'The president had their speech at the auditorium rather than the park'.",
+               "(instance Speech1 Speaking)", "(agent Speech1 President1)",
+               "(located Speech1 Auditorium1)",
+               "(greaterThanByQuality Auditorium1 Park1 VenuePreference)"]
+
+BUCKETSTAIN = ["(instance Bucket1 Bucket)", "(instance Stain1 Substance)",
+               "(located Stain1 Bucket1)", "(instance Brush1 BrushOrComb)",
+               ";; 'The stain in the bucket could not be cleaned with the brush'.",
+               "(instance Clean1 Cleaning)", "(patient Clean1 Stain1)",
+               "(instrument Clean1 Brush1)", "(manner Clean1 ProcessFailure)",
+               ";; The stain is what is cleaned, not what it is cleaned with.",
+               "(not (instrument Clean1 Stain1))"]
+
+BETWEENCLASSES = ["(instance Student1 Man)", "(instance Cafe1 Restaurant)",
+                  "(instance Library1 Library)",
+                  "(instance Paper1 Text)", "(authors Student1 Paper1)",
+                  ";; 'He had enough time between classes to go to a cafe or to the",
+                  ";; library.  He went to the _'.",
+                  "(instance Go1 Motion)", "(agent Go1 Student1)", "(destination Go1 It1)"]
+
+BIKINITOP = ["(instance Woman1 Woman)", "(instance Bikini1 Bikini)", "(instance Top1 Clothing)",
+             ";; 'The woman kept the bikini but returned the top'.",
+             "(greaterThanByQuality Top1 Bikini1 ReturnToSeller)"]
+
+RACEDRIVER = ["(instance Neil Man)", "(instance Lawrence Man)",
+              ";; 'Neil told Lawrence that he was training to be a race car driver'.",
+              "(instance Tell1 Stating)", "(agent Tell1 Neil)", "(destination Tell1 Lawrence)",
+              "(greaterThanByQuality Neil Lawrence RaceCarTraining)"]
+
+MORNINGWASH = ["(instance Derrick Man)", "(instance Benjamin Man)",
+               ";; 'Derrick always wanted to wash when they woke up but Benjamin rarely",
+               ";; bothered'.",
+               "(greaterThanByQuality Derrick Benjamin MorningWashing)"]
+
+TREESAPLING = ["(instance Tree1 BotanicalTree)", "(instance Sapling1 BotanicalTree)"]
+
+DOCTORADVICE = ["(instance Kevin Man)", "(instance Neil Man)", "(instance Doctor1 Human)",
+                ";; 'The doctor told Kevin to exercise more often but not Neil'.",
+                "(greaterThanByQuality Kevin Neil ExerciseAdviceReceived)"]
+
+SOAPBOWL = ["(instance Man1 Man)", "(instance Soap1 Soap)", "(instance Bowl1 Bowl)",
+            ";; 'To remove the stain he reached for soap first, then got up and got a",
+            ";; bowl'.",
+            "(greaterThanByQuality Soap1 Bowl1 EarlinessOfFetching)"]
+
+COINS = ["(instance Man1 Man)", "(instance Shoes1 Shoe)", "(instance Shirt1 Shirt)",
+         ";; 'The man took longer to pay for the shoes than the shirt'.",
+         "(greaterThanByQuality Shoes1 Shirt1 PaymentDuration)"]
+
+DRAIN = ["(instance Ben Man)", "(instance Oil1 Oil)", "(instance Water1 WaterSolution)",
+         ";; 'Ben had to drain both water and oil down the sink, but' one did not",
+         ";; drain well."]
+
+CASHCREDIT = ["(instance Man1 Man)", "(instance Phone1 Telephone)",
+              "(instance Tablet1 TabletComputer)",
+              ";; 'The man paid cash for the phone but purchased the tablet with credit'.",
+              "(greaterThanByQuality Tablet1 Phone1 PaymentByCredit)"]
+
+WARRANTY = ["(instance John Man)", "(instance Tablet1 TabletComputer)",
+            "(instance Phone1 Telephone)",
+            ";; 'John signed a warranty contract for the tablet, but did not purchase",
+            ";; insurance for the phone'.",
+            "(greaterThanByQuality Tablet1 Phone1 DamageProtectionBought)"]
+
 SWAP = ("WinoGrande's labels for WG045 and WG046 appear swapped: Ian, who cannot "
         "understand Nick's trauma, is the one who never experienced childhood abuse.")
+
+TREEREL = ("WinoGrande's answer for WG555 is judged wrong: the tree fell sooner, so it is "
+           "the sapling whose roots were stronger.")
 
 PROBLEMS = [
     P(1, "small_bladder", "She1", ["Cynthia", "Betty"],
@@ -3647,6 +3721,117 @@ PROBLEMS = [
     P(540, "pocket_is_big", "It1", ["Gift1", "Pocket1"],
       POCKET + [";; 'because the pocket is big'.",
                 "(reasonAttribute Hide1 It1 Large)"], ["WB05", "WB215"]),
+    P(541, "peter_pan_boy", "It1", ["PeterPanCostume1", "SnowWhiteCostume1"],
+      COSTUME + [";; 'The _ costume I'd have to make myself a boy'.",
+                 "(greaterThanByQuality It1 Other1 NeedToLookLikeBoy)"], ["WB160", "WB415"],
+      other=True),
+    P(542, "snow_white_dress", "It1", ["PeterPanCostume1", "SnowWhiteCostume1"],
+      COSTUME + [";; 'The _ costume I'd have to wear a dress'.",
+                 "(greaterThanByQuality It1 Other1 NeedToWearDress)"], ["WB160", "WB415"],
+      other=True),
+    P(543, "auditorium_bigger", "It1", ["Auditorium1", "Park1"],
+      SPEECHVENUE + [";; 'because the auditorium was bigger'.",
+                     "(greaterThanByQuality It1 Other1 VenueCapacity)"], ["WB160", "WB416"],
+      other=True),
+    P(544, "park_smaller", "It1", ["Auditorium1", "Park1"],
+      SPEECHVENUE + [";; 'because the park was smaller'.",
+                     "(greaterThanByQuality Other1 It1 VenueCapacity)"], ["WB160", "WB416"],
+      other=True),
+    P(545, "stain_tough", "It1", ["Stain1", "Brush1"],
+      BUCKETSTAIN + [";; 'because the stain is tough'.",
+                     "(reasonAttribute Clean1 It1 Hard)"], ["WB417"]),
+    P(546, "brush_soft", "It1", ["Stain1", "Brush1"],
+      BUCKETSTAIN + [";; 'because the brush is soft'.",
+                     "(reasonAttribute Clean1 It1 Pliable)"], ["WB417"]),
+    P(547, "cafe_paper_could_wait", "It1", ["Cafe1", "Library1"],
+      BETWEENCLASSES + [";; 'because his paper could wait'.",
+                        "(not (attribute Paper1 DueSoon))"], ["WB418"]),
+    P(548, "library_paper_due", "It1", ["Cafe1", "Library1"],
+      BETWEENCLASSES + [";; 'because his paper was due soon'.",
+                        "(attribute Paper1 DueSoon)"], ["WB418"]),
+    P(549, "bikini_right_size", "It1", ["Bikini1", "Top1"],
+      BIKINITOP + [";; 'because the bikini was the right size'.",
+                   "(greaterThanByQuality It1 Other1 SizeFit)"], ["WB160", "WB419"],
+      other=True),
+    P(550, "top_wrong_size", "It1", ["Bikini1", "Top1"],
+      BIKINITOP + [";; 'because the top was the wrong size'.",
+                   "(greaterThanByQuality Other1 It1 SizeFit)"], ["WB160", "WB419"],
+      other=True),
+    P(551, "neil_excited", "He1", ["Neil", "Lawrence"],
+      RACEDRIVER + [";; '_ was excited' about it.",
+                    "(greaterThanByQuality He1 Other1 ExcitementAboutRacing)"],
+      ["WB160", "WB420"], other=True),
+    P(552, "lawrence_worried", "He1", ["Neil", "Lawrence"],
+      RACEDRIVER + [";; '_ was worried about him'.",
+                    "(greaterThanByQuality He1 Other1 WorryAboutRacingDanger)"],
+      ["WB160", "WB420"], other=True),
+    P(553, "derrick_clean", "He1", ["Derrick", "Benjamin"],
+      MORNINGWASH + [";; '_ was a very clean person'.",
+                     "(greaterThanByQuality He1 Other1 Cleanliness)"], ["WB160", "WB421"],
+      other=True),
+    P(554, "benjamin_dirty", "He1", ["Derrick", "Benjamin"],
+      MORNINGWASH + [";; '_ was a very dirty person'.",
+                     "(greaterThanByQuality Other1 He1 Cleanliness)"], ["WB160", "WB421"],
+      other=True),
+    P(555, "tree_stronger_roots", "It1", ["Tree1", "Sapling1"],
+      TREESAPLING + [";; 'The tree fell down sooner than the sapling'.",
+                     "(greaterThanByQuality Tree1 Sapling1 EarlinessOfFalling)",
+                     ";; 'because the roots of the _ were stronger'.",
+                     "(greaterThanByQuality It1 Other1 RootStrength)"], ["WB160", "WB422"],
+      other=True, relabel=TREEREL),
+    P(556, "sapling_weaker_roots", "It1", ["Tree1", "Sapling1"],
+      TREESAPLING + [";; 'The tree fell down after the sapling'.",
+                     "(greaterThanByQuality Sapling1 Tree1 EarlinessOfFalling)",
+                     ";; 'because the roots of the _ were weaker'.",
+                     "(greaterThanByQuality Other1 It1 RootStrength)"], ["WB160", "WB422"],
+      other=True),
+    P(557, "kevin_lazy", "He1", ["Kevin", "Neil"],
+      DOCTORADVICE + [";; '_ had always been lazy and unmotivated'.",
+                      "(greaterThanByQuality Other1 He1 ActivityLevel)"], ["WB160", "WB423"],
+      other=True),
+    P(558, "neil_active", "He1", ["Kevin", "Neil"],
+      DOCTORADVICE + [";; '_ had always been active and self-motivated'.",
+                      "(greaterThanByQuality He1 Other1 ActivityLevel)"], ["WB160", "WB423"],
+      other=True),
+    P(559, "soap_close_by", "It1", ["Soap1", "Bowl1"],
+      SOAPBOWL + [";; 'The _ was close by'.",
+                  "(greaterThanByQuality Other1 It1 DifficultyOfReach)"], ["WB160", "WB424"],
+      other=True),
+    P(560, "bowl_far_away", "It1", ["Soap1", "Bowl1"],
+      SOAPBOWL + [";; 'The _ was far away'.",
+                  "(greaterThanByQuality It1 Other1 DifficultyOfReach)"], ["WB160", "WB424"],
+      other=True),
+    P(561, "shoes_in_coins", "It1", ["Shoes1", "Shirt1"],
+      COINS + [";; 'because he paid for the _ in coins'.",
+               "(greaterThanByQuality It1 Other1 CoinUseInPayment)"], ["WB160", "WB425"],
+      other=True),
+    P(562, "shirt_in_coins_although", "It1", ["Shoes1", "Shirt1"],
+      COINS + [";; 'although he paid for the _ in coins': unexpectedly, the one paid",
+               ";; for in coins took less time.",
+               "(unexpectedlyGreaterByQuality It1 Other1 CoinUseInPayment)"],
+      ["WB204", "WB425"], other=True),
+    P(563, "oil_too_viscous", "It1", ["Oil1", "Water1"],
+      DRAIN + [";; 'but the _ was too viscous' (more than the other).",
+               "(greaterThanByQuality It1 Other1 Viscosity)"], ["WB426"], other=True),
+    P(564, "water_too_fluid", "It1", ["Oil1", "Water1"],
+      DRAIN + [";; 'but the _ was too fluid' (less viscous than the other).",
+               "(greaterThanByQuality Other1 It1 Viscosity)"], ["WB426"], other=True),
+    P(565, "phone_inexpensive", "It1", ["Phone1", "Tablet1"],
+      CASHCREDIT + [";; 'because the _ was inexpensive'.",
+                    "(greaterThanByQuality Other1 It1 Price)"], ["WB160", "WB427"],
+      other=True),
+    P(566, "tablet_pricy", "It1", ["Phone1", "Tablet1"],
+      CASHCREDIT + [";; 'because the _ was pricy'.",
+                    "(greaterThanByQuality It1 Other1 Price)"], ["WB160", "WB427"],
+      other=True),
+    P(567, "tablet_likely_damaged", "It1", ["Tablet1", "Phone1"],
+      WARRANTY + [";; 'because the _ was likely to be damaged'.",
+                  "(greaterThanByQuality It1 Other1 Fragility)"], ["WB160", "WB428"],
+      other=True),
+    P(568, "phone_unlikely_damaged", "It1", ["Tablet1", "Phone1"],
+      WARRANTY + [";; 'because the _ was unlikely to be damaged'.",
+                  "(greaterThanByQuality Other1 It1 Fragility)"], ["WB160", "WB428"],
+      other=True),
 ]
 
 # Problems left out of the tests: their answers ascribe emotions or character

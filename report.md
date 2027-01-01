@@ -1963,16 +1963,82 @@ rather than depend on this batch.  The regression took 33 min.
   compares, and the classes `HairExtension` (a `WearableItem`), `Filtering`
   and `Scrubbing` (both `Cleaning`).
 
+**Batch 28 (WG541-WG568, pairs 271-284).**  These are the last 14 pairs of
+the dev set.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 0/28 | 0/28 |
+| with WB415-WB428 | 28/28 | 28/28 |
+
+SUPr proves 1/28 (WG562, not its control).  No control is proved, and every
+Vampire and E proof uses its conjecture.  Vampire proves every test in under
+13 s, and E in under 23 s.
+
+The first run proved the controls of WG545/546.  WB417 said that what one
+cleans with is not what is cleaned, but SUMO makes `instrument` a
+subrelation of `patient`, so the rule contradicted Merge.kif.  WB417 now says
+that a cleaning that fails because something is hard fails because of what
+is cleaned and not the tool, and the facts state that the stain is not the
+instrument.
+
+WG555 is relabeled.  "The tree fell down sooner than the sapling because the
+roots of the _ were stronger": the one with stronger roots fell later, so
+the test asks for the sapling, not WinoGrande's answer, the tree.
+
+The full regression ran the 817 earlier tests and the 40 earlier controls
+that mention `Cleaning`, `Library`, `Restaurant`, `Oil`, `Price`,
+`Fragility`, `Cleanliness`, `VenuePreference` or `DifficultyOfReach`.  No
+control is proved.  Vampire fails only on the same six.  E times out on 56,
+up from 45, and proves none that failed before.  Of the 11 new timeouts,
+eight prove alone at 180 s, and seven of those eight had flipped the other
+way in batch 27.  WG310, WSC006 and WSC101 do not prove alone, but prove in
+12-52 s without the batch's additions.  Their problems contain no axiom from
+WB415-WB428: the selected axioms are the same ones with their literals
+reordered, and WG310 gains a few `desires` axioms.  E's search is sensitive
+to that order.  The regression took 51 min.
+
+* WB160 carries 21 of the 28 (WG541-544, 549-561, 565-568), with the
+  correlations and anticorrelations of WB415, WB416 and WB419-WB428:
+  * a boy's costume means looking like a boy, and not wearing a dress;
+  * a speaker prefers the venue that holds more people;
+  * one returns what is the wrong size;
+  * one training to race is excited about it, and less worried by its
+    danger;
+  * washing on waking makes one clean;
+  * a plant with weaker roots falls sooner;
+  * a doctor advises the less active to exercise;
+  * one reaches first for what is at hand;
+  * paying in coins takes longer;
+  * one buys the pricier thing on credit;
+  * one buys protection against damage for what is more fragile.
+* WG562 ("although he paid for the _ in coins") uses WB204.
+* The specific rules:
+  * a failed cleaning and its reasons (WB417);
+  * a student who goes to the library rather than a cafe has a paper due
+    soon (WB418);
+  * oil is more viscous than water (WB426).
+* Reused: the local `VenuePreference`, `Cleanliness`, `DifficultyOfReach`,
+  `Price`, `Fragility`, `Hard` and `unexpectedlyGreaterByQuality`, and
+  SUMO's `Auditorium`, `Park`, `Speaking`, `Bucket`, `BrushOrComb`,
+  `Cleaning`, `Pliable`, `Library`, `Restaurant`, `Text`, `authors`,
+  `Bikini`, `Stating`, `BotanicalTree`, `Soap`, `Bowl`, `Shoe`, `Shirt`,
+  `Oil`, `WaterSolution`, `Telephone` and `TabletComputer`.
+* New terms: 20 comparative qualities, each with an axiom typing what it
+  compares, and the attribute `DueSoon`.
+
 ## Next steps
 
 * The four medical and electrical files cost Vampire 3 proofs and E 26
-  (see "SUMO terms for local duplicates"), and batch 26 costs E three more
-  (WG309, WSC002, WSC267).  SInE's capped selection is the thing to fix.
-* WG001-WG540 are complete: 538 are formalized (Vampire proves all but
-  WG035/036 and WG386 at 60 s), and WG389/390 are left out.  WG541-WG568,
-  the last 14 pairs of the dev set, remain.  E still times out under load
-  on WG491/492 and on WSC013/014/278, whose SInE selection loses needed
-  rules with Cars.kif.
+  (see "SUMO terms for local duplicates"), batch 26 costs E three more
+  (WG309, WSC002, WSC267), and batch 28 three more (WG310, WSC006, WSC101)
+  through reordered, not new, axioms.  SInE's capped selection is the thing
+  to fix.
+* The whole dev set is done.  All 284 complete pairs (WG001-WG568) are
+  formalized except WG389/390, which are left out, so 566 are tested.
+  Vampire proves all of them at 60 s except WG035/036 and WG386.  WG555 is
+  relabeled.  E still times out under load on WG491/492 and on
+  WSC013/014/278, whose SInE selection loses needed rules with Cars.kif.
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,
   239, 240); a longer limit or E's `--auto-schedule` may close the gap.
