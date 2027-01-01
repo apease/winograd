@@ -40,7 +40,7 @@ sources they are generated from and the reports on them.
 | SUMO `WinogradBackground.kif` | the commonsense rules WB01-WB395 (WB160 on are for WinoGrande) |
 | `winograd_problems.md` | the sentences with their formalizations (generated) |
 | `data/winogrande_dev.jsonl` | the WinoGrande 1.1 dev set (allenai/winogrande, CC-BY) |
-| `data/winogrande_sample.json` | 250 twin pairs drawn from it by `scripts/sample_winogrande.py`, in blocks of 50; all 500 (WG001-WG500) are formalized and tested except WG389 and WG390, which ascribe love and hatred to a dog and are excluded (`EXCLUDED` in `scripts/winogrande_data.py`) |
+| `data/winogrande_sample.json` | all 284 complete twin pairs of it, drawn by `scripts/sample_winogrande.py` in blocks of 50 (the last block has 34); WG001-WG520 are formalized and tested except WG389 and WG390, which ascribe love and hatred to a dog and are excluded (`EXCLUDED` in `scripts/winogrande_data.py`) |
 | `scripts/winogrande_data.py` | their formalizations (`generate.py --collection wg`) |
 | `winogrande/winogrande_problems.md` | the WinoGrande problem list (generated); the tests and controls are in SUMO's `tests/WinoGrande` |
 | `report.md` | method, results per prover, and findings |

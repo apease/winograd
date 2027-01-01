@@ -1865,13 +1865,65 @@ the test runner and the reports.  The tq-batch runs take all 1558 TQs as the
 source `winograd`; before, they ran only the 281 WSC tests.  A duplicate of
 WB16 inside WB105 was removed.
 
+**Batch 26 (WG501-WG520, pairs 251-260).**  The dev set has only 284
+complete twin pairs, so the sample is extended by the remaining 34 (WG501-WG568),
+drawn as a sixth, short block; the first 500 are unchanged.
+
+| background | Vampire | E |
+|---|---:|---:|
+| WB01-WB159 only | 1/20 (WG503) | 1/20 |
+| with WB396-WB405 | 20/20 | 20/20 |
+
+SUPr proves 1/20 (WG514, not its control).  No control is proved, and every Vampire and E proof uses
+its conjecture.  Vampire and E each prove every test in under 8 s.
+
+The full regression ran the 797 tests and the 100 earlier controls that
+mention a symbol of WB396-WB405.  No control is proved.  Vampire fails only
+on the six it failed before (WG035/036, WG386, WSC027/028, WSC107).  E times
+out on 52, as before, but not the same 52.  WG080, WSC049, WSC069, WSC203
+and WSC204 now prove.  WG309, WSC002, WSC021, WSC267 and WSC269 now time out.
+Alone at 180 s, WSC021 and WSC269 prove (in 158 s and 83 s), and WG309,
+WSC002 and WSC267 do not.  Without the batch's additions, those three prove
+in 16-64 s.  None of their problems contains a new axiom: the new files
+shift SInE's selection.  WSC002 loses 25 background rules once WB398 makes
+`Persuading` and `ProcessFailure` more common.  WSC267 swaps two rules for
+two others, and WG309 gains one.  The regression took 1 h 43 min.
+
+* WB160 carries 14 of the 20 (WG501/502, 509-518), with the correlations and
+  anticorrelations of WB396 and WB400-WB404: the taller an entrance the less
+  one stoops to get through it; one who has agreed to look after the
+  neighbors helps them and one who needs their help is helped; one who loves
+  baking potatoes bakes them and one who cannot stand their smell asks the
+  other to limit it; going to bed early makes a morning person; sun makes a
+  region warmer and snow colder; and flexibility makes one enjoy yoga.
+  WG514 ("although _ always went to bed early") uses WB204.
+* The specific rules: what races in a car race is a road vehicle (WB397); one
+  who fails to persuade another of a claim holds it more firmly (WB398); when
+  dragging one thing over another scratches it, the first is rough and the
+  second smooth (WB399); people dress more warmly in a colder region (WB403);
+  and the air filter in the cleaner of two rooms does not need replacing more
+  often (WB405).  WG503 needs no new rule: `Cautious` holds only of a
+  `Human`, and a car is an `Artifact`.
+* Plurals: `Passenger1` and `Car1` stand for the passengers and the cars of
+  WG503/504.  "North" and "south" are two `GeographicArea`s.
+* Reused: the local `Tallness`, `Cleanliness`, `Warmth`, `Cautious` and
+  `unexpectedlyGreaterByQuality`, and SUMO's `Door`, `Tent`, `Bowing`,
+  `Crawling`, `Walking`, `Bridge`, `Automobile`, `RoadVehicle`,
+  `Transportation`, `CarRacing`, `Persuading`, `ProcessFailure`, `Floor`,
+  `Shoe`, `Pulling`, `SurfaceChange`, `Smooth`, `Rough`, `Driveway`, `Snow`,
+  `Removing`, `Requesting`, `Clothing`, `GeographicArea`, `LivingRoom`,
+  `Bedroom` and `AirFilter`.
+* New terms: 17 comparative qualities, each with an axiom typing what it
+  compares.
+
 ## Next steps
 
 * The four medical and electrical files cost Vampire 3 proofs and E 26
-  (see "SUMO terms for local duplicates"); SInE's capped selection is the
-  thing to fix.
-* The sample of 500 is complete: 498 are formalized and proved by Vampire,
-  WG389/390 are left out.  E still times out under load on WG491/492 and on
+  (see "SUMO terms for local duplicates"), and batch 26 costs E three more
+  (WG309, WSC002, WSC267).  SInE's capped selection is the thing to fix.
+* The first 500 of the sample are complete: 498 are formalized and proved
+  by Vampire, WG389/390 are left out.  WG521-WG568, the last 24 pairs of the
+  dev set, remain.  E still times out under load on WG491/492 and on
   WSC013/014/278, whose SInE selection loses needed rules with Cars.kif.
 * WSC027/028 remain unproved within SInE's selection (see Sigma-rs above).
 * E times out on four tests that Vampire proves in seconds (WSC033, 133,

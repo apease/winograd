@@ -17562,6 +17562,724 @@ The newborns in the nursery were very frail because they were fed the _ calorie 
 
 Uses WB160, WB395.
 
+## WG501 door_taller
+
+John had to bow to walk through the door but have to crawl to enter the tent. The _ is taller.
+
+**Pronoun:** "_" -- (A) door, (B) tent.  **Answer:** (A) door
+
+```
+(instance John Man)
+(instance Door1 Door)
+(instance Tent1 Tent)
+;; 'John had to bow to walk through the door but have to crawl to enter the
+;; tent': he had to get lower to enter the tent.
+(instance Bow1 Bowing)
+(agent Bow1 John)
+(instance Walk1 Walking)
+(agent Walk1 John)
+(path Walk1 Door1)
+(instance Crawl1 Crawling)
+(agent Crawl1 John)
+(destination Crawl1 Tent1)
+(greaterThanByQuality Tent1 Door1 EntryStooping)
+;; 'The door is taller'.
+(greaterThanByQuality It1 Other1 Tallness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Door1)
+  (equal It1 Tent1))
+(not
+  (equal Door1 Tent1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Door1)
+    (equal Other1 Tent1))
+  (and
+    (equal It1 Tent1)
+    (equal Other1 Door1)))
+
+(query (equal It1 Door1))
+```
+
+Uses WB160, WB396.
+
+## WG502 tent_shorter
+
+John had to bow to walk through the door but have to crawl to enter the tent. The _ is shorter.
+
+**Pronoun:** "_" -- (A) door, (B) tent.  **Answer:** (B) tent
+
+```
+(instance John Man)
+(instance Door1 Door)
+(instance Tent1 Tent)
+;; 'John had to bow to walk through the door but have to crawl to enter the
+;; tent': he had to get lower to enter the tent.
+(instance Bow1 Bowing)
+(agent Bow1 John)
+(instance Walk1 Walking)
+(agent Walk1 John)
+(path Walk1 Door1)
+(instance Crawl1 Crawling)
+(agent Crawl1 John)
+(destination Crawl1 Tent1)
+(greaterThanByQuality Tent1 Door1 EntryStooping)
+;; 'The tent is shorter'.
+(greaterThanByQuality Other1 It1 Tallness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Door1)
+  (equal It1 Tent1))
+(not
+  (equal Door1 Tent1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 Door1)
+    (equal Other1 Tent1))
+  (and
+    (equal It1 Tent1)
+    (equal Other1 Door1)))
+
+(query (equal It1 Tent1))
+```
+
+Uses WB160, WB396.
+
+## WG503 passengers_cautious
+
+The shoddy bridge held secure for when the cars were getting passengers across the town to their destinations on time. However the _ were cautious.
+
+**Pronoun:** "_" -- (A) passengers, (B) cars.  **Answer:** (A) passengers
+
+```
+(instance Bridge1 Bridge)
+;; Passenger1 and Car1 stand for the passengers and the cars.
+(instance Passenger1 Human)
+(instance Car1 Automobile)
+;; 'the cars were getting passengers across the town': over the bridge,
+;; which held.
+(instance Carry1 Transportation)
+(instrument Carry1 Car1)
+(patient Carry1 Passenger1)
+(path Carry1 Bridge1)
+;; 'However the passengers were cautious' of the shoddy bridge.
+(attribute They1 Cautious)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Passenger1)
+  (equal They1 Car1))
+(not
+  (equal Passenger1 Car1))
+
+(query (equal They1 Passenger1))
+```
+
+## WG504 cars_racing
+
+The shoddy bridge held secure for when the cars were getting passengers across the town to their destinations on time. However the _ were racing.
+
+**Pronoun:** "_" -- (A) passengers, (B) cars.  **Answer:** (B) cars
+
+```
+(instance Bridge1 Bridge)
+;; Passenger1 and Car1 stand for the passengers and the cars.
+(instance Passenger1 Human)
+(instance Car1 Automobile)
+;; 'the cars were getting passengers across the town': over the bridge,
+;; which held.
+(instance Carry1 Transportation)
+(instrument Carry1 Car1)
+(patient Carry1 Passenger1)
+(path Carry1 Bridge1)
+;; 'However the cars were racing'.
+(instance Race1 CarRacing)
+(instrument Race1 They1)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal They1 Passenger1)
+  (equal They1 Car1))
+(not
+  (equal Passenger1 Car1))
+
+(query (equal They1 Car1))
+```
+
+Uses WB397.
+
+## WG505 amy_could_not_persuade
+
+Amy thought she was the mirror image of Natalie , but _ could not persuade her to see the similarity.
+
+**Pronoun:** "_" -- (A) Amy, (B) Natalie.  **Answer:** (A) Amy
+
+```
+(instance Amy Woman)
+(instance Natalie Woman)
+;; 'Amy thought she was the mirror image of Natalie, but' Natalie did not
+;; agree: Amy holds the claim of their likeness more firmly.
+(greaterThanByQuality Amy Natalie ConvictionInDisputedClaim)
+;; 'but she could not persuade her to see the similarity'.
+(instance Persuade1 Persuading)
+(agent Persuade1 She1)
+(destination Persuade1 Other1)
+(manner Persuade1 ProcessFailure)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Amy)
+  (equal She1 Natalie))
+(not
+  (equal Amy Natalie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Amy)
+    (equal Other1 Natalie))
+  (and
+    (equal She1 Natalie)
+    (equal Other1 Amy)))
+
+(query (equal She1 Amy))
+```
+
+Uses WB398.
+
+## WG506 natalie_not_convinced
+
+Amy thought she was the mirror image of Natalie , but _ could not be convinced to see the similarity.
+
+**Pronoun:** "_" -- (A) Amy, (B) Natalie.  **Answer:** (B) Natalie
+
+```
+(instance Amy Woman)
+(instance Natalie Woman)
+;; 'Amy thought she was the mirror image of Natalie, but' Natalie did not
+;; agree: Amy holds the claim of their likeness more firmly.
+(greaterThanByQuality Amy Natalie ConvictionInDisputedClaim)
+;; 'but she could not be convinced to see the similarity'.
+(instance Persuade1 Persuading)
+(agent Persuade1 Other1)
+(destination Persuade1 She1)
+(manner Persuade1 ProcessFailure)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Amy)
+  (equal She1 Natalie))
+(not
+  (equal Amy Natalie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Amy)
+    (equal Other1 Natalie))
+  (and
+    (equal She1 Natalie)
+    (equal Other1 Amy)))
+
+(query (equal She1 Natalie))
+```
+
+Uses WB398.
+
+## WG507 floor_smooth
+
+The floor started to have scratches when people's shoe started dragging on it. The _ was smooth.
+
+**Pronoun:** "_" -- (A) floor, (B) shoe.  **Answer:** (A) floor
+
+```
+(instance Floor1 Floor)
+(instance Shoe1 Shoe)
+;; 'The floor started to have scratches when people's shoe started
+;; dragging on it'.
+(instance Drag1 Pulling)
+(patient Drag1 Shoe1)
+(path Drag1 Floor1)
+(instance Scratch1 SurfaceChange)
+(patient Scratch1 Floor1)
+(causes Drag1 Scratch1)
+;; 'The floor was smooth'.
+(attribute It1 Smooth)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Floor1)
+  (equal It1 Shoe1))
+(not
+  (equal Floor1 Shoe1))
+
+(query (equal It1 Floor1))
+```
+
+Uses WB399.
+
+## WG508 shoe_rough
+
+The floor started to have scratches when people's shoe started dragging on it. The _ was rough.
+
+**Pronoun:** "_" -- (A) floor, (B) shoe.  **Answer:** (B) shoe
+
+```
+(instance Floor1 Floor)
+(instance Shoe1 Shoe)
+;; 'The floor started to have scratches when people's shoe started
+;; dragging on it'.
+(instance Drag1 Pulling)
+(patient Drag1 Shoe1)
+(path Drag1 Floor1)
+(instance Scratch1 SurfaceChange)
+(patient Scratch1 Floor1)
+(causes Drag1 Scratch1)
+;; 'The shoe was rough'.
+(attribute It1 Rough)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 Floor1)
+  (equal It1 Shoe1))
+(not
+  (equal Floor1 Shoe1))
+
+(query (equal It1 Shoe1))
+```
+
+Uses WB399.
+
+## WG509 michael_cares_for_neighbors
+
+The snow came down so much that Michael had to go plow Kevins driveway because _ agreed to take care of his neighbors.
+
+**Pronoun:** "_" -- (A) Michael, (B) Kevin.  **Answer:** (A) Michael
+
+```
+(instance Michael Man)
+(instance Kevin Man)
+(instance Driveway1 Driveway)
+(possesses Kevin Driveway1)
+;; 'Michael had to go plow Kevin's driveway': he helped his neighbor.
+(instance Snow1 Snow)
+(instance Plow1 Removing)
+(agent Plow1 Michael)
+(patient Plow1 Snow1)
+(origin Plow1 Driveway1)
+(greaterThanByQuality Michael Kevin NeighborlyHelpGiven)
+;; 'because he agreed to take care of his neighbors'.
+(greaterThanByQuality He1 Other1 CommitmentToNeighbors)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Kevin))
+(not
+  (equal Michael Kevin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Kevin))
+  (and
+    (equal He1 Kevin)
+    (equal Other1 Michael)))
+
+(query (equal He1 Michael))
+```
+
+Uses WB160, WB400.
+
+## WG510 kevin_needed_help
+
+The snow came down so much that Michael had to go plow Kevins driveway because _ needed the help of his neighbors.
+
+**Pronoun:** "_" -- (A) Michael, (B) Kevin.  **Answer:** (B) Kevin
+
+```
+(instance Michael Man)
+(instance Kevin Man)
+(instance Driveway1 Driveway)
+(possesses Kevin Driveway1)
+;; 'Michael had to go plow Kevin's driveway': he helped his neighbor.
+(instance Snow1 Snow)
+(instance Plow1 Removing)
+(agent Plow1 Michael)
+(patient Plow1 Snow1)
+(origin Plow1 Driveway1)
+(greaterThanByQuality Michael Kevin NeighborlyHelpGiven)
+;; 'because he needed the help of his neighbors'.
+(greaterThanByQuality He1 Other1 NeedForNeighborlyHelp)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal He1 Michael)
+  (equal He1 Kevin))
+(not
+  (equal Michael Kevin))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal He1 Michael)
+    (equal Other1 Kevin))
+  (and
+    (equal He1 Kevin)
+    (equal Other1 Michael)))
+
+(query (equal He1 Kevin))
+```
+
+Uses WB160, WB400.
+
+## WG511 mary_made_them_alone
+
+Mary loved to make baked potatoes, but Monica couldn't stand the smell; _ only made them when she was alone.
+
+**Pronoun:** "_" -- (A) Mary, (B) Monica.  **Answer:** (A) Mary
+
+```
+(instance Mary Woman)
+(instance Monica Woman)
+;; 'Mary loved to make baked potatoes, but Monica couldn't stand the smell'.
+(greaterThanByQuality Mary Monica LikingForBakingPotatoes)
+(greaterThanByQuality Monica Mary AversionToBakedPotatoSmell)
+;; 'she only made them when she was alone': she is the one who bakes
+;; them.
+(greaterThanByQuality She1 Other1 PotatoBaking)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Mary)
+  (equal She1 Monica))
+(not
+  (equal Mary Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Mary)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Mary)))
+
+(query (equal She1 Mary))
+```
+
+Uses WB160, WB401.
+
+## WG512 monica_asked_her
+
+Mary loved to make baked potatoes, but Monica couldn't stand the smell; _ asked her to only make them when she was alone.
+
+**Pronoun:** "_" -- (A) Mary, (B) Monica.  **Answer:** (B) Monica
+
+```
+(instance Mary Woman)
+(instance Monica Woman)
+;; 'Mary loved to make baked potatoes, but Monica couldn't stand the smell'.
+(greaterThanByQuality Mary Monica LikingForBakingPotatoes)
+(greaterThanByQuality Monica Mary AversionToBakedPotatoSmell)
+;; 'she asked her to only make them when she was alone'.
+(instance Request1 Requesting)
+(agent Request1 She1)
+(destination Request1 Other1)
+(greaterThanByQuality She1 Other1 CookingRestrictionRequesting)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Mary)
+  (equal She1 Monica))
+(not
+  (equal Mary Monica))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Mary)
+    (equal Other1 Monica))
+  (and
+    (equal She1 Monica)
+    (equal Other1 Mary)))
+
+(query (equal She1 Monica))
+```
+
+Uses WB160, WB401.
+
+## WG513 jennifer_early_bed
+
+Jennifer was more of a morning person than Natalie because _ always went to bed early and got a good night's rest.
+
+**Pronoun:** "_" -- (A) Jennifer, (B) Natalie.  **Answer:** (A) Jennifer
+
+```
+(instance Jennifer Woman)
+(instance Natalie Woman)
+;; 'Jennifer was more of a morning person than Natalie'.
+(greaterThanByQuality Jennifer Natalie MorningAlertness)
+;; 'because she always went to bed early and got a good night's rest'.
+(greaterThanByQuality She1 Other1 EarlyBedtime)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jennifer)
+  (equal She1 Natalie))
+(not
+  (equal Jennifer Natalie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Jennifer)
+    (equal Other1 Natalie))
+  (and
+    (equal She1 Natalie)
+    (equal Other1 Jennifer)))
+
+(query (equal She1 Jennifer))
+```
+
+Uses WB160, WB402.
+
+## WG514 natalie_early_bed_although
+
+Jennifer was more of a morning person than Natalie although _ always went to bed early and got a good night's rest.
+
+**Pronoun:** "_" -- (A) Jennifer, (B) Natalie.  **Answer:** (B) Natalie
+
+```
+(instance Jennifer Woman)
+(instance Natalie Woman)
+;; 'Jennifer was more of a morning person than Natalie'.
+(greaterThanByQuality Jennifer Natalie MorningAlertness)
+;; 'although she always went to bed early': unexpectedly, the one
+;; who went to bed earlier is not the morning person.
+(unexpectedlyGreaterByQuality She1 Other1 EarlyBedtime)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Jennifer)
+  (equal She1 Natalie))
+(not
+  (equal Jennifer Natalie))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Jennifer)
+    (equal Other1 Natalie))
+  (and
+    (equal She1 Natalie)
+    (equal Other1 Jennifer)))
+
+(query (equal She1 Natalie))
+```
+
+Uses WB204, WB402.
+
+## WG515 more_sun_south
+
+The clothing in the north was warmer than the clothing in the south because there was more sun in the _ .
+
+**Pronoun:** "_" -- (A) south, (B) north.  **Answer:** (A) south
+
+```
+(instance North1 GeographicArea)
+(instance South1 GeographicArea)
+(instance Clothing1 Clothing)
+(located Clothing1 North1)
+(instance Clothing2 Clothing)
+(located Clothing2 South1)
+;; 'The clothing in the north was warmer than the clothing in the south'.
+(greaterThanByQuality Clothing1 Clothing2 Warmth)
+;; 'because there was more sun in the south'.
+(greaterThanByQuality It1 Other1 Sunniness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 South1)
+  (equal It1 North1))
+(not
+  (equal South1 North1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 South1)
+    (equal Other1 North1))
+  (and
+    (equal It1 North1)
+    (equal Other1 South1)))
+
+(query (equal It1 South1))
+```
+
+Uses WB160, WB403.
+
+## WG516 more_snow_north
+
+The clothing in the north was warmer than the clothing in the south because there was more snow in the _ .
+
+**Pronoun:** "_" -- (A) south, (B) north.  **Answer:** (B) north
+
+```
+(instance North1 GeographicArea)
+(instance South1 GeographicArea)
+(instance Clothing1 Clothing)
+(located Clothing1 North1)
+(instance Clothing2 Clothing)
+(located Clothing2 South1)
+;; 'The clothing in the north was warmer than the clothing in the south'.
+(greaterThanByQuality Clothing1 Clothing2 Warmth)
+;; 'because there was more snow in the north'.
+(greaterThanByQuality It1 Other1 Snowiness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 South1)
+  (equal It1 North1))
+(not
+  (equal South1 North1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 South1)
+    (equal Other1 North1))
+  (and
+    (equal It1 North1)
+    (equal Other1 South1)))
+
+(query (equal It1 North1))
+```
+
+Uses WB160, WB403.
+
+## WG517 elena_flexible
+
+Elena enjoyed yoga classes while Amy preferred other forms of exercise; this was because _ was flexible.
+
+**Pronoun:** "_" -- (A) Elena, (B) Amy.  **Answer:** (A) Elena
+
+```
+(instance Elena Woman)
+(instance Amy Woman)
+;; 'Elena enjoyed yoga classes while Amy preferred other forms of exercise'.
+(greaterThanByQuality Elena Amy LikingForYoga)
+;; 'this was because she was flexible'.
+(greaterThanByQuality She1 Other1 Flexibility)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Elena)
+  (equal She1 Amy))
+(not
+  (equal Elena Amy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Elena)
+    (equal Other1 Amy))
+  (and
+    (equal She1 Amy)
+    (equal Other1 Elena)))
+
+(query (equal She1 Elena))
+```
+
+Uses WB160, WB404.
+
+## WG518 amy_inflexible
+
+Elena enjoyed yoga classes while Amy preferred other forms of exercise; this was because _ was inflexible.
+
+**Pronoun:** "_" -- (A) Elena, (B) Amy.  **Answer:** (B) Amy
+
+```
+(instance Elena Woman)
+(instance Amy Woman)
+;; 'Elena enjoyed yoga classes while Amy preferred other forms of exercise'.
+(greaterThanByQuality Elena Amy LikingForYoga)
+;; 'this was because she was inflexible'.
+(greaterThanByQuality Other1 She1 Flexibility)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal She1 Elena)
+  (equal She1 Amy))
+(not
+  (equal Elena Amy))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal She1 Elena)
+    (equal Other1 Amy))
+  (and
+    (equal She1 Amy)
+    (equal Other1 Elena)))
+
+(query (equal She1 Amy))
+```
+
+Uses WB160, WB404.
+
+## WG519 living_room_dirtier
+
+The filter in the living room needed to be changed more often than the one in the bedroom because the _ was dirtier.
+
+**Pronoun:** "_" -- (A) living room, (B) bedroom.  **Answer:** (A) living room
+
+```
+(instance LivingRoom1 LivingRoom)
+(instance Bedroom1 Bedroom)
+(instance Filter1 AirFilter)
+(located Filter1 LivingRoom1)
+(instance Filter2 AirFilter)
+(located Filter2 Bedroom1)
+;; 'The filter in the living room needed to be changed more often than the
+;; one in the bedroom'.
+(greaterThanByQuality Filter1 Filter2 ReplacementFrequency)
+;; 'because the living room was dirtier'.
+(greaterThanByQuality Other1 It1 Cleanliness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 LivingRoom1)
+  (equal It1 Bedroom1))
+(not
+  (equal LivingRoom1 Bedroom1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 LivingRoom1)
+    (equal Other1 Bedroom1))
+  (and
+    (equal It1 Bedroom1)
+    (equal Other1 LivingRoom1)))
+
+(query (equal It1 LivingRoom1))
+```
+
+Uses WB405.
+
+## WG520 bedroom_cleaner
+
+The filter in the living room needed to be changed more often than the one in the bedroom because the _ was cleaner.
+
+**Pronoun:** "_" -- (A) living room, (B) bedroom.  **Answer:** (B) bedroom
+
+```
+(instance LivingRoom1 LivingRoom)
+(instance Bedroom1 Bedroom)
+(instance Filter1 AirFilter)
+(located Filter1 LivingRoom1)
+(instance Filter2 AirFilter)
+(located Filter2 Bedroom1)
+;; 'The filter in the living room needed to be changed more often than the
+;; one in the bedroom'.
+(greaterThanByQuality Filter1 Filter2 ReplacementFrequency)
+;; 'because the bedroom was cleaner'.
+(greaterThanByQuality It1 Other1 Cleanliness)
+;; The pronoun refers to one of the two candidates, which are distinct.
+(or
+  (equal It1 LivingRoom1)
+  (equal It1 Bedroom1))
+(not
+  (equal LivingRoom1 Bedroom1))
+;; Other1 is the candidate the pronoun does not refer to.
+(or
+  (and
+    (equal It1 LivingRoom1)
+    (equal Other1 Bedroom1))
+  (and
+    (equal It1 Bedroom1)
+    (equal Other1 LivingRoom1)))
+
+(query (equal It1 Bedroom1))
+```
+
+Uses WB405.
+
 ## Excluded
 
 These problems are not tested: their answers ascribe emotions or character
